@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash(npm test:*)",
+      "Bash(npm run test:*)",
+      "Bash(npx vitest:*)",
+      "PowerShell(npm test:*)",
+      "PowerShell(npm run test:*)",
+      "PowerShell(npx vitest:*)"
+    ],
+    "ask": [
+      "Bash(rm:*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npx wrangler deploy:*)",
+      "Bash(wrangler deploy:*)",
+      "PowerShell(Remove-Item:*)",
+      "PowerShell(rm:*)",
+      "PowerShell(del:*)",
+      "PowerShell(npm install:*)",
+      "PowerShell(npm i:*)",
+      "PowerShell(npx wrangler deploy:*)",
+      "PowerShell(wrangler deploy:*)"
+    ],
+    "deny": [
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "PowerShell(git commit:*)",
+      "PowerShell(git push:*)"
+    ]
+  }
+}
