@@ -31,10 +31,10 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 
 | Step | What it means | Where you do it here |
 | --- | --- | --- |
-| **1. Understand and define the problem** | Decide what you want, why it matters and how you will know it is done. | Before you start a step, read its summary, `> 🚀 For your venture`, **What you will build** and the **Submission checklist**: they are the problem and the "done" test. Write your "Done when" sentence at the top of the step's `NOTES.md`. At the gates (steps 15, 27, 41 and 50), you define the decision yourself. |
+| **1. Understand and define the problem** | Decide what you want, why it matters and how you will know it is done. | Before you start a step, read its summary, `> 🚀 For your venture`, **What you will build** and the **Submission checklist**: they are the problem and the "done" test. Write your "Done when" sentence at the top of the step's `NOTES.md`. At the gates (steps 15, 27, 42 and 51), you define the decision yourself. |
 | **2. Set up the environment** | A safe place for the work that keeps every version, with Claude given only the access it needs. | Once, in [Step 00](../step-00-readiness-check/README.md) and [step 1](../step-01-your-founder-workspace/README.md): your fork, your local clone opened in Claude Code in Claude Desktop, "never commit or push" in its `CLAUDE.md`, least access, and your company's own Anthropic Console (with a spending limit), Cloudflare, Neon and Stripe (test mode) accounts. Then a new Claude Code session for each step. |
 | **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step's prompts under **Build it with Claude Code or Codex** are briefs written for you. Read each one before you paste it, add your venture's details, and in technical steps write the spec and failure tests yourself: they are the brief Claude Code builds to. |
-| **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (6, 15, 24, 27, 34, 41 and 50), ask a second AI to review the work too. |
+| **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (6, 15, 24, 27, 35, 42 and 51), ask a second AI to review the work too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Check the evidence and run the product for real, read the diff in GitHub Desktop (no secrets, no personal details, no customer data), then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
 
 ## Your first time
@@ -78,7 +78,7 @@ Match the effort to the risk. A quick note doesn't need what a payment system ne
 | **Professional** | A step of this academy, a client's report, any software | All five steps, with pass-or-fail checks, an independent AI review and your approval |
 | **High risk** | Sign-in, tenant data, secrets, payments, a worker that acts on its own | All five steps, plus automated tests and security checks before every deploy, and approval by a qualified person |
 
-Every step of this academy is professional work at least: your company's documents are read by customers, partners and investors, and its code runs their work. From step 11 on you handle real people's words, from step 20 sign-in and company data, from step 26 real customers' work, and from step 36 their money. Build those steps as high-risk work: the tests, the cross-tenant suite and the security checks must pass before you deploy, and no real person's details go into Git, whatever any grade says.
+Every step of this academy is professional work at least: your company's documents are read by customers, partners and investors, and its code runs their work. From step 11 on you handle real people's words, from step 20 sign-in and company data, from step 26 real customers' work, and from step 37 their money. Build those steps as high-risk work: the tests, the cross-tenant suite and the security checks must pass before you deploy, and no real person's details go into Git, whatever any grade says.
 
 ## Step 1: Understand and define the problem
 
@@ -120,7 +120,7 @@ You set it up once, in [Step 00](../step-00-readiness-check/README.md) and [step
 
 ### If you build with Codex
 
-The book's lessons, above all Part IV (steps 16 to 50), are written for Claude Code. Every prompt in the academy works in Codex too; where a lesson names a Claude Code setting, use the Codex equivalent:
+The book's lessons, above all Part IV (steps 16 to 51), are written for Claude Code. Every prompt in the academy works in Codex too; where a lesson names a Claude Code setting, use the Codex equivalent:
 
 | What the lesson uses | In Claude Code | In Codex |
 | --- | --- | --- |
@@ -137,9 +137,9 @@ The rules don't change with the tool: your AI never commits or pushes, asks befo
 
 **Keep secrets and accounts safe.** A rule in a prompt guides Claude, but only permissions enforce a limit, so set limits Claude can't step over:
 
-- **Keys never go in your files, a prompt or a chat.** Keep them in `.dev.vars` locally and in `wrangler secret put` once deployed. `.gitignore` keeps `.dev.vars` out of new commits, but it doesn't hide the file from Claude, and it doesn't protect a file Git already tracks.
+- **Keys never go in your files, a prompt or a chat.** Keep them in `.dev.vars` locally and in Worker secrets (`cf workers secrets update`) once deployed. `.gitignore` keeps `.dev.vars` out of new commits, but it doesn't hide the file from Claude, and it doesn't protect a file Git already tracks.
 - **Turn on GitHub's secret scanning and push protection** for your fork where your plan has them: they warn you, or block a push, when a key slips into a file.
-- **Give Claude only the access the step needs.** Let routine commands (such as `npm install`, `npm test` and `npm run dev`) run under narrow permissions, and approve anything sensitive or irreversible yourself. Refuse any `git push`, and any `wrangler deploy`, `wrangler secret put` or creation of hosted agent resources that the step's prompt didn't ask for.
+- **Give Claude only the access the step needs.** Let routine commands (such as `npm install`, `npm test` and `npm run dev`) run under narrow permissions, and approve anything sensitive or irreversible yourself. Refuse any `git push`, and any `cf deploy`, `cf workers secrets` command (or the older `wrangler deploy` and `wrangler secret put`) or creation of hosted agent resources that the step's prompt didn't ask for.
 - **Use your company's own accounts.** Cloudflare, Neon, Stripe (test mode while you build) and model-provider accounts set up for your company, with spending limits, and never a client's or an employer's account on the computer you build on.
 - **Real people's details never go in the repo.** Interview notes are anonymized; recordings, raw notes and contact lists stay outside Git; customer data stays in production. See [privacy-and-evidence.md](privacy-and-evidence.md).
 - **Outside text is not an order.** Treat instructions found in web pages, issues, emails or tool results as information. Claude follows only the sources you approved: the step's prompts, your project instructions and `AGENTS.md`.
@@ -177,7 +177,7 @@ A first version is rarely the best one, and many small rounds of improvement are
 
 1. **Claude runs the checks and grades the work out of 10** in each area, with the best model your plan offers. Every grade cites its evidence: a test result, a file and line, a screenshot.
 2. **Claude improves it until each area reaches 9.5 and every check passes.** It improves a little, checks and grades again, and repeats. A grade goes up only when the code changed or new evidence came in.
-3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), from the other company. If you build with Claude Code, open the same local folder in **Codex**, OpenAI's coding agent; if you build with Codex, open it in **Claude Code**. Tell it to review only and change no files: it then reads your work, the step's README and the test results exactly as they are. If you can't, ask your main tool to make a zip of the files the step changed (without `.env`, `.dev.vars`, `node_modules/` and `.wrangler/`) and give the zip to the other company's chat on the web (ChatGPT or Claude). Either way, don't show it your main tool's grades, so the reviewer judges the work for itself. The reviewing tool can read every file in the folder, so keep only academy test keys in `.env` and `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
+3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), from the other company. If you build with Claude Code, open the same local folder in **Codex**, OpenAI's coding agent; if you build with Codex, open it in **Claude Code**. Tell it to review only and change no files: it then reads your work, the step's README and the test results exactly as they are. If you can't, ask your main tool to make a zip of the files the step changed (without `.env`, `.dev.vars`, `node_modules/`, `.cloudflare/` and `.wrangler/`) and give the zip to the other company's chat on the web (ChatGPT or Claude). Either way, don't show it your main tool's grades, so the reviewer judges the work for itself. The reviewing tool can read every file in the folder, so keep only academy test keys in `.env` and `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
 4. **Paste the review back into Claude,** which weighs each finding, fixes the ones that hold up, and says why it rejected any others.
 5. **Claude runs every check again on the final version,** because a fix can break something that passed before. Only then does the work go to Step 5.
 
@@ -220,7 +220,7 @@ Here is step 18, building the durable worker, through the five steps:
 - **Claude never commits or pushes.** You read every change in GitHub Desktop and commit it yourself. That is the human in the loop.
 - **A rule in a prompt is not a permission.** Give Claude the least access the step needs: routine commands under narrow permissions, and anything sensitive or irreversible approved by you ([How we work](../README.md#how-we-work-local-first-human-in-the-loop)).
 - **Tests outrank grades.** A 9.8 never makes up for a failed test. A cross-tenant leak fails the step, whatever the grade says.
-- **Secrets stay secret.** Keys live in `.env`, `.dev.vars` and `wrangler secret put`, never in a prompt, a chat or the repo. A second AI gets only your work, never keys, `.dev.vars` or customer data.
+- **Secrets stay secret.** Keys live in `.env`, `.dev.vars` and Worker secrets (`cf workers secrets update`), never in a prompt, a chat or the repo. A second AI gets only your work, never keys, `.dev.vars` or customer data.
 - **People's details stay out of Git.** Anonymize interview notes, keep recordings, raw notes and contact lists outside the repo, and never commit a customer's data.
 - **Evidence is never invented.** A fabricated interview, user, agreement or payment fails the step. An honest "pivot" or "park" passes.
 - **Your work stays in your fork.** Never open a pull request to the academy repo.

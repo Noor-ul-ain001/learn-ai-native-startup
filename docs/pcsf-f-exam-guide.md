@@ -4,6 +4,8 @@
 
 PCSF-F is Panaversity's own exam. There is no Claude certification for founding an AI-native company, so Panaversity wrote one. It stands alone: it has **no prerequisite**, and you don't need any other Panaversity or Claude certification to sit it. [The AI-Native Founders Academy](../README.md), a structured venture-building academy for the AI Worker economy, is the recommended preparation, and every objective below names the academy steps that practise it.
 
+PCSF-F is the first of two levels. The second, **PCSF-P (Panaversity Certified Startup Founders Professional)**, certifies building AI Workers from shared bricks that run on more than one runtime, proving them with evals and handing them over to a client; the academy's Part II, [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks), prepares you for it, and its [PCSF-P exam guide](https://github.com/panaversity/learn-ai-worker-bricks/blob/main/docs/pcsf-p-exam-guide.md) is its blueprint. PCSF-F is recommended before PCSF-P, but not required.
+
 ## Contents
 
 1. [The exam at a glance](#1-the-exam-at-a-glance)
@@ -53,12 +55,12 @@ The exam is written for founders and for Forward Deployed Engineers who build AI
 | --- | --- | --- | --- |
 | 1. The AI-Native Founder's Toolkit | 7 | 7% | 1 to 6, 13 |
 | 2. Idea Validation and Customer Discovery | 12 | 11% | 7 to 12, 14, 15 |
-| 3. Market Entry and Defensibility | 7 | 7% | 7, 40, 44 |
-| 4. Building Universal AI Applications | 52 | 50% | 2, 4, 5, 16 to 23, 28 to 31, 33, 34, 37 to 39, 42, 43 |
-| 5. Trust: Security, Compliance and Honest Evidence | 8 | 8% | 11, 12, 24, 26, 32, 46, 49 |
+| 3. Market Entry and Defensibility | 7 | 7% | 7, 41, 45 |
+| 4. Building Universal AI Applications | 52 | 50% | 2, 4, 5, 16 to 23, 28 to 32, 34, 35, 38 to 40, 43, 44 |
+| 5. Trust: Security, Compliance and Honest Evidence | 8 | 8% | 11, 12, 24, 26, 31, 33, 47, 50 |
 | 6. Product-Market Fit | 6 | 6% | 25 to 27 |
-| 7. Unit Economics, Pricing and Growth | 9 | 9% | 13, 35, 36, 40, 47 to 49 |
-| 8. Scaling a Company That Runs Without Its Founder | 4 | 4% | 41, 45 |
+| 7. Unit Economics, Pricing and Growth | 9 | 9% | 13, 36, 37, 41, 48 to 50 |
+| 8. Scaling a Company That Runs Without Its Founder | 4 | 4% | 42, 46 |
 | **Total** | **105** | **100%** | |
 
 **Why about half the exam is Domain 4.** An AI-native founder builds the product with an AI teammate, so a PCSF-F holder must know how a Universal AI Application is built, not only how a company is run: which part of the reference stack does which job, why, and what goes wrong when it is used badly. Domain 4 is also where the academy spends most of its build steps. The other seven domains share the other half, with idea validation and unit economics carrying the most of it. At 105 questions, every domain gets enough questions to test it in depth: even the smallest has four, and every objective at least two. Every one of the 34 objectives below appears on every form of the exam at least once.
@@ -107,11 +109,11 @@ Each objective lists what a candidate should be able to do. The steps in bracket
 
 ### Domain 3. Market Entry and Defensibility (7%, 7 questions)
 
-**3.1 Market Entry with the PPP Strategy** (steps 7, 40, 44)
+**3.1 Market Entry with the PPP Strategy** (steps 7, 41, 45)
 - Explain the three moves (piggyback on platforms customers use, standardize behind one protocol, pivot to independence on evidence) and the expert-in-the-middle
 - Choose piggyback first or native first from a market's API maturity, marketplaces, fragmentation and AI applicability, and set pivot triggers as measures with thresholds
 
-**3.2 The Moat** (step 44)
+**3.2 The Moat** (step 45)
 - Tell a moat (expert judgment on hard cases, corrections from real work, customers' own work built on you) from a feature list
 - Read an integration audit and an edge-case suite as evidence of switching cost
 
@@ -119,7 +121,7 @@ Each objective lists what a candidate should be able to do. The steps in bracket
 
 This domain names the academy's reference stack. Questions ask what each part is for and what goes wrong when it is misused, never for a version number, a command's flags or where a button sits.
 
-**4.1 The Universal AI Application** (steps 17, 21, 39, 50)
+**4.1 The Universal AI Application** (steps 17, 21, 40, 51)
 - Explain one product with two faces (a standalone AI Worker and MCP Apps inside Claude, ChatGPT and other AI apps) on one core the founder owns
 - Place the ownership line, and apply the five tests: works where customers work, works on its own, one core, you own it, safe in every channel
 
@@ -128,22 +130,22 @@ This domain names the academy's reference stack. Questions ask what each part is
 - Explain how an Agent Skill loads (description first, the rest on demand) and why most skill failures are description failures
 - Explain what an MCP server offers (tools, resources, prompts) and why one server reaches several AI apps
 
-**4.3 Foundation, Architecture and Scope on the Reference Stack** (steps 5, 16, 17, 28)
+**4.3 Foundation, Architecture and Scope on the Reference Stack** (steps 5, 16, 17, 28, 31)
 - Say which part of the stack does which job: Cloudflare Workers for code that keeps nothing in memory between requests, Durable Objects for per-key state, Workflows, Queues and Cron Triggers for background work, Neon for business records, R2 for files, Workers AI and AI Gateway for models, Better Auth for sign-in
 - Choose a foundation for AI Workers with numbers (Pi Durable against the OpenAI Agents SDK and Claude Managed Agents), pin its versions, and separate a reference stack from a production stack
-- Keep secrets in `.dev.vars` and `wrangler secret put`, never in the repo; define a complete slice and write architecture decisions where every coding session reads them
+- Keep secrets in `.dev.vars` and Worker secrets (`cf workers secrets update`), never in the repo; define a complete slice and write architecture decisions where every coding session reads them
 
 **4.4 Durable Workers on Pi Durable and Durable Objects** (steps 16, 18)
 - Run each conversation's worker in its own Durable Object, named from the verified company, so no two share state and messages are handled one at a time
 - Make side effects replay-safe with an idempotency key saved by `api.memo()` before the outside call; resume after a crash or eviction without repeating finished steps
 - Wait for people at no cost with hibernation and a signed, expiring approval link
 
-**4.5 Business Processes on Workflows, Queues and Cron Triggers** (steps 19, 41)
+**4.5 Business Processes on Workflows, Queues and Cron Triggers** (steps 19, 42)
 - Choose the right primitive: a Workflow for one job with ordered steps and long waits, a Queue for many independent pieces of work, a Cron Trigger to start work on a schedule
 - Start a Workflow with a stable ID built from the company and period, wait with `step.waitForEvent`, write events to an outbox in the same Neon transaction as the change, and accept each event once
 - Hold a worker's budget, locks and stop switch in a coordinator Durable Object
 
-**4.6 The Three Governed Records** (steps 8, 17 to 19, 31, 44)
+**4.6 The Three Governed Records** (steps 8, 17 to 19, 32, 45)
 - Say which record knows (KSoR: the expert's approved knowledge), which tracks (SSoR: an append-only case file per matter) and which acts (DSoR: the governed door to the customer's records)
 - Judge a design against their rules: only approved knowledge reaches the worker, corrections supersede rather than overwrite, every action passes identity, authority and rules and keeps its evidence, and an unknown outcome is reconciled, never guessed
 
@@ -157,7 +159,7 @@ This domain names the academy's reference stack. Questions ask what each part is
 - Design tools for the model: clear names, descriptions that say when to use them, tight schemas, honest annotations and errors that say what to do next
 - Sign people in with OAuth through Better Auth so every call carries the person, the company and the role
 
-**4.9 MCP Apps and Generative UI** (steps 22, 37)
+**4.9 MCP Apps and Generative UI** (steps 22, 38)
 - Return interactive screens from tools with `@modelcontextprotocol/ext-apps`, with a text answer behind each, every click checked on the server, and a small payload
 - Let the model choose a layout from approved parts while the server decides the data and the permissions
 
@@ -165,20 +167,21 @@ This domain names the academy's reference stack. Questions ask what each part is
 - Turn long work into tasks backed by a Workflow, with a handle and status, and send company-scoped events through a Queue
 - Confirm irreversible actions with elicitation, a sealed request state bound to the person and the arguments, and a two-call fallback; re-check authority when the action runs
 
-**4.11 Search with pgvector, Skills over MCP and Distribution** (steps 31, 38, 39)
+**4.11 Search with pgvector, Skills over MCP and Distribution** (steps 32, 39, 40)
 - Search by meaning with pgvector on Neon and `bge-m3` embeddings on Workers AI, under the same tenant rules, combined with word search, citing the source or abstaining, measured by a fixed question set in CI
 - Ship shared and per-company skills over MCP with private caching and approval, and prepare plugins, directory listings and direct installation as separate deliverables
 
-**4.12 Running Workers as a Platform with AI Gateway** (step 29)
+**4.12 Running Workers as a Platform with AI Gateway** (steps 29, 31)
 - Run a control plane with versioned worker definitions, and enforce role contracts in code
 - Route every model call through AI Gateway by activity and data class, with fallbacks that never send data to a model not allowed for it, and caching that never crosses companies
 - Choose a model, including an open-weight model on Workers AI, by cost per successful job, not by price per token
+- Keep personal data out of model calls, logs and eval sets that don't need it, with an open-weight privacy filter run beside the Worker, measured on your own field's text, and failing closed
 
-**4.13 Improving the Worker Safely** (steps 42, 43)
+**4.13 Improving the Worker Safely** (steps 43, 44)
 - Keep experience records and memory with provenance on your own platform; let dreaming propose candidates only
 - Release lessons through an evaluation gate, a canary and a rollback, within a learning budget; turn repeated reasoning into typed tools
 
-**4.14 Production Readiness and Release Gates** (steps 28, 33, 34)
+**4.14 Production Readiness and Release Gates** (steps 28, 34, 35)
 - Triage technical debt, and block changes with checks
 - Gate releases on evals across every AI app you sell through; load-test, set service levels, alert on symptoms, and prove restores
 
@@ -188,11 +191,11 @@ This domain names the academy's reference stack. Questions ask what each part is
 - Write a threat model; treat text from documents and records as data, never as instructions (prompt injection)
 - Apply least privilege and fail closed; fix findings with tests or accept them in writing with a date; know an AI scan is a first pass, not a review
 
-**5.2 Compliance and Enterprise Readiness** (steps 32, 46)
+**5.2 Compliance and Enterprise Readiness** (steps 31, 33, 47)
 - Map controls a buyer's framework expects, keep audit logs, access reviews, retention rules and a subprocessor list that includes model providers, and never claim a certification you don't hold
 - Prepare for procurement: gap analysis, single sign-on, service levels backed by measurements, support, a sandbox tenant
 
-**5.3 Real People, Privacy and Honest Evidence** (steps 11, 12, 26, 49)
+**5.3 Real People, Privacy and Honest Evidence** (steps 11, 12, 26, 31, 50)
 - Ask consent, anonymize notes, keep personal details and customer data out of the repo, and test with synthetic data
 - Never fabricate an interview, a user, a letter of intent or a payment, and support every claim with evidence
 
@@ -208,31 +211,31 @@ This domain names the academy's reference stack. Questions ask what each part is
 
 ### Domain 7. Unit Economics, Pricing and Growth (9%, 9 questions)
 
-**7.1 Pricing per Result and Getting Paid** (steps 13, 36)
+**7.1 Pricing per Result and Getting Paid** (steps 13, 37)
 - Price per accepted result from a cost model and what buyers spend today; find the most sensitive line
 - Check payment on the server on every call, meter from usage, handle credits, and keep payment outside the AI
 
-**7.2 Unit Economics** (step 35)
+**7.2 Unit Economics** (step 36)
 - Compute Contribution I and II, a price floor, CAC, LTV and payback from real data
 
-**7.3 Channels and Go-to-Market** (steps 40, 47)
+**7.3 Channels and Go-to-Market** (steps 41, 48)
 - Run one channel as measured experiments with a written hypothesis; compute CAC by channel and read a funnel
 - Expand to a segment only with its proof, message and numbers, with a person approving messages to real people
 
-**7.4 The Financial Model and the Company Story** (steps 48, 49, 50)
+**7.4 The Financial Model and the Company Story** (steps 49, 50, 51)
 - Model break-even, runway and build or rent, and choose between bootstrapping and raising
 - Tell the story from evidence: a case study with permission, a memo with every claim linked, a data room
 
 ### Domain 8. Scaling a Company That Runs Without Its Founder (4%, 4 questions)
 
-**8.1 The Founder Bottleneck and Operations on Workers** (steps 41, 45)
+**8.1 The Founder Bottleneck and Operations on Workers** (steps 42, 46)
 - Sort work into automate, delegate and founder-only, and run the cadence, minimum spec, bug triage and a weekly metrics brief on a schedule
 - Run the startup's own operations as workers of its own company on its platform, with role contracts and escalation paths to a covered role, and prove it with a week away
 
 ## 5. What is not on the exam
 
 - **The law of any one country.** Company registration, tax, employment and data-protection rules differ by country. The exam asks when to get a qualified local adviser, not what a particular law says.
-- **Fundraising mechanics.** Term sheets, valuation methods and securities rules are out of scope. Step 48 teaches the cap table and dilution for your own decision, but Domain 7 asks only whether to bootstrap or raise, from the numbers.
+- **Fundraising mechanics.** Term sheets, valuation methods and securities rules are out of scope. Step 49 teaches the cap table and dilution for your own decision, but Domain 7 asks only whether to bootstrap or raise, from the numbers.
 - **Product screens, versions and command syntax.** Domain 4 names the reference stack (Cloudflare, Pi Durable, Neon, Better Auth, MCP), but no question depends on where a button sits in Claude, ChatGPT, Claude Code, Codex, Cloudflare, Neon, Stripe or GitHub Desktop, on a version number, or on a command's flags. Questions test what each part is for and how it fails, which holds across versions.
 - **Writing code.** You read situations, logs, settings and short excerpts (a policy, a function call, a tool's annotations), never write code. Reading TypeScript and SQL helps; writing it isn't tested.
 - **Valuations and unicorns.** The one-person unicorn is a direction the academy points to, never an exam answer.
@@ -322,15 +325,15 @@ What does the exhibit show about the worker? *Choose one.*
 
 - Each question scores one point. A choose-two question scores only when both choices are right. Nothing is deducted for a wrong answer.
 - **Pass mark: 72 percent**, 76 of 105. There is no minimum per domain, but your result shows your percentage in each one, so you know what to strengthen.
-- A practice score isn't a prediction. The academy's readiness gate ([step 53](../step-53-timed-practice/)) asks for more than the pass mark on two unseen mock exams, so one good day can't carry you.
+- A practice score isn't a prediction. The academy's readiness gate ([step 54](../step-54-timed-practice/)) asks for more than the pass mark on two unseen mock exams, so one good day can't carry you.
 
 ## 9. How to prepare
 
-1. **Build the company.** Work through the academy's [50 steps](../README.md#roadmap), or as many as your venture has reached. The exam rewards founders who have made these decisions with real evidence: every objective in section 4 names the steps that practise it.
-2. **Answer each step's practice questions** on your own, without AI, and record your score and the domains you missed in the step's `NOTES.md`. There are ten per step, 500 in all, in this exam's style.
-3. **Know the exam** ([step 51](../step-51-know-the-exam/)): map the 34 objectives to the evidence in your fork, build a small scorer for your practice answers, and take a timed diagnostic to find your weak domains.
-4. **Revise your weak domains** ([step 52](../step-52-revise-weak-domains/)): case drills and fault drills by objective, each diagnosed without AI, and an explanation to a skeptical examiner.
-5. **Sit two full mock exams** ([step 53](../step-53-timed-practice/)): Mock A and Mock B, 105 questions in 180 minutes each, in this guide's domain counts. Book the exam when you pass the readiness gate.
+1. **Build the company.** Work through the academy's [51 steps](../README.md#roadmap), or as many as your venture has reached. The exam rewards founders who have made these decisions with real evidence: every objective in section 4 names the steps that practise it.
+2. **Answer each step's practice questions** on your own, without AI, and record your score and the domains you missed in the step's `NOTES.md`. There are ten to twelve per step, 540 in all, in this exam's style.
+3. **Know the exam** ([step 52](../step-52-know-the-exam/)): map the 34 objectives to the evidence in your fork, build a small scorer for your practice answers, and take a timed diagnostic to find your weak domains.
+4. **Revise your weak domains** ([step 53](../step-53-revise-weak-domains/)): case drills and fault drills by objective, each diagnosed without AI, and an explanation to a skeptical examiner.
+5. **Sit two full mock exams** ([step 54](../step-54-timed-practice/)): Mock A and Mock B, 105 questions in 180 minutes each, in this guide's domain counts. Book the exam when you pass the readiness gate.
 
 **Tips from the question writers.** Read the last line of a question first, so you know what you are deciding. Look for the option that gets evidence before deciding, puts the check in code rather than in a prompt, keeps a person accountable for anything irreversible, and changes the least. Distrust options that promise certainty ("always", "guarantees"), that trust a model's word, or that count a compliment as evidence. Flag a question you are unsure of and come back to it: at question 35, about 60 minutes should have passed, and at question 70, about 120. The exam is long, so plan to stay steady for three hours.
 

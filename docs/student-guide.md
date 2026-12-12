@@ -12,7 +12,7 @@ You don't need to read this whole guide now. Do these five things, and come back
 4. **Before each class, do its reading.** It is listed at the end of the class before it. If you are short of time, read the lesson marked **If you read only one** first.
 5. **When you are stuck,** follow the steps in [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask your AI in your session, then your study buddy, then the instructor.
 
-**Every class, in one line:** read at home, then in class write the step's main decision in your decision log with every AI app closed, plan the step with Claude Code or Codex, build or draft it, check it against its evidence and tests, let a classmate check it as a skeptic, and commit and push before you leave. At home, finish the step and the work only you can do with real people, answer the ten practice questions without AI, and write your reflection in `NOTES.md`.
+**Every class, in one line:** read at home, then in class write the step's main decision in your decision log with every AI app closed, plan the step with Claude Code or Codex, build or draft it, check it against its evidence and tests, let a classmate check it as a skeptic, and commit and push before you leave. At home, finish the step and the work only you can do with real people, answer the practice questions without AI, and write your reflection in `NOTES.md`.
 
 **Contents**
 
@@ -47,7 +47,7 @@ You don't need to read this whole guide now. Do these five things, and come back
     - [Class 17: The PMF verdict](#class-17-the-pmf-verdict)
   - [Milestone 5: Hardened for many customers](#milestone-5-hardened-for-many-customers)
     - [Class 18: Pay down the debt, and the worker platform](#class-18-pay-down-the-debt-and-the-worker-platform)
-    - [Class 19: Tenant walls, deletion, and search by meaning](#class-19-tenant-walls-deletion-and-search-by-meaning)
+    - [Class 19: Tenant walls, deletion, personal data, and search by meaning](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning)
     - [Class 20: Compliance as product work, and every client, every release](#class-20-compliance-as-product-work-and-every-client-every-release)
     - [Class 21: Production ready](#class-21-production-ready)
   - [Milestone 6: A business that grows](#milestone-6-a-business-that-grows)
@@ -94,19 +94,19 @@ One page to come back to each week. Each class's full section says what to do; t
 | [16. Measure before launch, then first users](#class-16-measure-before-launch-then-first-users) | 25, 26 | `step-25-done`, `step-26-done` | client role-play, two meetings or more |
 | [17. The PMF verdict](#class-17-the-pmf-verdict) | 27 | `step-27-done` | **MVP gate**, AI-free challenge, **defence** |
 | [18. Pay down the debt, and the worker platform](#class-18-pay-down-the-debt-and-the-worker-platform) | 28, 29 | `step-28-done`, `step-29-done` | two meetings or more |
-| [19. Tenant walls, deletion, and search by meaning](#class-19-tenant-walls-deletion-and-search-by-meaning) | 30, 31 | `step-30-done`, `step-31-done` | — |
-| [20. Compliance as product work, and every client, every release](#class-20-compliance-as-product-work-and-every-client-every-release) | 32, 33 | `step-32-done`, `step-33-done` | client role-play |
-| [21. Production ready](#class-21-production-ready) | 34 | `step-34-done` | AI-free challenge, **defence** |
-| [22. Know your numbers, and get paid](#class-22-know-your-numbers-and-get-paid) | 35, 36 | `step-35-done`, `step-36-done` | client role-play |
-| [23. Generative UI, and Skills over MCP](#class-23-generative-ui-and-skills-over-mcp) | 37, 38 | `step-37-done`, `step-38-done` | — |
-| [24. Plugins and the directories, and a repeatable channel](#class-24-plugins-and-the-directories-and-a-repeatable-channel) | 39, 40 | `step-39-done`, `step-40-done` | client role-play, two meetings or more |
-| [25. The founder operating system, and the Launch gate](#class-25-the-founder-operating-system-and-the-launch-gate) | 41 | `step-41-done` | **Launch gate**, AI-free challenge, **defence** |
-| [26. The worker that learns](#class-26-the-worker-that-learns) | 42, 43 | `step-42-done`, `step-43-done` | — |
-| [27. Your moat](#class-27-your-moat) | 44 | `step-44-done` | — |
-| [28. The company runs on workers, and enterprise ready](#class-28-the-company-runs-on-workers-and-enterprise-ready) | 45, 46 | `step-45-done`, `step-46-done` | client role-play, two meetings or more |
-| [29. Build go-to-market, and the financial model](#class-29-build-go-to-market-and-the-financial-model) | 47, 48 | `step-47-done`, `step-48-done` | — |
-| [30. The company story, and Demo Day](#class-30-the-company-story-and-demo-day) | 49, 50 | `step-49-done`, `step-50-done` | **Scale gate**, AI-free challenge, **defence**, two meetings or more |
-| [31. Get ready for PCSF-F](#class-31-get-ready-for-pcsf-f) | 51, 52, 53 | `step-51-done`, `step-52-done`, `step-53-done` | two meetings or more |
+| [19. Tenant walls, deletion, personal data, and search by meaning](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) | 30, 31, 32 | `step-30-done`, `step-31-done`, `step-32-done` | two meetings or more |
+| [20. Compliance as product work, and every client, every release](#class-20-compliance-as-product-work-and-every-client-every-release) | 33, 34 | `step-33-done`, `step-34-done` | client role-play |
+| [21. Production ready](#class-21-production-ready) | 35 | `step-35-done` | AI-free challenge, **defence** |
+| [22. Know your numbers, and get paid](#class-22-know-your-numbers-and-get-paid) | 36, 37 | `step-36-done`, `step-37-done` | client role-play |
+| [23. Generative UI, and Skills over MCP](#class-23-generative-ui-and-skills-over-mcp) | 38, 39 | `step-38-done`, `step-39-done` | — |
+| [24. Plugins and the directories, and a repeatable channel](#class-24-plugins-and-the-directories-and-a-repeatable-channel) | 40, 41 | `step-40-done`, `step-41-done` | client role-play, two meetings or more |
+| [25. The founder operating system, and the Launch gate](#class-25-the-founder-operating-system-and-the-launch-gate) | 42 | `step-42-done` | **Launch gate**, AI-free challenge, **defence** |
+| [26. The worker that learns](#class-26-the-worker-that-learns) | 43, 44 | `step-43-done`, `step-44-done` | — |
+| [27. Your moat](#class-27-your-moat) | 45 | `step-45-done` | — |
+| [28. The company runs on workers, and enterprise ready](#class-28-the-company-runs-on-workers-and-enterprise-ready) | 46, 47 | `step-46-done`, `step-47-done` | client role-play, two meetings or more |
+| [29. Build go-to-market, and the financial model](#class-29-build-go-to-market-and-the-financial-model) | 48, 49 | `step-48-done`, `step-49-done` | — |
+| [30. The company story, and Demo Day](#class-30-the-company-story-and-demo-day) | 50, 51 | `step-50-done`, `step-51-done` | **Scale gate**, AI-free challenge, **defence**, two meetings or more |
+| [31. Get ready for PCSF-F](#class-31-get-ready-for-pcsf-f) | 52, 53, 54 | `step-52-done`, `step-53-done`, `step-54-done` | two meetings or more |
 
 Every class ends the same way: a **progress commit**, your work so far checked, committed and pushed in GitHub Desktop, and nothing moves on unpushed. A progress commit is not a finished step. You tag `step-NN-done` only when the step is complete: its checklist ticked, its tests passing and its evidence in, often at home days after the class. A gate step (15, 27, 41, 50) is never tagged before its evidence from real people is in. The grader grades the tag, so never tag unfinished work to keep up.
 
@@ -130,7 +130,7 @@ Build with AI. Think independently of AI. Prove value with real evidence. Togeth
 
 You won't learn to get a business plan out of an AI. You learn to **find a real problem, test it with real people, build the product with AI under your own decisions, price it from its real costs, and run the company so it works without you.** That is what customers, partners and investors judge, and it is exactly what the exam's scenarios test.
 
-The exam practice is still extensive. Every step from 1 to 50 ends with **ten practice questions** in the PCSF-F style, 500 in all, each with an explanation of why every wrong choice is wrong. Class 31 adds the exam's objectives mapped to your own evidence, revision by domain, and the academy's two full 105-question mocks. You prepare for the exam by building the company, and the questions show you whether you can explain what you did.
+The exam practice is still extensive. Every step from 1 to 51 ends with **ten to twelve practice questions** in the PCSF-F style, 540 in all, each with an explanation of why every wrong choice is wrong. Class 31 adds the exam's objectives mapped to your own evidence, revision by domain, and the academy's two full 105-question mocks. You prepare for the exam by building the company, and the questions show you whether you can explain what you did.
 
 **Which exam?** **PCSF-F** (Panaversity Certified Startup Founders Fundamentals) is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It is **105 questions in 180 minutes**, across eight domains, and passes at **76 of 105 (72 percent)**. Domain 4, *Building Universal AI Applications*, is about half of it. The [PCSF-F exam guide](pcsf-f-exam-guide.md) has the details. The practice questions and mocks were written by Claude and checked against the academy and the book; an exam expert hasn't reviewed their keys yet.
 
@@ -144,12 +144,12 @@ The 31 classes take you through the README's milestones, so you can show somethi
 | 2. Idea | Class 9 (steps 7 to 15) | Show, with real conversations, that a real problem exists, that your solution fits it, and that a price could leave a margin |
 | 3. Build the MVP | Class 15 (steps 16 to 24) | Choose a foundation with numbers, and build a durable, signed-in, multi-tenant, security-reviewed worker, reachable as an MCP connector and an MCP App inside Claude and ChatGPT, from your own spec and tests |
 | 4. First users | Class 17 (steps 25 to 27) | Run a pilot with real users and read its numbers honestly |
-| 5. Hardened for many customers | Class 21 (steps 28 to 34) | Pay down the debt, run many workers for many companies inside their rules, search by meaning, prove the connector works in every client, and hold production load |
-| 6. A business that grows | Class 25 (steps 35 to 41) | Know your numbers, get paid, put generative UI, skills and a plugin inside Claude and ChatGPT, acquire customers through one channel, and run the company's routine without you |
-| 7. Scale | Class 30 (steps 42 to 50) | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
-| 8. Ready for PCSF-F | Class 31 (steps 51 to 53) | Sit PCSF-F with evidence that you are ready: your weak domains revised, two unseen mock exams passed against a gate you set in advance |
+| 5. Hardened for many customers | Class 21 (steps 28 to 35) | Pay down the debt, run many workers for many companies inside their rules, search by meaning, prove the connector works in every client, and hold production load |
+| 6. A business that grows | Class 25 (steps 36 to 42) | Know your numbers, get paid, put generative UI, skills and a plugin inside Claude and ChatGPT, acquire customers through one channel, and run the company's routine without you |
+| 7. Scale | Class 30 (steps 43 to 51) | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
+| 8. Ready for PCSF-F | Class 31 (steps 52 to 54) | Sit PCSF-F with evidence that you are ready: your weak domains revised, two unseen mock exams passed against a gate you set in advance |
 
-**Each gate you pass is a portfolio achievement:** *Validated AI Startup Idea* (class 9, step 15), *AI Startup MVP* (class 17, step 27), *AI Startup Launch* (class 25, step 41) and *AI-Native Founder* (class 30, step 50). Each records the gate's actual decision beside it, because an honest pivot or park passes a gate too.
+**Each gate you pass is a portfolio achievement:** *Validated AI Startup Idea* (class 9, step 15), *AI Startup MVP* (class 17, step 27), *AI Startup Launch* (class 25, step 42) and *AI-Native Founder* (class 30, step 51). Each records the gate's actual decision beside it, because an honest pivot or park passes a gate too.
 
 **Track your own progress.** Copy this list into your Step 00 `NOTES.md` and tick each class when its steps are tagged and pushed, and fill in what the class cost you (model credit, domain, plans; $0 on the free route). A ticked class is your own record: a milestone is reached only when its steps have passed.
 
@@ -176,7 +176,7 @@ The 31 classes take you through the README's milestones, so you can show somethi
 - [ ] Class 17: The PMF verdict (MVP gate, defence) · spent: $
       Milestone 4 reached: First users
 - [ ] Class 18: Pay down the debt, and the worker platform · spent: $
-- [ ] Class 19: Tenant walls, deletion, and search by meaning · spent: $
+- [ ] Class 19: Tenant walls, deletion, personal data, and search by meaning · spent: $
 - [ ] Class 20: Compliance as product work, and every client, every release · spent: $
 - [ ] Class 21: Production ready (defence) · spent: $
       Milestone 5 reached: Hardened for many customers
@@ -192,7 +192,7 @@ The 31 classes take you through the README's milestones, so you can show somethi
 - [ ] Class 30: The company story, and Demo Day (Scale gate, defence) · spent: $
       Milestone 7 reached: Scale
 - [ ] Class 31: Get ready for PCSF-F · spent: $
-      Exam prep finished (steps 51 to 53 complete)
+      Exam prep finished (steps 52 to 54 complete)
       Ready to book (readiness gate met)
 ```
 
@@ -202,8 +202,8 @@ The 31 classes take you through the README's milestones, so you can show somethi
 
 A bootcamp teaches a skill by doing real work, step by step, instead of listening to lectures. This academy goes one further: it makes you **build a company**, one venture carried from an idea to a business that runs without you, with a gate at every stage that you pass only with real evidence. Here is how it works:
 
-- **Steps, not lectures.** It has 54 steps: Step 00 (a readiness check, not graded), the **Founder's Toolkit** (steps 1 to 6), the four stages of Anthropic's [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea** (7 to 15), **MVP** (16 to 27), **Launch** (28 to 41) and **Scale** (42 to 50, ending in Demo Day), and three exam-preparation steps (51 to 53). Each step is one folder in the academy's GitHub repository, with what to read, what to build, the prompts to give your AI, ten practice questions and a submission checklist.
-- **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows from step 1 to step 50, and each `step-NN-done` tag is the snapshot the grader checks out.
+- **Steps, not lectures.** It has 55 steps: Step 00 (a readiness check, not graded), the **Founder's Toolkit** (steps 1 to 6), the four stages of Anthropic's [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea** (7 to 15), **MVP** (16 to 27), **Launch** (28 to 42) and **Scale** (43 to 51, ending in Demo Day), and three exam-preparation steps (52 to 54). Each step is one folder in the academy's GitHub repository, with what to read, what to build, the prompts to give your AI, ten to twelve practice questions and a submission checklist.
+- **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows from step 1 to step 51, and each `step-NN-done` tag is the snapshot the grader checks out.
 - **Your own copy.** You make your own copy of the academy on GitHub, called a *fork*, and commit your work to it. There is no starter or solution code: you write everything with Claude Code or Codex. The fork becomes the portfolio of your company.
 - **A book and a playbook beside it.** The playbook is the strategy: its four stages are your four stages, and its exit tests are your gates. Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/) is the technology, and its Part III chapters 12 to 20 teach MCP and skills. They explain; the academy is where you build.
 - **Proof, not attendance.** Each step is graded on the work you commit and its evidence: real people, a real run or real numbers. You record a short defence at seven milestones, pass four stage gates, present at Demo Day, and prepare for **PCSF-F**.
@@ -228,7 +228,7 @@ Every class is work on one company, so every feature has a business reason. By d
 
 **Real people stay out of Git.** Roles, never names; anonymized interview notes (role, segment, size band, date); consent at the start of every conversation; recordings, raw notes and contact lists outside the repo. [Privacy and evidence](privacy-and-evidence.md) has the full rules.
 
-**After the academy: your own domain.** Once step 50 is done, you can make a [Domain Switch Fork](domain-switch-fork.md): copy your finished company and rewrite it, with your AI, for your own domain or a client's problem. It is outside the classes and not graded, but it is the point: **you never start your own startup from a blank page.**
+**After the academy: your own domain.** Once step 51 is done, you can make a [Domain Switch Fork](domain-switch-fork.md): copy your finished company and rewrite it, with your AI, for your own domain or a client's problem. It is outside the classes and not graded, but it is the point: **you never start your own startup from a blank page.**
 
 **What you build, class by class:**
 
@@ -238,7 +238,7 @@ Every class is work on one company, so every feature has a business reason. By d
 | 5 to 9 | Your vertical and founding pair, a problem you can test and its market, ten real interviews, a first price and a prototype as a prop, and the **Idea gate** |
 | 10 to 15 | The foundation chosen with numbers, the first slice, a durable worker, workflows and the customer door, your product as an MCP connector and an MCP App, and a security review before any user |
 | 16 and 17 | Launch readiness measured, a pilot with real users under a contract of success, and the **MVP gate** |
-| 18 to 21 | Debt paid down, the worker platform, tenant walls, deletion, search by meaning, compliance as product work, every client tested on every release, and production readiness |
+| 18 to 21 | Debt paid down, the worker platform, tenant walls, deletion, personal data kept in its place, search by meaning, compliance as product work, every client tested on every release, and production readiness |
 | 22 to 25 | Unit economics and billing, generative UI and Skills over MCP, a plugin and the directories, one repeatable channel, the founder operating system, and the **Launch gate** |
 | 26 to 30 | A worker that learns under a gate, your moat, a company run by workers for a week without you, enterprise readiness, go-to-market and the financial model, the company story, the **Scale gate** and Demo Day |
 | 31 | Exam preparation: revise your weak domains, then two unseen mocks against a gate you set in advance, and an honest booking decision |
@@ -256,20 +256,20 @@ An FDE is an engineer who goes into a client company to solve its problems with 
 | Find out what the client really needs, by asking, before building | The role-plays in classes 3, 7, 8, 16, 20, 22, 24 and 28 |
 | Find the problem worth solving, from real conversations | 6 and 7 (steps 9, 11 and 12) |
 | Agree the result, how it is measured and who signs it off (a contract of success), then run a pilot | 16 and 17 (steps 26 and 27) |
-| Turn the client's expert knowledge into approved rules the AI follows and cites | 3, 5, 19 and 26 (steps 4, 8, 31 and 42) |
-| Work inside the client's existing systems through a governed door | 10, 11 and 27 (steps 17, 18 and 44) |
+| Turn the client's expert knowledge into approved rules the AI follows and cites | 3, 5, 19 and 26 (steps 4, 8, 32 and 43) |
+| Work inside the client's existing systems through a governed door | 10, 11 and 27 (steps 17, 18 and 45) |
 | Keep an auditable case file for every piece of work | 12 (step 19) |
-| Bring the work into the client's own Claude or ChatGPT | 13, 14, 23 and 24 (steps 21 to 23 and 37 to 39) |
-| Prove it is safe: sign-in and roles, tenant walls, a security review, compliance | 12, 15, 19 and 20 (steps 20, 24, 30 and 32) |
-| Prove it works: evals and a release gate | 4, 16 and 20 (steps 6, 25 and 33) |
-| Prove it pays: what the work costs against what it is worth to the client | 4, 8 and 22 (steps 6, 13 and 35) |
-| Hand over something that runs without you | 21, 25 and 28 (steps 34, 41 and 45) |
+| Bring the work into the client's own Claude or ChatGPT | 13, 14, 23 and 24 (steps 21 to 23 and 38 to 40) |
+| Prove it is safe: sign-in and roles, tenant walls, a security review, compliance | 12, 15, 19 and 20 (steps 20, 24, 30 and 33) |
+| Prove it works: evals and a release gate | 4, 16 and 20 (steps 6, 25 and 34) |
+| Prove it pays: what the work costs against what it is worth to the client | 4, 8 and 22 (steps 6, 13 and 36) |
+| Hand over something that runs without you | 21, 25 and 28 (steps 35, 42 and 46) |
 
 **Read twelve classes with an FDE lens.** Classes 3, 7, 8, 9, 13, 15, 16, 20, 21, 27, 28 and 30 each have an **As an FDE** note in [Part 2](#part-2-the-31-classes): the same graded work, read as a client engagement. Where a note suggests a line under **FDE lens** in `NOTES.md`, it is optional and ungraded.
 
 **What is for founders only,** and still worth doing well: choosing a vertical and a beachhead, pricing and billing your own product, the four stage gates, the financial model, fundraising and the company story. Clients buy from people who understand their business, and these classes are where you learn it.
 
-**After class 30: the client engagement sprint (optional, for FDEs).** Once step 50 is done, you can practise a whole engagement on one client problem, with the [Domain Switch Fork](domain-switch-fork.md#if-you-are-an-fde-solving-one-clients-problem) in a new private repository, never in this fork. Your instructor decides whether the class runs it, and with which client: a real organization that has agreed in writing who owns the work, or a simulated client the instructor plays, with synthetic data. In order:
+**After class 30: the client engagement sprint (optional, for FDEs).** Once step 51 is done, you can practise a whole engagement on one client problem, with the [Domain Switch Fork](domain-switch-fork.md#if-you-are-an-fde-solving-one-clients-problem) in a new private repository, never in this fork. Your instructor decides whether the class runs it, and with which client: a real organization that has agreed in writing who owns the work, or a simulated client the instructor plays, with synthetic data. In order:
 
 1. **Engagement brief.** The problem in the client's words, the sponsor, the daily users, the client's expert, and the systems the work touches. Pick the matching pattern from the Domain Switch Fork's [types of problem](domain-switch-fork.md#types-of-problem-you-can-solve).
 2. **Discovery inside the client.** Talk to the people who do the work and the people who own the result, with consent and roles only in your notes.
@@ -322,13 +322,13 @@ Your work stays in your own fork. A founding pair opens pull requests only insid
 - **Peer check: a classmate checks your work as a skeptic.** You swap seats and look for a claim without its evidence file, a request made as another company, a side effect that could run twice, a real name in a note. Tell each other what you found before you commit.
 - **The class works through a few practice questions together.** The instructor picks homework questions that students find hard, and you argue them out in pairs before the answer is shown.
 - **Every class ends with a progress commit.** Nobody leaves until the work done in class is checked, committed and pushed in GitHub Desktop. That commit shows where you are; it doesn't finish the step. You tag `step-NN-done` later, when the step's checklist, tests and evidence are complete, often at home.
-- **The rest is done at home:** what the class didn't finish, the real-world work (interviews, sessions, the pilot, the channel), the step's ten practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
+- **The rest is done at home:** what the class didn't finish, the real-world work (interviews, sessions, the pilot, the channel), the step's practice questions without AI, the reflection in `NOTES.md`, and the reading for the next class.
 - **Help fades as your skill grows.** In classes 1 to 4 the instructor runs the first prompt of each step and reviews the plan with you. In classes 5 to 15 you run the prompts and the instructor reviews your plans and your evidence. From class 16 you adapt the prompts to your own venture, and in classes 30 and 31 you work on your own, from a brief.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-rhythm-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-rhythm-light.png">
-  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write the main decision with every AI app closed, plan and build with your AI, check the evidence, and let a classmate check it as a skeptic; nobody leaves until the work is committed and pushed; after class, finish the step and the work with real people, answer ten practice questions without AI and write the reflection. Four stage gates pass on honest evidence: Idea at step 15, MVP at step 27, Launch at step 41 and Scale at step 50." width="100%">
+  <img src="../assets/class-rhythm-light.png" alt="One class: read the Learn first lessons at home; in class, write the main decision with every AI app closed, plan and build with your AI, check the evidence, and let a classmate check it as a skeptic; nobody leaves until the work is committed and pushed; after class, finish the step and the work with real people, answer the practice questions without AI and write the reflection. Four stage gates pass on honest evidence: Idea at step 15, MVP at step 27, Launch at step 42 and Scale at step 51." width="100%">
 </picture>
 
 **Work in each class.** The class length is left open, but the total work is not. These are the academy's own estimates, including the reading, in class and at home together, plus the time real people take. Nobody has measured them in class yet, so record your own hours in `NOTES.md`.
@@ -353,21 +353,21 @@ Your work stays in your own fork. A founding pair opens pull requests only insid
 | 16 | 25, 26 | about 21 hours of work, over a pilot of three to eight weeks |
 | 17 | 27 | about 6 hours, plus the defence |
 | 18 | 28, 29 | about 26 hours |
-| 19 | 30, 31 | about 20 hours |
-| 20 | 32, 33 | about 18 hours |
-| 21 | 34 | about 10 hours, plus the defence |
-| 22 | 35, 36 | about 18 hours |
-| 23 | 37, 38 | about 22 hours |
-| 24 | 39, 40 | about 18 hours of work, over four to six weeks of channel experiments |
-| 25 | 41 | about 8 hours, plus the defence |
-| 26 | 42, 43 | about 22 hours |
-| 27 | 44 | about 15 hours |
-| 28 | 45, 46 | about 20 hours, plus the week away |
-| 29 | 47, 48 | about 19 hours |
-| 30 | 49, 50 | about 20 hours, plus Demo Day |
-| 31 | 51, 52, 53 | 26 to 34 hours, over at least two weeks |
+| 19 | 30, 31, 32 | about 33 hours |
+| 20 | 33, 34 | about 18 hours |
+| 21 | 35 | about 10 hours, plus the defence |
+| 22 | 36, 37 | about 18 hours |
+| 23 | 38, 39 | about 22 hours |
+| 24 | 40, 41 | about 18 hours of work, over four to six weeks of channel experiments |
+| 25 | 42 | about 8 hours, plus the defence |
+| 26 | 43, 44 | about 22 hours |
+| 27 | 45 | about 15 hours |
+| 28 | 46, 47 | about 20 hours, plus the week away |
+| 29 | 48, 49 | about 19 hours |
+| 30 | 50, 51 | about 20 hours, plus Demo Day |
+| 31 | 52, 53, 54 | 26 to 34 hours, over at least two weeks |
 
-The table adds up to about **480 hours**. With about 17 hours of practice questions on top, done at home after each step, the academy comes to about **495 hours** of work, plus the weeks real people take. At ten hours a week, plan on about a year; at twenty, about six to eight months. Some classes carry weeks of waiting on people: class 7 (two to six weeks of interviews), class 16 (a pilot of three to eight weeks), class 24 (four to six weeks of channel experiments) and class 28 (a week away). You can start the next class's reading and work while you wait, but you can't tag a gate step until its evidence is in.
+The table adds up to about **493 hours**. With about 18 hours of practice questions on top, done at home after each step, the academy comes to about **511 hours** of work, plus the weeks real people take. At ten hours a week, plan on about a year; at twenty, about six to eight months. Some classes carry weeks of waiting on people: class 7 (two to six weeks of interviews), class 16 (a pilot of three to eight weeks), class 24 (four to six weeks of channel experiments) and class 28 (a week away). You can start the next class's reading and work while you wait, but you can't tag a gate step until its evidence is in.
 
 **Classes are not weeks.** The 31 classes are units of work, not a timetable. A class can take one meeting or more, and your class can spread the academy over as many weeks as it needs.
 
@@ -377,19 +377,19 @@ The classes that stall are the ones that wait on people: an expert's hour, ten i
 
 | In class | Start this | Ready for |
 | --- | --- | --- |
-| 1 | Find your domain expert (Step 00's fourth check) and ask them for an hour | class 3 (step 4) |
+| 1 | Find your domain expert (Step 00's fourth check) and ask them for an hour; if you can't find one by class 3, interview your AI as the expert and verify it ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)) | class 3 (step 4) |
 | 5 | List about twenty people who fit your target profile and how you will reach each one, kept outside the repo | class 7 (step 12's interviews) |
 | 7 | Ask the interviewees who cared most whether they would try a prototype later | class 8 (step 14's five sessions) |
 | 12 | Approach two or three companies for the pilot, and agree dates and who signs off | class 16 (step 26) |
-| 18 | Find a referral partner or association for your channel, and make first contact | class 24 (step 40) |
-| 25 | Plan the week away with your pilot customers: dates, and who answers while you are away | class 28 (step 45) |
-| 29 | Invite Demo Day's audience once the date is agreed: your expert, a customer, another founder | class 30 (step 50) |
+| 18 | Find a referral partner or association for your channel, and make first contact | class 24 (step 41) |
+| 25 | Plan the week away with your pilot customers: dates, and who answers while you are away | class 28 (step 46) |
+| 29 | Invite Demo Day's audience once the date is agreed: your expert, a customer, another founder | class 30 (step 51) |
 
 Each of these classes also has a **Start now for later** line. If a person you counted on drops out, tell your instructor the same week, not at the gate.
 
 ### Which pathway is yours
 
-Everyone does the same 54 steps, the same gates and the same grading. What changes is the help around them, so pick your pathway with your instructor before class 1, from your Step 00 results.
+Everyone does the same 55 steps, the same gates and the same grading. What changes is the help around them, so pick your pathway with your instructor before class 1, from your Step 00 results.
 
 | You are | Your pathway | What it adds |
 | --- | --- | --- |
@@ -417,9 +417,9 @@ If two checkpoints in a row show the same gap, your instructor may suggest repea
 
 ### Normal track and fast track
 
-Most classes take the **normal track**: the 31 classes in this guide. If you arrive with a startup or a product behind you, or as an experienced engineer, your instructor may put you on the **fast track**, which covers the same 54 steps (Step 00 to step 53) in **17 fast classes**. It saves meetings, not work: every step, main decision, test, gate, defence, role-play and AI-free challenge stays, and so do the 495 hours and the weeks real people take. Plan on 15 to 20 hours a week.
+Most classes take the **normal track**: the 31 classes in this guide. If you arrive with a startup or a product behind you, or as an experienced engineer, your instructor may put you on the **fast track**, which covers the same 55 steps (Step 00 to step 54) in **17 fast classes**. It saves meetings, not work: every step, main decision, test, gate, defence, role-play and AI-free challenge stays, and so do the 511 hours and the weeks real people take. Plan on 15 to 20 hours a week.
 
-**Who it is for.** Before class 1, you pass all seven of Step 00's toolkit tests at the first try, you have finished its four founder checks, and you have a domain expert who has agreed to an hour in step 4. If you have an idea already tested with real people, you may start at F3 (step 7), as the academy allows. Your instructor decides, before class 1 or at the start of a milestone.
+**Who it is for.** Before class 1, you pass all seven of Step 00's toolkit tests at the first try, you have finished its four founder checks, and you have a domain expert who has agreed to an hour in step 4 (or, if you can't find one, you will interview your AI as the expert and verify it against primary sources). If you have an idea already tested with real people, you may start at F3 (step 7), as the academy allows. Your instructor decides, before class 1 or at the start of a milestone.
 
 | Fast class | Normal classes | Steps | Ends with |
 | --- | --- | --- | --- |
@@ -432,21 +432,21 @@ Most classes take the **normal track**: the 31 classes in this guide. If you arr
 | F7 | 12 and 13 | 19, 20, 21 | `step-21-done` when complete |
 | F8 | 14 and 15 | 22, 23, 24 | Milestone 3: AI-free challenge and **defence** |
 | F9 | 16 and 17 | 25, 26, 27 | Milestone 4: **MVP gate**, AI-free challenge and **defence**; the role-play from class 16 |
-| F10 | 18 and 19 | 28, 29, 30, 31 | `step-31-done` when complete |
-| F11 | 20 and 21 | 32, 33, 34 | Milestone 5: AI-free challenge and **defence**; the role-play from class 20 |
-| F12 | 22 and 23 | 35, 36, 37, 38 | `step-38-done` when complete; the role-play from class 22 |
-| F13 | 24 and 25 | 39, 40, 41 | Milestone 6: **Launch gate**, AI-free challenge and **defence**; the role-play from class 24 |
-| F14 | 26 and 27 | 42, 43, 44 | `step-44-done` when complete |
-| F15 | 28 and 29 | 45, 46, 47, 48 | `step-48-done` when complete; the role-play from class 28 |
-| F16 | 30 | 49, 50 | Milestone 7: **Scale gate**, AI-free challenge, **defence** and Demo Day |
-| F17 | 31 | 51, 52, 53 | The exam steps, over at least two weeks |
+| F10 | 18 and 19 | 28, 29, 30, 31, 32 | `step-32-done` when complete |
+| F11 | 20 and 21 | 33, 34, 35 | Milestone 5: AI-free challenge and **defence**; the role-play from class 20 |
+| F12 | 22 and 23 | 36, 37, 38, 39 | `step-39-done` when complete; the role-play from class 22 |
+| F13 | 24 and 25 | 40, 41, 42 | Milestone 6: **Launch gate**, AI-free challenge and **defence**; the role-play from class 24 |
+| F14 | 26 and 27 | 43, 44, 45 | `step-45-done` when complete |
+| F15 | 28 and 29 | 46, 47, 48, 49 | `step-49-done` when complete; the role-play from class 28 |
+| F16 | 30 | 50, 51 | Milestone 7: **Scale gate**, AI-free challenge, **defence** and Demo Day |
+| F17 | 31 | 52, 53, 54 | The exam steps, over at least two weeks |
 
 **How a fast class works.** A fast class joins one or two normal classes, with more of the building done at home before the meeting. In the room: one recall and the concept talks, short; **both main decisions**, written and committed with every AI app closed, never left for home; the role-play, if there is one; then you plan and start the first step with your AI. Every fast class stays inside one milestone, so the defences, the gates, the AI-free challenges and the catch-up sessions fall where they do on the normal track.
 
 **The rules that keep it honest:**
 
 - **Same gates.** A fast-track step is graded exactly like a normal one, with the three things the score can't buy, the stage gates, the defences and the automatic-fail list.
-- **The 80 percent rule.** After each step, answer its ten practice questions without AI. Each step needs 8 of 10 or better; if you score lower, re-read the sections your misses point to and retake before the next fast class.
+- **The 80 percent rule.** After each step, answer its practice questions without AI. Each step needs 80 percent or better (8 of 10, 9 of 11 or 10 of 12); if you score lower, re-read the sections your misses point to and retake before the next fast class.
 - **Nothing moves on unpushed.** A fast class starts only from your last step tagged and pushed, with its tests passing.
 - **People set the pace, not the track.** Interviews, sessions and the pilot take as long as they take. Don't squeeze them into a week to keep up: the gate will show it.
 - **Moving back is normal.** If a step is returned incomplete, or you score under 8 on two steps in a row, you move to the normal track at the next milestone. That is a pace decision, not a penalty: your steps and grades stay, and you join the class that comes next.
@@ -462,7 +462,7 @@ Two short activities run through the classes. Neither is graded; each leaves a s
 
 ### The business-value sheet
 
-An AI-native company sells the work, not the software, priced by the result. In class 8 (step 13's `venture/docs/first-price.md`, from interviews) and class 22 (step 35's `venture/docs/unit-economics.md`, from real usage) you add one table that says what the result is worth to the customer. The numbers below are illustrative, not measured: replace each with your customer's own figure and mark it *measured*, *from the customer* or *assumed*.
+An AI-native company sells the work, not the software, priced by the result. In class 8 (step 13's `venture/docs/first-price.md`, from interviews) and class 22 (step 36's `venture/docs/unit-economics.md`, from real usage) you add one table that says what the result is worth to the customer. The numbers below are illustrative, not measured: replace each with your customer's own figure and mark it *measured*, *from the customer* or *assumed*.
 
 | Line | Example | Where it comes from |
 | --- | --- | --- |
@@ -471,7 +471,7 @@ An AI-native company sells the work, not the software, priced by the result. In 
 | Value of an owner's hour | $10 | From the customer |
 | Bookkeeper cost replaced per month | $150 | What the customer pays today (from interviews) |
 | Late-close cost avoided per month | $40 | Late fees, missed supplier credit, from the customer |
-| Price paid to you per month | $90 | Your plan, from step 36 |
+| Price paid to you per month | $90 | Your plan, from step 37 |
 | Net value to the customer per month | $180 | 8 × $10 + $150 + $40, minus the price |
 
 Two honest caveats belong under the table: time saved is not cash saved unless the owner uses it, and a bookkeeper replaced is only real if the customer stops paying them. Your own margin (price minus model, Cloudflare, Neon, Stripe and review costs) goes in your contribution statement, not in this table.
@@ -526,7 +526,7 @@ Real users still cost something once you launch, on any route: the free route co
 | 16 | Model credit for real pilot traffic under your spending limit, and probably a domain; a paid Cloudflare Workers plan may be needed from here or at launch ([docs/costs.md](costs.md)) | Keep model calls on a free AI API through AI Gateway while the pilot is small, and write the provider's limit and what you'll pay when you outgrow it in `NOTES.md`. |
 | 17 | The other company's AI for the second opinion (a free plan is enough) | The same. |
 | 18 | Model credit for the router's trial runs and the open-weight model (a few dollars) | Run the trial on free models through AI Gateway, including an open-weight one, and price paid ones from their price pages. |
-| 19 | Workers AI embeddings (`bge-m3`) fit the daily free allowance for the build | The same. |
+| 19 | Workers AI embeddings (`bge-m3`) fit the daily free allowance for the build. The privacy filter runs in a Cloudflare Container, which needs the Workers Paid plan | Run the filter on your own computer for the evaluation and tests, and write down that production needs the paid plan. |
 | 20 | Model credit for connector eval runs through the Claude API (cents to a few dollars a run; estimate first) | Run the eval on a free model through AI Gateway between releases, and run it through the Claude API under a small spending limit before a release you announce; say so in the client matrix. |
 | 21 | Model credit for the load test, estimated and capped first | Load-test with recorded model answers for the model step, and say which part of the load you couldn't test for free. |
 | 22 | Stripe in test mode is free (or your country's processor's official sandbox) | The same. |
@@ -538,7 +538,7 @@ Real users still cost something once you launch, on any route: the free route co
 | 28 | Model credit for the internal workers. Better Auth's SSO plugin is open source | Run the internal workers on a free model, and say so in the week-away log. |
 | 29 | Nothing | The same. |
 | 30 | The other company's AI to check every claim in the memo | The same; the demo can run on whatever your product runs on. |
-| 31 | For the scorer and the drills. Steps 51 to 53 deploy nothing and use no paid service; the PCSF-F exam fee is published by Panaversity with each sitting | The same. |
+| 31 | For the scorer and the drills. Steps 52 to 54 deploy nothing and use no paid service; the PCSF-F exam fee is published by Panaversity with each sitting | The same. |
 
 **What it costs you.** Time, not points. Free models need more rounds on the hard steps. Every step is graded the same way on the free route, and every step can still score 10 of 10.
 
@@ -575,7 +575,7 @@ The academy's two mocks spread their 105 questions over the exam guide's eight d
 | 7. Unit Economics, Pricing and Growth | 9 |
 | 8. Scaling a Company That Runs Without Its Founder | 4 |
 
-**Every step has ten practice questions: do them at home.** Steps 1 to 50 each end with ten questions in this style, 500 in all. After finishing a step, answer all ten on your own, without AI, in under two minutes each. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which section to re-read for a miss. Record your score, and the domain of each miss and the section you re-read, in `NOTES.md`: the grader checks that record, never the score itself, and class 31 gathers them by domain.
+**Every step has practice questions: do them at home.** Steps 1 to 51 each end with ten to twelve questions in this style, 540 in all. After finishing a step, answer them all on your own, without AI, in under two minutes each. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which section to re-read for a miss. Record your score, and the domain of each miss and the section you re-read, in `NOTES.md`: the grader checks that record, never the score itself, and class 31 gathers them by domain.
 
 **In class,** the instructor works through a few of the harder homework questions with the class, and you argue them out in pairs before the answer is shown. The timed sittings come in class 31: a diagnostic, then the academy's two 105-question mocks, **Mock A** and **Mock B**, on different days, and a readiness gate set in advance before you book: Mock A at 75 percent or better (79 of 105), then Mock B at 80 percent or better (84 of 105) with no domain below 70 percent.
 
@@ -609,7 +609,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **Deliverables:** Your fork cloned with GitHub Desktop and opened in Claude Code or Codex; `step-00-readiness-check/NOTES.md` with the four founder checks (your hours, your monthly budget, your venture in two sentences, your role and your expert's role, with no personal details) and your toolkit-test results, tagged `step-00-done`; `venture/` with `CLAUDE.md`, `AGENTS.md`, `docs/decision-log.md` and your founder bio, improved in rounds, tagged `step-01-done`.
 
-**Description:** This academy is where you start a company whose work is done by AI Workers, and today you set up the place where all of it happens. In Part A you do Step 00: the four founder checks everyone needs (time for real people, accounts and a written budget, your venture, and your expert), and the seven toolkit tests that let experienced builders skip steps 1 to 6. In Part B you set up your workspace for good: your fork, GitHub Desktop, and Claude Code or Codex in its three roles, as your co-founder, your developer and your domain expert. You start `venture/`, the one folder your company grows in from step 1 to step 50, with the instructions your AI reads every session and the decision log you keep to the end. What you learn to check: nothing reaches your company's files until you have read its diff and committed it yourself.
+**Description:** This academy is where you start a company whose work is done by AI Workers, and today you set up the place where all of it happens. In Part A you do Step 00: the four founder checks everyone needs (time for real people, accounts and a written budget, your venture, and your expert), and the seven toolkit tests that let experienced builders skip steps 1 to 6. In Part B you set up your workspace for good: your fork, GitHub Desktop, and Claude Code or Codex in its three roles, as your co-founder, your developer and your domain expert. You start `venture/`, the one folder your company grows in from step 1 to step 51, with the instructions your AI reads every session and the decision log you keep to the end. What you learn to check: nothing reaches your company's files until you have read its diff and committed it yourself.
 
 **Main decisions in this class:** step 01, how your co-founder must work with you, in `venture/CLAUDE.md` (before the build).
 
@@ -627,9 +627,9 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 | A founding pair has two forks | Each partner forked | Keep one fork, owned by one partner, and add the other as a collaborator |
 | Push is rejected because the fork is behind | The academy was updated since you cloned | **Sync fork** on GitHub, then **Fetch origin** and **Pull origin**, then push |
 
-**At home:** The toolkit tests you want to try, and Step 00's `NOTES.md`, tagged `step-00-done`; finish step 01: improve the bio in Dr. Gilsdorf rounds, read the whole diff and commit it, tag `step-01-done` and push; the ten practice questions without AI, with your score in `NOTES.md`; the three reflection lines; the reading for class 2.
+**At home:** The toolkit tests you want to try, and Step 00's `NOTES.md`, tagged `step-00-done`; finish step 01: improve the bio in Dr. Gilsdorf rounds, read the whole diff and commit it, tag `step-01-done` and push; the eleven practice questions without AI, with your score in `NOTES.md`; the three reflection lines; the reading for class 2.
 
-**Start now for later:** Find your domain expert (Step 00's fourth check) and ask them for an hour, ready for class 3 (step 4). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
+**Start now for later:** Find your domain expert (Step 00's fourth check) and ask them for an hour, ready for class 3 (step 4). If you can't find one, you can still go ahead: interview your AI as the expert and verify it against primary sources ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)), and keep looking for a person to sign before customers rely on your rules. Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). No model key is needed yet. **Free route:** Codex on ChatGPT's free plan, as the Quratulain Zero-Cost AI Workflow describes, with the same never-commit rule.
 
@@ -660,7 +660,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **In class:** Part A: step 02 instructions 1 to 4: start the session, set the key and its spending limit first, decide the caps, build the loop and run it once for real. Part B: step 03 instructions 1 to 3: read the code first, then write your spec and failure tests yourself, with your edge cases as your decision.
 
-**At home:** Step 02's test with no key, the talk-through and the commit, tagged; step 03: let the AI write the code until your tests pass, review it with the checklist in `REVIEW.md`, talk it through and commit, tagged; the twenty practice questions (ten per step) without AI; the reflection lines; the reading for class 3.
+**At home:** Step 02's test with no key, the talk-through and the commit, tagged; step 03: let the AI write the code until your tests pass, review it with the checklist in `REVIEW.md`, talk it through and commit, tagged; the twenty-one practice questions (eleven for step 02, ten for step 03) without AI; the reflection lines; the reading for class 3.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus a little model API credit in a workspace or project with a monthly spending limit (cents for this class). **Free route:** Codex on ChatGPT's free plan, and the worker on a free AI API that supports tool calling, through Cloudflare AI Gateway; write the provider's daily limit in `NOTES.md` in place of a spending limit.
 
@@ -1214,51 +1214,55 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **At home:** Step 28's first sprint, checks that block and decisions written down, the talk-through and the commit, tagged; step 29: build the platform, route and report, open the public API, put an open-weight model on trial, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 19.
 
-**Start now for later:** Find a referral partner or association for your channel, and make first contact, ready for class 24 (step 40). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
+**Start now for later:** Find a referral partner or association for your channel, and make first contact, ready for class 24 (step 41). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus model credit for the router's trial runs and the open-weight model (a few dollars). **Free route:** run the trial on free models through AI Gateway, including an open-weight one, and price paid ones from their price pages.
 
 **Read before class 19** (at home; class 19 opens with a recall of this reading, so read it before you come):
 
 - Step 30: Tenant Walls and Deletion: [35.7 Tenants, connectors and deletion](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/tenants-connectors-and-deletion/); [Chapter 35 overview](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/overview/); [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/); [19.9 One company per transaction](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/one-company-per-transaction/); [19.10 Where the guarantee stops](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/); [19.12 Proving the data stays apart](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/proving-the-data-stays-apart/); [18.11 Can one company's answer reach another?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/one-order-slip-per-request/); [18.13 Proving companies stay apart](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/proving-the-sign-in-keeps-companies-apart/)
-- Step 31: Search by Meaning: Answers That Cite or Abstain: [19.13 How does a search find a rule by its meaning?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/retrieval-from-zero/); [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/); [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/); [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/); [Field guide F4, Embeddings and vectors from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f4-embeddings-and-vectors-from-zero); [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/)
+- Step 31: Keep Personal Data in Its Place: [35.4 Model routing](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/model-routing/); [35.7 Tenants, connectors and deletion](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/tenants-connectors-and-deletion/); [28.3 Layers of defense that keep the agent working](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/layers-of-defense/); [28.6 Fail closed](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/fail-closed/); [25.5 Sanitizing input](https://agentfactory.panaversity.org/building-ai-workers/prompts-and-structured-output/sanitizing-input/)
+- Step 32: Search by Meaning: Answers That Cite or Abstain: [19.13 How does a search find a rule by its meaning?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/retrieval-from-zero/); [19.14 Where does a search by meaning go wrong?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/embeddings-and-pgvector-in-depth/); [19.15 What if the policies do not answer the question?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/answers-that-cite-or-abstain/); [19.16 How do you know the search still works?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/measuring-retrieval/); [Field guide F4, Embeddings and vectors from zero](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/field-guide-business-data-and-retrieval/#f4-embeddings-and-vectors-from-zero); [19.8 What if a query forgets its company filter?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/row-level-security/)
 
 **If you read only one:** [19.10 Where the guarantee stops](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/where-the-guarantee-stops/), because class 19 proves each customer's data stays apart in every store, and this lesson names where that guarantee stops.
 
-### Class 19: Tenant walls, deletion, and search by meaning
+### Class 19: Tenant walls, deletion, personal data, and search by meaning
 
-**Academy:** [Step 30: Tenant Walls and Deletion](../step-30-tenant-walls-and-deletion) and [Step 31: Search by Meaning: Answers That Cite or Abstain](../step-31-search-by-meaning)
+**Academy:** [Step 30: Tenant Walls and Deletion](../step-30-tenant-walls-and-deletion), [Step 31: Keep Personal Data in Its Place](../step-31-keep-personal-data-in-its-place) and [Step 32: Search by Meaning: Answers That Cite or Abstain](../step-32-search-by-meaning)
 
-**New words:** **tenant key**, the company in every key, name and log field (`org:<orgId>:...`), built with the tenant helpers; **cross-tenant suite**, tests that act as one company and try to reach another's data in every store; every later step must keep it passing; **lineage record**, the proof of a deletion: what was removed, from which store, when, and what stays and why; **embedding**, a list of numbers that stands for a passage's meaning, so passages with similar meaning sit close together; **abstain**, the search saying it found nothing good enough and asking a person, instead of guessing; **retrieval question set**, questions with the passage that should answer each, run in CI to show the search still works.
+**New words:** **tenant key**, the company in every key, name and log field (`org:<orgId>:...`), built with the tenant helpers; **cross-tenant suite**, tests that act as one company and try to reach another's data in every store; every later step must keep it passing; **lineage record**, the proof of a deletion: what was removed, from which store, when, and what stays and why; **embedding**, a list of numbers that stands for a passage's meaning, so passages with similar meaning sit close together; **abstain**, the search saying it found nothing good enough and asking a person, instead of guessing; **retrieval question set**, questions with the passage that should answer each, run in CI to show the search still works; **personal data flow**, a path along which customer text leaves your control or is kept, such as a model call, a log or an eval set; **canary value**, a unique made-up personal value planted in a test, so finding it where it shouldn't be proves a leak.
 
 **By the end of this class, you can:**
 
 - list every store your platform keeps data in and prove each customer's data stays apart in all of them with a cross-tenant suite
 - give each customer its own sign-in for the connectors your workers use for it, and build deletion with proof, even from append-only records
+- keep personal data out of the places that don't need it with OpenAI Privacy Filter run beside your Worker, measured on your own field's text, with an action you chose for each flow and canary tests that prove it
 - search customers' documents and your approved KSoR rules by meaning with pgvector under row-level security, citing the line or abstaining, measured in CI
 
-**Deliverables:** `venture/product/docs/stores.md`, `test/cross-tenant/` across every store (Postgres, Durable Objects, Workflows, R2, logs, AI Gateway, the messaging platform), per-company connector sign-ins, `scripts/delete-conversation.ts` and `delete-company.ts` and `docs/deletion.md` with the lineage record and where the guarantee stops, tagged `step-30-done`; pgvector search with `bge-m3` embeddings, citations or abstention, and `evals/retrieval.jsonl` in CI, tested in Claude and ChatGPT, tagged `step-31-done`.
+**Deliverables:** `venture/product/docs/stores.md`, `test/cross-tenant/` across every store (Postgres, Durable Objects, Workflows, R2, logs, AI Gateway, the messaging platform), per-company connector sign-ins, `scripts/delete-conversation.ts` and `delete-company.ts` and `docs/deletion.md` with the lineage record and where the guarantee stops, tagged `step-30-done`; `docs/personal-data-flows.md` with your action per flow, the filter in a Container beside the Worker, `docs/privacy-filter-eval.md` and the canary suite in CI, tagged `step-31-done`; pgvector search with `bge-m3` embeddings, citations or abstention, and `evals/retrieval.jsonl` in CI, tested in Claude and ChatGPT, tagged `step-32-done`.
 
-**Description:** Your platform now holds many companies' data in many stores: Postgres, Durable Objects, Workflows, receipts in R2, logs, AI Gateway's logs and the messaging platform. A shop that leaves asks you to delete its data, and you must be able to say what you deleted, from where, and show it, and say plainly what stays. You list every store, prove the wall in each with a suite every later step keeps passing, and build deletion with proof. Then customers' questions get answers from their own documents: "can I put my phone bill through the business?" is answered from that shop's policy, with the line quoted; when the policy is silent, the search says so and asks the accountant. You set the threshold for abstaining before you see the scores. What you learn to check: a search is measured by its question set, and a wall by a test that tries to climb it.
+**Description:** Your platform now holds many companies' data in many stores: Postgres, Durable Objects, Workflows, receipts in R2, logs, AI Gateway's logs and the messaging platform. A shop that leaves asks you to delete its data, and you must be able to say what you deleted, from where, and show it, and say plainly what stays. You list every store, prove the wall in each with a suite every later step keeps passing, and build deletion with proof. Next you stop personal data reaching the places that don't need it: the model provider, logs, traces and eval sets. An open-weight privacy filter finds it, you measure the filter on your own field's text before you trust it, and you decide what each flow does with what it finds. Then customers' questions get answers from their own documents: "can I put my phone bill through the business?" is answered from that shop's policy, with the line quoted; when the policy is silent, the search says so and asks the accountant. You set the threshold for abstaining before you see the scores. What you learn to check: a search is measured by its question set, a wall by a test that tries to climb it, and a privacy filter by its recall on your own text, never by its promise.
 
-**Main decisions in this class:** step 30, what deletion removes, and where the guarantee stops (before the build); step 31, when the search abstains instead of answering (before the build).
+**How many meetings:** Plan two meetings. The first covers step 30 and ends with the cross-tenant suite started. The second covers step 31 up to your actions for each personal data flow, written in the room, and starts step 32 with the question set and your abstain threshold written first.
 
-**In class:** Step 30 instructions 1 to 3: start the session, list every store, and the cross-tenant suite, with your decision on what deletion removes and where the guarantee stops written first; step 31 instructions 1 to 3: write the question set first, your abstain threshold written first, then tests first.
+**Main decisions in this class:** step 30, what deletion removes, and where the guarantee stops (before the build); step 31, what each personal data flow does with what it finds, and the recall each flow needs (before the build); step 32, when the search abstains instead of answering (before the build).
 
-**At home:** Step 30: per-company connectors, deletion with proof, the talk-through and the commit, tagged; step 31: build the search, try it in Claude and ChatGPT, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 20.
+**In class:** Step 30 instructions 1 to 3: start the session, list every store, and the cross-tenant suite, with your decision on what deletion removes and where the guarantee stops written first; step 31 instructions 1 and 2: list every flow and choose each one's action yourself; step 32 instructions 1 to 3: write the question set first, your abstain threshold written first, then tests first.
 
-**AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). Workers AI embeddings (`bge-m3`) fit the daily free allowance for the build. **Free route:** the same.
+**At home:** Step 30: per-company connectors, deletion with proof, the talk-through and the commit, tagged; step 31: run the filter beside the Worker, measure it, build the privacy module and the canary tests, the talk-through and the commit, tagged; step 32: build the search, try it in Claude and ChatGPT, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 20.
+
+**AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). Workers AI embeddings (`bge-m3`) fit the daily free allowance for the build. The privacy filter runs in a Cloudflare Container, which needs the Workers Paid plan. **Free route:** run the filter on your own computer for the evaluation and tests, and write down that production needs the paid plan.
 
 **Read before class 20** (at home; class 20 opens with a recall of this reading, so read it before you come):
 
-- Step 32: Security and Compliance as Product Work: [35.7 Tenants, connectors and deletion](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/tenants-connectors-and-deletion/); [35.4 Model routing](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/model-routing/); [18.16 Who did what, for which company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/); [18.15 Running the sign-in server](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/the-sign-in-server-you-run/)
-- Step 33: Every Client, Every Release: Connector Evals and Cross-Client Tests: [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/); [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page); [F2, The interactive-connector checklist](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f2-the-interactive-connector-checklist); [20.16 How do today's products do this?, "How to show your connector's screen in your app"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#how-to-show-your-connectors-screen-in-your-app); [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/)
+- Step 33: Security and Compliance as Product Work: [35.7 Tenants, connectors and deletion](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/tenants-connectors-and-deletion/); [35.4 Model routing](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/model-routing/); [18.16 Who did what, for which company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/); [18.15 Running the sign-in server](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/the-sign-in-server-you-run/)
+- Step 34: Every Client, Every Release: Connector Evals and Cross-Client Tests: [17.6 How do you trust a connector an agent wrote?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/specify-generate-verify/); [MCP Apps field guide F1, Testing a page](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f1-testing-a-page); [F2, The interactive-connector checklist](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/field-guide-mcp-apps/#f2-the-interactive-connector-checklist); [20.16 How do today's products do this?, "How to show your connector's screen in your app"](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-todays-tools-realize-it/#how-to-show-your-connectors-screen-in-your-app); [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/)
 
 **If you read only one:** [18.16 Who did what, for which company?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/watching-who-did-what/), because class 20 makes compliance product work, and the audit log, who did what for which company, is the control buyers ask about first.
 
 ### Class 20: Compliance as product work, and every client, every release
 
-**Academy:** [Step 32: Security and Compliance as Product Work](../step-32-security-and-compliance-as-product) and [Step 33: Every Client, Every Release: Connector Evals and Cross-Client Tests](../step-33-every-client-every-release)
+**Academy:** [Step 33: Security and Compliance as Product Work](../step-33-security-and-compliance-as-product) and [Step 34: Every Client, Every Release: Connector Evals and Cross-Client Tests](../step-34-every-client-every-release)
 
 **New words:** **control**, a safeguard a framework asks for, such as an audit log or an access review, built into the product and kept current; **subprocessor**, a company that handles your customers' data for you, your model providers included; **security questionnaire**, the standard list of questions a buyer sends before signing, answered from the repo; **client matrix**, what each AI app (Claude on the web, Claude Desktop, ChatGPT) supports today, and how your product behaves in each; **release gate**, a CI check that runs the connector eval and blocks a release that breaks a tool, a screen or a confirmation; **scheduled eval**, the eval set run on a schedule, so a model or client update that breaks you is caught before customers notice.
 
@@ -1268,31 +1272,31 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - write a security page, a subprocessor list and questionnaire answers from the repo, and keep them current with each release
 - run connector evals through the Claude API's MCP connector, write a client matrix for Claude and ChatGPT, and gate every release in CI
 
-**Deliverables:** `venture/docs/security/` with `framework-review.md`, `security-page.md`, `subprocessors.md` and `questionnaire.md`, and the three controls in `venture/product/`, tagged `step-32-done`; `evals/connector.jsonl` and `evals/connector/promptfooconfig.yaml` against your deployed connector, `docs/client-matrix.md`, the release gate in CI on a schedule, and screenshots from Claude, Claude Desktop and ChatGPT, tagged `step-33-done`.
+**Deliverables:** `venture/docs/security/` with `framework-review.md`, `security-page.md`, `subprocessors.md` and `questionnaire.md`, and the three controls in `venture/product/`, tagged `step-33-done`; `evals/connector.jsonl` and `evals/connector/promptfooconfig.yaml` against your deployed connector, `docs/client-matrix.md`, the release gate in CI on a schedule, and screenshots from Claude, Claude Desktop and ChatGPT, tagged `step-34-done`.
 
 **Description:** Your next customers will send a security questionnaire before they sign. An accounting practice that resells Ledger Desk asks who can see its clients' books, where the data is stored, which AI providers see it, how long you keep it, and how you'd know if someone looked. You rehearse that conversation with a classmate playing the practice's partner, then build the answers into the product: a framework review, three controls, and documents kept in the repo and updated with each release. Then you face a different risk: your product lives inside other companies' AI apps, which change without asking you. You turn your tool-selection eval into an automated connector eval, write a client matrix, and put a release gate in CI. What you learn to check: an AI can map your code to a framework, but only a qualified person can say you comply.
 
-**Main decisions in this class:** step 32, which framework your buyers expect, and the three controls you build first (before the build); step 33, what blocks a release (before the build).
+**Main decisions in this class:** step 33, which framework your buyers expect, and the three controls you build first (before the build); step 34, what blocks a release (before the build).
 
-**In class:** Step 32 instructions 1 and 2: start the session, then choose the framework and map to it (your decision on the framework and the first three controls, written after the buyer role-play); step 33 instructions 1 to 3: write the client matrix and the eval set, with your decision on what blocks a release written first.
+**In class:** Step 33 instructions 1 and 2: start the session, then choose the framework and map to it (your decision on the framework and the first three controls, written after the buyer role-play); step 34 instructions 1 to 3: write the client matrix and the eval set, with your decision on what blocks a release written first.
 
 **Client role-play (10 minutes):** Your buddy plays a partner at an accounting practice that wants to resell your product to its clients, with a card from the instructor; you ask what their clients and their own regulators will need, without promising any control you haven't built, before you choose the framework and the first three controls.
 
 **As an FDE:** The role-play partner is the reviewer an FDE meets on every regulated engagement: a client's compliance or IT lead. The controls you build first are the ones that unblock a client's procurement.
 
-**At home:** Step 32: build the three controls, write the customer-facing documents, keep them current, the talk-through and the commit, tagged; step 33: build the runner and the gate, the manual pass in three clients, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 21.
+**At home:** Step 33: build the three controls, write the customer-facing documents, keep them current, the talk-through and the commit, tagged; step 34: build the runner and the gate, the manual pass in three clients, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 21.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus model credit for connector eval runs through the Claude API (cents to a few dollars a run; estimate first). **Free route:** run the eval on a free model through AI Gateway between releases, and run it through the Claude API under a small spending limit before a release you announce; say so in the client matrix.
 
 **Read before class 21** (at home; class 21 opens with a recall of this reading, so read it before you come):
 
-- Step 34: Production Ready: [Chapter 30. Shipping Claude applications](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/overview/); [30.4 Errors by class](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/); [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/); [30.7 Claude in CI and the release pipeline](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/claude-in-ci/); [33.9 Limits, and how today's tools realize it](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/limits-and-todays-tools/)
+- Step 35: Production Ready: [Chapter 30. Shipping Claude applications](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/overview/); [30.4 Errors by class](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/errors-by-class/); [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/); [30.7 Claude in CI and the release pipeline](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/claude-in-ci/); [33.9 Limits, and how today's tools realize it](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/limits-and-todays-tools/)
 
 **If you read only one:** [30.6 One change, three environments](https://agentfactory.panaversity.org/building-ai-workers/shipping-claude-applications/one-change-three-environments/), because class 21 holds production load, and this lesson shows how one change moves safely through three environments.
 
 ### Class 21: Production ready
 
-**Academy:** [Step 34: Production Ready](../step-34-production-ready)
+**Academy:** [Step 35: Production Ready](../step-35-production-ready)
 
 **New words:** **load test**, running the product at a multiple of real volume, here ten times the pilot, to find what breaks first; **service level**, a promise about a job customers care about, such as closes finished by the fifth working day, with its measure; **symptom alert**, an alert on what a customer would feel (closes stuck), not on a cause (CPU high); **restore drill**, restoring a backup to a Neon branch and checking it, so you know the backup works; **runbook**, the written steps for an incident, so whoever is on call can act without the founder.
 
@@ -1302,26 +1306,26 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - set service levels for the jobs customers care about, alert on symptoms, restore a backup and check it, and run an incident drill from your runbook
 - defend the hardening milestone in five minutes: it works, one job through its trace, one isolation or approval decision, one decision you made
 
-**Deliverables:** `venture/product/test/load/` and `docs/load-report.md`, `venture/product/docs/service-levels.md`, alerts on symptoms, `docs/restore-drill.md`, `venture/product/docs/runbook.md`, `docs/incident-drill.md` and a status page; your service levels as your decision in the decision log; the AI-free challenge line and the Defence 5 link in `NOTES.md`, tagged `step-34-done`.
+**Deliverables:** `venture/product/test/load/` and `docs/load-report.md`, `venture/product/docs/service-levels.md`, alerts on symptoms, `docs/restore-drill.md`, `venture/product/docs/runbook.md`, `docs/incident-drill.md` and a status page; your service levels as your decision in the decision log; the AI-free challenge line and the Defence 5 link in `NOTES.md`, tagged `step-35-done`.
 
 **Description:** The Launch stage's exit test includes a product that can handle production workloads. On the first working day of the month every shop's close starts at once; if Ledger Desk can't handle ten times today's shops on that morning, or can't tell you within minutes that closes are stuck, it isn't ready for growth. You decide the service levels you promise before you measure, load-test at ten times the pilot with the cost estimated and capped first, alert on what customers would feel, restore a backup and check it, and run an incident drill from a runbook. The class ends the hardening milestone with the AI-free challenge and Defence 5. What you learn to check: a backup you haven't restored isn't a backup.
 
-**Main decisions in this class:** step 34, the service levels you promise, and what pages you (before the build).
+**Main decisions in this class:** step 35, the service levels you promise, and what pages you (before the build).
 
-**In class:** Step 34 instructions 1 to 3: start the session, the load test (estimated and capped first), and traces, service levels and alerts, with your service levels written first; the AI-free challenge; the defence rehearsal in pairs.
+**In class:** Step 35 instructions 1 to 3: start the session, the load test (estimated and capped first), and traces, service levels and alerts, with your service levels written first; the AI-free challenge; the defence rehearsal in pairs.
 
 **AI-free challenge (20 minutes, every AI app closed):** With every AI app closed, read a short incident log and trace extract from the instructor (closes stuck on the first working day) and write, from your runbook, the first three things you check and the symptom alert that should have fired.
 
 **As an FDE:** Your runbook and service levels are what a client's operations team takes over at handover. Check that someone who has never met you could follow them.
 
-**At home:** Restore and drill, the runbook and the incident drill, Defence 5 recorded, the talk-through and the commit, tagged `step-34-done`; the practice questions without AI; the reflection lines; the reading for class 22.
+**At home:** Restore and drill, the runbook and the incident drill, Defence 5 recorded, the talk-through and the commit, tagged `step-35-done`; the practice questions without AI; the reflection lines; the reading for class 22.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus model credit for the load test, estimated and capped first. **Free route:** load-test with recorded model answers for the model step, and say which part of the load you couldn't test for free.
 
 **Read before class 22** (at home; class 22 opens with a recall of this reading, so read it before you come):
 
-- Step 35: Know Your Numbers: [Chapter 37. The Economics of Digital FTEs](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/overview/); [37.1 Contribution, not profit](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/contribution-not-profit/); [37.2 The worked example](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-worked-example/); [37.3 The biggest line is people](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/); [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/); [37.8 Build the contribution report with Claude Code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/build-the-contribution-report/)
-- Step 36: Get Paid: [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/); [Why the value stays on your server](https://agentfactory.panaversity.org/from-skills-to-income/why-the-value-stays-on-your-server/); [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
+- Step 36: Know Your Numbers: [Chapter 37. The Economics of Digital FTEs](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/overview/); [37.1 Contribution, not profit](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/contribution-not-profit/); [37.2 The worked example](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-worked-example/); [37.3 The biggest line is people](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/); [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/); [37.8 Build the contribution report with Claude Code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/build-the-contribution-report/)
+- Step 37: Get Paid: [37.4 Pay for accepted work](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/pay-for-accepted-work/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/); [Why the value stays on your server](https://agentfactory.panaversity.org/from-skills-to-income/why-the-value-stays-on-your-server/); [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/)
 
 **If you read only one:** [37.3 The biggest line is people](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/), because class 22 builds your contribution statement, and this lesson explains why people's review time is usually its biggest line.
 
@@ -1331,7 +1335,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 ### Class 22: Know your numbers, and get paid
 
-**Academy:** [Step 35: Know Your Numbers](../step-35-know-your-numbers) and [Step 36: Get Paid](../step-36-get-paid)
+**Academy:** [Step 36: Know Your Numbers](../step-36-know-your-numbers) and [Step 37: Get Paid](../step-37-get-paid)
 
 **New words:** **Contribution II**, Contribution I minus the costs that grow with each customer, such as support and payment fees; **price floor**, the lowest price that still leaves your target margin, here at 50 and 70 percent; **CAC, LTV and payback**, what it costs to win a customer, what a customer is worth over their life, and how many months it takes to earn the cost back; **accepted result**, a result the customer's reviewer accepted, the only kind you charge for; **paid check**, a check on every call, on your server, that the caller's company has paid; payment always happens outside the AI; **order form**, the document a customer signs that names the plan, the price, the term and the contract of success it renews.
 
@@ -1341,30 +1345,30 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - set a price floor, run the sensitivity of what moves it most, and work out CAC, LTV and payback from your records
 - charge per accepted result in Stripe test mode, metered from usage rows, with a paid check on every call, an order form, terms and a plan for payments from abroad
 
-**Deliverables:** `venture/product/reports/contribution.ts` and `reports/sensitivity.ts` and `venture/docs/unit-economics.md` (the statement against the bills, the biggest line, the price floor, CAC, LTV and payback, and the business-value sheet updated), tagged `step-35-done`; Stripe in test mode with metered billing, credits and disputes, the paid check on every call, `venture/docs/pricing.md`, `order-form.md`, `terms.md`, `renewal.md` and `payments-from-abroad.md`, and `venture/evidence/payments/` (no card or bank details), tagged `step-36-done`.
+**Deliverables:** `venture/product/reports/contribution.ts` and `reports/sensitivity.ts` and `venture/docs/unit-economics.md` (the statement against the bills, the biggest line, the price floor, CAC, LTV and payback, and the business-value sheet updated), tagged `step-36-done`; Stripe in test mode with metered billing, credits and disputes, the paid check on every call, `venture/docs/pricing.md`, `order-form.md`, `terms.md`, `renewal.md` and `payments-from-abroad.md`, and `venture/evidence/payments/` (no card or bank details), tagged `step-37-done`.
 
 **Description:** The Launch stage asks whether your growth is repeatable with unit economics you know and can defend. For each shop, last month's fee minus the model calls, runtime and accountant review its close took: if review is two-thirds of the cost, the next step to a better margin isn't a cheaper model, it's a worker that needs less review. You build the statement from real usage rows, check it against the bills, and work out what winning a customer costs and earns. Then a company becomes a business: customers pay. You rehearse a pricing conversation with a classmate playing an owner who pushes back, then put the price live in Stripe test mode, charging only for accepted results, with every call checking on your server that the company has paid. What you learn to check: the statement reconciles to the bills, and no payment ever happens inside a chat screen.
 
-**Main decisions in this class:** step 35, the price floor, and the line you attack first (after the evidence); step 36, the plan: by seat, organization, subscription or use (before the build).
+**Main decisions in this class:** step 36, the price floor, and the line you attack first (after the evidence); step 37, the plan: by seat, organization, subscription or use (before the build).
 
-**In class:** Step 35 instructions 1 to 3: start the session, the statement, and check it against the bills; step 36 instructions 1 and 2: start the session and choose the plan (your decision, written after the pricing role-play and before your co-founder argues).
+**In class:** Step 36 instructions 1 to 3: start the session, the statement, and check it against the bills; step 37 instructions 1 and 2: start the session and choose the plan (your decision, written after the pricing role-play and before your co-founder argues).
 
 **Client role-play (10 minutes):** Your buddy plays a pilot shop owner deciding whether to pay after the pilot, with a card from the instructor; you find out what the result is worth to them and what would make them say no, without defending your price, before you decide the plan.
 
-**At home:** Step 35: sensitivity, the price floor and acquisition numbers, the value sheet, your decision on the line to attack, the talk-through and the commit, tagged; step 36: tests first, then billing, payment kept outside the AI, the paperwork, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 23.
+**At home:** Step 36: sensitivity, the price floor and acquisition numbers, the value sheet, your decision on the line to attack, the talk-through and the commit, tagged; step 37: tests first, then billing, payment kept outside the AI, the paperwork, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 23.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). Stripe in test mode is free (or your country's processor's official sandbox). **Free route:** the same.
 
 **Read before class 23** (at home; class 23 opens with a recall of this reading, so read it before you come):
 
-- Step 37: Generative UI: The Screen Your Customer Asks For: [20.10 Should the AI design the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/screens-the-ai-designs/); [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/); [20.7 What if the data holds page code?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/untrusted-text-on-the-screen/); [20.4 Who does a click act as?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/who-a-click-acts-as/); [20.5 Does hiding a tool protect it?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/hidden-is-not-protected/)
-- Step 38: Skills over MCP: [20.11 How does a skill travel with the connector?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/skills-that-travel-with-the-server/); [20.12 Who approves a skill from a server?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/approving-a-skill-from-a-server/); [20.13 Which employees connect](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/employees-through-their-company/); [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/)
+- Step 38: Generative UI: The Screen Your Customer Asks For: [20.10 Should the AI design the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/screens-the-ai-designs/); [20.15 How do the pieces fit together?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/how-the-pieces-fit/); [20.7 What if the data holds page code?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/untrusted-text-on-the-screen/); [20.4 Who does a click act as?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/who-a-click-acts-as/); [20.5 Does hiding a tool protect it?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/hidden-is-not-protected/)
+- Step 39: Skills over MCP: [20.11 How does a skill travel with the connector?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/skills-that-travel-with-the-server/); [20.12 Who approves a skill from a server?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/approving-a-skill-from-a-server/); [20.13 Which employees connect](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/employees-through-their-company/); [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/)
 
 **If you read only one:** [20.10 Should the AI design the screen?](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/screens-the-ai-designs/), because class 23 lets the model choose screens, and this lesson draws the line between what the model may choose and what you must approve.
 
 ### Class 23: Generative UI, and Skills over MCP
 
-**Academy:** [Step 37: Generative UI: The Screen Your Customer Asks For](../step-37-generative-ui) and [Step 38: Skills over MCP](../step-38-skills-over-mcp)
+**Academy:** [Step 38: Generative UI: The Screen Your Customer Asks For](../step-38-generative-ui) and [Step 39: Skills over MCP](../step-39-skills-over-mcp)
 
 **New words:** **generative UI**, the customer states an intent in plain language and the model chooses and fills the right screen from parts you built and approved; **approved parts**, the small library of screen parts the model may use, such as a status board, a comparison, a trend and a list to act on; **data query from a fixed list**, the model picks a query by name from a list you wrote; it never writes the query; **Skills over MCP**, an MCP extension that lets your server offer skills to the AI app that connects, so the customer's own AI does the work your firm's way; **per-company skill**, a skill with one customer's own rules, served only to that company, with private caching; **skill approval**, your sign-off before a skill version reaches any customer.
 
@@ -1374,28 +1378,28 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - measure the intents with an eval and test the screens in Claude and ChatGPT, every click checked on the server
 - serve a shared skill and per-company skills through your connector, with versions, private caching, your approval and the customer administrator's control
 
-**Deliverables:** `venture/product/` with the approved parts, the dashboard tool, queries from a fixed list, `evals/intents.jsonl` and its result, and `claude.png`, `chatgpt.png` and `text.png`, tagged `step-37-done`; Skills over MCP with a shared skill and per-company skills, versions, private caching, your approval step and the administrator's control, tested where it works and the cross-tenant suite extended to skills, tagged `step-38-done`.
+**Deliverables:** `venture/product/` with the approved parts, the dashboard tool, queries from a fixed list, `evals/intents.jsonl` and its result, and `claude.png`, `chatgpt.png` and `text.png`, tagged `step-38-done`; Skills over MCP with a shared skill and per-company skills, versions, private caching, your approval step and the administrator's control, tested where it works and the cross-tenant suite extended to skills, tagged `step-39-done`.
 
 **Description:** In class 14 you built one screen for one moment. Now customers ask for things you never designed a screen for: "how are my closes going?" shows a status board with one row per shop; "why is the Elm Street shop behind?" turns it into that shop's open questions. That is generative UI: the model chooses and fills the screen from parts you approved, and fetches data only by a query from your fixed list. You choose the parts from real requests in your pilot records, before the AI proposes any. In Part B your product ships skills to customers: a shared skill for how your firm does the work, and per-company skills for each shop's own rules ("fuel is always the van, never personal"), served only to that shop. What you learn to check: the model chooses the screen, never the data it may see.
 
-**Main decisions in this class:** step 37, the approved screen parts, chosen from real requests (before the build); step 38, what is a shared skill and what is per company (before the build).
+**Main decisions in this class:** step 38, the approved screen parts, chosen from real requests (before the build); step 39, what is a shared skill and what is per company (before the build).
 
-**In class:** Part A: step 37 instructions 1 to 3: start the session, choose the parts from real requests (your decision, written first), tests first. Part B: step 38 instructions 1 to 3: decide what to serve as shared and per-company skills (your decision, written first), tests first.
+**In class:** Part A: step 38 instructions 1 to 3: start the session, choose the parts from real requests (your decision, written first), tests first. Part B: step 39 instructions 1 to 3: decide what to serve as shared and per-company skills (your decision, written first), tests first.
 
-**At home:** Step 37: build the parts and the dashboard tool, measure the intents, try it in Claude and ChatGPT, the talk-through and the commit, tagged; step 38: build it, try it where it works, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 24.
+**At home:** Step 38: build the parts and the dashboard tool, measure the intents, try it in Claude and ChatGPT, the talk-through and the commit, tagged; step 39: build it, try it where it works, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 24.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus a little model credit for the intent eval. **Free route:** run the intent eval on a free model, test screens in the client your free plan allows, and note where Skills over MCP isn't available to you.
 
 **Read before class 24** (at home; class 24 opens with a recall of this reading, so read it before you come):
 
-- Step 39: Plugins and the Directories: [16.5 What a plugin bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/what-a-plugin-bundles/); [16.6 Shipping a version](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/shipping-a-version/); [16.7 One skill, three bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/one-skill-three-bundles/); [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/); [Two ways customers use your product](https://agentfactory.panaversity.org/from-skills-to-income/two-ways-customers-use-your-product/); [Why the value stays on your server](https://agentfactory.panaversity.org/from-skills-to-income/why-the-value-stays-on-your-server/); [How it works on Claude and on OpenAI](https://agentfactory.panaversity.org/from-skills-to-income/how-it-works-on-claude-and-openai/)
-- Step 40: A Repeatable Channel: [34.3 How work arrives: web events and schedules](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/)
+- Step 40: Plugins and the Directories: [16.5 What a plugin bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/what-a-plugin-bundles/); [16.6 Shipping a version](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/shipping-a-version/); [16.7 One skill, three bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/one-skill-three-bundles/); [17.9 How do you charge for a connector?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/charging-for-a-connector/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/); [Two ways customers use your product](https://agentfactory.panaversity.org/from-skills-to-income/two-ways-customers-use-your-product/); [Why the value stays on your server](https://agentfactory.panaversity.org/from-skills-to-income/why-the-value-stays-on-your-server/); [How it works on Claude and on OpenAI](https://agentfactory.panaversity.org/from-skills-to-income/how-it-works-on-claude-and-openai/)
+- Step 41: A Repeatable Channel: [34.3 How work arrives: web events and schedules](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/)
 
 **If you read only one:** [16.5 What a plugin bundles](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/what-a-plugin-bundles/), because class 24 packages your skills, commands and connector as a plugin, and this lesson shows what a plugin bundles.
 
 ### Class 24: Plugins and the directories, and a repeatable channel
 
-**Academy:** [Step 39: Plugins and the Directories](../step-39-plugins-and-the-directories) and [Step 40: A Repeatable Channel](../step-40-a-repeatable-channel)
+**Academy:** [Step 40: Plugins and the Directories](../step-40-plugins-and-the-directories) and [Step 41: A Repeatable Channel](../step-41-a-repeatable-channel)
 
 **New words:** **plugin**, a versioned bundle of your skills, a few commands and your connector, for AI apps that install plugins; **directory**, the AI app's own listing of connectors and apps, where customers look; approval is the directory's decision, not a gate; **free door, paid work**, installing is free; the work is paid for, on your server, behind the paid check; **channel**, one repeatable way customers find and buy from you, such as accountants who refer their clients; **experiment**, one change to the channel with a prediction, a measure and a date, run and read honestly; **funnel**, the steps from first contact to paying customer, with the count and the drop at each.
 
@@ -1405,33 +1409,33 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - take one customer end to end through a directory install, sign-in and payment
 - choose one channel and run at least three measured experiments, with outreach on a schedule and a known cost per customer
 
-**Deliverables:** `venture/plugin/` with commands such as `/close-status` and `/open-questions`, `venture/docs/distribution.md`, `venture/docs/listing/` (the packages submitted where your customers are) and `venture/docs/customer-setup.md`, with one customer taken end to end, tagged `step-39-done`; `venture/docs/channel.md`, `venture/evidence/channel/experiment-NN.md` for at least three experiments and `venture/docs/funnel.md` with CAC by channel, tagged `step-40-done`.
+**Deliverables:** `venture/plugin/` with commands such as `/close-status` and `/open-questions`, `venture/docs/distribution.md`, `venture/docs/listing/` (the packages submitted where your customers are) and `venture/docs/customer-setup.md`, with one customer taken end to end, tagged `step-40-done`; `venture/docs/channel.md`, `venture/evidence/channel/experiment-NN.md` for at least three experiments and `venture/docs/funnel.md` with CAC by channel, tagged `step-41-done`.
 
 **Description:** Customers find tools for their AI apps in the apps' own directories. An accountant searching for "month-end close" finds Ledger Desk, adds it, signs in and is asked to pay before their first close: the door is free, the work is paid for on your server. You prepare four related but different deliverables, a plugin, a Claude connector listing, a ChatGPT app submission and direct install by URL, and take one customer through end to end. Then the Launch stage asks for growth that comes through a channel. You rehearse a first sales conversation with a classmate, choose one channel from what your interviews and pilot told you, and run it as experiments over the following weeks, with your AI running the outreach on a schedule. What you learn to check: one channel, measured, before five channels at once.
 
-**How many meetings:** Plan two meetings, at least. The first covers step 39 and starts step 40: your channel decision written in the room and the first experiment launched. The second, after two or three weeks of experiments, reads your funnel and the cost of acquiring a customer together and decides what to run next. The experiments finish at home, four to six weeks in all.
+**How many meetings:** Plan two meetings, at least. The first covers step 40 and starts step 41: your channel decision written in the room and the first experiment launched. The second, after two or three weeks of experiments, reads your funnel and the cost of acquiring a customer together and decides what to run next. The experiments finish at home, four to six weeks in all.
 
-**Main decisions in this class:** step 39, which directories you submit to, and what stays free (before the build); step 40, the one channel (before the build).
+**Main decisions in this class:** step 40, which directories you submit to, and what stays free (before the build); step 41, the one channel (before the build).
 
-**In class:** Step 39 instructions 1 and 2: start the session, which directories and what stays free (your decision, written first), and build the plugin; step 40 instructions 1 to 3: choose the channel (your decision, written after the sales role-play) and plan three experiments.
+**In class:** Step 40 instructions 1 and 2: start the session, which directories and what stays free (your decision, written first), and build the plugin; step 41 instructions 1 to 3: choose the channel (your decision, written after the sales role-play) and plan three experiments.
 
 **Client role-play (10 minutes):** Your buddy plays an accountant who might refer their small-business clients to you, with a card from the instructor; you find out what would make them refer (and what would make them stop) by asking, not pitching, before you choose the channel.
 
-**At home:** Step 39: check the paid path, prepare the listing packages, one customer end to end, the talk-through and the commit, tagged; step 40: outreach on a schedule over four to six weeks, the funnel and CAC, the talk-through and the commit, tagged when the experiments are read; the practice questions without AI; the reflection lines; the reading for class 25.
+**At home:** Step 40: check the paid path, prepare the listing packages, one customer end to end, the talk-through and the commit, tagged; step 41: outreach on a schedule over four to six weeks, the funnel and CAC, the talk-through and the commit, tagged when the experiments are read; the practice questions without AI; the reflection lines; the reading for class 25.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus the AI apps that install plugins and accept submissions (check each one's current terms). **Free route:** build the plugin and the packages, submit where your free plan allows, and say which submission waits for a paid plan.
 
 **Read before class 25** (at home; class 25 opens with a recall of this reading, so read it before you come):
 
-- Step 41: The Founder Operating System: [34.3 How work arrives: web events and schedules](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/); [33.2 Write the spec](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/write-the-spec/)
+- Step 42: The Founder Operating System: [34.3 How work arrives: web events and schedules](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/); [33.2 Write the spec](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/write-the-spec/)
 
 **If you read only one:** [33.2 Write the spec](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/write-the-spec/), because class 25 writes a spec template every feature needs before your AI touches it, and this lesson shows what a good spec holds.
 
 ### Class 25: The founder operating system, and the Launch gate
 
-**Academy:** [Step 41: The Founder Operating System](../step-41-the-founder-operating-system)
+**Academy:** [Step 42: The Founder Operating System](../step-42-the-founder-operating-system)
 
-> 🚦 **The Launch gate.** Step 41 passes on the quality of your evidence and the honesty of your decision, never on whether the idea worked.
+> 🚦 **The Launch gate.** Step 42 passes on the quality of your evidence and the honesty of your decision, never on whether the idea worked.
 
 **New words:** **founder bottleneck**, work that waits for the founder, so the company moves at the speed of their inbox; **automate, delegate, founder-only**, the three piles every task you handle goes into; **minimum spec**, the template every feature needs before your AI touches it; **triage**, a decision tree that sorts each bug by who it hurts and how badly, without the founder; **metrics brief**, a one-page weekly report from real data that runs on a schedule without you.
 
@@ -1441,26 +1445,26 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - set a sprint cadence, a minimum spec template, a bug-triage tree and a weekly metrics brief that runs on a schedule without you
 - defend the Launch gate, all three parts, with evidence: repeatable growth with known unit economics, production load, and operations that run without you
 
-**Deliverables:** `venture/docs/operations/` with `founder-audit.md`, `cadence.md`, `spec-template.md` and `bug-triage.md`, the scheduled metrics brief in `venture/product/`, and `venture/docs/launch-gate.md` with linked evidence and your decision; the AI-free challenge line and the Defence 6 link in `NOTES.md`, tagged `step-41-done`.
+**Deliverables:** `venture/docs/operations/` with `founder-audit.md`, `cadence.md`, `spec-template.md` and `bug-triage.md`, the scheduled metrics brief in `venture/product/`, and `venture/docs/launch-gate.md` with linked evidence and your decision; the AI-free challenge line and the Defence 6 link in `NOTES.md`, tagged `step-42-done`.
 
 **Description:** The last part of the Launch exit test is the hardest for founders: operations that run without you. Every Monday at eight, without you lifting a finger, the founders get a one-page brief: shops closed on time, open exceptions, cost per close, new customers from the channel, and the one number that moved most. Bugs arrive already sorted, and no feature reaches your AI without a spec. You audit your own time, decide what to automate, delegate and keep, and build the cadence, the spec template, the triage tree and the brief. Then you defend the Launch gate with evidence. This is where the one-person unicorn starts to become real. The class ends with the AI-free challenge and Defence 6. What you learn to check: the brief runs when you don't.
 
-**Main decisions in this class:** step 41, what you automate, what you delegate, and what only a founder does (after the evidence).
+**Main decisions in this class:** step 42, what you automate, what you delegate, and what only a founder does (after the evidence).
 
-**In class:** Step 41 instructions 1 to 3: start the session, audit your time, then the cadence, the spec template and triage; the AI-free challenge; the defence rehearsal in pairs (the stage-gate format).
+**In class:** Step 42 instructions 1 to 3: start the session, audit your time, then the cadence, the spec template and triage; the AI-free challenge; the defence rehearsal in pairs (the stage-gate format).
 
 **AI-free challenge (20 minutes, every AI app closed):** With every AI app closed, take last week's metrics brief (yours, or one from the instructor) and write the one decision it should lead to this week, the number that drives it, and one bug from a short list sorted with your triage tree.
 
-**At home:** The brief that runs without you (watch it run once on its schedule), your decision on what to automate, delegate and keep, defend the gate in `launch-gate.md`, Defence 6 recorded, the talk-through and the commit, tagged `step-41-done`; the practice questions without AI; the reflection lines; the reading for class 26.
+**At home:** The brief that runs without you (watch it run once on its schedule), your decision on what to automate, delegate and keep, defend the gate in `launch-gate.md`, Defence 6 recorded, the talk-through and the commit, tagged `step-42-done`; the practice questions without AI; the reflection lines; the reading for class 26.
 
-**Start now for later:** Plan the week away with your pilot customers: dates, and who answers while you are away, ready for class 28 (step 45). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
+**Start now for later:** Plan the week away with your pilot customers: dates, and who answers while you are away, ready for class 28 (step 46). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). **Free route:** the same; the brief can run on Cron Triggers with a free model.
 
 **Read before class 26** (at home; class 26 opens with a recall of this reading, so read it before you come):
 
-- Step 42: The Worker That Learns: [Chapter 36. The Self-Improvement Platform](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/overview/); [36.1 Recall, and what changes on the open stack](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/recall-and-what-changes/); [36.2 Memory that survives a change of model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/); [36.3 Dreaming as a Workflow](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/dreaming-as-a-workflow/); [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/); [Chapter 31. Self-improving AI Workers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/overview/); [19.13 Search by meaning](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/retrieval-from-zero/); [24.5 Calibrating the judge](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
-- Step 43: Releases and Typed Tools: [36.5 Evolution: from candidate to release](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/); [36.6 From reasoning to code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/); [36.7 Learning on a budget, and who learns from whom](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/learning-on-a-budget/); [36.8 Measuring improvement](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/measuring-improvement/); [36.9 When Claude Code gets it wrong, and the limits](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/when-claude-code-gets-it-wrong/); [37.5 Is learning worth it?](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/is-learning-worth-it/); [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
+- Step 43: The Worker That Learns: [Chapter 36. The Self-Improvement Platform](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/overview/); [36.1 Recall, and what changes on the open stack](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/recall-and-what-changes/); [36.2 Memory that survives a change of model](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/memory-that-survives-a-change-of-model/); [36.3 Dreaming as a Workflow](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/dreaming-as-a-workflow/); [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/); [Chapter 31. Self-improving AI Workers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/overview/); [19.13 Search by meaning](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/retrieval-from-zero/); [24.5 Calibrating the judge](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/calibrating-the-judge/)
+- Step 44: Releases and Typed Tools: [36.5 Evolution: from candidate to release](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-candidate-to-release/); [36.6 From reasoning to code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/); [36.7 Learning on a budget, and who learns from whom](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/learning-on-a-budget/); [36.8 Measuring improvement](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/measuring-improvement/); [36.9 When Claude Code gets it wrong, and the limits](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/when-claude-code-gets-it-wrong/); [37.5 Is learning worth it?](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/is-learning-worth-it/); [29.5 Release planning](https://agentfactory.panaversity.org/building-ai-workers/model-selection-and-cost/release-planning/)
 
 **If you read only one:** [36.4 Evaluation the author cannot game](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/evaluation-the-author-cannot-game/), because class 26 builds a learning loop, and this lesson shows how to evaluate a lesson so its author can't game the score.
 
@@ -1470,7 +1474,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 ### Class 26: The worker that learns
 
-**Academy:** [Step 42: The Worker That Learns](../step-42-the-worker-that-learns) and [Step 43: Releases and Typed Tools](../step-43-releases-and-typed-tools)
+**Academy:** [Step 43: The Worker That Learns](../step-43-the-worker-that-learns) and [Step 44: Releases and Typed Tools](../step-44-releases-and-typed-tools)
 
 **New words:** **experience record**, what happened in one finished assignment, kept as evidence the worker can learn from; **provenance**, where a memory came from: which assignment, which company and which approval; **dreaming**, a Workflow on the cheapest model that qualifies, which reads past evidence and writes only candidate lessons; **evaluation gate**, held-out cases a candidate lesson must pass, code checks first, then a judge that isn't the lesson's author; **canary**, a new release tried on about one assignment in ten, with a rollback if it does worse; **typed tool**, a repeated activity turned into plain code that calls no model at all.
 
@@ -1480,27 +1484,27 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - test each candidate on held-out cases with code checks first and an independent judge, and propose new procedures to the KSoR as drafts
 - release with a manifest, a canary and a rollback, turn one repeated job into a typed tool, and keep learning within a budget, with the verified autonomy rate and cost before and after
 
-**Deliverables:** `venture/product/` with experience records, memory with provenance and permission checks, dreaming as a Workflow, the evaluation gate, and new procedures proposed to `venture/ksor/` as drafts, tagged `step-42-done`; candidate states, immutable releases with a manifest, the canary and rollback, one typed tool, the learning budget with stop rules, and `docs/learning-report.md` with the verified autonomy rate and cost per assignment before and after, tagged `step-43-done`.
+**Deliverables:** `venture/product/` with experience records, memory with provenance and permission checks, dreaming as a Workflow, the evaluation gate, and new procedures proposed to `venture/ksor/` as drafts, tagged `step-43-done`; candidate states, immutable releases with a manifest, the canary and rollback, one typed tool, the learning budget with stop rules, and `docs/learning-report.md` with the verified autonomy rate and cost per assignment before and after, tagged `step-44-done`.
 
 **Description:** The Scale stage begins with a worker that gets better every month without you rewriting it. After six months, Ledger Desk has seen hundreds of closes: dreaming notices that one supplier's invoices always arrive split in two, and each such pattern becomes a candidate lesson, tested on held-out closes before any worker uses it. A lesson from one shop never reaches another. Before Claude builds anything, you write what a lesson must pass. In Part B, a lesson that passed the gate still isn't trusted by every job: it ships as a release, tried first on one assignment in ten, with one command to roll back. And when the worker asks a model to read the same bank statement format a thousand times a month, you turn that job into plain code that costs nothing per call. What you learn to check: refusing a bad lesson is the gate working.
 
-**Main decisions in this class:** step 42, what a lesson must pass before any worker uses it (before the build); step 43, which repeated job becomes a typed tool, and the learning budget (before the build).
+**Main decisions in this class:** step 43, what a lesson must pass before any worker uses it (before the build); step 44, which repeated job becomes a typed tool, and the learning budget (before the build).
 
-**In class:** Part A: step 42 instructions 1 to 3: start the session, write the rules first (your decision on what a lesson must pass), tests first. Part B: step 43 instructions 1 and 2: start the session and tests first, with your decision on the typed tool and the learning budget written first.
+**In class:** Part A: step 43 instructions 1 to 3: start the session, write the rules first (your decision on what a lesson must pass), tests first. Part B: step 44 instructions 1 and 2: start the session and tests first, with your decision on the typed tool and the learning budget written first.
 
-**At home:** Step 42: build experience, memory and dreaming, build the gate and run it, the talk-through and the commit, tagged; step 43: releases and the canary, from reasoning to code, the budget and the report, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 27.
+**At home:** Step 43: build experience, memory and dreaming, build the gate and run it, the talk-through and the commit, tagged; step 44: releases and the canary, from reasoning to code, the budget and the report, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 27.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus model credit for dreaming and the gate (run dreams weekly, never daily, on the cheapest model that qualifies). **Free route:** run dreaming and the gate on free models, and say so in the learning report.
 
 **Read before class 27** (at home; class 27 opens with a recall of this reading, so read it before you come):
 
-- Step 44: Your Moat: [36.6 From reasoning to code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/); [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/)
+- Step 45: Your Moat: [36.6 From reasoning to code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/); [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/)
 
 **If you read only one:** [36.6 From reasoning to code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/), because class 27 builds your moat, and turning reasoning into code is one of the things a copycat can't do quickly.
 
 ### Class 27: Your moat
 
-**Academy:** [Step 44: Your Moat](../step-44-your-moat)
+**Academy:** [Step 45: Your Moat](../step-45-your-moat)
 
 **New words:** **moat**, what a well-funded rival can't copy quickly: your expert's judgment on hard cases, the corrections real jobs produced, what customers built on you; **edge-case suite**, real scenarios a generic competitor would get wrong, each a test, growing as new ones appear: a map of your moat; **switching cost**, what a customer would lose or have to redo to leave you; **growth loop**, a way each customer brings the next, measured, not assumed; **platform cut-off test**, what still works if an incumbent platform shuts your access, rehearsed in staging; **pivot trigger**, the evidence that would make you change course, written before you need it.
 
@@ -1510,30 +1514,30 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - feed accept and reject signals into the learning loop, add one deep integration and your first external DSoR adapter, and audit what customers built on you
 - check whether your growth compounds, run the platform cut-off test, and write the moat narrative with your pivot triggers
 
-**Deliverables:** `venture/product/test/edge-cases/` and `docs/edge-cases.md`, expert knowledge in `venture/ksor/` and skills, `venture/docs/integration-audit.md`, the external DSoR adapter (for example QuickBooks) passing the same contract suite, `venture/docs/growth-and-platform-risk.md` with the cut-off rehearsal, and `venture/docs/moat.md` with your pivot triggers, tagged `step-44-done`.
+**Deliverables:** `venture/product/test/edge-cases/` and `docs/edge-cases.md`, expert knowledge in `venture/ksor/` and skills, `venture/docs/integration-audit.md`, the external DSoR adapter (for example QuickBooks) passing the same contract suite, `venture/docs/growth-and-platform-risk.md` with the cut-off rehearsal, and `venture/docs/moat.md` with your pivot triggers, tagged `step-45-done`.
 
 **Description:** If a well-funded rival copied your product today, would your users stay? A generic AI bookkeeper can categorize a coffee. Ledger Desk knows that a supplier's credit note in one format reverses last month's invoice, and that one bank's feed duplicates refunds. Two hundred such cases, each from a real close, are what a copycat doesn't have. You build the edge-case suite with your expert, put their knowledge into the product, add one deep integration and your first external adapter behind the governed door, check whether growth compounds, and rehearse what happens if an incumbent platform cuts you off. Then you write where your moat really is, from the evidence, and the triggers that would make you pivot. What you learn to check: anything in a feature list is not a moat.
 
-**Main decisions in this class:** step 44, where your moat really is, and your pivot triggers (after the evidence).
+**Main decisions in this class:** step 45, where your moat really is, and your pivot triggers (after the evidence).
 
-**In class:** Step 44 instructions 1 to 4: start the session, the edge-case suite (bring your expert's cases), knowledge in the product and signals, and integrations.
+**In class:** Step 45 instructions 1 to 4: start the session, the edge-case suite (bring your expert's cases), knowledge in the product and signals, and integrations.
 
 **As an FDE:** Your vendor adapter is the FDE's daily work: inside a client's existing systems, with the client's own credentials, keeping their data in their accounts. Note what a client would have to grant you, and what you would refuse to copy.
 
-**At home:** Step 44: growth loops and the cut-off test, the narrative, your decision on where the moat is and the pivot triggers, the talk-through and the commit, tagged `step-44-done`; the vendor's marketplace review for the adapter started; the practice questions without AI; the reflection lines; the reading for class 28.
+**At home:** Step 45: growth loops and the cut-off test, the narrative, your decision on where the moat is and the pivot triggers, the talk-through and the commit, tagged `step-45-done`; the vendor's marketplace review for the adapter started; the practice questions without AI; the reflection lines; the reading for class 28.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus a vendor's sandbox account for the adapter (free for developers at QuickBooks and Xero; check current terms). **Free route:** the same.
 
 **Read before class 28** (at home; class 28 opens with a recall of this reading, so read it before you come):
 
-- Step 45: The Company Runs on Workers: [35.3 The control plane](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-control-plane/); [35.5 The role contract in code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-role-contract-in-code/); [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
-- Step 46: Enterprise Ready: [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/); [18.15 Running the sign-in server](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/the-sign-in-server-you-run/); [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/)
+- Step 46: The Company Runs on Workers: [35.3 The control plane](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-control-plane/); [35.5 The role contract in code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-role-contract-in-code/); [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/)
+- Step 47: Enterprise Ready: [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/); [18.15 Running the sign-in server](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/the-sign-in-server-you-run/); [19.7 Shared tables, or a database per company?](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/three-ways-to-keep-data-apart/)
 
 **If you read only one:** [35.5 The role contract in code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-role-contract-in-code/), because class 28 hands your own operations to workers, and each one needs a role contract saying what it may do alone.
 
 ### Class 28: The company runs on workers, and enterprise ready
 
-**Academy:** [Step 45: The Company Runs on Workers](../step-45-the-company-runs-on-workers) and [Step 46: Enterprise Ready](../step-46-enterprise-ready)
+**Academy:** [Step 46: The Company Runs on Workers](../step-46-the-company-runs-on-workers) and [Step 47: Enterprise Ready](../step-47-enterprise-ready)
 
 **New words:** **bottleneck map**, everything that still runs through the founder, with how often and how long it waits; **internal tenant**, your own company as a tenant on your own platform, so your operations run on your product; **escalation path**, who a worker hands a case to when it may not act alone, and how fast; **week away**, five working days with the founder unreachable, with a log of what stalled and the fixes; **procurement**, the buyer's process before a large contract: security, legal and finance reviews; **single sign-on (SSO)**, a customer's staff signing in with their company's own identity provider, through Better Auth's SSO plugin.
 
@@ -1543,34 +1547,34 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - take a week away and log what stalled, then fix it
 - find what three target accounts would ask for, and build it: documentation, a support playbook, service levels you can enforce, SSO and a sandbox tenant
 
-**Deliverables:** `venture/docs/operations/bottleneck-map.md`, two internal workers on your platform (for example support triage and renewal tracking) with role contracts and escalation paths, and `venture/docs/operations/week-away.md`, tagged `step-45-done` once the week is logged; `venture/docs/enterprise/gap-analysis.md`, product documentation in `venture/docs/product/`, `venture/docs/enterprise/support-playbook.md` and `service-levels.md`, SSO and a sandbox tenant in `venture/product/`, tagged `step-46-done`.
+**Deliverables:** `venture/docs/operations/bottleneck-map.md`, two internal workers on your platform (for example support triage and renewal tracking) with role contracts and escalation paths, and `venture/docs/operations/week-away.md`, tagged `step-46-done` once the week is logged; `venture/docs/enterprise/gap-analysis.md`, product documentation in `venture/docs/product/`, `venture/docs/enterprise/support-playbook.md` and `service-levels.md`, SSO and a sandbox tenant in `venture/product/`, tagged `step-47-done`.
 
 **Description:** The Scale stage's exit test is a company that keeps working without its founder in the loop. You find everything that still runs through you and hand at least two of your own operations to AI Workers on your own platform, for Ledger Desk support triage and renewal tracking, each with a role contract and an escalation path. Then you test it for real: a week away, and a log of what stalled. Your company proves its own product by depending on it. In the second half, larger customers buy differently: an accounting firm with forty clients asks for SSO, a 99.5 percent service level, a named support contact, documentation and a sandbox. You rehearse their procurement call with a classmate, then build what three target accounts would need. What you learn to check: a worker that hands everything back to you isn't running the company.
 
-**How many meetings:** Plan two meetings. The first covers step 45 up to the bottleneck map and your internal workers, and fixes the dates of the week away with your pilot customers. The second, after the week away, reads your stall log together and starts step 46's enterprise gaps with the procurement role-play.
+**How many meetings:** Plan two meetings. The first covers step 46 up to the bottleneck map and your internal workers, and fixes the dates of the week away with your pilot customers. The second, after the week away, reads your stall log together and starts step 47's enterprise gaps with the procurement role-play.
 
-**Main decisions in this class:** step 45, which two operations you hand to workers (after the evidence); step 46, which enterprise gaps you close first (after the evidence).
+**Main decisions in this class:** step 46, which two operations you hand to workers (after the evidence); step 47, which enterprise gaps you close first (after the evidence).
 
-**In class:** Step 45 instructions 1 to 3: start the session, map the bottlenecks, and build your own workers (your decision on which two operations, after the map is in); step 46 instructions 1 and 2: start the session and the gap analysis, after the procurement role-play.
+**In class:** Step 46 instructions 1 to 3: start the session, map the bottlenecks, and build your own workers (your decision on which two operations, after the map is in); step 47 instructions 1 and 2: start the session and the gap analysis, after the procurement role-play.
 
 **Client role-play (10 minutes):** Your buddy plays the operations lead at an accounting firm with forty small-business clients, running procurement, with a card from the instructor; you find out what their security, legal and finance reviews will ask for before you write the gap analysis.
 
 **As an FDE:** The week away is a handover test: what runs, and who answers, when you leave the engagement. Enterprise readiness is the client's procurement checklist: SSO with their identity provider, where data is stored, a named contact.
 
-**At home:** Step 45: the week away, the log and the fixes, the talk-through and the commit, tagged; step 46: your decision on which gaps to close first, documentation, support and service levels, SSO and the sandbox, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 29.
+**At home:** Step 46: the week away, the log and the fixes, the talk-through and the commit, tagged; step 47: your decision on which gaps to close first, documentation, support and service levels, SSO and the sandbox, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 29.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus model credit for the internal workers. Better Auth's SSO plugin is open source. **Free route:** run the internal workers on a free model, and say so in the week-away log.
 
 **Read before class 29** (at home; class 29 opens with a recall of this reading, so read it before you come):
 
-- Step 47: Build Go-to-Market: [Two ways customers use your product](https://agentfactory.panaversity.org/from-skills-to-income/two-ways-customers-use-your-product/)
-- Step 48: The Financial Model: [37.6 A fleet and its price](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/a-fleet-and-its-price/); [37.7 Build or rent, once more](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/build-or-rent-once-more/); [37.9 The First Reference Worker](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-first-reference-worker/); [The numbers and the risks](https://agentfactory.panaversity.org/from-skills-to-income/the-numbers-and-the-risks/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
+- Step 48: Build Go-to-Market: [Two ways customers use your product](https://agentfactory.panaversity.org/from-skills-to-income/two-ways-customers-use-your-product/)
+- Step 49: The Financial Model: [37.6 A fleet and its price](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/a-fleet-and-its-price/); [37.7 Build or rent, once more](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/build-or-rent-once-more/); [37.9 The First Reference Worker](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-first-reference-worker/); [The numbers and the risks](https://agentfactory.panaversity.org/from-skills-to-income/the-numbers-and-the-risks/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
 
 **If you read only one:** [37.6 A fleet and its price](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/a-fleet-and-its-price/), because class 29 builds the financial model, and a fleet and its price is where it starts.
 
 ### Class 29: Build go-to-market, and the financial model
 
-**Academy:** [Step 47: Build Go-to-Market](../step-47-build-go-to-market) and [Step 48: The Financial Model](../step-48-the-financial-model)
+**Academy:** [Step 48: Build Go-to-Market](../step-48-build-go-to-market) and [Step 49: The Financial Model](../step-49-the-financial-model)
 
 **New words:** **segment**, a group of buyers with the same need and the same path to buying, with its own proof; **message**, what you say to one segment, in their words, backed by their proof; **pipeline**, every open deal and its stage, kept running on a schedule; **break-even**, the volume at which revenue covers all your costs, the founders' pay included; **runway**, how many months of money are left at today's growth; **dilution**, how much of the company you give up when you raise money.
 
@@ -1580,32 +1584,32 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - build a twelve-month financial model, tests first: a fleet and its price, break-even, build or rent, and runway
 - decide between bootstrapping and raising with a cap table and dilution over three rounds, and assemble the First Reference Worker with its limits stated
 
-**Deliverables:** `venture/docs/gtm/` with `segments.md`, `messages.md`, `brand-voice.md` (and a skill in `venture/skills/`), `sales-playbook.md` and `pipeline-report.md` on a schedule, tagged `step-47-done`; `venture/product/reports/financial-model.ts` with its tests, `venture/docs/finance/fleet-and-price.md`, `plan.md`, `raising.md` and `reference-worker.md`, tagged `step-48-done`.
+**Deliverables:** `venture/docs/gtm/` with `segments.md`, `messages.md`, `brand-voice.md` (and a skill in `venture/skills/`), `sales-playbook.md` and `pipeline-report.md` on a schedule, tagged `step-48-done`; `venture/product/reports/financial-model.ts` with its tests, `venture/docs/finance/fleet-and-price.md`, `plan.md`, `raising.md` and `reference-worker.md`, tagged `step-49-done`.
 
 **Description:** One working channel got you through the Launch stage; scaling needs a go-to-market function. Ledger Desk now sells to three segments (independent retailers, small service businesses, and accounting firms that resell it), each with its own message, its own proof and its own path to a signed order form. You choose the segments and their order yourself, then let your AI do much of the recurring work on a schedule. In the second half you build the plan for your money: at what number of shops you cover the accountants, the hosting and the founders' pay, how many months are left, and whether an investor's money would buy growth you can't get otherwise or only a bigger bill. What you learn to check: the model is code with tests, and every input traces to your own records.
 
-**Main decisions in this class:** step 47, the segments, and the order you open them (before the build); step 48, bootstrap or raise, and build or rent (after the evidence).
+**Main decisions in this class:** step 48, the segments, and the order you open them (before the build); step 49, bootstrap or raise, and build or rent (after the evidence).
 
-**In class:** Step 47 instructions 1 to 3: start the session, segments and messages (your decision on the segments and their order, written first), voice and playbook; step 48 instructions 1 and 2: start the session, then fleet, price, build or rent.
+**In class:** Step 48 instructions 1 to 3: start the session, segments and messages (your decision on the segments and their order, written first), voice and playbook; step 49 instructions 1 and 2: start the session, then fleet, price, build or rent.
 
-**At home:** Step 47: the pipeline on a schedule, the talk-through and the commit, tagged; step 48: the model tests first, the plan and the reference worker, raising and dilution, your decision on bootstrap or raise and build or rent, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 30.
+**At home:** Step 48: the pipeline on a schedule, the talk-through and the commit, tagged; step 49: the model tests first, the plan and the reference worker, raising and dilution, your decision on bootstrap or raise and build or rent, the talk-through and the commit, tagged; the practice questions without AI; the reflection lines; the reading for class 30.
 
-**Start now for later:** Invite Demo Day's audience once the date is agreed: your expert, a customer, another founder, ready for class 30 (step 50). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
+**Start now for later:** Invite Demo Day's audience once the date is agreed: your expert, a customer, another founder, ready for class 30 (step 51). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). **Free route:** the same.
 
 **Read before class 30** (at home; class 30 opens with a recall of this reading, so read it before you come):
 
-- Step 49: The Company Story: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/); [Starting an AI-native services firm](https://agentfactory.panaversity.org/from-skills-to-income/starting-an-ai-native-services-firm/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
-- Step 50: Capstone, Demo Day: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
+- Step 50: The Company Story: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/); [Starting an AI-native services firm](https://agentfactory.panaversity.org/from-skills-to-income/starting-an-ai-native-services-firm/); [From Skills to Income](https://agentfactory.panaversity.org/from-skills-to-income/overview/)
+- Step 51: Capstone, Demo Day: [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)
 
 **If you read only one:** [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/), because class 30's capstone asks you to reread it and say which work you sell, to whom and at what price per result.
 
 ### Class 30: The company story, and Demo Day
 
-**Academy:** [Step 49: The Company Story](../step-49-the-company-story) and [Step 50: Capstone, Demo Day](../step-50-capstone-demo-day)
+**Academy:** [Step 50: The Company Story](../step-50-the-company-story) and [Step 51: Capstone, Demo Day](../step-51-capstone-demo-day)
 
-> 🚦 **The Scale gate.** Step 50 passes on the quality of your evidence and the honesty of your decision, never on whether the idea worked.
+> 🚦 **The Scale gate.** Step 51 passes on the quality of your evidence and the honesty of your decision, never on whether the idea worked.
 
 **New words:** **case study**, your first client's story with their written permission: the problem, what changed and the numbers behind it; **data room**, the documents an investor or partner checks, each one built from your own evidence; **evidence trail**, the line from your first problem statement to now, each decision linked to what it rested on; **Scale gate**, the company keeps working without the founder in the loop, and users would stay if a rival copied the product; **Demo Day**, a live presentation of the company and its Universal AI Application to an audience.
 
@@ -1615,29 +1619,29 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - show the whole company working as a Universal AI Application: the same product as a standalone AI Worker and inside Claude and ChatGPT, on a core you own
 - defend the capstone in ten minutes: the live demo, the evidence trail, the numbers, the moat, the week away and the next ninety days
 
-**Deliverables:** `venture/docs/story/` with `case-study.md` (with written permission), `memo.md` (every claim linked to `venture/evidence/`), `data-room.md`, `portfolio.md` and `next.md`, tagged `step-49-done`; `venture/docs/scale-gate.md`, `evidence-trail.md`, `three-questions.md`, `universal-ai-application.md`, `next-90-days.md` and `traction.md`, the required-reading paragraph and the AI-free challenge line in `NOTES.md`, and the Defence 7 recording, tagged `step-50-done`.
+**Deliverables:** `venture/docs/story/` with `case-study.md` (with written permission), `memo.md` (every claim linked to `venture/evidence/`), `data-room.md`, `portfolio.md` and `next.md`, tagged `step-50-done`; `venture/docs/scale-gate.md`, `evidence-trail.md`, `three-questions.md`, `universal-ai-application.md`, `next-90-days.md` and `traction.md`, the required-reading paragraph and the AI-free challenge line in `NOTES.md`, and the Defence 7 recording, tagged `step-51-done`.
 
 **Description:** Everything you have built is evidence, and now you turn it into the story of your company. "A three-shop retailer used to close its books six weeks late; with Ledger Desk it closes by the fifth working day, signed by a qualified accountant, for less than its part-time bookkeeper cost." That sentence, with the client's permission and the numbers behind it, is worth more than any pitch deck. You write the case study, a memo from your own evidence only, a data room and a portfolio. Then Demo Day: you open Claude and ask Ledger Desk where a real customer's close stands (with their permission, or a sandbox copy), the accountant approves, the reports arrive, and you show how you got here, what it earns, and why customers would stay. What you learn to check: lead with what the evidence says, including what went wrong.
 
 **How many meetings:** Plan two meetings, at least. The first works on the story: the case study, the memo and the claims your evidence supports. The second, after a week or more of work at home, is Demo Day itself: the live demos, the AI-free challenge and the defences.
 
-**Main decisions in this class:** step 49, which claims your evidence supports (after the evidence); step 50, the next ninety days (after the evidence).
+**Main decisions in this class:** step 50, which claims your evidence supports (after the evidence); step 51, the next ninety days (after the evidence).
 
-**In class:** Meeting 1: step 49 instructions 1 to 3: start the session, the case study and the memo, from evidence only (your decision on which claims the evidence supports). Meeting 2: step 50 instructions 1 to 4: the gate and the trail, the next ninety days, and the rehearsal; then Demo Day, the AI-free challenge and the defence rehearsal.
+**In class:** Meeting 1: step 50 instructions 1 to 3: start the session, the case study and the memo, from evidence only (your decision on which claims the evidence supports). Meeting 2: step 51 instructions 1 to 4: the gate and the trail, the next ninety days, and the rehearsal; then Demo Day, the AI-free challenge and the defence rehearsal.
 
 **AI-free challenge (20 minutes, every AI app closed):** With every AI app closed, read a one-page investor memo from the instructor (another startup's) and mark every claim its evidence doesn't support, then name the one number you would ask for first.
 
 **As an FDE:** If you came as an FDE, add one optional paragraph to `NOTES.md`: which client problem you would take this to first, using the Domain Switch Fork's types of problem, and what the client's contract of success would say.
 
-**At home:** Step 49: the data room, the portfolio and next steps, the second AI's check of every claim, the talk-through and the commit, tagged; step 50: the next ninety days (your decision), the required-reading paragraph, Defence 7 recorded (up to ten minutes), the talk-through and the commit, tagged `step-50-done`; the practice questions without AI; the reflection lines; the Domain Switch Fork when you are ready.
+**At home:** Step 50: the data room, the portfolio and next steps, the second AI's check of every claim, the talk-through and the commit, tagged; step 51: the next ninety days (your decision), the required-reading paragraph, Defence 7 recorded (up to ten minutes), the talk-through and the commit, tagged `step-51-done`; the practice questions without AI; the reflection lines; the Domain Switch Fork when you are ready.
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex), plus the other company's AI to check every claim in the memo. **Free route:** the same; the demo can run on whatever your product runs on.
 
 **Read before class 31** (at home; class 31 opens with a recall of this reading, so read it before you come):
 
-- Step 51: Know the Exam: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
-- Step 52: Revise Your Weak Domains: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
-- Step 53: Timed Practice and Booking: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
+- Step 52: Know the Exam: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
+- Step 53: Revise Your Weak Domains: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
+- Step 54: Timed Practice and Booking: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
 
 **If you read only one:** the [PCSF-F exam guide](pcsf-f-exam-guide.md), because class 31 maps its 34 objectives to your own evidence.
 
@@ -1647,7 +1651,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 ### Class 31: Get ready for PCSF-F
 
-**Academy:** [Step 51: Know the Exam](../step-51-know-the-exam), [Step 52: Revise Your Weak Domains](../step-52-revise-weak-domains) and [Step 53: Timed Practice and Booking](../step-53-timed-practice)
+**Academy:** [Step 52: Know the Exam](../step-52-know-the-exam), [Step 53: Revise Your Weak Domains](../step-53-revise-weak-domains) and [Step 54: Timed Practice and Booking](../step-54-timed-practice)
 
 **New words:** **domain**, one of the PCSF-F guide's eight areas, such as Idea Validation or Building Universal AI Applications; **objective**, one of the guide's 34 skills, each mapped to the evidence in your fork; **distractor**, a wrong option written to sound right; in this exam it usually skips the evidence, trusts the AI or moves too fast; **diagnostic**, a short timed sitting that shows where you start in every domain; **fault drill**, finding a fault your co-founder planted on a throwaway `drill/` branch of your own product, from its logs alone, without AI; **readiness gate**, Mock A at 75 percent or better, then Mock B at 80 percent or better with no domain below 70, set before you sit Mock B.
 
@@ -1657,19 +1661,19 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - revise your weakest objectives one at a time with case drills, fault drills on your own product, a skeptical examiner and one gap built for real
 - sit Mock A and Mock B, check yourself against the readiness gate, and decide from the evidence whether and when to book
 
-**Deliverables:** `step-51-know-the-exam/exam/` with `exam-facts.md`, `blueprint.md`, `scorer/` with its tests, `my-answers.md`, `readiness.md`, `patterns.md`, `diagnostic-1.md` and `baseline.md`, tagged; `step-52-revise-weak-domains/exam/` with `plan.md`, `drills/`, `examiner.md`, `gap.md`, `diagnostic-2.md` and `progress.md`, tagged; `step-53-timed-practice/work/` with `exam-day.md`, `sittings.md`, `missed-a.md`, `missed-b.md` and `booking.md`, tagged.
+**Deliverables:** `step-52-know-the-exam/exam/` with `exam-facts.md`, `blueprint.md`, `scorer/` with its tests, `my-answers.md`, `readiness.md`, `patterns.md`, `diagnostic-1.md` and `baseline.md`, tagged; `step-53-revise-weak-domains/exam/` with `plan.md`, `drills/`, `examiner.md`, `gap.md`, `diagnostic-2.md` and `progress.md`, tagged; `step-54-timed-practice/work/` with `exam-day.md`, `sittings.md`, `missed-a.md`, `missed-b.md` and `booking.md`, tagged.
 
-**Description:** Fifty steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. PCSF-F asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, and under two minutes to choose the best option, with no AI to help. It has 105 questions in 180 minutes across eight domains, and about half of them are on building Universal AI Applications. In class you learn the exam's facts, map the 34 objectives to your fork, build a scorer for your practice answers, and decide where your revision starts. Then the work spreads over at least two weeks at home, because sittings are days apart: drills, a skeptical examiner, Mock A, revision, Mock B, and a booking decision against a gate set in advance. What you learn to check: a score is evidence, like an interview note, and no mock question is ever pasted into an AI.
+**Description:** Fifty-one steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. PCSF-F asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, and under two minutes to choose the best option, with no AI to help. It has 105 questions in 180 minutes across eight domains, and about half of them are on building Universal AI Applications. In class you learn the exam's facts, map the 34 objectives to your fork, build a scorer for your practice answers, and decide where your revision starts. Then the work spreads over at least two weeks at home, because sittings are days apart: drills, a skeptical examiner, Mock A, revision, Mock B, and a booking decision against a gate set in advance. What you learn to check: a score is evidence, like an interview note, and no mock question is ever pasted into an AI.
 
-**How many meetings:** Plan two meetings, at least, over two weeks or more. The first covers step 51 up to the diagnostic and ends with your decision on where revision starts. The second, a few days later, makes step 52's revision plan and step 53's exam-day plan, with both decisions written and committed in the room. The diagnostic, the mocks and the booking decision happen at home.
+**How many meetings:** Plan two meetings, at least, over two weeks or more. The first covers step 52 up to the diagnostic and ends with your decision on where revision starts. The second, a few days later, makes step 53's revision plan and step 54's exam-day plan, with both decisions written and committed in the room. The diagnostic, the mocks and the booking decision happen at home.
 
-**Main decisions in this class:** step 51, where your revision starts (after the evidence); step 52, the revision plan (before the build); step 53, book, or revise more (after the evidence).
+**Main decisions in this class:** step 52, where your revision starts (after the evidence); step 53, the revision plan (before the build); step 54, book, or revise more (after the evidence).
 
-**In class:** Meeting 1: step 51 instructions 1 to 6: the exam's facts, the blueprint mapped to your fork, the scorer, your practice-question scores, and how the questions think. Meeting 2: step 52 instructions 1 and 2 (your revision plan, written and committed first) and step 53 instructions 1 and 2 (the exam-day plan).
+**In class:** Meeting 1: step 52 instructions 1 to 6: the exam's facts, the blueprint mapped to your fork, the scorer, your practice-question scores, and how the questions think. Meeting 2: step 53 instructions 1 and 2 (your revision plan, written and committed first) and step 54 instructions 1 and 2 (the exam-day plan).
 
-**At home:** Step 51's timed diagnostic and your decision on where you start; step 52's case drills, fault drills, examiner, one gap built, the pace drill and what moved, over at least a week; step 53's Mock A, revision, Mock B at least three days later, then your decision on booking against the gate, and the booking itself.
+**At home:** Step 52's timed diagnostic and your decision on where you start; step 53's case drills, fault drills, examiner, one gap built, the pace drill and what moved, over at least a week; step 54's Mock A, revision, Mock B at least three days later, then your decision on booking against the gate, and the booking itself.
 
-**AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex) for the scorer and the drills. Steps 51 to 53 deploy nothing and use no paid service; the PCSF-F exam fee is published by Panaversity with each sitting. **Free route:** the same.
+**AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex) for the scorer and the drills. Steps 52 to 54 deploy nothing and use no paid service; the PCSF-F exam fee is published by Panaversity with each sitting. **Free route:** the same.
 
 **Read before the exam:** no new reading. Re-read the sections your missed practice questions, diagnostics and mock questions point to.
 
@@ -1677,7 +1681,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 ## Grading and submission
 
-Each step from 1 to 49 is graded out of 10 and passes at 7 (the capstone, step 50, is out of 20; see below). A grader reviews your fork at the step's tag and its evidence, against [SUBMITTING.md, section 9](../SUBMITTING.md#9-how-each-step-is-graded):
+Each step from 1 to 51 is graded out of 10 and passes at 7 (the capstone, step 51, is out of 20; see below). A grader reviews your fork at the step's tag and its evidence, against [SUBMITTING.md, section 9](../SUBMITTING.md#9-how-each-step-is-graded):
 
 | Criterion | Points | What the grader checks |
 | --- | --- | --- |
@@ -1704,17 +1708,17 @@ Milestone steps also need their defence, and anything on the automatic-fail list
 
 **Who decided?** Your decision log, `venture/docs/decision-log.md`, has a **Who decided** column: *Me*, *Rail* (fixed by the academy, such as a company always coming from the sign-in), *Default I kept*, or *My AI's suggestion I accepted*. Label each honestly; an honest "My AI's suggestion I accepted" costs nothing, and a pretend "Me" does. The README's [Be the architect, not your AI's orchestrator](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert) explains rails, defaults and your own decisions.
 
-**The four stage gates (classes 9, 17, 25 and 30; steps 15, 27, 41 and 50)** pass on the quality of the evidence and the honesty of the decision, never on whether the idea worked. Pivot, adjust and run more cycles, go back, start as a service first and park can all pass, argued from evidence. If you park your idea, you continue with a pivot or with Ledger Desk, and say so in `NOTES.md`. At each gate your instructor may invite an outside panel (a practising founder, an expert from your domain, an investor or a client's buyer) to hear the defences and ask the questions a real one would. They give feedback, never the grade.
+**The four stage gates (classes 9, 17, 25 and 30; steps 15, 27, 42 and 51)** pass on the quality of the evidence and the honesty of the decision, never on whether the idea worked. Pivot, adjust and run more cycles, go back, start as a service first and park can all pass, argued from evidence. If you park your idea, you continue with a pivot or with Ledger Desk, and say so in `NOTES.md`. At each gate your instructor may invite an outside panel (a practising founder, an expert from your domain, an investor or a client's buyer) to hear the defences and ask the questions a real one would. They give feedback, never the grade.
 
-**Skills are graded; traction is reported.** Your grade and the PCSF-F credential rest on the founder skills you showed, never on how far your company got. What it achieved (customers, revenue, contribution) is reported, as it is, in step 50's traction summary. Where a step asks for revenue or a commitment, a signed letter of intent, a written pilot agreement or a paid pilot invoice counts; a verbal promise doesn't.
+**Skills are graded; traction is reported.** Your grade and the PCSF-F credential rest on the founder skills you showed, never on how far your company got. What it achieved (customers, revenue, contribution) is reported, as it is, in step 51's traction summary. Where a step asks for revenue or a commitment, a signed letter of intent, a written pilot agreement or a paid pilot invoice counts; a verbal promise doesn't.
 
-**Project defences (classes 4, 9, 15, 17, 21, 25 and 30).** Steps 6, 15, 24, 27, 34, 41 and 50 end a milestone, and each needs a recorded defence: a screen recording, with your voice, of up to five minutes (ten for the capstone). At the **build milestones** (steps 6, 24 and 34) show it working, follow one job through the code to its result, explain one isolation or approval decision and the test that proves it (step 6: one call from the trace, with its cost worked out), and explain one decision of your own plus one thing your AI proposed that you changed. At the **stage gates** give the evidence for and against, your decision, the strongest argument against it and your answer, and one thing you changed because of it. Talk, don't read: a script written by an AI and read aloud doesn't count. The defence is pass or fail, and a failed defence can be re-recorded once ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)). Each partner in a pair records their own.
+**Project defences (classes 4, 9, 15, 17, 21, 25 and 30).** Steps 6, 15, 24, 27, 35, 42 and 51 end a milestone, and each needs a recorded defence: a screen recording, with your voice, of up to five minutes (ten for the capstone). At the **build milestones** (steps 6, 24 and 35) show it working, follow one job through the code to its result, explain one isolation or approval decision and the test that proves it (step 6: one call from the trace, with its cost worked out), and explain one decision of your own plus one thing your AI proposed that you changed. At the **stage gates** give the evidence for and against, your decision, the strongest argument against it and your answer, and one thing you changed because of it. Talk, don't read: a script written by an AI and read aloud doesn't count. The defence is pass or fail, and a failed defence can be re-recorded once ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)). Each partner in a pair records their own.
 
 **Automatic fail for a step:** a fabricated interview, user, letter of intent, pilot or payment; a real person's personal details or a customer's data committed to Git; any way for one company to reach another company's data, memory or lessons; a side effect (a posting, a payment, a message) that can happen twice or without its approval; a committed secret that wasn't rotated; or work copied from another student.
 
-**The capstone (class 30, step 50)** is graded out of 20 and passes at 14, with at least 7 of the first 10: the 10 points above, plus the five tests of a Universal AI Application (3), the evidence trail across the four stages (2), the numbers (2), the moat and the week away (2) and the Demo Day recording (1). It also needs a paragraph in `NOTES.md` on the required reading, [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/): which service or product you sell, to whom, at what price per result, and how that changed since step 7.
+**The capstone (class 30, step 51)** is graded out of 20 and passes at 14, with at least 7 of the first 10: the 10 points above, plus the five tests of a Universal AI Application (3), the evidence trail across the four stages (2), the numbers (2), the moat and the week away (2) and the Demo Day recording (1). It also needs a paragraph in `NOTES.md` on the required reading, [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/): which service or product you sell, to whom, at what price per result, and how that changed since step 7.
 
-**Exam preparation (class 31)** isn't graded out of 10: each of steps 51 to 53 passes or fails on the evidence in its folder. Meeting the readiness gate isn't required to pass; an honest booking decision is. A mock or practice question pasted into an AI chat or copied into your fork, or an edited mock folder, fails the step, and so does an invented score.
+**Exam preparation (class 31)** isn't graded out of 10: each of steps 52 to 54 passes or fails on the evidence in its folder. Meeting the readiness gate isn't required to pass; an honest booking decision is. A mock or practice question pasted into an AI chat or copied into your fork, or an edited mock folder, fails the step, and so does an invented score.
 
 **Class rules.** Your instructor sets these for the class; `SUBMITTING.md` doesn't.
 
@@ -1758,7 +1762,7 @@ Help me understand the problem and guide me through fixing it, one step at a tim
 - **You make the main decisions.** Write your options and your choice first; your co-founder argues, but never picks.
 - **Real evidence only.** Never invent an interview, a user, a letter of intent, a pilot or a payment, and never let your AI speak to a real customer for you.
 - **Real people stay out of Git.** Roles, never names; anonymized notes; consent recorded; raw notes and recordings outside the repo.
-- **No secrets in git.** Keys go in `.env` and `.dev.vars` (never committed) and `wrangler secret put`. If you commit one, rotate it first, then clean it up.
+- **No secrets in git.** Keys go in `.env` and `.dev.vars` (never committed) and Worker secrets (`cf workers secrets update`). If you commit one, rotate it first, then clean it up.
 - **A spending limit before anything can spend.** Your model workspace has a monthly limit, and Cloudflare a billing notification, before the step that needs them.
 - **Never paste a mock or practice question into an AI.**
 - **Never open a pull request** to the academy's repository. Your work stays in your fork; questions go in an issue.
@@ -1787,7 +1791,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 
 | Word | What it means | Class |
 | --- | --- | --- |
-| **abstain** | The search saying it found nothing good enough and asking a person, instead of guessing. | [19](#class-19-tenant-walls-deletion-and-search-by-meaning) |
+| **abstain** | The search saying it found nothing good enough and asking a person, instead of guessing. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **accepted result** | A result the customer's reviewer accepted, the only kind you charge for. | [22](#class-22-know-your-numbers-and-get-paid) |
 | **accepted risk** | A finding you decide not to fix yet, written down with its reason, its owner and when you will look again. | [15](#class-15-a-security-review-before-any-user) |
 | **activation** | The moment a customer first gets the result they came for, such as a shop's first month closed and signed. | [16](#class-16-measure-before-launch-then-first-users) |
@@ -1803,6 +1807,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **break-even** | The volume at which revenue covers all your costs, the founders' pay included. | [29](#class-29-build-go-to-market-and-the-financial-model) |
 | **CAC, LTV and payback** | What it costs to win a customer, what a customer is worth over their life, and how many months it takes to earn the cost back. | [22](#class-22-know-your-numbers-and-get-paid) |
 | **canary** | A new release tried on about one assignment in ten, with a rollback if it does worse. | [26](#class-26-the-worker-that-learns) |
+| **canary value** | A unique made-up personal value planted in a test, so finding it where it shouldn't be proves a leak. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **case file (SSoR)** | An append-only record of everything that happened in one matter, such as one shop's October close. | [12](#class-12-workflows-execute-and-the-customer-door) |
 | **case study** | Your first client's story with their written permission: the problem, what changed and the numbers behind it. | [30](#class-30-the-company-story-and-demo-day) |
 | **channel** | One repeatable way customers find and buy from you, such as accountants who refer their clients. | [24](#class-24-plugins-and-the-directories-and-a-repeatable-channel) |
@@ -1821,7 +1826,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **correlation ID** | One ID per job, carried through every log, trace and usage row, so one job can be followed end to end. | [16](#class-16-measure-before-launch-then-first-users) |
 | **cost per job** | What one job costs, worked out from its tokens and the model's price. | [4](#class-4-measure-an-ai-worker) |
 | **cost per successful job** | What a job costs once failed and retried jobs are counted, the number that decides a model. | [18](#class-18-pay-down-the-debt-and-the-worker-platform) |
-| **cross-tenant suite** | Tests that act as one company and try to reach another's data in every store; every later step must keep it passing. | [19](#class-19-tenant-walls-deletion-and-search-by-meaning) |
+| **cross-tenant suite** | Tests that act as one company and try to reach another's data in every store; every later step must keep it passing. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **current alternative** | What people do about the problem today, even if it is a spreadsheet and a tired owner. | [6](#class-6-a-problem-you-can-test-and-the-market-around-it) |
 | **data query from a fixed list** | The model picks a query by name from a list you wrote; it never writes the query. | [23](#class-23-generative-ui-and-skills-over-mcp) |
 | **data room** | The documents an investor or partner checks, each one built from your own evidence. | [30](#class-30-the-company-story-and-demo-day) |
@@ -1842,7 +1847,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **edge-case suite** | Real scenarios a generic competitor would get wrong, each a test, growing as new ones appear: a map of your moat. | [27](#class-27-your-moat) |
 | **effort test** | Are you still pushing every customer, or has the product started pulling?. | [17](#class-17-the-pmf-verdict) |
 | **elicitation** | A confirmation the server asks for before an irreversible action, with its state sealed and bound to the person who asked. | [14](#class-14-your-first-mcp-app-and-long-work-in-the-chat) |
-| **embedding** | A list of numbers that stands for a passage's meaning, so passages with similar meaning sit close together. | [19](#class-19-tenant-walls-deletion-and-search-by-meaning) |
+| **embedding** | A list of numbers that stands for a passage's meaning, so passages with similar meaning sit close together. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **escalation path** | Who a worker hands a case to when it may not act alone, and how fast. | [28](#class-28-the-company-runs-on-workers-and-enterprise-ready) |
 | **evaluation gate** | Held-out cases a candidate lesson must pass, code checks first, then a judge that isn't the lesson's author. | [26](#class-26-the-worker-that-learns) |
 | **Event** | A message your server sends the customer's AI app when something happens, such as "the close is waiting for you". | [14](#class-14-your-first-mcp-app-and-long-work-in-the-chat) |
@@ -1877,7 +1882,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **leading question** | A question that suggests its answer, such as "wouldn't it be great if..."; it gets a polite yes and no evidence. | [7](#class-7-plan-discovery-then-talk-to-real-people) |
 | **least access** | Letting your AI run only routine commands on its own, approving anything else by hand, and never letting it commit or push. | [1](#class-1-get-set-up-your-founder-workspace) |
 | **least privilege** | Every part of the product gets only the access its job needs. | [15](#class-15-a-security-review-before-any-user) |
-| **lineage record** | The proof of a deletion: what was removed, from which store, when, and what stays and why. | [19](#class-19-tenant-walls-deletion-and-search-by-meaning) |
+| **lineage record** | The proof of a deletion: what was removed, from which store, when, and what stays and why. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **load test** | Running the product at a multiple of real volume, here ten times the pilot, to find what breaks first. | [21](#class-21-production-ready) |
 | **MCP App** | A tool that returns its own interactive screen, rendered by Claude and ChatGPT inside the conversation through one standard API. | [14](#class-14-your-first-mcp-app-and-long-work-in-the-chat) |
 | **message** | What you say to one segment, in their words, backed by their proof. | [29](#class-29-build-go-to-market-and-the-financial-model) |
@@ -1894,6 +1899,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **outbox** | Events saved with the change that caused them, then sent by a consumer that accepts each event once. | [12](#class-12-workflows-execute-and-the-customer-door) |
 | **paid check** | A check on every call, on your server, that the caller's company has paid; payment always happens outside the AI. | [22](#class-22-know-your-numbers-and-get-paid) |
 | **per-company skill** | A skill with one customer's own rules, served only to that company, with private caching. | [23](#class-23-generative-ui-and-skills-over-mcp) |
+| **personal data flow** | A path along which customer text leaves your control or is kept, such as a model call, a log or an eval set. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **pipeline** | Every open deal and its stage, kept running on a schedule. | [29](#class-29-build-go-to-market-and-the-financial-model) |
 | **pivot trigger** | The evidence that would make you change course, written before you need it. | [27](#class-27-your-moat) |
 | **platform cut-off test** | What still works if an incumbent platform shuts your access, rehearsed in staging. | [27](#class-27-your-moat) |
@@ -1916,7 +1922,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **replay-safe** | Safe to run again after a crash: a side effect that already happened is never done twice. | [11](#class-11-build-the-durable-worker) |
 | **restore drill** | Restoring a backup to a Neon branch and checking it, so you know the backup works. | [21](#class-21-production-ready) |
 | **retention** | Customers still using the product at Day 7, Day 30 and Day 60. | [16](#class-16-measure-before-launch-then-first-users) |
-| **retrieval question set** | Questions with the passage that should answer each, run in CI to show the search still works. | [19](#class-19-tenant-walls-deletion-and-search-by-meaning) |
+| **retrieval question set** | Questions with the passage that should answer each, run in CI to show the search still works. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **review contract** | The agreement on how the expert reviews the worker's output and signs what customers rely on. | [5](#class-5-choose-your-vertical-and-your-founding-pair) |
 | **riskiest assumption** | The belief your idea depends on most, and the one to test first. | [6](#class-6-a-problem-you-can-test-and-the-market-around-it) |
 | **role contract** | What each worker may do, checked in code on every tool call and Workflow start. | [18](#class-18-pay-down-the-debt-and-the-worker-platform) |
@@ -1950,7 +1956,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **Task** | A handle a customer gets at once for long work, to check its status or collect the result later. | [14](#class-14-your-first-mcp-app-and-long-work-in-the-chat) |
 | **technical debt** | The cost you pay later for shortcuts taken now, such as a query that scans every transaction. | [18](#class-18-pay-down-the-debt-and-the-worker-platform) |
 | **tenant** | One customer company on your platform; many tenants share it, and none may see another's data. | [3](#class-3-agent-skills-and-the-cloud-in-an-afternoon) |
-| **tenant key** | The company in every key, name and log field (`org:<orgId>:...`), built with the tenant helpers. | [19](#class-19-tenant-walls-deletion-and-search-by-meaning) |
+| **tenant key** | The company in every key, name and log field (`org:<orgId>:...`), built with the tenant helpers. | [19](#class-19-tenant-walls-deletion-personal-data-and-search-by-meaning) |
 | **tenant module** | The one place that resolves the company and the person from the sign-in, the door's first check on every request. | [12](#class-12-workflows-execute-and-the-customer-door) |
 | **text answer** | The plain answer every screen has behind it, for AI apps that show no screens. | [14](#class-14-your-first-mcp-app-and-long-work-in-the-chat) |
 | **threat model** | Who might attack the product, through which door, to get what, and what stops them. | [15](#class-15-a-security-review-before-any-user) |
