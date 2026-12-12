@@ -151,6 +151,8 @@ This academy prepares you for **Panaversity Certified Startup Founders Fundament
 
 **How the academy prepares you.** Every step from 1 to 51 ends with ten to twelve practice questions in the exam's style, with the answers, each naming its domain, its objective and the section to re-read, collected at the end. After the capstone, three exam-preparation steps take you the rest of the way: [step 52](step-52-know-the-exam/) maps the objectives to your own evidence and measures your starting point, [step 53](step-53-revise-weak-domains/) revises your weak domains with case drills and fault drills, and [step 54](step-54-timed-practice/) has two full mock exams and a readiness gate before you book. Claude wrote the questions and a second AI checked every key without seeing it; a human expert has not yet reviewed them.
 
+**Then: Part II and PCSF-P.** After this academy comes its Part II, **[Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks)** (short name AI Worker Bricks): you take the worker you built here apart into bricks you own, run it on a Claude runtime as well as Pi Durable, prove both with the same golden set, assemble a second worker, let workers hand work to each other and to another company's agent over A2A, reach people on WhatsApp, take and make payments through agents, and hand a worker over to a client. It prepares you for **PCSF-P, Panaversity Certified Startup Founders Professional**, the professional level above PCSF-F (70 questions in 120 minutes), with practice questions in every step, two mock exams and a readiness gate. PCSF-F is recommended before PCSF-P.
+
 Each stage gate you pass is also a portfolio achievement you can show, before you finish (these are milestones in your portfolio, not separate certifications):
 
 | Achievement | When you pass |
@@ -373,6 +375,7 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 6. A business that grows | 36 to 42 | Know your numbers, get paid, put generative UI, skills and a plugin inside Claude and ChatGPT, acquire customers through one channel, and run the company's routine without you |
 | 7. Scale | 43 to 51 | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
 | Exam preparation | 52 to 54 | Sit PCSF-F with evidence that you are ready: your weak domains revised, two unseen mock exams passed against a gate you set in advance. Graded pass or fail, outside the capstone |
+| Then: Part II | After 54 | Take your worker apart into bricks you own, run it on two runtimes, connect it to other workers and hand it over, in [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks), and prepare for PCSF-P |
 | Then: your own company | After 51 | Make a [Domain Switch Fork](docs/domain-switch-fork.md) of your finished work and rewrite it, with Claude Code or Codex, into [the domain you choose](docs/domain-switch-fork.md#domains-you-can-choose) or a client's problem: keep the domain-neutral core and its tests, rewrite the domain layer, and redo the evidence with real people. Not graded |
 
 At the end of each milestone (steps 6, 15, 24, 27, 35, 42 and 51) you record a short **project defence**. The stage gates (15, 27, 42 and 51) defend your evidence and your decision; the build milestones (6, 24 and 35) walk through your code.
@@ -468,7 +471,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 
 ## The Panaversity programs
 
-Four hands-on programs follow *[The AI Agent Factory](https://agentfactory.panaversity.org/)*, each built in your own GitHub fork. Together they take you from managing AI Workers, to building them, to making them improve, to founding a company on them.
+Four hands-on programs, and the Academy's Part II that joins two of them, follow *[The AI Agent Factory](https://agentfactory.panaversity.org/)*, each built in your own GitHub fork. Together they take you from managing AI Workers, to building them, to making them improve, to founding a company on them.
 
 | Program | For | What you learn to do | Prepares for |
 | --- | --- | --- | --- |
@@ -476,6 +479,7 @@ Four hands-on programs follow *[The AI Agent Factory](https://agentfactory.panav
 | [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) | Builders, after PCAO-F | Build multi-tenant remote MCP servers and apps for Claude and ChatGPT | PCDV-F, then CCDV-F |
 | [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) | Builders, after Part I | Build AI Workers that hold a role, improve from feedback and are sold by the work they do | PCDV-F, then CCDV-F |
 | **The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn** (you are here) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
+| [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks) | Founders after the Academy, or builders after Part II (which follows Part I) | Take an AI Worker apart into bricks you own, run the same worker on a Claude runtime or an open one, proved with the same golden set, connect it to other workers and to another company's agent over A2A, let it reach people on WhatsApp and take and make payments through agents, and hand it over to a client | PCSF-P |
 
 The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. All four ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
 
@@ -488,6 +492,8 @@ Most AI courses teach you to build agents. *The AI Agent Factory* teaches you to
 | 1 | **Build what AI Workers use.** | MCP Apps on Cloudflare | [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) |
 | 2 | **Build AI Workers for enterprises.** | Claude Managed Agents | [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) |
 | 3 | **Build your own AI-native services company.** | Cloudflare and Pi Durable | **The AI-Native Founders Academy** (you are here) |
+
+**Joining tracks 2 and 3:** [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks) shows that a worker built on Claude runtimes (track 2) and one built on an open stack (track 3) are mostly the same bricks, and teaches you to move a worker between them.
 
 You are on track 3. This academy needs neither of the other tracks first: it teaches everything it uses. If you want the build skills in more depth, tracks 1 and 2 are optional further reading.
 

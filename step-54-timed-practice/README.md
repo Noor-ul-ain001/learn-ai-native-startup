@@ -137,4 +137,4 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 
 ---
 
-← [Step 53: Revise Your Weak Domains](../step-53-revise-weak-domains/) · [Roadmap](../README.md#roadmap)
+← [Step 53: Revise Your Weak Domains](../step-53-revise-weak-domains/) · [Roadmap](../README.md#roadmap) · [Next: Part II, AI Worker Bricks →](https://github.com/panaversity/learn-ai-worker-bricks)

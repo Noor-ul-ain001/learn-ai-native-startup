@@ -4,6 +4,8 @@
 
 PCSF-F is Panaversity's own exam. There is no Claude certification for founding an AI-native company, so Panaversity wrote one. It stands alone: it has **no prerequisite**, and you don't need any other Panaversity or Claude certification to sit it. [The AI-Native Founders Academy](../README.md), a structured venture-building academy for the AI Worker economy, is the recommended preparation, and every objective below names the academy steps that practise it.
 
+PCSF-F is the first of two levels. The second, **PCSF-P (Panaversity Certified Startup Founders Professional)**, certifies building AI Workers from shared bricks that run on more than one runtime, proving them with evals and handing them over to a client; the academy's Part II, [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks), prepares you for it, and its [PCSF-P exam guide](https://github.com/panaversity/learn-ai-worker-bricks/blob/main/docs/pcsf-p-exam-guide.md) is its blueprint. PCSF-F is recommended before PCSF-P, but not required.
+
 ## Contents
 
 1. [The exam at a glance](#1-the-exam-at-a-glance)
