@@ -377,7 +377,7 @@ The classes that stall are the ones that wait on people: an expert's hour, ten i
 
 | In class | Start this | Ready for |
 | --- | --- | --- |
-| 1 | Find your domain expert (Step 00's fourth check) and ask them for an hour | class 3 (step 4) |
+| 1 | Find your domain expert (Step 00's fourth check) and ask them for an hour; if you can't find one by class 3, interview your AI as the expert and verify it ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)) | class 3 (step 4) |
 | 5 | List about twenty people who fit your target profile and how you will reach each one, kept outside the repo | class 7 (step 12's interviews) |
 | 7 | Ask the interviewees who cared most whether they would try a prototype later | class 8 (step 14's five sessions) |
 | 12 | Approach two or three companies for the pilot, and agree dates and who signs off | class 16 (step 26) |
@@ -419,7 +419,7 @@ If two checkpoints in a row show the same gap, your instructor may suggest repea
 
 Most classes take the **normal track**: the 31 classes in this guide. If you arrive with a startup or a product behind you, or as an experienced engineer, your instructor may put you on the **fast track**, which covers the same 55 steps (Step 00 to step 54) in **17 fast classes**. It saves meetings, not work: every step, main decision, test, gate, defence, role-play and AI-free challenge stays, and so do the 511 hours and the weeks real people take. Plan on 15 to 20 hours a week.
 
-**Who it is for.** Before class 1, you pass all seven of Step 00's toolkit tests at the first try, you have finished its four founder checks, and you have a domain expert who has agreed to an hour in step 4. If you have an idea already tested with real people, you may start at F3 (step 7), as the academy allows. Your instructor decides, before class 1 or at the start of a milestone.
+**Who it is for.** Before class 1, you pass all seven of Step 00's toolkit tests at the first try, you have finished its four founder checks, and you have a domain expert who has agreed to an hour in step 4 (or, if you can't find one, you will interview your AI as the expert and verify it against primary sources). If you have an idea already tested with real people, you may start at F3 (step 7), as the academy allows. Your instructor decides, before class 1 or at the start of a milestone.
 
 | Fast class | Normal classes | Steps | Ends with |
 | --- | --- | --- | --- |
@@ -629,7 +629,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **At home:** The toolkit tests you want to try, and Step 00's `NOTES.md`, tagged `step-00-done`; finish step 01: improve the bio in Dr. Gilsdorf rounds, read the whole diff and commit it, tag `step-01-done` and push; the eleven practice questions without AI, with your score in `NOTES.md`; the three reflection lines; the reading for class 2.
 
-**Start now for later:** Find your domain expert (Step 00's fourth check) and ask them for an hour, ready for class 3 (step 4). Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
+**Start now for later:** Find your domain expert (Step 00's fourth check) and ask them for an hour, ready for class 3 (step 4). If you can't find one, you can still go ahead: interview your AI as the expert and verify it against primary sources ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)), and keep looking for a person to sign before customers rely on your rules. Real people need weeks of notice; see [Real people take time](#real-people-take-time-start-early).
 
 **AI plan:** Claude Pro or higher (Claude Code in the **Code** tab of Claude Desktop) or ChatGPT Plus or higher (Codex). No model key is needed yet. **Free route:** Codex on ChatGPT's free plan, as the Quratulain Zero-Cost AI Workflow describes, with the same never-commit rule.
 

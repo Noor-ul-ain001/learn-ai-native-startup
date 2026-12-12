@@ -153,7 +153,7 @@ A lesson in memory must never override an approved rule. And a customer's record
 
 Every company in the academy needs a qualified expert who approves the rules its AI Worker follows (step 8). For a solo founder without credentials in the field, that expert is also where customers' trust comes from.
 
-**AI can assist with much of the expert's work, subject to validation, but cannot be the expert.** A decision customers rely on needs a qualified person who answers for it, customers will not trust rules approved only by an AI, and AI can make confident mistakes that nobody catches without an expert. The academy's rule is the same: AI's domain knowledge is a draft, and a qualified professional signs.
+**AI can be your expert while you learn and build, but it cannot sign for your customers.** If you can't find a qualified person yet, interview your AI as the expert and verify each key claim against a primary source, recording each rule as "AI expert, verified against [source]" ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)). But a decision customers rely on needs a qualified person who answers for it, customers will not trust rules approved only by an AI, and AI can make confident mistakes that only a source or an expert catches. So the academy's rule is: AI's domain knowledge is a draft until you verify it, and a qualified professional signs anything high-stakes a customer relies on.
 
 | Claude Code or Codex can | Only a qualified person can |
 | --- | --- |
@@ -330,7 +330,7 @@ One learner, with a computer science background, a love of science and daily wor
 - **A project mistaken for a company.** A tool that answers questions is a feature. Find the recurring work someone pays for.
 - **A sector instead of a business.** Narrow it until you can name the first ten customers.
 - **Promising AI decisions instead of verifiable work.** Promise work your customer's professional can check and sign.
-- **AI as the expert.** It drafts; a qualified person approves and signs.
+- **Trusting an unverified AI expert.** With no human expert yet, AI can be your expert, but check each rule against a primary source, and have a qualified person sign before customers rely on it.
 - **Learning that quietly changes the rules.** Corrections become candidates; operational lessons go to memory, rule changes go to your expert and the full benchmark.
 - **Assuming how customers work.** That they use AI apps, or will move their records, is a hypothesis until interviews confirm it.
 - **Taking words for commitments.** Interest is level 1; a written pilot agreement is level 4.

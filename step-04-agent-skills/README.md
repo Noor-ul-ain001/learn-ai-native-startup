@@ -70,7 +70,7 @@ Each has a `TESTS.md`: three real inputs (anonymized), what the skill should do 
 ## Prerequisites
 
 - [Step 3](../step-03-code-you-can-direct/)
-- An hour with your expert, booked (or, if you are the expert, an hour set aside to write down your own method)
+- An hour with your expert, booked (or, if you are the expert, an hour set aside to write down your own method; or, if you can't find an expert yet, an hour to interview your AI as one, with the primary sources of your field to hand)
 
 ## Build it with Claude Code or Codex
 
@@ -98,6 +98,14 @@ Here are my rough notes from an hour with our expert on [the decision]: [paste].
 
 Then take the draft back to your expert, and change what they correct. The expert, not Claude, approves every rule.
 
+*No human expert yet?* Interview your AI as the expert instead, then check its rules yourself against primary sources ([the four rules](../docs/one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)):
+
+```text
+Play an experienced professional in our field, and let me interview you about [the decision]. Walk me through five real-looking cases, one at a time: what you decide, why, and the exact primary source each rule rests on (the law or regulation and its section, the regulator's guidance, the professional standard, or the official documentation). Say plainly when a rule is your judgment rather than a source, or when it differs by country. Then draft venture/skills/[skill-name]/SKILL.md with each rule marked "draft: verify against [source]". Don't mark any rule verified; I will check each source myself.
+```
+
+Open each source yourself. For each rule it supports, change the mark to **"AI expert, verified against [source]"**; rewrite or drop each rule it doesn't. Your expert, when you find one, still checks the skill.
+
 **4. Test both skills.**
 
 ```text
@@ -117,7 +125,7 @@ Interview me (or my expert, if they are with me) about how the work is really do
 ## Testing targets
 
 - Each skill loads for its three inputs and not for the look-alike request
-- The expert has checked and approved every rule in the expert skill
+- The expert has checked and approved every rule in the expert skill (or, with no expert yet, you have verified every rule against a primary source and marked it "AI expert, verified against [source]")
 
 ## Practice questions
 
@@ -244,7 +252,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `venture/`, with your notes in `step-04-agent-skills/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] `venture/skills/` has a founder skill and an expert skill, each with a `SKILL.md` and a `TESTS.md`
-- [ ] Every rule in the expert skill has an example and a source, and `NOTES.md` says the expert approved them
+- [ ] Every rule in the expert skill has an example and a source, and `NOTES.md` says the expert approved them (or, with no expert yet, each rule is marked "AI expert, verified against [source]" after you checked that source yourself)
 - [ ] `TESTS.md` records one input where a skill was missed or misused, and the description you rewrote so Claude picks it at the right time
 - [ ] No real name, company name or contact detail appears in any skill or test input
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently

@@ -49,9 +49,9 @@ Everyone passes these before step 1 (or step 7, if you test out).
 
 ### D. Your partner or committed expert
 
-**You're ready if** you have named the person who knows the work as a professional, if that isn't you. An AI-native company sells expert work done with AI, so it needs a domain expert who will write down how the work is done and sign the review contract (step 8). If you are the expert, you may still want a builder partner, but the toolkit lets you do the technical steps alone. On Ledger Desk, the expert is a qualified accountant.
+**You're ready if** you have named the person who knows the work as a professional, if that isn't you. An AI-native company sells expert work done with AI, so it needs a domain expert who will write down how the work is done and sign the review contract (step 8). If you are the expert, you may still want a builder partner, but the toolkit lets you do the technical steps alone. On Ledger Desk, the expert is a qualified accountant. **Can't find one yet?** You can still start: interview your AI as the domain expert, verify its key claims against primary sources, and keep looking for a person to sign anything high-stakes before a customer relies on it ([the four rules](../docs/one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)).
 
-**Check.** Write in `NOTES.md` your role (expert, builder or both), your partner's or expert's role (never their personal details), and whether you work solo or as a founding pair.
+**Check.** Write in `NOTES.md` your role (expert, builder or both), your partner's or expert's role (never their personal details), or "AI expert for now, still looking", and whether you work solo or as a founding pair.
 
 ## The seven toolkit tests
 
