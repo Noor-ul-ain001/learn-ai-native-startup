@@ -125,6 +125,10 @@ The first desired outcome is the one the others rest on: becoming a **self-direc
 
 In every step you set your own goal, make the AI explain its work instead of just doing it, find answers yourself when you are stuck, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how, with a prompt for each. Hold yourself to one rule: if you can't explain what you submit, you haven't learned it yet.
 
+## How you learn: Read, Build, Defend
+
+This academy is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**, the way the book and every Panaversity program work together. **Read** the book at home, for understanding. **Build** each step in your own fork, in a class or on your own, for skill. **Defend** your work, through stage gates passed on evidence, project defences, AI-free challenges and grading against a public rubric, for proof that someone else can check. Classes follow the steps, not the book's chapters: you read before class, and class time goes to building, with the instructor beside you. Competence first; the certificate follows.
+
 ## Who it is for
 
 - **Anyone who wants to found an AI-native startup.** You don't need to have done another Panaversity bootcamp or to read the book first: this academy teaches everything it uses. If you have never written code, the first milestone, **the Founder's Toolkit**, teaches you to direct Claude Code from a spec and tests, run a small AI Worker, deploy to the cloud and measure what a worker costs. Be ready for it to take longer than its estimate: Claude writes the code, but you must understand enough to check it, including background work, database transactions, sign-in and security. Founding with a partner who builds, and retaking Step 00's build tests before step 16, is the safer route.
