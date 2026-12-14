@@ -29,6 +29,8 @@ A transaction fits the bank line only if all of these hold:
 Out of scope for this function (A1): transactions already matched to another bank line are handled outside it.
 
 ## Cases
+
+Cases 15 to 18 were added after `step-03-done` by the AI, from rules 4 to 7 as already written: no new decisions. All data is made up.
 | # | Case | Bank line | Transactions | Expected result | Why |
 |---|---|---|---|---|---|
 | 1 | Exact match | 2026-12-10, 425000, DR, USD, METRO FLOUR SUPPLY | T-101: 2026-12-10, 425000, DR, USD, Metro Flour Supply | matched [T-101] | Amount, date, direction, currency and payee all match. |
@@ -47,3 +49,8 @@ Out of scope for this function (A1): transactions already matched to another ban
 | 13a | Date that doesn't exist | 2026-03-02, 80000, DR, USD, SUNRISE PACKAGING | T-115: 2026-02-30, 80000, DR, USD, SUNRISE PACKAGING | error | 30 February doesn't exist (rule 8). |
 | 13b | Date in the wrong form | 2026-12-21, 80000, DR, USD, SUNRISE PACKAGING | T-116: 12/18/2026, 80000, DR, USD, SUNRISE PACKAGING | error | Not `YYYY-MM-DD` (rule 8). |
 | 14 | Empty reference is no reference | 2026-12-26, 90000, DR, USD, METRO FLOUR SUPPLY, "" (empty) | T-117: 2026-12-26, 90000, DR, USD, Metro Flour Supply, "" (empty); T-118: 2026-12-26, 90000, DR, USD, Metro Flour Supply | several_possible [T-117, T-118] | An empty reference is no reference, so it can't make T-117 win (rules 6 and 7). |
+| 15 | Payee with spaces at the ends | 2026-12-10, 60000, DR, USD, SUNRISE PACKAGING | T-119: 2026-12-10, 60000, DR, USD, "  Sunrise Packaging  " | matched [T-119] | Spaces at the ends are trimmed (rule 5). |
+| 16a | Exactly 3 days after matches | 2026-12-10, 60000, DR, USD, SUNRISE PACKAGING | T-120: 2026-12-13, same | matched [T-120] | The window works both ways (rule 4). |
+| 16b | 4 days after does not match | 2026-12-10, 60000, DR, USD, SUNRISE PACKAGING | T-121: 2026-12-14, same | no_match [] | Outside the window (rule 4). |
+| 17 | Two references both match | 2026-12-10, 60000, DR, USD, SUNRISE PACKAGING, INV-5001 | T-122: 2026-12-10, INV-5001; T-123: 2026-12-11, inv-5001 | several_possible [T-122, T-123] | Rule 7 needs exactly one matching reference. |
+| 18 | Reference of only spaces | 2026-12-10, 60000, DR, USD, SUNRISE PACKAGING, "   " | T-124: 2026-12-10, "   "; T-125: 2026-12-10, none | several_possible [T-124, T-125] | Only spaces counts as no reference (rule 6). |

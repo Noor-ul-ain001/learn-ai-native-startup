@@ -18,7 +18,7 @@
   | `3bf33f9` | rule 8 and two new failing tests (13a, 13b), before the fix |
   | `d18ce1f` | the AI's fix for rule 8: 15/15 pass |
   | `4a7a546` | the empty-reference rule and a new failing test (case 14), before the fix |
-  | (next commit) | the AI's fix for the empty reference: 16/16 pass |
+  | `8535164` | the AI's fix for the empty reference: 16/16 pass (the commit `step-03-done` points at) |
 
 - **The AI never changed my tests:** `git diff HEAD -- match.test.ts SPEC.md` was empty after each code change.
 - **My review:** [REVIEW.md](../venture/toolkit/match-bank-line/REVIEW.md). The mistake I caught: the code used `Date.parse()` without checking that dates are in `YYYY-MM-DD` form. Running it showed `"12/18/2026"`, exactly 3 days away, gave `no_match` because of a 5-hour time-zone shift, and `"2026-02-30"` was quietly read as 2 March and gave `matched`. A business could miss a real match, or worse, get a wrong one.
@@ -28,9 +28,13 @@
 - **The second part I must be able to explain:** rule 7's `withReference` filter doesn't compare references at all. It is still right because candidates come from `fits()`, where rule 6 has already removed every transaction whose reference differs. So rule 7 depends on rule 6: if someone removed rule 6, rule 7 would quietly pick the wrong transaction.
 - **The line I must be able to explain:** `if (!(daysApart(tx.date, line.date) <= MAX_DAYS)) return false;`. In the simpler `daysApart(...) > MAX_DAYS`, `NaN > 3` is false, so a bad date would not be rejected. In the original, `NaN <= 3` is also false, and its opposite is true, so `return false` runs and the bad date is rejected.
 
+## Gaps closed after the tag (2026-12-14)
+
+After `step-03-done`, the AI added cases 15 to 18 to SPEC.md and the tests, in a separate `describe` block marked as added later: payee spaces (rule 5), +3/+4 days after the bank line (rule 4), two references that both match (rule 7) and a reference of only spaces (rule 6). They test rules I had already written, so they hold no new decisions. They passed on the first run with `match.ts` unchanged (21/21, type check clean), so they guard against regressions rather than catching a bug. These tests were written by the AI, not by me, so they aren't part of the "tests I wrote before the code" evidence, which stays at commit `8535164` under the tag.
+
 ## Still open (known gaps)
 
-- No test for payee spaces, +3/+4 days after the bank line, two references that both match, duplicate ids, or a reference of only spaces (the code treats it as empty, but no test checks it).
+- Duplicate transaction ids: what should happen is a decision I haven't made yet.
 - Input from outside (JSON, a bank feed) isn't checked at runtime, so a missing field still crashes the function.
 - `direction` and `currency` accept any string.
 

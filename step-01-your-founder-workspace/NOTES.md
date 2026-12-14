@@ -45,6 +45,22 @@ Main points:
 
 What I decided: I accepted both main points. I softened the time-saving sentence to "PromptToInvoice showed me how AI could simplify a financial task", and added "I haven't spoken with any small-business owners yet, so I'll test my belief by talking to real ones." I kept the tool list and features, because they're true and I can show them.
 
+### Re-grading the final bio (2026-12-14)
+
+The text after those edits had never been graded, so I had Codex review it again, blind each time: a fresh, read-only session that saw only the brief and the bio. Claude made the edits between rounds; I decide whether to keep them.
+
+| Round | Clear | Specific | Honest | Words | What changed |
+| --- | --- | --- | --- | --- | --- |
+| Post-Codex text (never graded until now) | 8 | 8 | 9 | under 300 | Codex: "a good fit for an AI Worker" is a judgment without evidence; "helps small businesses keep their books" reads as if Ledger Desk already works |
+| 4 | 8 | 8 | 9 | 349 | Said Ledger Desk doesn't do its job yet, named the one piece built (the step 3 matcher), explained "AI Worker". Went over 300 words |
+| 5 | 9 | 8.5 | 9.5 | 320 | Rewrote the AI Worker reason as an untested belief and the accountant review as a plan not yet arranged; cut MCP, RAG and Express.js from the lists |
+| 6 | 8 | 9 | 9.5 | 300 | Gave the matcher a concrete boundary (amount, direction, currency, payee, 3 days); cut PromptToInvoice's extra features |
+| 7 (final) | 8 | 9 | 9.5 | 287 | Shortened the matcher sentence and the monthly-close sentence |
+
+Word counts are mine (`wc -w` without headings); Codex's own counts were wrong twice (it said 244 and 302).
+
+**Where it stands:** Specific and Honest now meet my "at least 9" bar from an outside reviewer. **Clear is 8 from Codex, below my bar.** Its reason, every round, is that the middle section explaining the product is dense. Claude's own round 3 grade was 9.5, but that was the AI that wrote the bio grading itself. I count the stricter, independent grade, so my "Done when" bar for Clear is not met from an outside review. Going higher on Specific needs real evidence (owners I've spoken with, a demo of PromptToInvoice), not more rewording.
+
 ## What Claude may run without asking
 
 My Claude Code permissions are in `.claude/settings.local.json`, which Git ignores, so it stays on my machine.

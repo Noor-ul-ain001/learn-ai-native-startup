@@ -413,3 +413,57 @@ describe("matchBankLine", () => {
     });
   });
 });
+
+// Added after step-03-done by the AI, from rules already in SPEC.md (no new decisions).
+// They close gaps listed in step 3's NOTES.md. All data is made up.
+describe("matchBankLine: gaps closed after step 3", () => {
+  const base = { amount: 60000, direction: "DR", currency: "USD", payee: "SUNRISE PACKAGING" };
+  const tx = (id: string, date: string, extra: Record<string, string> = {}) => ({
+    id,
+    date,
+    amount: 60000,
+    direction: "DR",
+    currency: "USD",
+    payee: "Sunrise Packaging",
+    ...extra,
+  });
+
+  it("case 15: payee spaces at the ends are ignored (rule 5)", () => {
+    const line = { ...base, date: "2026-12-10" };
+    expect(matchBankLine(line, [tx("T-119", "2026-12-10", { payee: "  Sunrise Packaging  " })])).toEqual({
+      status: "matched",
+      transactionIds: ["T-119"],
+    });
+  });
+
+  it("case 16a: exactly 3 days after the bank line matches (rule 4)", () => {
+    const line = { ...base, date: "2026-12-10" };
+    expect(matchBankLine(line, [tx("T-120", "2026-12-13")])).toEqual({
+      status: "matched",
+      transactionIds: ["T-120"],
+    });
+  });
+
+  it("case 16b: 4 days after the bank line does not match (rule 4)", () => {
+    const line = { ...base, date: "2026-12-10" };
+    expect(matchBankLine(line, [tx("T-121", "2026-12-14")])).toEqual({ status: "no_match", transactionIds: [] });
+  });
+
+  it("case 17: two matching references, so no single winner (rule 7)", () => {
+    const line = { ...base, date: "2026-12-10", reference: "INV-5001" };
+    const transactions = [tx("T-122", "2026-12-10", { reference: "INV-5001" }), tx("T-123", "2026-12-11", { reference: "inv-5001" })];
+    expect(matchBankLine(line, transactions)).toEqual({
+      status: "several_possible",
+      transactionIds: ["T-122", "T-123"],
+    });
+  });
+
+  it("case 18: a reference of only spaces is no reference (rule 6)", () => {
+    const line = { ...base, date: "2026-12-10", reference: "   " };
+    const transactions = [tx("T-124", "2026-12-10", { reference: "   " }), tx("T-125", "2026-12-10")];
+    expect(matchBankLine(line, transactions)).toEqual({
+      status: "several_possible",
+      transactionIds: ["T-124", "T-125"],
+    });
+  });
+});
