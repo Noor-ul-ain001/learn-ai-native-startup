@@ -24,6 +24,7 @@ A transaction fits the bank line only if all of these hold:
 5. **Payee** matches after trimming spaces and ignoring uppercase/lowercase differences.
 6. **Reference:** if both the bank line and the transaction have a reference, they must match exactly, ignoring letter case.
 7. **Reference wins:** if more than one transaction fits and exactly one of them has a reference that matches the bank line's, that one is `matched`.
+8. **Bad dates stop the function:** if the date of the bank line or of any transaction is not in `YYYY-MM-DD` form, or is a date that doesn't exist (such as `2026-02-30`), the function throws an error instead of returning a result, so wrong information doesn't spread (decision log, 2026-12-14).
 
 Out of scope for this function (A1): transactions already matched to another bank line are handled outside it.
 
@@ -43,3 +44,5 @@ Out of scope for this function (A1): transactions already matched to another ban
 | 10 | Empty transaction list | 2026-12-23, 50000, DR, USD, CITY POWER CO | (none) | no_match [] | No transactions to match. |
 | 11 | Different currency | 2026-12-24, 70000, DR, USD, SUNRISE PACKAGING | T-113: 2026-12-24, 70000, DR, EUR, Sunrise Packaging | no_match [] | Currency doesn't match (rule 3). |
 | 12 | Different payee | 2026-12-25, 110000, DR, USD, CITY POWER CO | T-114: 2026-12-25, 110000, DR, USD, Metro Flour Supply | no_match [] | Payee doesn't match (rule 5). |
+| 13a | Date that doesn't exist | 2026-03-02, 80000, DR, USD, SUNRISE PACKAGING | T-115: 2026-02-30, 80000, DR, USD, Sunrise Packaging | error | 30 February doesn't exist (rule 8). |
+| 13b | Date in the wrong form | 2026-12-21, 80000, DR, USD, SUNRISE PACKAGING | T-116: 12/18/2026, 80000, DR, USD, Sunrise Packaging | error | Not `YYYY-MM-DD` (rule 8). |

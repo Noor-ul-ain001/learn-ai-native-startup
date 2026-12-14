@@ -330,4 +330,50 @@ describe("matchBankLine", () => {
       transactionIds: [],
     });
   });
+
+  it("case 13a: invalid calendar date", () => {
+    const line = {
+      date: "2026-03-02",
+      amount: 80000,
+      direction: "DR",
+      currency: "USD",
+      payee: "SUNRISE PACKAGING",
+    };
+
+    const transactions = [
+      {
+        id: "T-115",
+        date: "2026-02-30",
+        amount: 80000,
+        direction: "DR",
+        currency: "USD",
+        payee: "SUNRISE PACKAGING",
+      },
+    ];
+
+    expect(() => matchBankLine(line, transactions)).toThrow();
+  });
+
+  it("case 13b: wrong date format", () => {
+    const line = {
+      date: "2026-12-21",
+      amount: 80000,
+      direction: "DR",
+      currency: "USD",
+      payee: "SUNRISE PACKAGING",
+    };
+
+    const transactions = [
+      {
+        id: "T-116",
+        date: "12/18/2026",
+        amount: 80000,
+        direction: "DR",
+        currency: "USD",
+        payee: "SUNRISE PACKAGING",
+      },
+    ];
+
+    expect(() => matchBankLine(line, transactions)).toThrow();
+  });
 });
