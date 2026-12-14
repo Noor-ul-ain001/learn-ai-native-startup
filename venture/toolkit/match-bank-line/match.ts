@@ -18,9 +18,23 @@ export type MatchResult = { status: MatchStatus; transactionIds: string[] };
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_DAYS = 3;
 
+// Rule 8: read a YYYY-MM-DD date as midnight UTC, or throw. We never use Date.parse on other forms:
+// it reads "12/18/2026" in the computer's time zone and quietly rolls "2026-02-30" over to 2 March.
+function toDay(date: string): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (m) {
+    const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const ms = Date.UTC(y, mo - 1, d);
+    const back = new Date(ms);
+    // Date.UTC also rolls over impossible dates, so check that the same year, month and day come back.
+    if (back.getUTCFullYear() === y && back.getUTCMonth() === mo - 1 && back.getUTCDate() === d) return ms;
+  }
+  throw new Error(`Invalid date "${date}": expected a real date in YYYY-MM-DD form.`);
+}
+
 // Rule 4: the number of calendar days between two YYYY-MM-DD dates.
 function daysApart(a: string, b: string): number {
-  return Math.abs(Date.parse(a) - Date.parse(b)) / DAY_MS;
+  return Math.abs(toDay(a) - toDay(b)) / DAY_MS;
 }
 
 // Rules 5 and 6 compare text ignoring case; rule 5 also ignores spaces at the ends.
@@ -41,6 +55,10 @@ function fits(line: BankLine, tx: Transaction): boolean {
 }
 
 export function matchBankLine(line: BankLine, transactions: Transaction[]): MatchResult {
+  // Rule 8: check every date first, so a bad date throws even when its transaction would fail another rule.
+  toDay(line.date);
+  for (const tx of transactions) toDay(tx.date);
+
   // Keep every transaction that fits, in the order of the list.
   const candidates = transactions.filter((tx) => fits(line, tx));
 
