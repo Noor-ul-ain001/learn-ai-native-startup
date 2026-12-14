@@ -5,7 +5,7 @@
 ## What I did
 
 - **The function:** `matchBankLine` matches one bank line to the transaction already recorded for it, or says there is no match. It returns `matched` (one id), `several_possible` (all ids, in list order) or `no_match` (`[]`). All data is made up (a bakery's suppliers).
-- **The spec:** [SPEC.md](../venture/toolkit/match-bank-line/SPEC.md) has 8 rules and 15 cases. Every rule and case is my decision; the AI typed them in and pointed out gaps. The awkward cases are 5 (two possible matches), 6 (the reference picks one), 7 (a refund must not match a payment), 8a/8b (exactly 3 days in, 4 days out), and 13a/13b (bad dates).
+- **The spec:** [SPEC.md](../venture/toolkit/match-bank-line/SPEC.md) has 8 rules and 16 cases. Every rule and case is my decision; the AI typed them in and pointed out gaps (it chose the made-up data for cases 13a, 13b and 14 from what we had probed). The awkward cases are 5 (two possible matches), 6 (the reference picks one), 7 (a refund must not match a payment), 8a/8b (exactly 3 days in, 4 days out), 13a/13b (bad dates) and 14 (an empty reference).
 - **No human expert:** I chose to have the AI act as the domain expert, under the academy's rules (it gives a source, I check it, a qualified person signs before a customer relies on it). Recorded in the decision log.
 - **Tests first:** I wrote every test in the chat, one case at a time, checked against the spec row (in case 2 I first copied case 1's amount and payee by mistake and fixed it). The AI pasted my tests into [match.test.ts](../venture/toolkit/match-bank-line/match.test.ts) exactly as I wrote them; for case 1 it joined my three pieces (bank line, transaction, expected result) into the `it(...)` block.
 - **Failing first:** before any code, the tests failed with `Cannot find module './match.js'`.
@@ -17,20 +17,22 @@
   | `77519aa` | the AI's `match.ts` (13/13 pass) and my REVIEW.md |
   | `3bf33f9` | rule 8 and two new failing tests (13a, 13b), before the fix |
   | `d18ce1f` | the AI's fix for rule 8: 15/15 pass |
+  | `4a7a546` | the empty-reference rule and a new failing test (case 14), before the fix |
+  | (next commit) | the AI's fix for the empty reference: 16/16 pass |
 
 - **The AI never changed my tests:** `git diff HEAD -- match.test.ts SPEC.md` was empty after each code change.
 - **My review:** [REVIEW.md](../venture/toolkit/match-bank-line/REVIEW.md). The mistake I caught: the code used `Date.parse()` without checking that dates are in `YYYY-MM-DD` form. Running it showed `"12/18/2026"`, exactly 3 days away, gave `no_match` because of a 5-hour time-zone shift, and `"2026-02-30"` was quietly read as 2 March and gave `matched`. A business could miss a real match, or worse, get a wrong one.
 - **The AI's strict review** found more: bad input from outside (a missing payee, a number as a reference, a `null` list) crashes the function; `direction` and `currency` are plain strings, so `"dr"` isn't caught; there is no test for payee spaces, +3/+4 days after, duplicate ids or an empty reference. I decided which to act on.
 - **The decision (talk-it-through):** the failure that would hurt a customer most is a bad date turning into a wrong `matched`, because a wrong match is silent and a missed match goes to a person. I chose that a bad date throws an error, "so wrong information doesn't spread", and accepted the cost that one bad line can stop a run until the code that loops over all lines sets it aside. I chose to test both kinds of bad date (13a and 13b).
+- **A second round of the talk-it-through,** after the date fix: the worst untested failure was then an empty reference. With bank line `""`, transaction T-117 `""` and T-118 none, otherwise equal, the code returned `matched [T-117]`: a silent wrong match. I decided an empty reference, or one of only spaces, counts as no reference, because "it represents a missing value". I wrote case 14, it failed with `matched` instead of `several_possible`, and the AI's fix made it pass.
+- **The second part I must be able to explain:** rule 7's `withReference` filter doesn't compare references at all. It is still right because candidates come from `fits()`, where rule 6 has already removed every transaction whose reference differs. So rule 7 depends on rule 6: if someone removed rule 6, rule 7 would quietly pick the wrong transaction.
 - **The line I must be able to explain:** `if (!(daysApart(tx.date, line.date) <= MAX_DAYS)) return false;`. In the simpler `daysApart(...) > MAX_DAYS`, `NaN > 3` is false, so a bad date would not be rejected. In the original, `NaN <= 3` is also false, and its opposite is true, so `return false` runs and the bad date is rejected.
 
 ## Still open (known gaps)
 
-- No test for payee spaces, +3/+4 days after the bank line, two references that both match, duplicate ids, or an empty reference `""`.
+- No test for payee spaces, +3/+4 days after the bank line, two references that both match, duplicate ids, or a reference of only spaces (the code treats it as empty, but no test checks it).
 - Input from outside (JSON, a bank feed) isn't checked at runtime, so a missing field still crashes the function.
 - `direction` and `currency` accept any string.
-- **Decided, not yet built:** an empty reference (`""`) or one of only spaces counts as no reference (decision log, 2026-12-14, "it represents a missing value"). Today the code still treats it as a reference: bank line `""`, transaction A `""`, transaction B none, otherwise equal, gives `matched [A]` instead of `several_possible [A, B]`, a silent wrong match. The spec change, my test (case 14) and the fix come in a later step, in that order.
-- My tests 13a and 13b write the transaction payee as `SUNRISE PACKAGING`, while the spec rows say `Sunrise Packaging`. It doesn't change the result (rule 5 ignores case).
 
 ## Practice questions
 
@@ -38,13 +40,13 @@
 
 ## Gilsdorf grades
 
-From the end-of-step review (2026-12-14), one round. A failed test or checklist item counts for more than any grade.
+From the end-of-step review (2026-12-14), updated after the second round closed both open items (the empty reference, and the payee spelling in the spec rows for 13a/13b). A failed test or checklist item counts for more than any grade.
 
 | Area | Grade | Evidence |
 |---|---|---|
-| Correctness | 9.5 | 15/15 tests pass and the type check is clean; rules 1 to 8 each have a test; the history shows tests before code (`1adb092` before `77519aa`, `3bf33f9` before `d18ce1f`); `git diff 1adb092 HEAD -- match.test.ts` has 46 added lines and 0 removed, so no test was changed. Held back by the open empty-reference decision (listed above, not yet built) |
+| Correctness | 9.5 | 16/16 tests pass and the type check is clean; rules 1 to 8 and the empty-reference rule each have a test; the history shows tests before code (`1adb092` before `77519aa`, `3bf33f9` before `d18ce1f`, `4a7a546` before its fix); `git diff 1adb092 HEAD -- match.test.ts` has 82 added lines and 0 removed, so no test was changed. Remaining gaps are listed above |
 | Safety, tenant isolation and privacy | 9.5 | All data is made up (a bakery and its suppliers); a scan of the step's files finds no keys, tokens or email addresses; `node_modules` is git-ignored. A pure function with no stored data, so there is no way across companies here |
-| Clarity | 9.5 | SPEC has a rule number for every case; every code check names its rule in a comment; REVIEW.md follows the step's checklist. Small gap: tests 13a and 13b spell the transaction payee differently from the spec rows (listed above; no effect on the result) |
+| Clarity | 9.5 | SPEC has a rule number for every case and its rows match the tests; every code check names its rule in a comment; REVIEW.md follows the step's checklist |
 
 ## What I would do differently
 

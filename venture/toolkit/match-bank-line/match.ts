@@ -40,6 +40,8 @@ function daysApart(a: string, b: string): number {
 // Rules 5 and 6 compare text ignoring case; rule 5 also ignores spaces at the ends.
 const samePayee = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const sameReference = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+// Rules 6 and 7: an empty reference, or one of only spaces, is a missing value, so it counts as no reference.
+const hasReference = (r: string | undefined): r is string => r !== undefined && r.trim() !== "";
 
 // Does this transaction fit the bank line? It must pass every rule from 1 to 6.
 function fits(line: BankLine, tx: Transaction): boolean {
@@ -48,7 +50,7 @@ function fits(line: BankLine, tx: Transaction): boolean {
   if (tx.currency !== line.currency) return false; // rule 3
   if (!(daysApart(tx.date, line.date) <= MAX_DAYS)) return false; // rule 4, 3 days included
   if (!samePayee(tx.payee, line.payee)) return false; // rule 5
-  if (line.reference !== undefined && tx.reference !== undefined && !sameReference(tx.reference, line.reference)) {
+  if (hasReference(line.reference) && hasReference(tx.reference) && !sameReference(tx.reference, line.reference)) {
     return false; // rule 6: only when both have a reference
   }
   return true;
@@ -67,7 +69,7 @@ export function matchBankLine(line: BankLine, transactions: Transaction[]): Matc
 
   // Rule 7: among several fits, the only one whose reference matches the bank line's wins.
   // (Any candidate that has a reference already matches it, because of rule 6.)
-  const withReference = candidates.filter((tx) => line.reference !== undefined && tx.reference !== undefined);
+  const withReference = candidates.filter((tx) => hasReference(line.reference) && hasReference(tx.reference));
   if (withReference.length === 1) return { status: "matched", transactionIds: [withReference[0]!.id] };
 
   return { status: "several_possible", transactionIds: candidates.map((tx) => tx.id) };
