@@ -376,4 +376,40 @@ describe("matchBankLine", () => {
 
     expect(() => matchBankLine(line, transactions)).toThrow();
   });
+
+  it("case 14: empty reference is treated as missing", () => {
+    const line = {
+      date: "2026-12-26",
+      amount: 90000,
+      direction: "DR",
+      currency: "USD",
+      payee: "METRO FLOUR SUPPLY",
+      reference: "",
+    };
+
+    const transactions = [
+      {
+        id: "T-117",
+        date: "2026-12-26",
+        amount: 90000,
+        direction: "DR",
+        currency: "USD",
+        payee: "Metro Flour Supply",
+        reference: "",
+      },
+      {
+        id: "T-118",
+        date: "2026-12-26",
+        amount: 90000,
+        direction: "DR",
+        currency: "USD",
+        payee: "Metro Flour Supply",
+      },
+    ];
+
+    expect(matchBankLine(line, transactions)).toEqual({
+      status: "several_possible",
+      transactionIds: ["T-117", "T-118"],
+    });
+  });
 });
