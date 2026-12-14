@@ -39,7 +39,7 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 ## What you will learn
 
-- Do Part IV's one-time setup, with versions pinned and a `CLAUDE.md` that stops Claude Code or Codex guessing APIs
+- Do Part IV's one-time setup, with versions pinned and a `CLAUDE.md` that stops Claude Code (or Codex) guessing APIs
 - Build one worker on two foundations from one spec
 - Kill a worker mid-run and see what each foundation does
 - Move a worker to an economy model and score it on golden questions
@@ -49,7 +49,7 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 `venture/product/`, the one codebase your company will run, starting with:
 
-- Part IV's setup: Cloudflare (with its billing notification from step 5), the Cloudflare CLI (`cf`), a Neon project for the company with `production` and `dev` branches, Node 24, and `venture/product/CLAUDE.md` pinning `agents` 0.35.x, `@earendil-works/pi-durable` 1.8.x and `@earendil-works/pi-ai` 1.8.x, and telling Claude Code or Codex to read the installed Pi Durable docs before using any API.
+- Part IV's setup: Cloudflare (with its billing notification from step 5), the Cloudflare CLI (`cf`), a Neon project for the company with `production` and `dev` branches, Node 24, and `venture/product/CLAUDE.md` pinning `agents` 0.35.x, `@earendil-works/pi-durable` 1.8.x and `@earendil-works/pi-ai` 1.8.x, and telling Claude Code (or Codex) to read the installed Pi Durable docs before using any API.
 - `spec.md` for one small worker for your venture with **one read-only tool** (for Ledger Desk: answer "what did this shop spend on supplies last month?" from made-up records), and its failure tests.
 - The worker built twice, in Durable Objects: on Pi Durable, and on the OpenAI Agents SDK. Each killed mid-run in a test, with what happened recorded.
 - The Pi worker moved to an economy model through its model setting, scored on five golden questions from step 6's method.
@@ -77,13 +77,13 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 - [Step 15](../step-15-the-idea-gate/), with a decision to proceed or to start as a service first
 - Your step 13 cost model and step 6 eval method
-- Retake [Step 00](../step-00-readiness-check/)'s tests 1, 2 and 4 (direct Claude Code or Codex from a spec, read a short TypeScript file, deploy a Worker that reads Neon). If one fails, repeat that toolkit step first: from here on you must be able to check the code Claude writes
+- Retake [Step 00](../step-00-readiness-check/)'s tests 1, 2 and 4 (direct Claude Code (or Codex) from a spec, read a short TypeScript file, deploy a Worker that reads Neon). If one fails, repeat that toolkit step first: from here on you must be able to check the code Claude writes
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** From this step on, use Part IV's build method: you write the spec and failure tests, Claude Code or Codex writes the code, you review with the chapter's checklist.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** From this step on, use Part IV's build method: you write the spec and failure tests, Claude Code (or Codex) writes the code, you review with the chapter's checklist.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges your foundation choice on cost and lock-in. As your **developer**, it builds the slice twice, tests both and writes the comparison. As your **domain expert**, it says which parts of the work need the stronger model. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it challenges your foundation choice on cost and lock-in. As your **developer**, it builds the slice twice, tests both and writes the comparison. As your **domain expert**, it says which parts of the work need the stronger model. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 > 🔁 **Building with Codex?** This step's book lessons are written for Claude Code. [This table](../docs/panaversity-ai-method.md#if-you-build-with-codex) maps each Claude Code setting they use to its Codex equivalent.
 
@@ -123,7 +123,7 @@ Help me write venture/docs/foundation-memo.md: the cost per job on Pi Durable, t
 
 **7. Review with the checklist.** Read [33.8 When Claude Code gets it wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/when-claude-code-gets-it-wrong/) and check your code against its review checklist yourself. Write what you found in `NOTES.md`.
 
-**8. Talk it through with your co-founder.** Debate the foundation. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**8. Talk it through with your co-founder.** Debate the foundation. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Argue for the foundation my memo didn't choose, as well as you can, with our own numbers. Then tell me what result in the next three months would make us regret the choice, and suggest it as a line for the memo's 'what would change it'. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

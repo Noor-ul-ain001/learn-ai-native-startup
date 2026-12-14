@@ -77,7 +77,7 @@ For any other job, the agent should look the command up rather than guess: `npx 
 
 ## Set it up in your agent
 
-The Academy uses Claude Code or Codex. OpenCode is there too, for the route in [The Quratulain Zero-Cost AI Workflow](quratulain-zero-cost-ai-workflow.md). The idea is the same in all three: routine commands run, risky ones ask you first, and setting a secret by hand is refused.
+The Academy uses Claude Code (or Codex). OpenCode is there too, for the route in [The Quratulain Zero-Cost AI Workflow](quratulain-zero-cost-ai-workflow.md). The idea is the same in all three: routine commands run, risky ones ask you first, and setting a secret by hand is refused.
 
 | | Claude Code (the Code tab, or the `claude` CLI) | Codex | OpenCode |
 | --- | --- | --- | --- |

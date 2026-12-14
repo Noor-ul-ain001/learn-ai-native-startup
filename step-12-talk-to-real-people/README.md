@@ -56,11 +56,11 @@ Recordings and raw notes with any identifying detail stay **outside the repo**. 
 
 - [Step 11](../step-11-plan-customer-discovery/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Claude helps you prepare and analyse. The interviews are yours alone.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what surprised you after each interview. As your **developer**, it keeps the tracker and the synthesis tidy. As your **domain expert**, it helps you understand the terms and workflows people mention, which you then check with them. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what surprised you after each interview. As your **developer**, it keeps the tracker and the synthesis tidy. As your **domain expert**, it helps you understand the terms and workflows people mention, which you then check with them. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 12, and write your "Done when" sentence at the top of `step-12-talk-to-real-people/NOTES.md`.
 
@@ -88,7 +88,7 @@ Read INT-01 to INT-05 in venture/evidence/interviews/ and venture/docs/problem.m
 Read both syntheses. Tell me, with links to the evidence, which parts of venture/docs/problem.md the interviews support, which they contradict, and what I didn't expect. Suggest a version of the problem statement that fits the evidence, and add it to problem.md as a new version only if I agree.
 ```
 
-**6. Talk it through with your co-founder.** Debrief with someone who wasn't in the room. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Debrief with someone who wasn't in the room. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Debrief this batch of interviews with me as a co-founder who wasn't there, from the anonymized notes only. Ask me what surprised me, what I'm tempted to ignore, and what I would need to hear to change my mind. Point out anywhere I'm quoting my hopes rather than what was said. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

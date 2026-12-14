@@ -1,6 +1,6 @@
 # Step 45: Your Moat
 
-If a well-funded rival copied your product today, would your users stay? That is the Scale stage's hardest question, and this step answers it with evidence. You build an edge-case suite from real scenarios your expert has seen, each one a case a generic competitor would get wrong, and it grows every time a new one appears: it is a map of your moat. You put the expert's knowledge into the product as Agent Skills and approved procedures, feed users' accept and reject signals into the learning loop, audit what your customers have built on you, add one deep integration they can build on, check whether your growth compounds, test what survives if your biggest platform shuts you out, and write a one-page moat narrative.
+If a well-funded rival copied your product today, would your users stay? That is the Scale stage's hardest question, and this step answers it with evidence. You build an edge-case suite from real scenarios your expert has seen, each one a case a generic competitor would get wrong, and it grows every time a new one appears: it is a map of your moat. You put the expert's knowledge into the product as Agent Skills and approved procedures, feed users' accept and reject signals into the learning loop, audit what your customers have built on you, add one deep integration they can build on, check whether your growth compounds, test what survives if your biggest platform or your main model provider shuts you out, score your venture on the five moats, and write a one-page moat narrative.
 
 > 🚀 **For your venture:** a generic AI bookkeeper can categorize a coffee. Ledger Desk knows that a supplier's credit note in one format reverses last month's invoice, that a market stall's cash takings need a different close, and that one bank's feed duplicates refunds. Two hundred such cases, each from a real close, are what a copycat doesn't have.
 
@@ -10,6 +10,7 @@ If a well-funded rival copied your product today, would your users stay? That is
 
 - [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), the Scale stage: turning domain expertise and institutional knowledge into AI context, compounding the data users generate, and creating workflow lock-in.
 - [36.6 From reasoning to code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/). Expertise that becomes code is expertise a rival must rebuild.
+- [Five ways to protect your firm from the model makers](https://agentfactory.panaversity.org/from-skills-to-income/the-numbers-and-the-risks/#five-ways-to-protect-your-firm-from-the-model-makers). The five things to own (a niche, the data, the workflow, distribution and your choice of model), and what the record of failed AI startups shows.
 - [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/). Growing the skills of steps 4 and 39.
 
 **Official docs:**
@@ -23,7 +24,7 @@ Building is cheap now for everyone, including your competitors. What isn't cheap
 
 ## The trap to avoid
 
-Mistaking features for a moat. Anything you can describe in a feature list, a funded rival can build in weeks with the same AI tools you use. A moat is what they can't copy quickly: your expert's judgment on the hard cases, the corrections thousands of real jobs produced, and the work your customers have built on top of you. If your moat page names features rather than evidence, the answer to the copycat question is "no".
+Mistaking features for a moat, or building a product that OpenAI, Anthropic or Google could ship next month as a feature of their own apps. Anything you can describe in a feature list, a funded rival can build in weeks with the same AI tools you use. A moat is what they can't copy quickly: your expert's judgment on the hard cases, the corrections thousands of real jobs produced, and the work your customers have built on top of you. If your moat page names features rather than evidence, the answer to the copycat question is "no".
 
 ## What you will learn
 
@@ -34,7 +35,8 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 - Serve your governed door (DSoR) from a customer's own system, such as QuickBooks, with an adapter that passes the contract tests
 - Build one integration customers build on
 - Name the growth loops and network effects your product has, with a measure for each, and the ones it doesn't have yet
-- Run the platform cut-off test: what survives if your biggest distribution platform shuts you out
+- Run the platform cut-off test: what survives if your biggest distribution platform, or your main model provider, shuts you out
+- Score your venture on the five moats (niche, data, workflow, distribution, choice of model) and plan to fix the weakest
 - Write a moat narrative that answers the copycat question
 
 ## What you will build
@@ -50,8 +52,9 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 - One deep integration on your step 29 public API: a webhook, export or endpoint that customers build on (for Ledger Desk, a webhook that tells a customer's accountant when a month is ready to sign), with documentation and tests.
 - `venture/docs/growth-and-platform-risk.md`, in two parts:
   - **Growth loops and network effects.** For each loop you claim (for Ledger Desk: an accountant who receives the month-end webhook brings other clients; each correction makes the next close better for that customer; usage lifts your directory listing), write its steps, the measure that shows it turning (for example the share of new customers referred by existing ones), and its value today from your data. Say plainly which effects you don't have. A learning advantage counts only for what your customers allowed you to learn ([what the worker may learn](../docs/piggyback-protocol-pivot.md#what-the-worker-may-learn-and-what-it-may-not)), never by pooling one company's records with another's. Most young companies have no network effect yet: "none yet, and this is what would create one" is an honest answer.
-  - **The platform cut-off test.** Suppose your biggest distribution platform (a marketplace, an AI app directory or an incumbent's API) shut you out tomorrow. From your own data, answer four questions: can the product still run (which hosts, adapters and accounts are yours); can you legally reach your customers (whose contact list and billing relationship it is, and what the platform's terms allow); what share of revenue would survive after 30 and 90 days; and what you would do in the first week. Then rehearse one part: switch the platform off for one made-up company in staging and run its work end to end through your direct channel. What you learn feeds your pivot triggers below.
-- `venture/docs/moat.md`: one page answering, with evidence, "if a well-funded rival copied the product today, would your users stay?", ending with your **pivot triggers** from the [Piggyback Protocol Pivot](../docs/piggyback-protocol-pivot.md#when-to-pivot-and-whether-to): the evidence (validation across vendors, domain coverage, scale, incumbent pressure) that would move you from depending on a vendor's platform to your own channel and records, each as a measure with a threshold you set (for example direct-channel CAC against marketplace CAC, the share of revenue that depends on one incumbent, the cost of each adapter), where each stands today, and whether you pivot at all: staying the expert-in-the-middle is a valid answer.
+  - **The platform cut-off test.** Suppose your biggest distribution platform (a marketplace, an AI app directory or an incumbent's API) shut you out tomorrow. From your own data, answer four questions: can the product still run (which hosts, adapters and accounts are yours); can you legally reach your customers (whose contact list and billing relationship it is, and what the platform's terms allow); what share of revenue would survive after 30 and 90 days; and what you would do in the first week. Then rehearse one part: switch the platform off for one made-up company in staging and run its work end to end through your direct channel. Run the same test for your **main model provider**: switch the worker to its second qualified model in staging and run the edge-case suite. If the results fall apart, you depend on one provider, and that provider can raise your price, change your results or cut you off. What you learn feeds your pivot triggers below.
+- `venture/docs/moat.md`: it opens with a **five-moat scorecard**, then one page answering, with evidence, "if a well-funded rival copied the product today, would your users stay?", ending with your **pivot triggers** from the [Piggyback Protocol Pivot](../docs/piggyback-protocol-pivot.md#when-to-pivot-and-whether-to): the evidence (validation across vendors, domain coverage, scale, incumbent pressure) that would move you from depending on a vendor's platform to your own channel and records, each as a measure with a threshold you set (for example direct-channel CAC against marketplace CAC, the share of revenue that depends on one incumbent, the cost of each adapter), where each stands today, and whether you pivot at all: staying the expert-in-the-middle is a valid answer.
+  - **The five-moat scorecard.** Score each moat from 0 (none) to 3 (strong, with evidence), and point to the evidence: **a niche** (the one problem you solve better than a general assistant, shown by the edge-case suite against a plain model), **the data** (records and corrections a rival can't copy, learned only with permission), **the workflow** (what customers have built around you, from the integration audit), **distribution** (the customer relationships and channels you own, from the cut-off test) and **your choice of model** (the edge-case suite on a second model). Then the **feature test**: if OpenAI, Anthropic or Google shipped your core feature in its own app next month, what would your customers still need you for? Name your weakest moat, the one thing you will do to raise it, and the date you'll score it again.
 
 ## Key concepts
 
@@ -62,6 +65,7 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 - **Growth loop**: A cycle in which using the product brings new customers or makes the product better, shown by a measure, not assumed.
 - **Network effect**: The product becomes more valuable to each customer as more customers use it.
 - **Platform cut-off test**: A rehearsal of losing your biggest platform, to see what of your product, customers and revenue survives.
+- **Feature risk**: The chance that a model maker ships what your product does as a feature of its own app. The defence is a business they can't easily replace, not a better prompt.
 
 ## Outline
 
@@ -73,17 +77,17 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 6. Your first external adapter
 7. One integration to build on
 8. Growth loops and the platform cut-off test
-9. The moat narrative
+9. The five-moat scorecard and the moat narrative
 
 ## Prerequisites
 
 - [Step 44](../step-44-releases-and-typed-tools/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** The edge cases come from your expert's experience, not from Claude's imagination.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it argues that your moat is weaker than you think. As your **developer**, it builds the edge-case suite and the integrations. As your **domain expert**, it writes the hard edge cases a professional in the field meets, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it argues that your moat is weaker than you think. As your **developer**, it builds the edge-case suite and the integrations. As your **domain expert**, it writes the hard edge cases a professional in the field meets, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 45, and write your "Done when" sentence at the top of `step-45-your-moat/NOTES.md`.
 
@@ -124,10 +128,10 @@ Read my NOTES.md guess, venture/docs/integration-audit.md, my funnel and channel
 **6. The narrative.**
 
 ```text
-Read the edge-case results, integration-audit.md, growth-and-platform-risk.md, learning-report.md and my unit economics. Help me write venture/docs/moat.md: one page that answers "if a well-funded rival copied the product today, would our users stay?" with evidence for and against. Then argue as the rival: how would you beat us, and what would it cost you? Add my answer.
+Read the edge-case results, integration-audit.md, growth-and-platform-risk.md, learning-report.md and my unit economics. First I'll score our five moats myself in NOTES.md (niche, data, workflow, distribution, choice of model, each 0 to 3), before you see my scores. Then help me write venture/docs/moat.md: it opens with the five-moat scorecard, each score with the evidence behind it from these files, and the feature test (if OpenAI, Anthropic or Google shipped our core feature next month, what would customers still need us for?). Challenge any score my evidence doesn't support. Then one page that answers "if a well-funded rival copied the product today, would our users stay?" with evidence for and against. Then argue as the rival: how would you beat us, and what would it cost you? Add my answer.
 ```
 
-**7. Talk it through with your co-founder.** Let a rival copy you. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Let a rival copy you. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Be the well-funded rival who has just copied our product. Tell me your plan to win our customers within six months. Then step out of the role and tell me which part of our moat that plan can't touch, and which part it beats. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -144,10 +148,11 @@ Be the well-funded rival who has just copied our product. Tell me your plan to w
 - At least twenty edge cases in CI, with the worker's and a plain model's results compared
 - The integration's tests pass
 - The cut-off rehearsal: with the platform switched off, a made-up company's work runs end to end through the direct channel, or what broke is recorded
+- The edge-case suite runs on the worker's second qualified model, and the difference from the first is recorded
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Twelve questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all twelve against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Fourteen questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all twelve against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
 
 **1.** A rival with more money copies a startup's product feature for feature. What is most likely to keep customers? *Choose one.*
 
@@ -237,10 +242,24 @@ What is wrong with it? *Choose one.*
 - **C.** As a ranking of reviewers, so the strictest ones can be moved to other work
 - **D.** As evidence for experience records, so learning and the edge-case suite grow
 
+**13.** A founder's product is a better meeting summary built on one provider's API. Which question from this step exposes its biggest risk? *Choose one.*
+
+- **A.** Is our price below what the cheapest rival charges each month?
+- **B.** What would customers need us for if a model maker shipped it?
+- **C.** Would ten customers say in an interview that they would pay for it?
+- **D.** Can the founders build new features faster than any rival?
+
+**14.** In the five-moat scorecard, which evidence scores the choice-of-model moat? *Choose one.*
+
+- **A.** The platform cut-off test on your biggest channel.
+- **B.** The integration audit of what customers built on you.
+- **C.** The edge-case suite, run again on a second model.
+- **D.** Records and corrections learned with permission.
+
 ### Answers
 
 <details>
-<summary>Open the answers only after you have answered all twelve</summary>
+<summary>Open the answers only after you have answered all fourteen</summary>
 
 **1. A.** A moat is what can't be copied quickly. (B) a richer rival outspends the startup; (C) a richer rival wins a price war; (D) features are easy to copy. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
 
@@ -266,6 +285,10 @@ What is wrong with it? *Choose one.*
 
 **12. D.** Accept and reject signals feed the learning loop and the moat's edge cases. (A) a public score isn't their purpose, and it would mix companies' data; (B) the startup doesn't train base models, and customer data stays inside its wall; (C) they measure the worker, not the reviewers. *Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely).* Re-read: [What you will build](#what-you-will-build)
 
+**13. B.** That is the feature test, and the risk it names is feature risk: a model maker shipping your product as a feature of its own app. (A) price doesn't help against a free feature; (C) demand today says nothing about a free version tomorrow; (D) speed alone is easy to match. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+
+**14. C.** Choice of model is proven by the edge-case suite passing on a second model. (A) the cut-off test scores distribution; (B) the integration audit scores the workflow; (D) records and corrections score the data. *Domain 3, Market Entry and Defensibility (3.2 The Moat).* Re-read: [Key concepts](#key-concepts)
+
 </details>
 
 ## Submission checklist
@@ -280,7 +303,8 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `integration-audit.md` and one integration customers build on, documented and tested
 - [ ] `moat.md` answers the playbook's question with evidence: if a well-funded rival copied the product today, would your users stay? It ends with your pivot triggers as measures with your own thresholds, where each stands, and your decision whether to pivot at all
 - [ ] Tenant isolation: the integration sends each company only its own events, signed, with a test
-- [ ] `growth-and-platform-risk.md` names each growth loop with its measure and today's value (or says there is none yet), and answers the platform cut-off test from your data, with the rehearsal's result
+- [ ] `moat.md` opens with the five-moat scorecard: each moat scored 0 to 3 with its evidence, the feature test answered, and the weakest moat with one action and a date to score it again
+- [ ] `growth-and-platform-risk.md` names each growth loop with its measure and today's value (or says there is none yet), and answers the platform cut-off test from your data, with the rehearsal's result, for your biggest platform and your main model provider
 - [ ] An external DSoR adapter (for Ledger Desk, QuickBooks Online) passing the contract tests in the vendor's sandbox, switched per company with no tool changed
 - [ ] Tenant isolation: each company's vendor tokens stored under its own key and the cross-tenant suite passing against the external adapter
 - [ ] The mirror rule written in `docs/architecture.md`, and the vendor's production review and, where it runs one, its marketplace listing started (or a date set to start them)

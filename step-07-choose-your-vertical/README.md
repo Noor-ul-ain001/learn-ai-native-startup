@@ -73,11 +73,11 @@ And `venture/CLAUDE.md`, rewritten for the company: the vertical, the beachhead,
 - [Step 6](../step-06-measure-an-ai-worker/), or a pass on all seven toolkit tests in [Step 00](../step-00-readiness-check/)
 - The required reading above, done before you start
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write your "Done when" sentence in `NOTES.md` before the first prompt.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it argues against your favourite vertical. As your **developer**, it has no code to write yet. As your **domain expert**, it explains how the work is done, priced and regulated in each vertical you consider. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it argues against your favourite vertical. As your **developer**, it has no code to write yet. As your **domain expert**, it explains how the work is done, priced and regulated in each vertical you consider. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 7, and write your "Done when" sentence at the top of `step-07-choose-your-vertical/NOTES.md`.
 
@@ -115,7 +115,7 @@ Help me pick a beachhead: list three candidate groups within this vertical, and 
 Rewrite venture/CLAUDE.md as my company's instructions: the vertical, the beachhead, the business model, the rules every session follows (from step 1), and where decisions, evidence and code live. Keep it under 60 lines. Add today's decisions to venture/docs/decision-log.md.
 ```
 
-**7. Talk it through with your co-founder.** Argue against your own shortlist. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Argue against your own shortlist. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Be a sceptical co-founder. For each vertical on my shortlist, make the strongest case against it, then ask me the one question whose answer would change my choice. Tell me which of the eight tests my favourite is weakest on, and don't let me pick what I like over what the evidence favours. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

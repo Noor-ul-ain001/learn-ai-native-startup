@@ -1,6 +1,6 @@
 # Step 54: Timed Practice and Booking
 
-The last exam-preparation step. You plan exam day, then sit two unseen, full-length mock exams written for this academy, **Mock A** and **Mock B**, each 105 questions in 180 minutes in the PCSF-F guide's domain counts. Between them you revise what Mock A finds. Then you check yourself against a readiness gate set in advance, and make your booking decision with evidence, as you made every gate decision in this academy. If you don't meet the gate, you go back to step 53 for the objectives that held you back.
+The last exam-preparation step. You plan exam day, then sit two unseen, full-length mock exams written for this academy, **Mock A** and **Mock B**, each 105 questions in 180 minutes on **Domains 1 to 8**, the part of PCSF-F this academy teaches, in the guide's domain counts. Between them you revise what Mock A finds. Then you check yourself against a readiness gate set in advance, and make your booking decision with evidence, as you made every gate decision in this academy. If you don't meet the gate, you go back to step 53 for the objectives that held you back.
 
 > 🚀 **For your venture:** you never launched Ledger Desk on a feeling; you set targets before the pilot and read the verdict honestly. Book the exam the same way: the gate is set before you see your Mock B score, and a good day can't move it.
 
@@ -17,15 +17,17 @@ The last exam-preparation step. You plan exam day, then sit two unseen, full-len
 
 ## Why this step matters
 
-Practice questions answered one step at a time, with the step fresh in your mind, flatter you. The exam mixes all eight domains, in no order, for three hours, with nothing to lean on. The mocks recreate that: a stranger's startup every ninety seconds, from discovery to the financial model and back, and a clock. Two unseen sittings, with revision between them, show whether your readiness holds on questions you have never met.
+Practice questions answered one step at a time, with the step fresh in your mind, flatter you. The exam mixes its domains in no order, with nothing to lean on. These mocks recreate that for the eight domains this academy teaches: a stranger's startup every ninety seconds, from discovery to the financial model and back, and a clock. Two unseen sittings, with revision between them, show whether your readiness holds on questions you have never met.
 
 ## The trap to avoid
 
 The trap is booking on hope: "I got 77 on Mock A, that's a pass, I'll book." A single score near the pass mark is one good day, and the exam is another. The academy's answer is the one you used at every gate: decide the bar before you see the result, need more than the minimum, and don't move the goalposts afterwards.
 
-## The readiness gate
+> 🎯 **These mocks cover Part I; the full exam is in Part II.** PCSF-F has 125 questions in 210 minutes, and its Domain 9, *Ambient Workers and Model Independence* (20 questions), is taught in the academy's [Part II](https://github.com/panaversity/learn-ambient-ai-workers). Part II's last step holds the two **full 125-question PCSF-F mocks**, covering all nine domains, and the final readiness gate before you book. The gate below tells you whether Domains 1 to 8 are ready.
 
-Set before you sit Mock B. Meet every line before you book.
+## The readiness gate for Part I
+
+Set before you sit Mock B. Meet every line before you move on to Part II, or before you book if you choose to sit the exam without it.
 
 | Part of the gate | Target |
 | --- | --- |
@@ -72,11 +74,11 @@ In this step's `work/` folder, written by you:
 - [Step 53](../step-53-revise-weak-domains/), with `exam/progress.md` showing each objective in your plan done
 - Two free, quiet blocks of three and a half hours on different days, at least three days apart
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** No AI sees a mock question, ever: close every AI app before you open `questions.md`, and never paste a question, an option or an explanation into a chat. Your AI helps with your plan and your evidence only.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges your booking decision against the gate. As your **developer**, it tallies your sittings from your own logs. As your **domain expert**, it points to the sections behind your missed objectives, from your miss logs alone. It never sees a mock question, so everything it says comes from your numbers and notes.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it challenges your booking decision against the gate. As your **developer**, it tallies your sittings from your own logs. As your **domain expert**, it points to the sections behind your missed objectives, from your miss logs alone. It never sees a mock question, so everything it says comes from your numbers and notes.
 
 **1. Start a new session for this step.** Sync your fork in GitHub Desktop, open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 54, and write your "Done when" sentence at the top of `step-54-timed-practice/NOTES.md`.
 
@@ -96,7 +98,7 @@ Read step-54-timed-practice/work/missed-a.md and sittings.md (and nothing in moc
 
 **5. Sit Mock B.** At least three days after Mock A, with your revision done, write the readiness gate's targets at the top of `work/booking.md`, commit it in GitHub Desktop (`step-54: gate set`), and only then sit [`mock-b/questions.md`](mock-b/questions.md) exactly as you sat Mock A. Score it with [`mock-b/answers.md`](mock-b/answers.md), add it to `sittings.md`, and write `work/missed-b.md` the same way.
 
-**6. Your design call: book, or revise more.** The rails: the readiness gate, committed before you sat Mock B, and the guide's rules on booking and retakes. Yours: whether to book now, and for which date, or to go back to step 53 first, for which objectives and for how long. Write the rest of `work/booking.md` yourself: your result against each line of the gate, at least two options (for example, book the next sitting Panaversity publishes, or revise two more weeks and re-sit Mock B), the one you chose and why, and what you will do if you don't pass (the retake wait in the guide). Look up the current schedule, fee and delivery where the guide says Panaversity publishes them, and link it. Record the decision in `venture/docs/decision-log.md`, marked as yours, and commit it in GitHub Desktop (`step-54: design call`) before you ask your co-founder.
+**6. Your design call: go on, book, or revise more.** The rails: the readiness gate, committed before you sat Mock B, and the guide's rules on booking and retakes. Yours: whether to go on to Part II and book after its full mocks, to book now and sit Domain 9 without having built it (20 of the 125 questions), or to go back to step 53 first, for which objectives and for how long. Write the rest of `work/booking.md` yourself: your result against each line of the gate, at least two options (for example, book the next sitting Panaversity publishes, or revise two more weeks and re-sit Mock B), the one you chose and why, and what you will do if you don't pass (the retake wait in the guide). Look up the current schedule, fee and delivery where the guide says Panaversity publishes them, and link it. Record the decision in `venture/docs/decision-log.md`, marked as yours, and commit it in GitHub Desktop (`step-54: design call`) before you ask your co-founder.
 
 **7. Talk it through with your co-founder.** Have your booking decision tested before you pay for it.
 
@@ -137,4 +139,4 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 
 ---
 
-← [Step 53: Revise Your Weak Domains](../step-53-revise-weak-domains/) · [Roadmap](../README.md#roadmap) · [Next: Part II, AI Worker Bricks →](https://github.com/panaversity/learn-ai-worker-bricks)
+← [Step 53: Revise Your Weak Domains](../step-53-revise-weak-domains/) · [Roadmap](../README.md#roadmap) · [Next: Part II, Ambient AI Workers →](https://github.com/panaversity/learn-ambient-ai-workers)

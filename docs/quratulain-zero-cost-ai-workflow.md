@@ -79,7 +79,7 @@ What a paid route would use, and the free substitute that does the same job in t
 
 | What it's for | What a paid route would use | What you use for free | Cost |
 | --- | --- | --- | --- |
-| Your co-founder, developer and domain expert | Claude Code or Codex on a paid plan | Codex on ChatGPT's free plan | $0 |
+| Your co-founder, developer and domain expert | Claude Code (or Codex) on a paid plan | Codex on ChatGPT's free plan | $0 |
 | Your product's own model calls | A paid API key | A free AI API through Cloudflare AI Gateway ([which one](#getting-an-ai-api-for-free)) | $0 while you build |
 | Hosting and background work | Cloudflare Workers paid plan | Workers free plan (100,000 requests a day) | $0 while you build |
 | Your database | Neon paid plan | Neon Free plan | $0 while you build |

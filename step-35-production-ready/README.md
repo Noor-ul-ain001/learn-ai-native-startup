@@ -70,11 +70,11 @@ Customers forgive a startup for missing features. They don't forgive losing thei
 
 - [Step 34](../step-34-every-client-every-release/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** This is a milestone step: a second AI reviews the code before you commit.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what would wake you at night. As your **developer**, it load tests, adds traces and alerts, and runs the restore drill. As your **domain expert**, it says which hours and deadlines matter most to customers in your field. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what would wake you at night. As your **developer**, it load tests, adds traces and alerts, and runs the restore drill. As your **domain expert**, it says which hours and deadlines matter most to customers in your field. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 35, and write your "Done when" sentence at the top of `step-35-production-ready/NOTES.md`.
 
@@ -104,7 +104,7 @@ Run one incident drill with a partner or friend following only the runbook, and 
 
 **5. Record Defence 5.** Up to five minutes (see [SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)): the platform working under load; one assignment followed from its trace across the platform; one tenant-isolation decision and the test that proves it; and one change you made to what Claude wrote. Put the link at the top of `NOTES.md`.
 
-**6. Talk it through with your co-founder.** Run an incident on paper. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Run an incident on paper. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Run a tabletop incident with me: invent a realistic outage at 2 a.m. in a customer's busiest week, and walk me through it minute by minute with our runbooks. Stop me wherever a runbook is missing or wrong, and list the fixes. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

@@ -85,11 +85,11 @@ In `venture/product/`:
 
 - [Step 17](../step-17-architecture-scope-and-claude-md/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Build in the steps 33.3 shows, and run the tests after each.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what happens when the worker is wrong. As your **developer**, it builds the durable worker tests first, breaks it and prices it. As your **domain expert**, it writes the cases the approval must catch, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what happens when the worker is wrong. As your **developer**, it builds the durable worker tests first, breaks it and prices it. As your **domain expert**, it writes the cases the approval must catch, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 > 🔁 **Chose piggyback first in step 7?** Build your buyers' main system as your first adapter, against the vendor's sandbox, next to the fake adapter, and keep every door test; the external-adapter rules in [step 45](../step-45-your-moat/#what-you-will-build) (per-company OAuth, the mirror rule, `OUTCOME_UNKNOWN`) apply from now, and the native Neon adapter can wait for your pivot. See [the Piggyback Protocol Pivot](../docs/piggyback-protocol-pivot.md).
 
@@ -133,7 +133,7 @@ Run all the hard tests. Then run fifty made-up jobs on the dev branch and write 
 
 **6. Review with the checklist yourself.** Go through the five mistakes in [33.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/when-claude-code-gets-it-wrong/) on your own code, by hand, and write what you found in `NOTES.md`.
 
-**7. Talk it through with your co-founder.** Argue one design choice, then check you understand what was built. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Argue one design choice, then check you understand what was built. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 I'll name the design choice in this worker I'm least sure of (for example how conversations map to Durable Objects, what needs an approval, or how long an approval link lives) and my reason. Argue for a different choice as well as you can, using our spec, tests and costs, and tell me what would make mine fail with a real customer. I decide whether to keep or change it. Then explain the worker as if to a non-technical co-founder: what happens, step by step, when a customer answers three days later, and when the server crashes right after a posting, and ask me two questions to check I understand it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.

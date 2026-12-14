@@ -83,11 +83,11 @@ In `venture/product/`, an MCP server at `/mcp` in the same Worker:
 
 - [Step 20](../step-20-the-customer-door/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the tool descriptions yourself: they are product copy for a model.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which tools a customer would really call. As your **developer**, it builds and tests the MCP server in three clients. As your **domain expert**, it writes realistic requests a professional would make, for the tool-selection test. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which tools a customer would really call. As your **developer**, it builds and tests the MCP server in three clients. As your **domain expert**, it writes realistic requests a professional would make, for the tool-selection test. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 21, and write your "Done when" sentence at the top of `step-21-your-product-as-an-mcp-connector/NOTES.md`.
 
@@ -121,7 +121,7 @@ Read the Cloudflare MCP docs and the Better Auth MCP plugin docs. Add an MCP ser
 Write evals/tool-selection.jsonl with twenty requests a customer of mine might make (including three that need no tool and two that are ambiguous), each with the tool that should be chosen, and a script that runs them through the model with my tool list and scores the choice. Run it, and for every miss, propose a change to the tool's description. I'll decide which to make.
 ```
 
-**7. Talk it through with your co-founder.** Use your connector as a customer would. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Use your connector as a customer would. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Give me five realistic requests a customer of mine might type in Claude or ChatGPT, and for each tell me which of our tools you would choose and why. Then tell me which tool description confused you, and how you would rewrite it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

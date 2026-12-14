@@ -9,9 +9,9 @@
 > [!IMPORTANT]
 > **The main focus: building a Universal AI Application.** This is not merely a program for building an AI-native startup. It teaches founders how to build companies that can participate in the emerging ecosystem of universal AI applications while retaining ownership of their business logic, knowledge, infrastructure and customer relationships. A **[Universal AI Application](#what-is-a-universal-ai-application)** is a product whose capabilities work wherever its customers work with AI: inside AI apps such as Claude and ChatGPT, and on its own. **The promise:** you build one product, a shared core you own with [two faces](#the-architecture-one-product-two-faces-one-core-you-own): a standalone AI Worker that does the work for your customers ([step 18](step-18-build-the-durable-worker/)), and MCP connectors and interactive apps that bring it inside Claude and ChatGPT ([steps 21 to 23](step-21-your-product-as-an-mcp-connector/), [34](step-34-every-client-every-release/) and [38 to 40](step-38-generative-ui/)). Under both faces sit [three governed records you own](#the-three-records-you-own-ksor-ssor-and-dsor): the **KSoR** knows, the **SSoR** tracks and the **DSoR** acts. **The AI apps become doors to your product, not landlords of it.** The academy answers [three questions](#three-questions-one-academy): what to build, how to build it, and how to enter a market incumbents own. Together they are a roadmap for AI-native startups in 2027 and beyond.
 
-**A structured venture-building academy for the AI Worker economy, built on one idea: one human and AI can build a startup.** Your AI, [**Claude Code** or **Codex**](#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert), plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit. Taken to its limit, this is the [one-person unicorn](docs/one-person-unicorn.md).
+**A structured venture-building academy for the AI Worker economy, built on one idea: one human and AI can build a startup.** Your AI, [**Claude Code** (or **Codex** or **OpenCode**)](#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert), plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit. Taken to its limit, this is the [one-person unicorn](docs/one-person-unicorn.md).
 
-It is not merely an AI bootcamp that teaches tools: it is where you start a company whose work is done by AI Workers, with the structure, evidence and checks a venture needs. You take one startup of your own through the four stages of Anthropic's [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea**, **MVP**, **Launch** and **Scale**, passing each stage's exit test with real evidence, and you build its product on the affordable, self-improving AI Worker stack from Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/). The recommended path is to build the default venture first and your own afterwards: take **Ledger Desk** through all 51 steps, then make a [Domain Switch Fork](docs/domain-switch-fork.md) and, with Claude Code or Codex, rewrite your finished company into the domain you want to build in or the client problem you want to solve. Founders who already have a tested idea may bring it from step 7, alone or as a founding pair. **Ledger Desk** is an AI-native firm that keeps the accounting books for small businesses and retailers, closes them every month, and charges a monthly fee per business. Owners and managers simply talk to it, on WhatsApp or in any chat they already use, so running the business becomes as easy as sending a message: they tell it an expense happened, with a photo of the receipt, and the AI Worker records it; and they ask it financial questions ("what did we spend on flour last month?", "how much cash do we have?") and get answers from their own books, with the entries behind each answer.
+It is not merely an AI bootcamp that teaches tools: it is where you start a company whose work is done by AI Workers, with the structure, evidence and checks a venture needs. You take one startup of your own through the four stages of Anthropic's [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea**, **MVP**, **Launch** and **Scale**, passing each stage's exit test with real evidence, and you build its product on the affordable, self-improving AI Worker stack from Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/). The recommended path is to build the default venture first and your own afterwards: take **Ledger Desk** through all 51 steps, then make a [Domain Switch Fork](docs/domain-switch-fork.md) and, with Claude Code (or Codex), rewrite your finished company into the domain you want to build in or the client problem you want to solve. Founders who already have a tested idea may bring it from step 7, alone or as a founding pair. **Ledger Desk** is an AI-native firm that keeps the accounting books for small businesses and retailers, closes them every month, and charges a monthly fee per business. Owners and managers simply talk to it, on WhatsApp or in any chat they already use, so running the business becomes as easy as sending a message: they tell it an expense happened, with a photo of the receipt, and the AI Worker records it; and they ask it financial questions ("what did we spend on flour last month?", "how much cash do we have?") and get answers from their own books, with the entries behind each answer.
 
 > [!IMPORTANT]
 > **📘 Built on Anthropic's [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup).** The playbook is the academy's strategy: its four stages are our four stages, its exit criteria are our gates, and its warnings are the traps each step helps you avoid. Read it once before step 7, and reread each stage's section as you reach it. [docs/playbook-map.md](docs/playbook-map.md) shows where each part of it is practised.
@@ -20,7 +20,7 @@ It is not merely an AI bootcamp that teaches tools: it is where you start a comp
 > **A structured way to start your own AI-native startup.** This academy gives you a path from zero to your own company, in two stages:
 >
 > 1. **Learn the whole company on Ledger Desk.** In 51 steps you build a complete AI-native startup on a guided example: real customer conversations, a durable AI Worker, MCP connectors and apps, the three governed records, a pilot, billing, a channel, a moat and a company story. Every decision, gate and test is made once, with a worked example beside you.
-> 2. **Switch it to your own domain.** With a [Domain Switch Fork](docs/domain-switch-fork.md), you copy your finished company and, with Claude Code or Codex, rewrite it for [the domain you choose](docs/domain-switch-fork.md#domains-you-can-choose) or [the client problem you are solving](docs/domain-switch-fork.md#types-of-problem-you-can-solve). You keep the core that works in any field, rewrite the domain layer, and redo the evidence with real people.
+> 2. **Switch it to your own domain.** With a [Domain Switch Fork](docs/domain-switch-fork.md), you copy your finished company and, with Claude Code (or Codex), rewrite it for [the domain you choose](docs/domain-switch-fork.md#domains-you-can-choose) or [the client problem you are solving](docs/domain-switch-fork.md#types-of-problem-you-can-solve). You keep the core that works in any field, rewrite the domain layer, and redo the evidence with real people.
 >
 > So you never start your own startup from a blank page. You start from a working company you built yourself and understand line by line, and you follow the same stages, gates and checks a second time, faster, in your own market. Founders who already have an idea tested with real people may build it from step 7 instead.
 
@@ -104,7 +104,7 @@ Each idea has its steps. You choose one vertical, one body of work, and decide w
 
 ## Why a venture-building academy
 
-Building is no longer the hard part. With Claude Code or Codex as co-founder, developer and domain expert, one founder can often ship in weeks what used to take a team months, though production engineering, regulation and professional judgment still set real limits. So the founders who win are the ones who choose well what to build, prove it with real people before they build it, keep every worker earning more than it costs, and build a company that keeps running when they step out of the loop.
+Building is no longer the hard part. With Claude Code (or Codex) as co-founder, developer and domain expert, one founder can often ship in weeks what used to take a team months, though production engineering, regulation and professional judgment still set real limits. So the founders who win are the ones who choose well what to build, prove it with real people before they build it, keep every worker earning more than it costs, and build a company that keeps running when they step out of the loop.
 
 Courses on AI tools teach you to build. A venture-building academy makes you build a company: one venture, carried from an idea to a business that runs without you, with a gate at every stage that you pass only with real evidence. It teaches both halves of that:
 
@@ -117,7 +117,7 @@ Courses on AI tools teach you to build. A venture-building academy makes you bui
 
 ## Desired outcomes
 
-The book and all four Panaversity programs share four [desired outcomes](docs/desired-outcomes.md), modelled on Singapore's [Desired Outcomes of Education](https://www.moe.gov.sg/education-in-sg/desired-outcomes). You should finish as **a self-directed learner**, **a confident AI-native professional**, **a builder who contributes** and **a responsible steward of AI**. In this academy, that means you can: found and run an AI-native company with real customers, as one person or a founding pair, with AI as the workforce. [Desired outcomes](docs/desired-outcomes.md) shows how this academy builds each one, and where this academy sits among the others.
+The book and all six Panaversity bootcamps share four [desired outcomes](docs/desired-outcomes.md), modelled on Singapore's [Desired Outcomes of Education](https://www.moe.gov.sg/education-in-sg/desired-outcomes). You should finish as **a self-directed learner**, **a confident AI-native professional**, **a builder who contributes** and **a responsible steward of AI**. In this academy, that means you can: found and run an AI-native company with real customers, as one person or a founding pair, with AI as the workforce. [Desired outcomes](docs/desired-outcomes.md) shows how this academy builds each one, and where this academy sits among the others.
 
 ## Take charge of your own learning
 
@@ -133,7 +133,7 @@ This academy is taught with the **[Panaversity AI Learning Framework (PALF): Rea
 
 - **Anyone who wants to found an AI-native startup.** You don't need to have done another Panaversity bootcamp or to read the book first: this academy teaches everything it uses. If you have never written code, the first milestone, **the Founder's Toolkit**, teaches you to direct Claude Code from a spec and tests, run a small AI Worker, deploy to the cloud and measure what a worker costs. Be ready for it to take longer than its estimate: Claude writes the code, but you must understand enough to check it, including background work, database transactions, sign-in and security. Founding with a partner who builds, and retaking Step 00's build tests before step 16, is the safer route.
 - **Graduates of the other Panaversity bootcamps**, [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work), [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) and [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers), who usually test out of the toolkit in Step 00.
-- **A founding pair**: a domain expert who knows the work (an accountant, a lawyer, a clinic manager) and an AI builder. Either can start with no background in the other's field, because Claude Code or Codex can play either missing half: the AI builder, as your developer, or the domain expert, who teaches you the field while you find a professional to check and sign the rules your product rests on. If you can't find one yet, you [interview your AI as the expert and verify it](docs/one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert).
+- **A founding pair**: a domain expert who knows the work (an accountant, a lawyer, a clinic manager) and an AI builder. Either can start with no background in the other's field, because Claude Code (or Codex) can play either missing half: the AI builder, as your developer, or the domain expert, who teaches you the field while you find a professional to check and sign the rules your product rests on. If you can't find one yet, you [interview your AI as the expert and verify it](docs/one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert).
 - **Forward Deployed Engineers (FDEs).** The academy is built for founders, but much of what you learn is an FDE's daily work: going into a company, finding the problem worth solving, and solving it with AI inside the systems it already runs. See [For Forward Deployed Engineers](#for-forward-deployed-engineers).
 
 ### For Forward Deployed Engineers
@@ -159,11 +159,11 @@ What is for founders only: choosing a vertical and a beachhead, pricing and bill
 
 This academy prepares you for **Panaversity Certified Startup Founders Fundamentals (PCSF-F)**, a new Panaversity certification. It does not prepare you for any Claude certification. Each milestone practises one area of PCSF-F, and the [PCSF-F skills map](docs/pcsf-f-skills-map.md) shows which step practises which skill. The credential rests on the skills you show, with real evidence; your company's traction is reported beside it, as it is ([SUBMITTING](SUBMITTING.md#9-how-each-step-is-graded)). What you leave with matters as much as the credential: a company, validated and built, with the evidence of how far it got.
 
-**The exam.** PCSF-F is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It stands alone, with no prerequisite: 105 questions in 180 minutes, across eight domains from the Founder's Toolkit to scaling a company that runs without its founder, with a pass mark of 72 percent (76 of 105). Most questions are short scenarios about another startup at a moment of decision, in the style of Anthropic's certification exams, with some exhibit, calculation and ordering questions where the subject calls for them. The [PCSF-F exam guide](docs/pcsf-f-exam-guide.md) is its blueprint: the domains and their weights (half the exam is Domain 4, Building Universal AI Applications, on the academy's reference stack), the 34 objectives, the question types, six sample questions, scoring and exam day.
+**The exam.** PCSF-F is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It stands alone, with no prerequisite: 125 questions in 210 minutes, across nine domains from the Founder's Toolkit to scaling a company that runs without its founder and making its AI Worker ambient, with a pass mark of 72 percent (90 of 125). This academy prepares you for Domains 1 to 8; its [Part II](https://github.com/panaversity/learn-ambient-ai-workers) prepares you for Domain 9, *Ambient Workers and Model Independence*, so build both before you book. This academy's two mocks cover Domains 1 to 8 (105 questions each); Part II holds the two full 125-question PCSF-F mocks and the final readiness gate. Most questions are short scenarios about another startup at a moment of decision, in the style of Anthropic's certification exams, with some exhibit, calculation and ordering questions where the subject calls for them. The [PCSF-F exam guide](docs/pcsf-f-exam-guide.md) is its blueprint: the domains and their weights (Domain 4, Building Universal AI Applications, on the academy's reference stack, is the largest, at 52 questions), the 44 objectives, the question types, seven sample questions, scoring and exam day.
 
-**How the academy prepares you.** Every step from 1 to 51 ends with ten to twelve practice questions in the exam's style, with the answers, each naming its domain, its objective and the section to re-read, collected at the end. After the capstone, three exam-preparation steps take you the rest of the way: [step 52](step-52-know-the-exam/) maps the objectives to your own evidence and measures your starting point, [step 53](step-53-revise-weak-domains/) revises your weak domains with case drills and fault drills, and [step 54](step-54-timed-practice/) has two full mock exams and a readiness gate before you book. Claude wrote the questions and a second AI checked every key without seeing it; a human expert has not yet reviewed them.
+**How the academy prepares you.** Every step from 1 to 51 ends with ten to twelve practice questions in the exam's style, with the answers, each naming its domain, its objective and the section to re-read, collected at the end. After the capstone, three exam-preparation steps take you the rest of the way: [step 52](step-52-know-the-exam/) maps the objectives to your own evidence and measures your starting point, [step 53](step-53-revise-weak-domains/) revises your weak domains with case drills and fault drills, and [step 54](step-54-timed-practice/) has two Part I mock exams (105 questions on Domains 1 to 8) and a readiness gate. The two full 125-question PCSF-F mocks, covering all nine domains, and the final gate before you book are in Part II. Claude wrote the questions and a second AI checked every key without seeing it; a human expert has not yet reviewed them.
 
-**Then: Part II and PCSF-P.** After this academy comes its Part II, **[Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks)** (short name AI Worker Bricks): you take the worker you built here apart into bricks you own, run it on a Claude runtime as well as Pi Durable, prove both with the same golden set, assemble a second worker, let workers hand work to each other and to another company's agent over A2A, reach people on WhatsApp, take and make payments through agents, and hand a worker over to a client. It prepares you for **PCSF-P, Panaversity Certified Startup Founders Professional**, the professional level above PCSF-F (70 questions in 120 minutes), with practice questions in every step, two mock exams and a readiness gate. PCSF-F is recommended before PCSF-P.
+**Then: Parts II and III, and PCSF-P.** After this academy comes its Part II, **[Build Serverless Ambient AI Workers: Keep the Worker, Change the Model (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ambient-ai-workers)** (short name Ambient AI Workers): you keep Ledger Desk and make its worker ambient, so it watches a shop's bills, bank balance and close on its own, prepares options checked by code, asks before it pays or sends anything, works with its own identity, browser and computer, switches its model with evidence, and is benchmarked honestly against the market's reference product. It prepares you for Domain 9 of this academy's exam, PCSF-F, *Ambient Workers and Model Independence*, with practice questions in every step, two Domain 9 drills, and the two full 125-question PCSF-F mocks with the final readiness gate before you book. Then comes Part III, **[Build Composable AI Workers: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part III)](https://github.com/panaversity/learn-composable-ai-workers)** (short name Composable AI Workers): you take the ambient worker you built in Part II apart into bricks with contracts you own, run it on a Claude runtime as well as Pi Durable, prove both with the same golden set, assemble a second worker, let workers hand work to each other and to another company's agent over A2A, reach people on WhatsApp, take and make payments through agents, and hand a worker over to a client. It prepares you for **PCSF-P, Panaversity Certified Startup Founders Professional**, the professional level above PCSF-F (70 questions in 120 minutes), with practice questions in every step, two mock exams and a readiness gate. PCSF-F is recommended before PCSF-P.
 
 Each stage gate you pass is also a portfolio achievement you can show, before you finish (these are milestones in your portfolio, not separate certifications):
 
@@ -185,18 +185,18 @@ Two readings sit under everything you do here:
 
 Every Panaversity bootcamp asks you to read **[Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)**, four short pages in *The AI Agent Factory*. The other bootcamps ask you to read it before you graduate. This one asks you to act on it: in Step 7 you decide whether your startup sells finished work or software, and every later step builds on that choice.
 
-## One human and AI: Claude Code or Codex as your co-founder, developer and domain expert
+## One human and AI: Claude Code (or Codex) as your co-founder, developer and domain expert
 
 A single founder and an AI teammate, Claude or ChatGPT, working together, can build a startup. That is the academy's central idea, and taken to its limit it is the **one-person unicorn**: a private company valued at $1 billion or more, founded, built and largely run by one person who uses AI as a workforce multiplier. No solo company has yet been widely confirmed at that value, so treat it as a direction, not a promise: the academy grades your skills and reports your traction as it is, never a valuation. [The One-Person Unicorn](docs/one-person-unicorn.md) explains the idea, its limits, and where each of its risks (human bottlenecks, generic output, burnout and isolation) is answered in the steps.
 
-You will do almost all of your work in one of two coding agents, and it plays three roles in your company:
+You will do almost all of your work in a coding agent, beside **GitHub Desktop**, where you read, commit and push every change yourself. The agent plays three roles in your company:
 
-- **Claude Code**, Anthropic's, in the **Code** tab of Claude Desktop, with a Claude plan that includes it.
-- **Codex**, OpenAI's, in the Codex app, with a ChatGPT plan that includes it.
+- **Claude Code**, Anthropic's, in the **Code** tab of Claude Desktop, with a Claude plan that includes it. This is the default, in all three parts of the academy.
+- **Codex**, OpenAI's, or **OpenCode**, the open-source agent, if you prefer, or for the [zero-cost route](docs/quratulain-zero-cost-ai-workflow.md).
 
-Pick one as your main tool. Every prompt in the academy works in both, and both read the repo's instructions (Claude Code through `CLAUDE.md`, Codex through `AGENTS.md`). If you can, install the other one too: it is your independent reviewer before each milestone. Where a step says "Claude Code" or "Claude" about your own work, read it as whichever tool you use. The book's lessons are written for Claude Code; if you build with Codex, [this table](docs/panaversity-ai-method.md#if-you-build-with-codex) maps each setting they use. Your product itself is built to work in both Claude and ChatGPT, through MCP. Every step opens with a 🦄 note that says what each role does in that step.
+Every prompt in the academy works in all three, and all read the repo's instructions (Claude Code through `CLAUDE.md`, Codex and OpenCode through `AGENTS.md`). If you can, install a second one too: it is your independent reviewer before each milestone. [Work with your coding agent and GitHub Desktop](docs/your-coding-agent-and-github-desktop.md) shows how to set up the two apps side by side, the ten moves of every step, and prompts for each moment. Where a step says "Claude Code" or "Claude" about your own work, read it as whichever tool you use. The book's lessons are written for Claude Code; if you build with Codex, [this table](docs/panaversity-ai-method.md#if-you-build-with-codex) maps each setting they use. Your product itself is built to work in both Claude and ChatGPT, through MCP. Every step opens with a 🦄 note that says what each role does in that step.
 
-| Role | What Claude Code or Codex does | What you do |
+| Role | What Claude Code (or Codex) does | What you do |
 | --- | --- | --- |
 | **Co-founder** | Thinks out loud with you: interviews you, challenges your assumptions with evidence, plays the sceptical customer, investor or competitor, and proposes options with their trade-offs | Decide, and talk to the real people |
 | **Developer** | Does all the development, testing and deployment: writes the code, the tests and the evals, runs them, fixes what fails, and deploys to your own accounts | Set the goal and the checks, read the results, approve each deploy, and commit |
@@ -279,8 +279,8 @@ One rule keeps them apart: **every fact has exactly one authority.** The KSoR sa
 - **Real evidence, never pretend evidence.** The Idea and MVP stages need real conversations with real people. A prototype is a prop for those conversations, not proof. Inventing an interview, a user or a payment fails the step.
 - **Honest exits pass.** If the evidence says your idea is wrong, saying so with evidence passes the gate. You then pivot, start the default venture, or park the idea, and carry on.
 - **Gates between stages.** You leave a stage only when you pass its exit test, and each stage ends with a recorded project defence.
-- **The Panaversity AI Method**, with a human in the loop: you work in Claude Code or Codex on your local fork, as your AI co-founder, developer and domain expert: you discuss and decide together, it builds from your spec and your failure tests, you review, and you commit and push in GitHub Desktop. Your memos and your pitch improve in graded rounds with the Dr. Gilsdorf method.
-- **You write everything.** You fork this repo and write all the code and documents yourself, with Claude Code or Codex. No starter or solution code is supplied.
+- **The Panaversity AI Method**, with a human in the loop: you work in Claude Code (or Codex) on your local fork, as your AI co-founder, developer and domain expert: you discuss and decide together, it builds from your spec and your failure tests, you review, and you commit and push in GitHub Desktop. Your memos and your pitch improve in graded rounds with the Dr. Gilsdorf method.
+- **You write everything.** You fork this repo and write all the code and documents yourself, with Claude Code (or Codex). No starter or solution code is supplied.
 
 ## How long it takes
 
@@ -299,7 +299,7 @@ You can build while you wait: start the next step's reading and design while int
 
 ## The four stages
 
-Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace, how AI Workers work, directing Claude Code or Codex, Agent Skills, the cloud, and measuring a worker. Then:
+Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace, how AI Workers work, directing Claude Code (or Codex), Agent Skills, the cloud, and measuring a worker. Then:
 
 | Stage | Exit test | What you build | Book |
 | --- | --- | --- | --- |
@@ -316,9 +316,9 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | --- | --- | --- | --- | --- |
 | 0 | [`step-00-readiness-check/`](step-00-readiness-check/) | Are you ready? Time, accounts, your venture and your partner, and seven tests that let you skip the toolkit. Not graded |  | Ready to build |
 | **The Founder's Toolkit** | | | | |
-| 1 | [`step-01-your-founder-workspace/`](step-01-your-founder-workspace/) | GitHub Desktop, Claude Code or Codex as your AI co-founder, developer and domain expert, and the Panaversity AI Method in practice | Ch 12, 15 | Ready to build |
+| 1 | [`step-01-your-founder-workspace/`](step-01-your-founder-workspace/) | GitHub Desktop, Claude Code (or Codex) as your AI co-founder, developer and domain expert, and the Panaversity AI Method in practice | Ch 12, 15 | Ready to build |
 | 2 | [`step-02-how-ai-workers-work/`](step-02-how-ai-workers-work/) | Models, tokens, tools, the agent loop, MCP: a tiny worker built by hand, tested without a key | Ch 17, 21 | Ready to build |
-| 3 | [`step-03-code-you-can-direct/`](step-03-code-you-can-direct/) | Spec, failure tests, Claude Code or Codex, review: enough TypeScript to read what Claude wrote | Ch 13, 15, 32 | Ready to build |
+| 3 | [`step-03-code-you-can-direct/`](step-03-code-you-can-direct/) | Spec, failure tests, Claude Code (or Codex), review: enough TypeScript to read what Claude wrote | Ch 13, 15, 32 | Ready to build |
 | 4 | [`step-04-agent-skills/`](step-04-agent-skills/) | Agent Skills: how your expert does the work, written down so Claude does it the same way every time | Ch 16 | Ready to build |
 | 5 | [`step-05-the-cloud-in-an-afternoon/`](step-05-the-cloud-in-an-afternoon/) | A Worker, a Durable Object and a Neon table only its own company can read; then clean up | Ch 19 | Ready to build |
 | 6 | [`step-06-measure-an-ai-worker/`](step-06-measure-an-ai-worker/) | A golden set, a judge, the cost of a call and a cheaper model compared. **Defence 1** | Ch 21, 24, 29, 32 | Ready to build |
@@ -330,7 +330,7 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 11 | [`step-11-plan-customer-discovery/`](step-11-plan-customer-discovery/) | Who to talk to, questions about the last time, outreach and a tracker, privacy |  | Ready to build |
 | 12 | [`step-12-talk-to-real-people/`](step-12-talk-to-real-people/) | Real interviews, a debrief after each, evidence for and against after every five |  | Ready to build |
 | 13 | [`step-13-price-it-before-you-build/`](step-13-price-it-before-you-build/) | The model is the biggest bill: a cost model, a first price, contribution on paper | Ch 32, 37 | Ready to build |
-| 14 | [`step-14-the-prototype-as-a-prop/`](step-14-the-prototype-as-a-prop/) | One core interaction, built with Claude Code or Codex, put in front of five people | Ch 27 | Ready to build |
+| 14 | [`step-14-the-prototype-as-a-prop/`](step-14-the-prototype-as-a-prop/) | One core interaction, built with Claude Code (or Codex), put in front of five people | Ch 27 | Ready to build |
 | 15 | [`step-15-the-idea-gate/`](step-15-the-idea-gate/) | Four gates, three exit questions, and an honest decision. **Defence 2** |  | Ready to build |
 | **Stage 2: MVP** | | | | |
 | 16 | [`step-16-choose-the-foundation/`](step-16-choose-the-foundation/) | Claude Managed Agents or the open stack: two workers, one crash, one priced memo | Ch 22, 23, 32, 33 | Ready to build |
@@ -371,15 +371,15 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 49 | [`step-49-the-financial-model/`](step-49-the-financial-model/) | A fleet and its price, build or rent, break-even, runway, and the First Reference Worker | Ch 37 | Ready to build |
 | 50 | [`step-50-the-company-story/`](step-50-the-company-story/) | A case study, an investor or partner memo, a data room built from your own evidence |  | Ready to build |
 | 51 | [`step-51-capstone-demo-day/`](step-51-capstone-demo-day/) | The whole company, shown working and defended. **Defence 7** | All | Ready to build |
-| 52 | [`step-52-know-the-exam/`](step-52-know-the-exam/) | Exam preparation: the PCSF-F guide, the 34 objectives mapped to your evidence, a scorer you build and test, and a timed diagnostic. Pass or fail |  | Ready to build |
+| 52 | [`step-52-know-the-exam/`](step-52-know-the-exam/) | Exam preparation: the PCSF-F guide, the 44 objectives mapped to your evidence, a scorer you build and test, and a timed diagnostic. Pass or fail |  | Ready to build |
 | 53 | [`step-53-revise-weak-domains/`](step-53-revise-weak-domains/) | Exam preparation: a revision plan by objective, case drills on other startups, fault drills on a throwaway branch of your own product, a skeptical examiner, one gap built. Pass or fail |  | Ready to build |
-| 54 | [`step-54-timed-practice/`](step-54-timed-practice/) | Exam preparation: two full mock exams, a readiness gate and your booking decision. Pass or fail |  | Ready to build |
+| 54 | [`step-54-timed-practice/`](step-54-timed-practice/) | Exam preparation: two Part I mock exams (Domains 1 to 8), a readiness gate and your booking decision. Pass or fail |  | Ready to build |
 
 ### Milestones
 
 | Milestone | Steps | What you can do at the end |
 | --- | --- | --- |
-| 1. The Founder's Toolkit | 1 to 6 | Direct Claude Code or Codex from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon |
+| 1. The Founder's Toolkit | 1 to 6 | Direct Claude Code (or Codex) from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon |
 | 2. Idea | 7 to 15 | Show, with real conversations, that a real problem exists, that your solution fits it, and that a price could leave a margin |
 | 3. Build the MVP | 16 to 24 | Choose a foundation with numbers, and build a durable, signed-in, multi-tenant, security-reviewed worker, reachable as an MCP connector and an MCP App inside Claude and ChatGPT, from your own spec and tests |
 | 4. First users | 25 to 27 | Run a pilot with real users and read its numbers honestly |
@@ -387,8 +387,9 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 6. A business that grows | 36 to 42 | Know your numbers, get paid, put generative UI, skills and a plugin inside Claude and ChatGPT, acquire customers through one channel, and run the company's routine without you |
 | 7. Scale | 43 to 51 | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
 | Exam preparation | 52 to 54 | Sit PCSF-F with evidence that you are ready: your weak domains revised, two unseen mock exams passed against a gate you set in advance. Graded pass or fail, outside the capstone |
-| Then: Part II | After 54 | Take your worker apart into bricks you own, run it on two runtimes, connect it to other workers and hand it over, in [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks), and prepare for PCSF-P |
-| Then: your own company | After 51 | Make a [Domain Switch Fork](docs/domain-switch-fork.md) of your finished work and rewrite it, with Claude Code or Codex, into [the domain you choose](docs/domain-switch-fork.md#domains-you-can-choose) or a client's problem: keep the domain-neutral core and its tests, rewrite the domain layer, and redo the evidence with real people. Not graded |
+| Then: Part II | After 54 | Make Ledger Desk's worker ambient: standing duties, alerts only when they matter, approvals bound to what the owner saw, its own identity, browser and computer, a live model switch, and a matched benchmark against the market's reference product, in [Build Serverless Ambient AI Workers: Keep the Worker, Change the Model (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ambient-ai-workers) |
+| Then: Part III | After Part II | Take your ambient worker apart into bricks with contracts you own, run it on two runtimes, connect it to other workers and hand it over, in [Build Composable AI Workers: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part III)](https://github.com/panaversity/learn-composable-ai-workers), and prepare for PCSF-P |
+| Then: your own company | After 51 | Make a [Domain Switch Fork](docs/domain-switch-fork.md) of your finished work and rewrite it, with Claude Code (or Codex), into [the domain you choose](docs/domain-switch-fork.md#domains-you-can-choose) or a client's problem: keep the domain-neutral core and its tests, rewrite the domain layer, and redo the evidence with real people. Not graded |
 
 At the end of each milestone (steps 6, 15, 24, 27, 35, 42 and 51) you record a short **project defence**. The stage gates (15, 27, 42 and 51) defend your evidence and your decision; the build milestones (6, 24 and 35) walk through your code.
 
@@ -399,7 +400,7 @@ The **Universal AI Application stack**: the Agent Factory Stack (TypeScript, Clo
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-universal-ai-app-stack-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/diagram-universal-ai-app-stack-light.png">
-  <img src="assets/diagram-universal-ai-app-stack-light.png" alt="The Universal AI Application reference stack, layer by layer. Channels: Claude and ChatGPT through standard MCP and MCP Apps, WhatsApp, signed links, email, a public API with webhooks, and Cron Triggers. Face 2: a stateless MCP server with createMcpHandler at /mcp, MCP Apps screens in React, Tasks, Events and elicitation, Skills over MCP and a plugin. Face 1: Pi Durable on Durable Objects, Cloudflare Workflows, Queues and Cron Triggers. Product core: TypeScript, one tool layer with input schemas, the approved knowledge in a ksor record (KSoR), case files (SSoR), the governed door (DSoR) with adapters such as your own store, QuickBooks or Xero, Agent Skills, AI Gateway with a model router, open-weight models, pgvector with bge-m3 embeddings, and Stripe. Trust: Better Auth with the organization plugin and OAuth, the tenant module, forced row-level security in Neon, an audit log and OpenTelemetry traces. Evals: Vitest in the Workers runtime from recorded model answers, and Promptfoo for AI evals with code checks first and a judge second, red teaming and side-by-side models. Data and infrastructure: Neon Postgres, Durable Objects, R2 for receipts and Cloudflare Workers, plus the customer's own systems such as QuickBooks or Xero through adapters. Build and ship: Claude Code or Codex, GitHub Desktop, the Cloudflare CLI (cf) and GitHub Actions." width="100%">
+  <img src="assets/diagram-universal-ai-app-stack-light.png" alt="The Universal AI Application reference stack, layer by layer. Channels: Claude and ChatGPT through standard MCP and MCP Apps, WhatsApp, signed links, email, a public API with webhooks, and Cron Triggers. Face 2: a stateless MCP server with createMcpHandler at /mcp, MCP Apps screens in React, Tasks, Events and elicitation, Skills over MCP and a plugin. Face 1: Pi Durable on Durable Objects, Cloudflare Workflows, Queues and Cron Triggers. Product core: TypeScript, one tool layer with input schemas, the approved knowledge in a ksor record (KSoR), case files (SSoR), the governed door (DSoR) with adapters such as your own store, QuickBooks or Xero, Agent Skills, AI Gateway with a model router, open-weight models, pgvector with bge-m3 embeddings, and Stripe. Trust: Better Auth with the organization plugin and OAuth, the tenant module, forced row-level security in Neon, an audit log and OpenTelemetry traces. Evals: Vitest in the Workers runtime from recorded model answers, and Promptfoo for AI evals with code checks first and a judge second, red teaming and side-by-side models. Data and infrastructure: Neon Postgres, Durable Objects, R2 for receipts and Cloudflare Workers, plus the customer's own systems such as QuickBooks or Xero through adapters. Build and ship: Claude Code (or Codex), GitHub Desktop, the Cloudflare CLI (cf) and GitHub Actions." width="100%">
 </picture>
 
 | Layer | Reference choice |
@@ -415,9 +416,28 @@ The **Universal AI Application stack**: the Agent Factory Stack (TypeScript, Clo
 
 [The Universal AI Application guide](docs/universal-ai-application.md#the-universal-ai-application-stack) gives the reason for each choice, its alternatives and the steps that use it.
 
+## The Academy path: three parts, one company
+
+The AI-Native Founders Academy is one path in three parts. You build **one company, Ledger Desk** (or your own, after a Domain Switch Fork), and each part starts from the code and evidence the last one left you. You work the same way in all three: Claude Code in the **Code** tab of Claude Desktop (Codex or OpenCode if you prefer) beside **GitHub Desktop**, one session per step, and you commit every change yourself ([how](docs/your-coding-agent-and-github-desktop.md)).
+
+| Part | Bootcamp | Steps | You finish with | Exam | Named milestone |
+| --- | --- | --- | --- | --- | --- |
+| I | **The AI-Native Founders Academy** (this bootcamp) | 00 to 54 | A Universal AI Application with a durable AI Worker on Pi Durable, its MCP App, three governed records and a launched company | PCSF-F, Domains 1 to 8 | |
+| II | [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers) | 00 to 19 | The same worker made ambient: standing duties, events, its own identity, browser and computer, any model, benchmarked against Duet and Dots, priced, and judged by `DOES-IT-PAY.md` | PCSF-F, Domain 9 and the full mocks | Ambient Worker Builder (step 9), AI-Native Startup Founder (step 19) |
+| III | [Composable AI Workers](https://github.com/panaversity/learn-composable-ai-workers) | 00 to 22 | That worker as bricks with contracts, on two runtimes, a second worker in another industry, connected to other workers, paid through agents and handed over to a client | PCSF-P | AI Worker Factory Architect (step 21) |
+
+**How the parts connect.**
+
+- **Your forks sit side by side.** Clone each part's fork into the same parent folder (for example `Documents/GitHub/`): `learn-ai-native-startup`, then `learn-ambient-ai-workers`, then `learn-composable-ai-workers`. Each part reads the one before by its path (`../learn-ai-native-startup/`, `../learn-ambient-ai-workers/`) and never changes it, so every earlier grade stays exactly as it was.
+- **Part II starts where Part I's building ends,** at the step 51 capstone. Its Step 00 checks your Academy platform and worker; its step 1 copies them in. Joining from the CCDV-F Bootcamp Part II with the book's Labs 33 and 34 works too.
+- **Part III starts from Part II's step 19.** Its Step 00 checks that your ambient worker still passes Sunrise Bakery's reference day; its step 1 copies it in from Part II's `step-19-run-it-anywhere-then-decide/`.
+- **Your evidence travels with you.** The decision log, the benchmark records, the meet-or-beat scorecard and `DOES-IT-PAY.md` are carried forward and extended, not started again.
+- **Read, Build, Defend, in every part.** Each part reads the book before it builds: Part I, Chapters 12 to 37; Part II, above all Chapters 38 and 39; Part III, above all Chapter 40 ([the framework](docs/ai-learning-framework.md)).
+- **One Examination Board.** The same AI Examination Board grades all three parts and names the milestones ([Three named milestones](https://github.com/panaversity/learn-ambient-ai-workers#three-named-milestones)).
+
 ## Getting started
 
-Start with **Step 00: Are You Ready? Readiness Check**. It tells you whether to do the Founder's Toolkit or skip it. You need a computer you can install software on and a Claude plan that includes Claude Code or a ChatGPT plan that includes Codex; the toolkit walks you through everything else (GitHub Desktop, Node.js, Cloudflare and Neon with spending notifications set first, Stripe in test mode, and a model key with a spending limit). Unlike the other bootcamps, this one will cost some money once real users arrive: a domain, model calls and, at launch, probably a paid Cloudflare plan. [docs/costs.md](docs/costs.md) lists what you pay for and the limits to set first.
+Start with **Step 00: Are You Ready? Readiness Check**. It tells you whether to do the Founder's Toolkit or skip it. You need a computer you can install software on and a Claude plan that includes Claude Code (or, optionally, a ChatGPT plan that includes Codex, or OpenCode with a model you can use); the toolkit walks you through everything else (GitHub Desktop, Node.js, Cloudflare and Neon with spending notifications set first, Stripe in test mode, and a model key with a spending limit). Unlike the other bootcamps, this one will cost some money once real users arrive: a domain, model calls and, at launch, probably a paid Cloudflare plan. [docs/costs.md](docs/costs.md) lists what you pay for and the limits to set first.
 
 ### Your first day: from fork to your first step
 
@@ -426,7 +446,7 @@ Everything in this academy happens in **your own copy of this repo**. You never 
 1. **Create the accounts you need on day one.** A [GitHub](https://github.com/signup) account, and a Claude plan that includes Claude Code or a ChatGPT plan that includes Codex. Cloud, database, model and payment accounts come later, in the steps that use them, each with a spending limit set first.
 2. **Fork this repo.** Click **Fork** at the top of this page and choose your own account. If your company's strategy should stay private, make a private copy instead and add the grader as a collaborator ([SUBMITTING.md, section 1](SUBMITTING.md#1-fork-the-repository)). A founding pair makes **one** fork between them.
 3. **Clone your fork** in [GitHub Desktop](https://desktop.github.com/download/): **File → Clone Repository**, pick `<your-username>/learn-ai-native-startup`, and choose **For my own purposes** ([section 2](SUBMITTING.md#2-clone-your-fork)).
-4. **Open the folder in Claude Code or Codex.** Claude Code is the **Code** tab of the Claude desktop app; Codex is the Codex app. Either one reads the repo's `AGENTS.md` (Claude Code through `CLAUDE.md`), which tells it never to commit or push and never to write a real person's or customer's details into a file.
+4. **Open the folder in the Code tab of Claude Desktop** (or, optionally, in Codex or OpenCode), and set the rule that refuses commits and pushes ([set up once](docs/your-coding-agent-and-github-desktop.md#set-up-once)). Each one reads the repo's `AGENTS.md` (Claude Code through `CLAUDE.md`), which tells it never to commit or push and never to write a real person's or customer's details into a file.
 5. **Choose your path.** Most learners build the default venture, Ledger Desk, through all 51 steps first, then switch to their own domain or a client's problem in a [Domain Switch Fork](docs/domain-switch-fork.md). If you already have a tested idea, you may build it instead from step 7.
 6. **Do Step 00, the readiness check.** It takes an hour or two, isn't graded, and ends with your fork set up, your four founder checks answered and a decision: start at step 1 (the Founder's Toolkit) or test out and start at step 7.
 7. **Commit, tag and push your first step yourself** in GitHub Desktop (`step-00-done`). From here on, every step ends the same way.
@@ -441,11 +461,11 @@ Every step from 1 to 51 follows the same routine, so after the first few it beco
 | --- | --- | --- |
 | 1 | **Sync your fork** to pick up academy updates: **Sync fork → Update branch** on GitHub, then **Fetch origin** and **Pull origin** | GitHub and GitHub Desktop |
 | 2 | **Read the step's README**: the summary, the 🚀 note for your venture, and **Learn first** (the book lessons and docs it needs) | GitHub or your editor |
-| 3 | **Start a new session for the step** and write your "Done when" sentence at the top of the step's `NOTES.md` | Claude Code or Codex |
-| 4 | **Paste the step's prompts in order.** Each asks Claude Code or Codex to plan or explain before it changes anything; you read the plan, answer its questions and approve | Claude Code or Codex |
+| 3 | **Start a new session for the step** and write your "Done when" sentence at the top of the step's `NOTES.md` | Claude Code (or Codex) |
+| 4 | **Paste the step's prompts in order.** Each asks Claude Code (or Codex) to plan or explain before it changes anything; you read the plan, answer its questions and approve | Claude Code (or Codex) |
 | 5 | **Do the work only you can do**: talk to real people, decide, sign off. A step that needs real conversations can't be finished by AI alone | Outside the screen |
-| 6 | **Talk it through with your co-founder**: argue the step's main decision with it, one question at a time, and record what you decide in `venture/docs/decision-log.md` | Claude Code or Codex |
-| 7 | **Improve, check and commit**: paste the [end-of-step prompt](docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step), run the step's tests, go through its **Submission checklist**, then read the whole diff and commit | Claude Code or Codex, then GitHub Desktop |
+| 6 | **Talk it through with your co-founder**: argue the step's main decision with it, one question at a time, and record what you decide in `venture/docs/decision-log.md` | Claude Code (or Codex) |
+| 7 | **Improve, check and commit**: paste the [end-of-step prompt](docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step), run the step's tests, go through its **Submission checklist**, then read the whole diff and commit | Claude Code (or Codex), then GitHub Desktop |
 | 8 | **Tag and push**: tag the last commit `step-NN-done` in **History** (right-click, **Create Tag…**) and click **Push origin** | GitHub Desktop |
 
 At the end of each milestone (steps 6, 15, 24, 27, 35, 42 and 51) you also record a short project defence ([SUBMITTING.md, section 10](SUBMITTING.md#10-defend-your-project)). When you are ready to be graded, submit your fork once through the form ([section 8](SUBMITTING.md#8-submit-your-work)).
@@ -454,7 +474,7 @@ At the end of each milestone (steps 6, 15, 24, 27, 35, 42 and 51) you also recor
 
 ### How we work: local first, human in the loop
 
-This academy follows the **Panaversity AI Method** ([How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/)), as the other bootcamps do: clone your fork with GitHub Desktop, open it in Claude Code or Codex, start one session per step, give it least access, and review, commit and push yourself. Your co-founder runs the Cloudflare CLI for you, and you approve and question each command ([Let Your AI Co-founder Run the Cloudflare CLI](docs/cloudflare-cli-with-your-agent.md), with setups for Claude Code, Codex and OpenCode and prompts that teach each command). For long-running work while your computer is off, start a cloud session on your GitHub fork and review its branch yourself. A founding pair shares one fork: each partner works on a branch and the fork's owner reviews and merges.
+This academy follows the **Panaversity AI Method** ([How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/)), as the other bootcamps do: clone your fork with GitHub Desktop, open it in the Code tab of Claude Desktop (or Codex or OpenCode), start one session per step ([Work with your coding agent and GitHub Desktop](docs/your-coding-agent-and-github-desktop.md)), give it least access, and review, commit and push yourself. Your co-founder runs the Cloudflare CLI for you, and you approve and question each command ([Let Your AI Co-founder Run the Cloudflare CLI](docs/cloudflare-cli-with-your-agent.md), with setups for Claude Code, Codex and OpenCode and prompts that teach each command). For long-running work while your computer is off, start a cloud session on your GitHub fork and review its branch yourself. A founding pair shares one fork: each partner works on a branch and the fork's owner reviews and merges.
 
 > ⛔ **Do not open pull requests to this repository.** Your work stays in your fork, and you submit through the submission form, as [SUBMITTING.md](SUBMITTING.md) explains.
 
@@ -464,6 +484,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 
 - [SUBMITTING.md](SUBMITTING.md): fork, tag, submit, the rubric and the project defences
 - [The Panaversity AI Method](docs/panaversity-ai-method.md): how you work in every step
+- [Work with your coding agent and GitHub Desktop](docs/your-coding-agent-and-github-desktop.md): the Code tab of Claude Desktop (or Codex or OpenCode) beside GitHub Desktop, set up once, the ten moves of every step, and prompts for each moment
 - [Privacy and evidence](docs/privacy-and-evidence.md): the rules for real people's data, and proving your evidence is real
 - [Costs](docs/costs.md): what you pay for, the limits to set first, and cleanup
 - [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md): how to build for $0 with Codex on ChatGPT's free plan and a free AI API
@@ -472,7 +493,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 - [The Domain Switch Fork](docs/domain-switch-fork.md): after step 51, turn your finished Ledger Desk into your own company or a client's solution: what you keep, rewrite and redo, the domains you can choose and the types of problem you can solve
 - [Finding your Domain Switch Fork](docs/finding-your-domain-switch-fork.md): the Domain Discovery Framework for choosing your own domain before you switch, in six stages (founder fit, problem discovery, build to discover, company design, adversarial review, evidence gates), with an anchored scoring rubric, a customer evidence ladder, a worksheet and a worked example; read it before you choose
 - [The Piggyback Protocol Pivot](docs/piggyback-protocol-pivot.md): the entry strategy, piggyback on incumbents' platforms, standardize behind one contract, pivot to independence on evidence
-- [The One-Person Unicorn](docs/one-person-unicorn.md): how one human and AI (Claude Code or Codex), in three roles, can build a startup; the idea's honest limits; and where each of its risks is answered in the steps
+- [The One-Person Unicorn](docs/one-person-unicorn.md): how one human and AI (Claude Code (or Codex)), in three roles, can build a startup; the idea's honest limits; and where each of its risks is answered in the steps
 - [Founding across borders](docs/founding-across-borders.md): registering, getting paid, contracts, tax, data protection and trust when your customers are in other countries, for founders in any country
 - [The playbook, step by step](docs/playbook-map.md) and the [PCSF-F skills map](docs/pcsf-f-skills-map.md)
 - [The PCSF-F exam guide](docs/pcsf-f-exam-guide.md): the exam's domains, objectives, question types, sample questions and rules, and how steps 52 to 54 prepare you
@@ -483,31 +504,62 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 
 ## The Panaversity programs
 
-Four hands-on programs, and the Academy's Part II that joins two of them, follow *[The AI Agent Factory](https://agentfactory.panaversity.org/)*, each built in your own GitHub fork. Together they take you from managing AI Workers, to building them, to making them improve, to founding a company on them.
+Six hands-on bootcamps follow *[The AI Agent Factory](https://agentfactory.panaversity.org/)*, each built in your own GitHub fork. They are one path, not six separate courses: together they take you from managing AI Workers, to building them, to making them improve, to founding a company on them, to workers that act on their own and connect to anyone.
 
-| Program | For | What you learn to do | Prepares for |
-| --- | --- | --- | --- |
-| [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work) | Anyone, with no AI, coding or GitHub experience | Manage AI Workers: brief them, check their work, and sign before anything leaves the company | PCAO-F, then CCAO-F |
-| [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) | Builders, after PCAO-F | Build multi-tenant remote MCP servers and apps for Claude and ChatGPT | PCDV-F, then CCDV-F |
-| [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) | Builders, after Part I | Build AI Workers that hold a role, improve from feedback and are sold by the work they do | PCDV-F, then CCDV-F |
-| **The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn** (you are here) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
-| [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks) | Founders after the Academy, or builders after Part II (which follows Part I) | Take an AI Worker apart into bricks you own, run the same worker on a Claude runtime or an open one, proved with the same golden set, connect it to other workers and to another company's agent over A2A, let it reach people on WhatsApp and take and make payments through agents, and hand it over to a client | PCSF-P |
+### Six bootcamps, one path
 
-The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. All four ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
+```mermaid
+flowchart LR
+  B1["1. AI at Work (CCAO-F)"]
+  B2["2. MCP Apps (CCDV-F Part I)"]
+  B3["3. Self-Improving AI Workers (CCDV-F Part II)"]
+  B4["4. Founders Academy (Part I)"]
+  B5["5. Ambient AI Workers (Academy Part II)"]
+  B6["6. Composable AI Workers (Academy Part III)"]
+  B1 --> B2 --> B3
+  B4 --> B5 --> B6
+  B1 -.-> B4
+  B3 -. "with Labs 33 and 34" .-> B5
+  B3 -.-> B4
+  classDef here fill:#cce3fd,stroke:#1f6feb,stroke-width:3px
+  class B4 here
+```
+
+Pick the route that fits your goal:
+
+- **Manager route:** bootcamp 1 only. You manage AI Workers in your own job and pass PCAO-F, then CCAO-F.
+- **Developer (FDE) route:** bootcamps 1, 2 and 3. You build MCP Apps and self-improving AI Workers for clients and pass PCDV-F, then CCDV-F.
+- **Founder route:** bootcamps 4, 5 and 6, the Academy's three parts. You build your own AI-native company and pass PCSF-F, then PCSF-P. Bootcamp 4 needs no other program first.
+- **Builder to founder:** after bootcamp 3 and the book's Labs 33 and 34, join the founder route at bootcamp 5, or start the Academy at bootcamp 4.
+
+**What stays the same in all six.** You fork the bootcamp, clone it with GitHub Desktop, and build with a coding agent (Claude, with alternatives each bootcamp names) that never commits or pushes: you read every diff, commit, tag and push yourself. Every bootcamp teaches with [Read, Build, Defend](https://agentfactory.panaversity.org/how-to-use-this-book/#the-panaversity-ai-learning-framework-read-build-defend) and shares the same four desired outcomes. The AI Examination Board grades your submissions, and its grades feed one consolidated [Official All Pakistan AI Talent Ranking](https://github.com/panaversity/learn-mcp/blob/main/RANKING.md).
+
+**What carries forward.** Your forks sit side by side, and later bootcamps build on earlier work: the briefing and checking habits of bootcamp 1 become tests and evals in bootcamp 2; bootcamp 2's MCP server is the tool your AI Worker uses in bootcamp 3; and Ledger Desk, the Academy's worked example of an AI-native company, is the same company whose worker becomes ambient in bootcamp 5 and composable in bootcamp 6.
+
+| # | Bootcamp | For | What you learn to do | Prepares for |
+| --- | --- | --- | --- | --- |
+| 1 | [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work) | Anyone, with no AI, coding or GitHub experience | Manage AI Workers: brief them, check their work, and sign before anything leaves the company | PCAO-F, then CCAO-F |
+| 2 | [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) | Builders, after PCAO-F | Build multi-tenant remote MCP servers and apps for Claude and ChatGPT | PCDV-F, then CCDV-F |
+| 3 | [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) | Builders, after Part I | Build AI Workers that hold a role, improve from feedback and are sold by the work they do | PCDV-F, then CCDV-F |
+| 4 | **The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn** (you are here) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
+| 5 | [Build Serverless Ambient AI Workers: Keep the Worker, Change the Model (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ambient-ai-workers) | Founders after the Academy, or builders after bootcamp 3 and the book's Labs 33 and 34 | Make the Ledger Desk worker ambient: it holds standing duties, acts on its own only where the owner has allowed it, has its own identity, browser and computer, keeps every rule when its model changes, and is benchmarked honestly against the market's reference product | PCSF-F (Domain 9) |
+| 6 | [Build Composable AI Workers: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part III)](https://github.com/panaversity/learn-composable-ai-workers) | Graduates of the Academy Part II | Take the ambient worker apart into bricks with contracts you own, run it on a Claude or an open runtime proved with the same golden set, connect it to other workers and to another company's agent over A2A, reach people on WhatsApp, take and make payments through agents, and hand it over to a client | PCSF-P |
+
+The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. All six ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
 
 ### Three tracks, one AI workforce business
 
-Most AI courses teach you to build agents. *The AI Agent Factory* teaches you to build an AI workforce business, and three of these programs are its three tracks:
+Most AI courses teach you to build agents. *The AI Agent Factory* teaches you to build an AI workforce business, and three of these bootcamps are its three tracks:
 
-| Track | The outcome | Built on | Program |
+| Track | The outcome | Built on | Bootcamp |
 | --- | --- | --- | --- |
 | 1 | **Build what AI Workers use.** | MCP Apps on Cloudflare | [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) |
 | 2 | **Build AI Workers for enterprises.** | Claude Managed Agents | [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) |
-| 3 | **Build your own AI-native services company.** | Cloudflare and Pi Durable | **The AI-Native Founders Academy** (you are here) |
+| 3 | **Build your own AI-native services company.** | Cloudflare and Pi Durable | **The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn** (you are here) |
 
-**Joining tracks 2 and 3:** [Build AI Workers from Bricks: Run Anywhere, Connect to Anyone (The AI-Native Founders Academy Part II)](https://github.com/panaversity/learn-ai-worker-bricks) shows that a worker built on Claude runtimes (track 2) and one built on an open stack (track 3) are mostly the same bricks, and teaches you to move a worker between them.
+**Going further on track 3, and joining tracks 2 and 3:** bootcamp 5 makes the Academy's worker ambient and free of any one model, and bootcamp 6 shows that a worker on Claude runtimes and one on an open stack are mostly the same bricks. You are on track 3.
 
-You are on track 3. This academy needs neither of the other tracks first: it teaches everything it uses. If you want the build skills in more depth, tracks 1 and 2 are optional further reading.
+**Where you came from and where you go next.** This academy needs no other program first: it teaches everything it uses, and bootcamps 1 to 3 are optional depth. Keep your fork when you finish: bootcamp 5, [Ambient AI Workers](https://github.com/panaversity/learn-ambient-ai-workers), starts from your last step (see [The Academy path](#the-academy-path-three-parts-one-company)).
 
 ## License
 

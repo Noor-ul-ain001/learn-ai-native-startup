@@ -30,7 +30,7 @@ This academy is taught with the **Panaversity AI Learning Framework (PALF): Read
 
 - Here, you build **your own company**: its documents, evidence and product grow in one `venture/` folder of your fork, step by step. From step 11 you work with real people: interviews, prototype sessions, a pilot and a channel.
 - Every step has a **main decision** that is yours. You write your options and your choice in your decision log first, with every AI app closed, and only then does your co-founder argue the other side.
-- Claude Code or Codex plays three roles: your co-founder, your developer and your domain expert. You follow the [Panaversity AI Method](panaversity-ai-method.md), check its work against your evidence and tests, and commit, tag and push it yourself.
+- Claude Code (or Codex) plays three roles: your co-founder, your developer and your domain expert. You follow the [Panaversity AI Method](panaversity-ai-method.md), check its work against your evidence and tests, and commit, tag and push it yourself.
 - In class, a classmate checks your work as a skeptic before you commit. Each class ends with a check of your work: finish, check, commit and push it before the class ends where you can, and if you need more time, agree a completion plan with your instructor.
 
 ## Defend: proof that someone else can check
@@ -44,6 +44,18 @@ This academy is taught with the **Panaversity AI Learning Framework (PALF): Read
 What you couldn't explain or show in a defence, a challenge or a practice question tells you what to study, practise and improve next, so the three stages turn into a loop.
 
 A finished project shows what was produced; a defence helps show what you understand. No single defence catches everything, which is why there is one at each milestone and an exam at the end.
+
+### What Defend means
+
+Defend doesn't mean you wrote every line yourself, or that you can recite every line AI wrote for you. It means you can show that you **understand** what you submitted, that you **checked** it, and that you **take responsibility** for it. In a defence, be ready to explain:
+
+- **Why:** why you chose this solution, and what problem it solves for your customer.
+- **How it works:** the architecture at a high level, how the major components interact, and how data flows through them.
+- **What it can do:** the tools, APIs, workflows and MCP capabilities your application offers, and what each one returns.
+- **How you checked it:** how you tested and validated the result, and why you trust it.
+- **Its limits:** the risks and trade-offs, and what could go wrong.
+
+You don't need to know every line by heart, but you should be able to open any part when asked and walk through it: for example, where your application checks which customer’s data it may read, or why it refuses a request. Nobody expects you to become an expert in every detail overnight; you are expected to understand, verify and stand behind what you hand in.
 
 **What if you can't defend your work?** Your grader tells you what to improve. Go back to the reading your grader recommends and revise your work before you try again. The goal is to learn, not to pass on the first attempt.
 

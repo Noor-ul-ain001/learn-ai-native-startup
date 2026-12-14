@@ -63,11 +63,11 @@ In this step's `exam/` folder:
 - [Step 52](../step-52-know-the-exam/), with `exam/baseline.md` and your design call in the decision log
 - A clean working copy of your fork, so a drill branch can be created and deleted safely
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Your co-founder writes cases and plants faults; you diagnose them. It never answers a practice question for you and never sees a mock question.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it plays the skeptical examiner and challenges your plan. As your **developer**, it plants faults on throwaway branches and cleans them up. As your **domain expert**, it writes realistic cases about startups in other fields, each with one flaw tied to an objective. Its cases are drafts: if a case's sealed answer contradicts the exam guide or the step it names, the guide and the step win, and you note it.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it plays the skeptical examiner and challenges your plan. As your **developer**, it plants faults on throwaway branches and cleans them up. As your **domain expert**, it writes realistic cases about startups in other fields, each with one flaw tied to an objective. Its cases are drafts: if a case's sealed answer contradicts the exam guide or the step it names, the guide and the step win, and you note it.
 
 **1. Start a new session for this step.** Sync your fork in GitHub Desktop, open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 53, and write your "Done when" sentence at the top of `step-53-revise-weak-domains/NOTES.md`.
 

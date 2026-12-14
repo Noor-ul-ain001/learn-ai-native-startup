@@ -67,11 +67,11 @@ In `venture/product/`:
 
 - [Step 29](../step-29-the-worker-platform/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Treat this step as high-risk work: it decides whether your customers' data stays apart.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks how you would explain a leak to a customer. As your **developer**, it builds the cross-tenant suite and deletion with proof. As your **domain expert**, it explains how long your field must keep records, and when it must delete them, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks how you would explain a leak to a customer. As your **developer**, it builds the cross-tenant suite and deletion with proof. As your **domain expert**, it explains how long your field must keep records, and when it must delete them, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 30, and write your "Done when" sentence at the top of `step-30-tenant-walls-and-deletion/NOTES.md`.
 
@@ -103,7 +103,7 @@ Make every connector the workers use on a customer's behalf use that customer's 
 Write scripts/delete-conversation.ts and delete-company.ts: delete from every store in stores.md, write a lineage record of each deletion, verify each store afterwards, and list what could not be deleted and why. Delete the company's receipt files under its org:<orgId> prefix in R2 and unlink its phone numbers. For the append-only case files and the door's records, never rewrite history: erase the personal content, append an erasure record, and keep only what a law or contract requires. Run it on a made-up company on a Neon branch from staging and show me the lineage and the verification. Then draft venture/product/docs/deletion.md with the retention periods I chose in venture/docs/decision-log.md, stating honestly what deletion doesn't cover, including the copies the messaging platform keeps.
 ```
 
-**6. Talk it through with your co-founder.** Answer a security reviewer. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Answer a security reviewer. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play a careful customer's security reviewer. Ask me how I know company A can never see company B's data, memory or lessons, and how I would prove a deletion. Accept only answers that point to a test or a record. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

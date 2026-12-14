@@ -1,8 +1,8 @@
 # Step 42: The Founder Operating System
 
-The last part of the Launch exit test is the hardest for founders: operations that run without you. In this step you audit everything you personally handle and sort it into automate, delegate and founder-only. You set a sprint cadence, a minimum spec template that every feature needs before Claude Code or Codex touches it, a bug-triage decision tree, and a weekly metrics brief built from your real data that runs on a schedule without you. Then you defend the Launch gate, all three parts, with evidence. This is where the [one-person unicorn](../docs/one-person-unicorn.md) starts to become real: your time goes only to what a founder must do, and Claude and your workers do the rest.
+The last part of the Launch exit test is the hardest for founders: operations that run without you. In this step you audit everything you personally handle and sort it into automate, delegate and founder-only. You set a sprint cadence, a minimum spec template that every feature needs before Claude Code (or Codex) touches it, a bug-triage decision tree, and a weekly metrics brief built from your real data that runs on a schedule without you. Then you defend the Launch gate, all three parts, with evidence. This is where the [one-person unicorn](../docs/one-person-unicorn.md) starts to become real: your time goes only to what a founder must do, and Claude and your workers do the rest.
 
-> 🚀 **For your venture:** every Monday at 8, without you lifting a finger, the founders get a one-page brief: shops closed on time, open exceptions, cost per close, new customers from the channel, and the one number that moved most. Bugs arrive already sorted, and no feature reaches Claude Code or Codex without a spec.
+> 🚀 **For your venture:** every Monday at 8, without you lifting a finger, the founders get a one-page brief: shops closed on time, open exceptions, cost per close, new customers from the channel, and the one number that moved most. Bugs arrive already sorted, and no feature reaches Claude Code (or Codex) without a spec.
 
 **Time:** about 8 hours, plus the defence.
 
@@ -42,7 +42,7 @@ In `venture/docs/operations/`:
 
 - `founder-audit.md`: two weeks of everything you personally handled, each item sorted into **automate**, **delegate** or **founder-only**, with what you will do about each.
 - `cadence.md`: your sprint length, the weekly rhythm (planning, review, metrics), and who does what.
-- `spec-template.md`: the minimum spec every feature needs before Claude Code or Codex touches it (the problem, the user evidence that meets the scope's evidence rule, the done-when sentence, failure cases, tenant impact, cost impact).
+- `spec-template.md`: the minimum spec every feature needs before Claude Code (or Codex) touches it (the problem, the user evidence that meets the scope's evidence rule, the done-when sentence, failure cases, tenant impact, cost impact).
 - `bug-triage.md`: a decision tree from a reported bug to its severity, owner and response time (a cross-tenant leak is always the top severity).
 
 In `venture/product/`: a weekly metrics brief, built from usage rows, the contribution report and the funnel, run by a Cron Trigger (or a scheduled Claude task), delivered to the founders without anyone starting it.
@@ -71,11 +71,11 @@ In `venture/product/`: a weekly metrics brief, built from usage rows, the contri
 
 - [Step 41](../step-41-a-repeatable-channel/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** This is a milestone step: a second AI reviews the gate document.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what only you can do. As your **developer**, it builds the brief and the triage that run without you. This step doesn't need its **domain expert** role.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what only you can do. As your **developer**, it builds the brief and the triage that run without you. This step doesn't need its **domain expert** role.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 42, and write your "Done when" sentence at the top of `step-42-the-founder-operating-system/NOTES.md`.
 
@@ -109,7 +109,7 @@ Read venture/docs/ and venture/evidence/. Create venture/docs/launch-gate.md wit
 
 Give `launch-gate.md` to a second AI, as the [method](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) describes, and let Claude weigh its review. Then record **Defence 6**, up to five minutes (see [SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)): the Launch exit test, all three parts, with evidence; your decision and the strongest argument against it; and one thing you stopped doing yourself. Put the link at the top of `NOTES.md`.
 
-**6. Talk it through with your co-founder.** Find the decisions that don't need you. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Find the decisions that don't need you. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Ask me to list every decision I made this week. For each, ask whether it needed me, and if not, who or what should make it next time and by what rule. Then tell me which three would free the most of my time. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

@@ -70,11 +70,11 @@ In `venture/product/`:
 
 - [Step 42](../step-42-the-founder-operating-system/), with a decision to go on to Scale
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the gate's pass bar before the first dream, and don't change it after seeing a candidate.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what the worker should never learn on its own. As your **developer**, it builds experience, memory and the gate, tests first. As your **domain expert**, it decides which lessons are safe to learn, for your expert to approve. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what the worker should never learn on its own. As your **developer**, it builds experience, memory and the gate, tests first. As your **domain expert**, it decides which lessons are safe to learn, for your expert to approve. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 43, and write your "Done when" sentence at the top of `step-43-the-worker-that-learns/NOTES.md`.
 
@@ -102,7 +102,7 @@ Build, running the tests after each: the experience table written by the worker 
 Build the evaluation gate from book lesson 36.4 and my learning-rules.md as a Promptfoo run the Workflow starts: each candidate run on held-out cases from that company's golden set, code checks first, then a judge different from the proposer, against the pass bar. Run a dream and the gate on two made-up companies with a month of made-up experience, and show me each candidate, its evidence and its gate result.
 ```
 
-**6. Talk it through with your co-founder.** Judge what the worker learned. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Judge what the worker learned. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Show me three lessons the worker proposed this week, and for each ask whether I would accept it, and why. Then tell me which one could carry one company's knowledge to another or quietly make the worker worse, and how our gate would catch it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

@@ -80,11 +80,11 @@ If a pilot customer pays for real, a redacted invoice in `venture/evidence/payme
 - [Step 36](../step-36-know-your-numbers/)
 - A Stripe account in test mode, or the official sandbox of the processor available to you
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Treat this step as high-risk work: it moves money. Test mode only until you have reviewed it.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what you will do when a customer pays late. As your **developer**, it builds billing tests first, with payment outside the AI. As your **domain expert**, it explains how clients in the field expect to be invoiced and to pay. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what you will do when a customer pays late. As your **developer**, it builds billing tests first, with payment outside the AI. As your **domain expert**, it explains how clients in the field expect to be invoiced and to pay. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 37, and write your "Done when" sentence at the top of `step-37-get-paid/NOTES.md`.
 
@@ -116,7 +116,7 @@ Make sure no payment can be made inside a chat: when an unpaid company's user ca
 Draft venture/docs/order-form.md, terms.md and renewal.md in plain words, from pricing.md and my contracts of success, with a note that a lawyer reviews them before use. Then help me write payments-from-abroad.md: for the country where my company is registered, which processors can receive payments from customers abroad, their fees and payout times, from their official docs (link each). Don't guess availability; say where I must check.
 ```
 
-**6. Talk it through with your co-founder.** Handle a disputed invoice. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Handle a disputed invoice. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play a customer disputing an invoice: 'Your worker's result was wrong, so we won't pay for it.' Let me respond. Then tell me what our terms, our acceptance check and our records say, and whether I kept the customer while keeping the rule. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

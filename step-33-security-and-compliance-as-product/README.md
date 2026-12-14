@@ -71,11 +71,11 @@ In `venture/product/`:
 
 - [Step 32](../step-32-search-by-meaning/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Every claim in a security document must point to evidence in the code or a document.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which control a buyer will ask about first. As your **developer**, it builds the controls and the documents. As your **domain expert**, it explains the rules your field's buyers must follow, for a qualified professional to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which control a buyer will ask about first. As your **developer**, it builds the controls and the documents. As your **domain expert**, it explains the rules your field's buyers must follow, for a qualified professional to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 33, and write your "Done when" sentence at the top of `step-33-security-and-compliance-as-product/NOTES.md`.
 
@@ -103,7 +103,7 @@ Draft venture/docs/security/security-page.md, subprocessors.md (every company th
 
 **5. Keep them current.** Add a line to `venture/product/docs/deploy.md`: before each release, check whether the change affects the security page, the subprocessor list or the questionnaire, and update them.
 
-**6. Talk it through with your co-founder.** Rehearse procurement. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Rehearse procurement. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Act as the procurement officer of one of my target buyers. Ask me the questions their security questionnaire would ask, and tell me which of my answers would lose the deal. Then help me rank the gaps by how many deals each would cost. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

@@ -1,8 +1,8 @@
-# PCSF-F Mock B: Questions
+# PCSF-F Part I Mock B: Questions
 
-> ⏱️ **Sit it like the real exam.** 105 questions, 180 minutes, closed book: no notes, no AI tools, no other tabs, a basic calculator only. Write your answers on paper or in `work/sittings.md` as you go (for example `1. B`, `2. A, C`), and don't open [answers.md](answers.md) until the 180 minutes are up. Each question says how many answers to choose; a choose-two question scores only if both choices are right.
+> ⏱️ **Sit it at the real exam's pace.** 105 questions, 180 minutes, closed book: no notes, no AI tools, no other tabs, a basic calculator only. Write your answers on paper or in `work/sittings.md` as you go (for example `1. B`, `2. A, C`), and don't open [answers.md](answers.md) until the 180 minutes are up. Each question says how many answers to choose; a choose-two question scores only if both choices are right.
 
-> 📝 **About this mock.** It follows the domain weights in the [PCSF-F exam guide](../../docs/pcsf-f-exam-guide.md) and covers all 34 objectives, with half its questions on Domain 4, Building Universal AI Applications. It shares no question with Mock A or with any step's practice questions, so your scores on the two mocks can be compared. Claude wrote the questions for this academy; they are not taken from the exam, and a human expert has not yet checked the answer key.
+> 📝 **About this mock.** It covers **Part I of PCSF-F**: Domains 1 to 8 of the [exam guide](../../docs/pcsf-f-exam-guide.md), in its domain counts, and all 34 of their objectives, with half its questions on Domain 4, Building Universal AI Applications. It shares no question with Mock A or with any step's practice questions, so your scores on the two mocks can be compared. The full 125-question mocks, with Domain 9, are in [Part II](https://github.com/panaversity/learn-ambient-ai-workers). Claude wrote the questions for this academy; they are not taken from the exam, and a human expert has not yet checked the answer key.
 
 **1.** A founder's golden set has 40 cases. The founder tunes the worker's instructions until it passes all 40.
 What does the academy add, and why? *Choose one.*

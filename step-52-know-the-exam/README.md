@@ -1,6 +1,6 @@
 # Step 52: Know the Exam
 
-The first of three exam-preparation steps, after the capstone. Fifty-one steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. The PCSF-F exam asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, four options, and under two minutes to choose the best one, with no AI to help. In this step you learn the exam itself, map its 34 objectives to the evidence in your fork, build a small scorer for your practice answers, and take a timed diagnostic that shows where you start in every domain. Step 53 revises what this step finds, and step 54 takes you to two full mock exams, a readiness gate and a booking decision.
+The first of three exam-preparation steps, after the capstone. Fifty-one steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. The PCSF-F exam asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, four options, and under two minutes to choose the best one, with no AI to help. In this step you learn the exam itself, map its 44 objectives to the evidence in your fork (and your Part II fork, for Domain 9), build a small scorer for your practice answers, and take a timed diagnostic that shows where you start in every domain. Step 53 revises what this step finds, and step 54 takes you to two full mock exams, a readiness gate and a booking decision.
 
 > 🚀 **For your venture:** you know why Ledger Desk takes the company from the sign-in and never from a document, because you built it that way. Could you spot the same mistake in three lines about a stranger's payroll startup, in ninety seconds? This step measures that, domain by domain, before you spend an hour revising.
 
@@ -10,7 +10,7 @@ The first of three exam-preparation steps, after the capstone. Fifty-one steps t
 
 ## Learn first
 
-- [The PCSF-F exam guide](../docs/pcsf-f-exam-guide.md). The whole guide: the exam's facts, the eight domains and their weights, the 34 objectives, what is not on the exam, the question types, the six sample questions, scoring, and the rules for exam day. This step works through it.
+- [The PCSF-F exam guide](../docs/pcsf-f-exam-guide.md). The whole guide: the exam's facts, the nine domains and their weights, the 44 objectives, what is not on the exam, the question types, the seven sample questions, scoring, and the rules for exam day. This step works through it.
 - [The PCSF-F skills map](../docs/pcsf-f-skills-map.md). Which step practised which objective, and the evidence each step leaves in your fork.
 - [Take charge of your own learning](../docs/take-charge-of-your-own-learning.md). Exam preparation is where self-directed learning is easiest to fake: a score you measured beats a feeling, and a plan you wrote beats one you were handed.
 
@@ -27,7 +27,7 @@ The trap is preparing the way a founder pitches: confidently, from memory, with 
 ## What you will learn
 
 - What PCSF-F tests, how it is run and scored, and its rules for exam day and retakes
-- How the eight domains and 34 objectives map to the work in your fork, and where the gaps are
+- How the nine domains and 44 objectives map to the work in your forks, and where the gaps are
 - How the guide's sample questions are built, and the patterns behind their right answers
 - How to score yourself by domain and objective, with a tool you built and tested
 - Make your own design call (which domains and objectives to revise first), and record who decided it
@@ -37,7 +37,7 @@ The trap is preparing the way a founder pitches: confidently, from memory, with 
 An `exam/` folder in this step's folder, written by you, with your AI's help where an instruction says so:
 
 - `exam/exam-facts.md`: the facts of PCSF-F in your own words, checked against the guide
-- `exam/blueprint.md`: the 34 objectives, each with the steps where you practised it, the file in your fork that proves it, and your own rating
+- `exam/blueprint.md`: the 44 objectives, each with the steps where you practised it, the file in your fork that proves it, and your own rating
 - `exam/scorer/`: a small TypeScript tool with Zod and Vitest that reads the answer keys in the step READMEs, scores your practice answers by domain and objective, and draws a timed diagnostic weighted by the guide's domain counts
 - `exam/my-answers.md` and `exam/readiness.md`: your answers to the practice questions of steps 1 to 51, and your scores by step, domain and objective
 - `exam/patterns.md`: the patterns behind the guide's six sample questions, each with a moment from your own work
@@ -49,7 +49,7 @@ An `exam/` folder in this step's folder, written by you, with your AI's help whe
 - **Scenario question**: A short situation at another startup, a question and four options; each says whether to choose one or two.
 - **Distractor**: A wrong option written to look right, usually because it trusts a compliment, a prompt or a model's word, or does more than the evidence supports.
 - **Objective**: One of the guide's 34 skills, such as 4.6 The Three Governed Records; the unit you revise by.
-- **Domain score**: Your percentage right in one of the eight domains; the exam's result shows it, and it tells you what to revise.
+- **Domain score**: Your percentage right in one of the nine domains; the exam's result shows it, and it tells you what to revise.
 - **Diagnostic**: A short, timed sitting drawn from the practice questions in the guide's domain proportions, used to measure, not to learn.
 - **Baseline**: Your measured starting score in each domain, taken before you revise, so you can tell later whether revision worked.
 
@@ -69,11 +69,11 @@ An `exam/` folder in this step's folder, written by you, with your AI's help whe
 - Each step's practice questions answered on your own, with the score and missed domains in its `NOTES.md`; any you skipped, you answer in instruction 4
 - The [main README](../README.md)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** In the exam steps your AI helps you prepare, but it **never answers an exam-style question for you and never sees a mock question**. Close every AI app while you answer questions or sit a diagnostic, and never paste a mock question into an AI chat, now or later. Record only question numbers, domains, objectives and the sections to re-read.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it questions your baseline and asks what would change your choice of where to start. As your **developer**, it builds the scorer and its tests with you. As your **domain expert**, it finds the evidence in your fork behind each objective, and says plainly where it found none. Its domain knowledge is a draft, not evidence: the exam guide and your own work are the sources.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it questions your baseline and asks what would change your choice of where to start. As your **developer**, it builds the scorer and its tests with you. As your **domain expert**, it finds the evidence in your fork behind each objective, and says plainly where it found none. Its domain knowledge is a draft, not evidence: the exam guide and your own work are the sources.
 
 **1. Start a new session for this step.** Sync your fork in GitHub Desktop, open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 52, and write your "Done when" sentence at the top of `step-52-know-the-exam/NOTES.md`.
 
@@ -113,7 +113,7 @@ Read the tests before you accept the code, and check one step's extracted keys a
 
 **8. Your design call: where you start.** The rails: the evidence decides, and you revise objectives, never memorised questions. Yours: which two or three domains, and which objectives inside them, you will revise first in step 53, weighing each domain's question count against how weak you are in it. A heavy domain that is a little weak can matter more than a light one that is very weak. Write `exam/baseline.md` yourself: one row per domain with its question count, your practice-question percentage, your diagnostic percentage and your ratings from `blueprint.md`; then your choice and why. Record it in `venture/docs/decision-log.md` with the options you weighed, marked as decided by you, and commit it in GitHub Desktop (`step-52: design call`) before you ask your co-founder.
 
-**9. Talk it through with your co-founder.** Have your baseline challenged before you spend a week on it. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**9. Talk it through with your co-founder.** Have your baseline challenged before you spend a week on it. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Read step-52-know-the-exam/exam/baseline.md, readiness.md, diagnostic-1.md and blueprint.md, and my design call in venture/docs/decision-log.md. Don't tell me what to revise. Check my arithmetic, tell me where my three sources disagree and what each disagreement could mean (for example a domain I rate confident but keep missing), and ask me the one question most likely to change my choice. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record my final choice in the decision log, marked as mine.
@@ -137,7 +137,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `step-52-know-the-exam/exam/`, with your notes in `step-52-know-the-exam/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] `exam/exam-facts.md`, checked against the guide, with every correction made by you
-- [ ] `exam/blueprint.md`: all 34 objectives, each with its evidence (or "none found" or "not yet practised") and your own rating
+- [ ] `exam/blueprint.md`: all 44 objectives, each with its evidence (or "none found" or "not yet practised") and your own rating
 - [ ] `exam/scorer/` with passing tests, including choose-two and malformed-input cases
 - [ ] `exam/readiness.md`: your scores for steps 1 to 51 by step, domain and objective, with missing steps marked "missing"
 - [ ] `exam/patterns.md`, written by you, each pattern tied to a step and file in your own work

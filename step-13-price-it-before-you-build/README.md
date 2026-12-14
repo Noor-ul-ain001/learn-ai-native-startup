@@ -62,11 +62,11 @@ Selling [outcomes](https://agentfactory.panaversity.org/from-skills-to-income/se
 
 - [Step 12](../step-12-talk-to-real-people/), at least five interviews in (you may start this step while waiting for the rest)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the tests in the spec before Claude writes `model.ts`, as in step 3.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it plays a buyer who thinks your price is too high. As your **developer**, it builds the cost model to your tests. As your **domain expert**, it explains how the work is priced and billed in your field today. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it plays a buyer who thinks your price is too high. As your **developer**, it builds the cost model to your tests. As your **domain expert**, it explains how the work is priced and billed in your field today. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 13, and write your "Done when" sentence at the top of `step-13-price-it-before-you-build/NOTES.md`.
 
@@ -92,7 +92,7 @@ Read venture/toolkit/cost-model/SPEC.md. Write model.test.ts from it first and s
 Run the model for one typical customer for one month. Then help me write venture/docs/first-price.md: a first price per result based on what my interviewees said they spend now (quote the interview IDs), Contribution I at that price, and a sensitivity table that changes each assumption by half and by double. Tell me which line moves the contribution most, and the question I should ask in my next interview to test it.
 ```
 
-**5. Talk it through with your co-founder.** Defend your price. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Defend your price. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Negotiate with me: you are a buyer from my target profile who thinks my price is too high, and you push back with what you pay today. Then step out of the role and tell me which line of my cost model you would attack as an investor, and whether my price still leaves a margin if that line is wrong. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

@@ -68,11 +68,11 @@ Nothing new. In this step folder and `venture/docs/`:
 
 - [Step 50](../step-50-the-company-story/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** The capstone is the whole method at once: a second AI reviews the gate and the trail before you record.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it plays the toughest judge on Demo Day. As your **developer**, it checks the trail: tags, tests and the live product. As your **domain expert**, it plays a professional in the audience who asks the hardest domain question. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it plays the toughest judge on Demo Day. As your **developer**, it checks the trail: tags, tests and the live product. As your **domain expert**, it plays a professional in the audience who asks the hardest domain question. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 51, and write your "Done when" sentence at the top of `step-51-capstone-demo-day/NOTES.md`.
 
@@ -102,7 +102,7 @@ Give `scale-gate.md` and `evidence-trail.md` to a second AI, as the [method](../
 
 **5. Record Defence 7, and present.** Record up to ten minutes (see [SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)) and put the link at the top of `NOTES.md`. Present at a live Demo Day if your cohort holds one. Write the required-reading paragraph in `NOTES.md`.
 
-**6. Talk it through with your co-founder.** Rehearse Demo Day. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Rehearse Demo Day. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaversity grader, and ask the questions each would ask after my ten minutes. Then tell me which of my answers was weakest, and what evidence would make it strong. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -110,7 +110,7 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 
 **7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-51: <what you did>`, tag it `step-51-done` in **History**, and click **Push origin**. Make sure the defence link is at the top of `NOTES.md` before you tag.
 
-> 🔀 **Next: your own company.** Built Ledger Desk? Your graded work is done, and the second half of the academy's structured way to your own AI-native startup starts here. Make a [Domain Switch Fork](../docs/domain-switch-fork.md) of this finished work and rewrite it into the domain you choose or the client problem you are solving: you keep the core and its tests, rewrite the domain layer with Claude Code or Codex, and redo the evidence with real people.
+> 🔀 **Next: your own company.** Built Ledger Desk? Your graded work is done, and the second half of the academy's structured way to your own AI-native startup starts here. Make a [Domain Switch Fork](../docs/domain-switch-fork.md) of this finished work and rewrite it into the domain you choose or the client problem you are solving: you keep the core and its tests, rewrite the domain layer with Claude Code (or Codex), and redo the evidence with real people.
 
 ## Testing targets
 

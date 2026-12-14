@@ -88,7 +88,7 @@ Write the answers down as your founder profile, and revisit it whenever the plan
 
 **Evidence gates**
 
-11. **Plan the expert, the evidence and the go or no-go points.** Name where you will find a qualified expert, the people you will interview, the evidence level you need on the ladder below, and the decisions you will make by about week fourteen. Claude Code or Codex can teach and draft, but it cannot be the expert.
+11. **Plan the expert, the evidence and the go or no-go points.** Name where you will find a qualified expert, the people you will interview, the evidence level you need on the ladder below, and the decisions you will make by about week fourteen. Claude Code (or Codex) can teach and draft, but it cannot be the expert.
 12. **Choose your route.** Build Ledger Desk first and make the switch, or, if real customers have already committed, bring the idea from step 7.
 
 ## Scoring rubric
@@ -155,7 +155,7 @@ Every company in the academy needs a qualified expert who approves the rules its
 
 **AI can be your expert while you learn and build, but it cannot sign for your customers.** If you can't find a qualified person yet, interview your AI as the expert and verify each key claim against a primary source, recording each rule as "AI expert, verified against [source]" ([the four rules](one-person-unicorn.md#no-human-expert-yet-interview-ai-as-your-domain-expert)). But a decision customers rely on needs a qualified person who answers for it, customers will not trust rules approved only by an AI, and AI can make confident mistakes that only a source or an expert catches. So the academy's rule is: AI's domain knowledge is a draft until you verify it, and a qualified professional signs anything high-stakes a customer relies on.
 
-| Claude Code or Codex can | Only a qualified person can |
+| Claude Code (or Codex) can | Only a qualified person can |
 | --- | --- |
 | Teach you the field and its rules | Approve the rules your worker follows |
 | Draft rules, test cases and expected answers for review | Sign a decision customers rely on |
@@ -207,7 +207,7 @@ Treat "our customers already use Claude or ChatGPT" as a hypothesis to test, not
 
 One founder with AI can build the first product and run a pilot. Serving many customers in a regulated field is a bigger responsibility, so plan to be one founder with paid specialists, not one person doing everything.
 
-| You do yourself, with Claude Code or Codex | You pay specialists for | You limit on purpose |
+| You do yourself, with Claude Code (or Codex) | You pay specialists for | You limit on purpose |
 | --- | --- | --- |
 | Product, code, tests and evals | Your expert's oversight, on a retainer or per review | Stage A only, until validation passes |
 | Customer conversations and decisions | An external security review before the first pilot | A few pilot customers at first |
@@ -342,7 +342,7 @@ One learner, with a computer science background, a love of science and daily wor
 
 ## Prompts for your co-founder
 
-Use these in Claude Code or Codex, one step at a time, in your own fork. Your co-founder asks, challenges and drafts; you decide, talk to the real people and record your decisions in `venture/docs/decision-log.md`. It never invents evidence or contacts anyone for you.
+Use these in Claude Code (or Codex), one step at a time, in your own fork. Your co-founder asks, challenges and drafts; you decide, talk to the real people and record your decisions in `venture/docs/decision-log.md`. It never invents evidence or contacts anyone for you.
 
 **1. Your founder profile**
 

@@ -59,11 +59,11 @@ In `venture/docs/story/`:
 - [Step 49](../step-49-the-financial-model/)
 - Your first client's agreement to a case study (or to an anonymized one)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Every claim links to evidence; a claim with no evidence comes out.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which claim you can't prove. As your **developer**, it assembles the data room from your evidence. As your **domain expert**, it checks that the case study reads true to a professional in the field. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which claim you can't prove. As your **developer**, it assembles the data room from your evidence. As your **domain expert**, it checks that the case study reads true to a professional in the field. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 50, and write your "Done when" sentence at the top of `step-50-the-company-story/NOTES.md`.
 
@@ -93,7 +93,7 @@ Give the memo and the evidence it links to a second AI, as the [method](../docs/
 Draft venture/docs/story/data-room.md: an index of the documents an investor or enterprise buyer would ask for, where each lives, and who may see it, keeping sensitive originals outside the public repo. Then portfolio.md: what a stranger can verify about me and the company. Then next.md: founder programmes, incubators, model providers' startup programmes, partners or investors that fit my company, from their official pages (link each), with why each fits.
 ```
 
-**5. Talk it through with your co-founder.** Hear your story as a sceptic. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Hear your story as a sceptic. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Hear my pitch as a sceptical investor. After I paste it, ask me the three hardest questions you can, and for each answer tell me whether I backed it with evidence. Then list every claim in the memo that runs ahead of the evidence. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

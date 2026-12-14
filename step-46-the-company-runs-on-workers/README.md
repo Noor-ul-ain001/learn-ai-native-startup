@@ -54,11 +54,11 @@ Becoming the bottleneck without noticing. Founders say yes to every approval, an
 
 - [Step 45](../step-45-your-moat/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Your own workers get the same tests and walls as your customers'.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which work you still do that a worker could. As your **developer**, it builds your company's own workers. As your **domain expert**, it explains how a firm in your field runs its back office. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which work you still do that a worker could. As your **developer**, it builds your company's own workers. As your **domain expert**, it explains how a firm in your field runs its back office. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 46, and write your "Done when" sentence at the top of `step-46-the-company-runs-on-workers/NOTES.md`.
 
@@ -84,7 +84,7 @@ Read my internal-workers.md. Register my company as an internal tenant on our pl
 Read the workers' records, escalations, the weekly brief and the support and renewal logs for my week away (anonymized). Help me write venture/docs/operations/week-away.md: everything that stalled, needed a person or went wrong, with the cause and a fix for each. Tell me plainly whether the company ran without me, and what to fix before the capstone.
 ```
 
-**5. Talk it through with your co-founder.** Review the week away honestly. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Review the week away honestly. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Review the week-away log with me. For every stall, ask whether a worker, a rule or a person should have handled it, and help me choose the fix. Then tell me honestly whether the company ran without me or only waited for me. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

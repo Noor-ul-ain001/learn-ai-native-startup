@@ -75,11 +75,11 @@ In `venture/product/`:
 
 - [Step 38](../step-38-generative-ui/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** The expert approves the shared skill; each customer's owner approves their company's skill.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which skill is worth sharing, and which stays private. As your **developer**, it builds and tests the skills server. As your **domain expert**, it writes the domain method a skill should carry, for your expert to correct. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which skill is worth sharing, and which stays private. As your **developer**, it builds and tests the skills server. As your **domain expert**, it writes the domain method a skill should carry, for your expert to correct. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 39, and write your "Done when" sentence at the top of `step-39-skills-over-mcp/NOTES.md`.
 
@@ -107,7 +107,7 @@ Read the MCP extensions overview and the client support matrix, then add Skills 
 
 **5. Try it where it works.** Connect from each AI app you can, as members of two made-up companies, and ask for work that should load the per-company skill. Record in `NOTES.md` what each app did, and save a screenshot as `skills.png`.
 
-**6. Talk it through with your co-founder.** Decide what to share and what to keep. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Decide what to share and what to keep. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Ask me which part of our expert's method is our real advantage, and whether shipping it as a skill gives it away. Help me decide which skills are shared, which are per company and which stay inside the worker, with the reason for each. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

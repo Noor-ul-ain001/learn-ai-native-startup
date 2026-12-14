@@ -88,11 +88,11 @@ In `venture/product/`:
 - [Step 22](../step-22-your-first-mcp-app/)
 - Your step 19 Workflow
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** List every action that can't be undone before you write a line of code: each one needs a confirmation.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which moments a customer must hear about and which they don't. As your **developer**, it builds the task, the events and the confirmations, with their fallbacks and tests. As your **domain expert**, it names the actions in your field that must never happen without a person's yes. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which moments a customer must hear about and which they don't. As your **developer**, it builds the task, the events and the confirmations, with their fallbacks and tests. As your **domain expert**, it names the actions in your field that must never happen without a person's yes. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 23, and write your "Done when" sentence at the top of `step-23-long-work-in-the-chat/NOTES.md`.
 
@@ -120,7 +120,7 @@ Implement docs/long-work.md in my existing MCP server, with only standard MCP AP
 
 **5. Try it in Claude and ChatGPT.** Deploy to staging, connect in Claude and ChatGPT, start a long job for a made-up company, follow it, and approve it through the confirmation. Where an app doesn't support an extension yet, use the fallback and note which one in `NOTES.md`. Save `claude.png` and `chatgpt.png`.
 
-**6. Talk it through with your co-founder.** Rehearse the waiting. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Rehearse the waiting. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play a customer who starts a long job and then goes to lunch. Walk me through what they see, hear and must do until the work is approved, in Claude and in ChatGPT, and tell me where they would be confused or would miss something. Then challenge one event as noise and one confirmation as too easy to click through. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

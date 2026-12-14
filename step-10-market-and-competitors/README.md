@@ -65,11 +65,11 @@ Two traps, both named in the playbook. **Competitor neglect**: assuming that bec
 
 - [Step 9](../step-09-a-problem-you-can-test/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Check every link Claude gives you yourself, before it goes in the file.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it argues each competitor's case. As your **developer**, it has no code to write yet. As your **domain expert**, it explains how buyers in the field choose, buy and switch today. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it argues each competitor's case. As your **developer**, it has no code to write yet. As your **domain expert**, it explains how buyers in the field choose, buy and switch today. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 10, and write your "Done when" sentence at the top of `step-10-market-and-competitors/NOTES.md`.
 
@@ -107,7 +107,7 @@ From my vertical and what we found, help me write who holds the budget, who infl
 Read venture/docs/market.md and my road-to-scale guess in NOTES.md. Work back from my target valuation: the yearly and monthly revenue it needs at my multiple, and the number of customers that needs at my price, showing every calculation. Compare that number with my SAM and tell me what share of it I would need. If it is more than I can defend, help me size two or three adjacent markets bottom-up, the same way as section 3, and order them as an expansion path. Then argue the opposite of my verdict as a sceptical investor would. Write section 6 with my verdict in my words, and don't soften it.
 ```
 
-**7. Talk it through with your co-founder.** Let the strongest competitor attack you. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Let the strongest competitor attack you. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play the best-funded competitor in my map. Tell me how you would beat my venture in the next year, and what you would never bother to copy. Then step out of the role and tell me what that means for where we should start. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

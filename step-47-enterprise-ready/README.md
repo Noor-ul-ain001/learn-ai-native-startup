@@ -66,11 +66,11 @@ One enterprise customer can be worth fifty small ones, and losing one at procure
 
 - [Step 46](../step-46-the-company-runs-on-workers/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Promise only service levels your step 35 measurements support.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it plays an enterprise buyer's procurement team. As your **developer**, it builds single sign-on and the sandbox. As your **domain expert**, it explains what larger firms in your field require of a supplier. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it plays an enterprise buyer's procurement team. As your **developer**, it builds single sign-on and the sandbox. As your **domain expert**, it explains what larger firms in your field require of a supplier. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 47, and write your "Done when" sentence at the top of `step-47-enterprise-ready/NOTES.md`.
 
@@ -96,7 +96,7 @@ Draft the customer documentation in venture/docs/product/ from what the product 
 Read the Better Auth SSO plugin docs. Add single sign-on per company (OIDC and SAML) linked to the company's organization, tests first: a user from one company's identity provider can only ever join that company. Then build a sandbox tenant with made-up data that resets nightly, and a demo environment with a scripted walkthrough in venture/docs/enterprise/demo.md. Run the cross-tenant suite.
 ```
 
-**5. Talk it through with your co-founder.** Rehearse an enterprise buyer. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Rehearse an enterprise buyer. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Run a mock procurement call with me: be the buyer's security lead, then their lawyer, then their finance lead. Ask what each would ask, and afterwards tell me which answers would stall the deal and which document would fix each. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

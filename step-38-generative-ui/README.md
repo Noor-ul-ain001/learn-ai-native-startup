@@ -89,11 +89,11 @@ In `venture/product/`:
 - [Step 37](../step-37-get-paid/)
 - Your step 22 review screen and step 23 long work
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Collect real requests from your customers first: the parts library should answer what they ask, not what looks good.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which customer questions your fixed screens leave unanswered. As your **developer**, it builds the parts library, the dashboard tool and the intent eval. As your **domain expert**, it says which views a professional in your field really uses to decide. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which customer questions your fixed screens leave unanswered. As your **developer**, it builds the parts library, the dashboard tool and the intent eval. As your **domain expert**, it says which views a professional in your field really uses to decide. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 38, and write your "Done when" sentence at the top of `step-38-generative-ui/NOTES.md`.
 
@@ -127,7 +127,7 @@ Write evals/intents.jsonl with twenty intents my customers might type (including
 
 **6. Try it in Claude and ChatGPT.** Deploy to staging, connect in Claude and ChatGPT as a made-up company, and ask five questions no fixed screen answers. Then do the same with screens off. Save `claude.png`, `chatgpt.png` and `text.png`, and add the intents to your step 34 eval set.
 
-**7. Talk it through with your co-founder.** Question every part. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Question every part. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Ask me ten questions a customer of mine might ask, and show me which parts you would choose for each. Then tell me which part is never chosen and should go, and which question needs a part we don't have. Challenge any screen that is there only because it looks good. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

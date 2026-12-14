@@ -80,11 +80,11 @@ In `venture/product/`:
 
 - [Step 31](../step-31-keep-personal-data-in-its-place/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the question set before the search: it is the spec.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which questions customers really ask that your tables can't answer. As your **developer**, it builds the passages, the search and the CI check. As your **domain expert**, it drafts realistic questions and the passages that should answer them, including the trick ones. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which questions customers really ask that your tables can't answer. As your **developer**, it builds the passages, the search and the CI check. As your **domain expert**, it drafts realistic questions and the passages that should answer them, including the trick ones. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 32, and write your "Done when" sentence at the top of `step-32-search-by-meaning/NOTES.md`.
 
@@ -112,7 +112,7 @@ Read the Neon pgvector docs and the Workers AI bge-m3 docs. Add the migration, t
 
 **5. Try it in Claude and ChatGPT.** Deploy to staging, upload a made-up company's documents, and ask three questions through your connector in Claude and ChatGPT: one the documents answer, one phrased in different words, and one they don't answer. Save `claude.png` and `chatgpt.png` showing a cited answer and an abstention.
 
-**6. Talk it through with your co-founder.** Try to break the search. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Try to break the search. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play a customer trying to get a confident answer the documents don't support. Ask me five tricky questions through our search, and after each tell me whether the answer cited, abstained, or overreached. Then challenge my threshold: what would a professional prefer, more abstentions or more answers? Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

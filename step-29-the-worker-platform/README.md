@@ -82,11 +82,11 @@ In `venture/product/`:
 
 - [Step 28](../step-28-pay-down-the-debt/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the role contracts and data classes yourself: they are policy, not code.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which rule a worker must never break. As your **developer**, it builds the platform tests first. As your **domain expert**, it turns the expert's review contract into rules the platform can enforce. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which rule a worker must never break. As your **developer**, it builds the platform tests first. As your **domain expert**, it turns the expert's review contract into rules the platform can enforce. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 29, and write your "Done when" sentence at the top of `step-29-the-worker-platform/NOTES.md`.
 
@@ -126,7 +126,7 @@ Read the OpenAPI Specification and my tool layer in venture/product/src/tools/. 
 From the Workers AI model list (or another provider my platform-policy.md allows for this data class), propose two open-weight models for my routine activity [for Ledger Desk: categorizing bank lines], with their prices. I'll pick one. Then add it as a second provider in my Promptfoo golden set and run both models side by side: task success, correct tool calls, approvals and data classes respected, cost per successful job and time per job, on the held-out cases too. Draft venture/docs/model-trial.md with the results and a recommendation, but let me decide. If I adopt it, add it to the model registry for that activity only, with a fallback.
 ```
 
-**8. Talk it through with your co-founder.** Defend your policy, then say what the platform lets you promise. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**8. Talk it through with your co-founder.** Defend your policy, then say what the platform lets you promise. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Argue against one choice in my platform-policy.md (which model may see which data class, or what a worker may do alone) as well as you can, with our costs and the objection a careful customer would raise. I decide whether to keep or change it. Then explain what the control plane lets us promise a customer: which model sees which data, what a worker may do alone, and who is told when it can't. Ask me to say it back in a customer's words, and correct me. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md, with who decided.

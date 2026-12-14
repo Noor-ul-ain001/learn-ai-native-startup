@@ -1,4 +1,4 @@
-# PCSF-F Mock A: Answers
+# PCSF-F Part I Mock A: Answers
 
 > Score yourself only after the full 180 minutes. Count a choose-two question as right only if both letters match. Then fill in the domain table at the end, and copy your score and your weakest domains into `work/sittings.md`. For every question you missed, read the explanation, then the section it names, and log the miss in `work/missed-a.md` as step 54 describes.
 

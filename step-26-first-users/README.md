@@ -60,11 +60,11 @@ A pilot is where your product meets the mess of a real customer's work, and wher
 - [Step 25](../step-25-measure-before-launch/), with `metrics.md` committed
 - At least two customer companies from your interviews willing to pilot
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Real customers' data from here on: every prompt that touches it reminds Claude of the privacy rule.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what each pilot must prove. As your **developer**, it deploys to production with your approval and fixes what users find. As your **domain expert**, it answers users' domain questions in your onboarding material, with your expert checking it. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what each pilot must prove. As your **developer**, it deploys to production with your approval and fixes what users find. As your **domain expert**, it answers users' domain questions in your onboarding material, with your expert checking it. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 26, and write your "Done when" sentence at the top of `step-26-first-users/NOTES.md`.
 
@@ -98,7 +98,7 @@ Write venture/docs/onboarding.md: every step a new pilot company goes through, f
 Here is my synthesis for this week: [paste]. Read this week's feedback items and weekly report (anonymized output only). Tell me what I missed, what I overweighted, and which single change would most help the contract of success. Add the cycle to venture/evidence/pilots/iteration-log.md: what we heard, what I changed, and what happened, once I tell you.
 ```
 
-**6. Talk it through with your co-founder.** Hold a weekly pilot review. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Hold a weekly pilot review. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Run our weekly pilot review as my co-founder, from the anonymized feedback and the metrics: what did we learn, what are we avoiding, and what one change will we make next week? Push back if the change isn't supported by the feedback. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

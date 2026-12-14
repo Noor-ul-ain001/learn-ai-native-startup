@@ -6,13 +6,13 @@ This guide is for students who take [The AI-Native Founders Academy: Build a Uni
 
 You don't need to read this whole guide now. Do these five things, and come back to the guide one class at a time.
 
-1. **Before class 1:** work through the checklist in [What you need](#what-you-need): a computer, a GitHub account, and a decision about Claude Code or Codex. If you can't pay for one, read [The free route](#claude-code-or-codex-and-real-costs-or-the-free-route). Then try [Step 00](../step-00-readiness-check) on your own: its four founder checks, and the seven toolkit tests if you have built software before.
+1. **Before class 1:** work through the checklist in [What you need](#what-you-need): a computer, a GitHub account, and Claude Desktop with Claude Code (the default; Codex or OpenCode are optional). If you can't pay for one, read [The free route](#claude-code-or-codex-and-real-costs-or-the-free-route). Then try [Step 00](../step-00-readiness-check) on your own: its four founder checks, and the seven toolkit tests if you have built software before.
 2. **Read [How every class works](#how-every-class-works)**, the one page that explains the rhythm of every class, and [Real people take time: start early](#real-people-take-time-start-early). If you are here as an FDE, also read [Taking the academy as an FDE](#taking-the-academy-as-an-fde).
 3. **Find your next class** in [The 31 classes at a glance](#the-31-classes-at-a-glance) or the contents below and read only that class: what you will be able to do, what you build, and what happens in class and at home.
 4. **Before each class, do its reading.** It is listed at the end of the class before it. If you are short of time, read the lesson marked **If you read only one** first.
 5. **When you are stuck,** follow the steps in [If you get stuck or fall behind](#if-you-get-stuck-or-fall-behind): ask your AI in your session, then your study buddy, then the instructor.
 
-**Every class, in one line:** read at home, then in class write the step's main decision in your decision log with every AI app closed, plan the step with Claude Code or Codex, build or draft it, check it against its evidence and tests, let a classmate check it as a skeptic, and commit and push before you leave. At home, finish the step and the work only you can do with real people, answer the practice questions without AI, and write your reflection in `NOTES.md`.
+**Every class, in one line:** read at home, then in class write the step's main decision in your decision log with every AI app closed, plan the step with Claude Code (or Codex), build or draft it, check it against its evidence and tests, let a classmate check it as a skeptic, and commit and push before you leave. At home, finish the step and the work only you can do with real people, answer the practice questions without AI, and write your reflection in `NOTES.md`.
 
 **Contents**
 
@@ -113,7 +113,7 @@ Every class ends the same way: a **progress commit**, your work so far checked, 
 ## What this class aims for
 
 > [!IMPORTANT]
-> **One human and AI can build a startup.** Your AI, Claude Code or Codex, plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit.
+> **One human and AI can build a startup.** Your AI, Claude Code (or Codex), plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit.
 
 So this class teaches three capabilities at the same time:
 
@@ -130,9 +130,9 @@ Build with AI. Think independently of AI. Prove value with real evidence. Togeth
 
 You won't learn to get a business plan out of an AI. You learn to **find a real problem, test it with real people, build the product with AI under your own decisions, price it from its real costs, and run the company so it works without you.** That is what customers, partners and investors judge, and it is exactly what the exam's scenarios test.
 
-The exam practice is still extensive. Every step from 1 to 51 ends with **ten to twelve practice questions** in the PCSF-F style, 540 in all, each with an explanation of why every wrong choice is wrong. Class 31 adds the exam's objectives mapped to your own evidence, revision by domain, and the academy's two full 105-question mocks. You prepare for the exam by building the company, and the questions show you whether you can explain what you did.
+The exam practice is still extensive. Every step from 1 to 51 ends with **ten to twelve practice questions** in the PCSF-F style, 540 in all, each with an explanation of why every wrong choice is wrong. Class 31 adds the exam's objectives mapped to your own evidence, revision by domain, and the academy's two 105-question mocks on Domains 1 to 8 (the full 125-question mocks come in Part II). You prepare for the exam by building the company, and the questions show you whether you can explain what you did.
 
-**Which exam?** **PCSF-F** (Panaversity Certified Startup Founders Fundamentals) is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It is **105 questions in 180 minutes**, across eight domains, and passes at **76 of 105 (72 percent)**. Domain 4, *Building Universal AI Applications*, is about half of it. The [PCSF-F exam guide](pcsf-f-exam-guide.md) has the details. The practice questions and mocks were written by Claude and checked against the academy and the book; an exam expert hasn't reviewed their keys yet.
+**Which exam?** **PCSF-F** (Panaversity Certified Startup Founders Fundamentals) is Panaversity's own exam, because no Claude certification covers founding a company on AI Workers. It is **125 questions in 210 minutes**, across nine domains, and passes at **90 of 125 (72 percent)**. Domain 4, *Building Universal AI Applications*, is the largest part (52 questions). Domain 9, *Ambient Workers and Model Independence* (20 questions), is taught in the academy's [Part II](https://github.com/panaversity/learn-ambient-ai-workers), so build Part II before you book. The [PCSF-F exam guide](pcsf-f-exam-guide.md) has the details. The practice questions and mocks were written by Claude and checked against the academy and the book; an exam expert hasn't reviewed their keys yet.
 
 ## Where you are heading: eight milestones
 
@@ -140,7 +140,7 @@ The 31 classes take you through the README's milestones, so you can show somethi
 
 | Milestone | Reached after | What you can do |
 | --- | --- | --- |
-| 1. The Founder's Toolkit | Class 4 (steps 1 to 6) | Direct Claude Code or Codex from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon |
+| 1. The Founder's Toolkit | Class 4 (steps 1 to 6) | Direct Claude Code (or Codex) from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon |
 | 2. Idea | Class 9 (steps 7 to 15) | Show, with real conversations, that a real problem exists, that your solution fits it, and that a price could leave a margin |
 | 3. Build the MVP | Class 15 (steps 16 to 24) | Choose a foundation with numbers, and build a durable, signed-in, multi-tenant, security-reviewed worker, reachable as an MCP connector and an MCP App inside Claude and ChatGPT, from your own spec and tests |
 | 4. First users | Class 17 (steps 25 to 27) | Run a pilot with real users and read its numbers honestly |
@@ -212,7 +212,7 @@ A bootcamp teaches a skill by doing real work, step by step, instead of listenin
 
 - **Steps, not lectures.** It has 55 steps: Step 00 (a readiness check, not graded), the **Founder's Toolkit** (steps 1 to 6), the four stages of Anthropic's [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea** (7 to 15), **MVP** (16 to 27), **Launch** (28 to 42) and **Scale** (43 to 51, ending in Demo Day), and three exam-preparation steps (52 to 54). Each step is one folder in the academy's GitHub repository, with what to read, what to build, the prompts to give your AI, ten to twelve practice questions and a submission checklist.
 - **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows from step 1 to step 51, and each `step-NN-done` tag is the snapshot the grader checks out.
-- **Your own copy.** You make your own copy of the academy on GitHub, called a *fork*, and commit your work to it. There is no starter or solution code: you write everything with Claude Code or Codex. The fork becomes the portfolio of your company.
+- **Your own copy.** You make your own copy of the academy on GitHub, called a *fork*, and commit your work to it. There is no starter or solution code: you write everything with Claude Code (or Codex). The fork becomes the portfolio of your company.
 - **A book and a playbook beside it.** The playbook is the strategy: its four stages are your four stages, and its exit tests are your gates. Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/) is the technology, and its Part III chapters 12 to 20 teach MCP and skills. They explain; the academy is where you build.
 - **Proof, not attendance.** Each step is graded on the work you commit and its evidence: real people, a real run or real numbers. You record a short defence at seven milestones, pass four stage gates, present at Demo Day, and prepare for **PCSF-F**.
 
@@ -222,7 +222,7 @@ This academy is taught with the **Panaversity AI Learning Framework (PALF): Read
 
 - **Read** the book at home, before class, for understanding.
 - **Build** the step in class and at home, in your own fork, for skill.
-- **Defend** your work, through stage gates passed on evidence, project defences, AI-free challenges and grading against a public rubric, for proof.
+- **Defend** your work, through stage gates passed on evidence, project defences, AI-free challenges and grading against a public rubric, for proof. Defend doesn't mean you wrote, or can recite, every line: it means you understand what you submit, checked it and take responsibility for it ([What Defend means](ai-learning-framework.md#what-defend-means)).
 
 That is why the classes follow the steps, not the book's chapters. The reading moves home, and class time goes to building, where the instructor helps most. Come to class having read, or you will spend it catching up instead of building. [The Panaversity AI Learning Framework](ai-learning-framework.md) explains each stage for this academy.
 
@@ -300,12 +300,12 @@ The sprint isn't graded, adds nothing to PCSF-F, and changes nothing in this for
 
 ## How you work: your own fork, on your own computer
 
-You work in your own copy of the academy, on your own computer, with two apps side by side: **Claude Code** (the **Code** tab of Claude Desktop) or **Codex**, where your AI writes and runs the work, and **GitHub Desktop**, where you read every change and keep it. Your AI never commits or pushes; you do. Class 1 sets it up, following [Step 00](../step-00-readiness-check) and the README's [Your first day](../README.md#your-first-day-from-fork-to-your-first-step).
+You work in your own copy of the academy, on your own computer, with two apps side by side: **Claude Code** in the **Code** tab of Claude Desktop (the default; Codex or OpenCode if you prefer, or for the free route), where your AI writes and runs the work, and **GitHub Desktop**, where you read every change and keep it. Your AI never commits or pushes; you do. [Work with your coding agent and GitHub Desktop](your-coding-agent-and-github-desktop.md) shows the set-up, the ten moves of every step and a prompt for each moment. Parts II and III of the academy work exactly the same way. Class 1 sets it up, following [Step 00](../step-00-readiness-check) and the README's [Your first day](../README.md#your-first-day-from-fork-to-your-first-step).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/class-fork-and-step-loop-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/class-fork-and-step-loop-light.png">
-  <img src="../assets/class-fork-and-step-loop-light.png" alt="Set up once, in class 1: your fork on GitHub, your folder on your computer, Claude Code or Codex with least access, and spending limits. Then, for every step: sync, write the main decision in your decision log before your AI sees it, build with your AI, gather the evidence, talk it over with your co-founder, and read the diff and commit and push it yourself in GitHub Desktop." width="100%">
+  <img src="../assets/class-fork-and-step-loop-light.png" alt="Set up once, in class 1: your fork on GitHub, your folder on your computer, Claude Code (or Codex) with least access, and spending limits. Then, for every step: sync, write the main decision in your decision log before your AI sees it, build with your AI, gather the evidence, talk it over with your co-founder, and read the diff and commit and push it yourself in GitHub Desktop." width="100%">
 </picture>
 
 The top row is set up once, in class 1. The bottom row repeats for every step, and the commit is always your own.
@@ -314,7 +314,7 @@ The top row is set up once, in class 1. The bottom row repeats for every step, a
 
 1. **Fork the academy.** Signed in to GitHub, open [panaversity/learn-ai-native-startup](https://github.com/panaversity/learn-ai-native-startup), click **Fork** and choose your own account. If your company's strategy should stay private, make a private copy instead and add the grader as a collaborator ([SUBMITTING.md, section 1](../SUBMITTING.md#1-fork-the-repository)). A founding pair makes **one** fork between them.
 2. **Clone your fork to your computer.** In GitHub Desktop, choose **File → Clone Repository**, pick `<your-username>/learn-ai-native-startup` (yours, not panaversity's), and click **Clone**. If asked how you'll use the fork, choose **For my own purposes**.
-3. **Open the folder in Claude Code or Codex.** Either one reads the repo's `AGENTS.md` (Claude Code through `CLAUDE.md`), which tells it never to commit or push and never to write a real person's or customer's details into a file.
+3. **Open the folder in the Code tab of Claude Desktop** (or Codex or OpenCode), and add the permission rule that refuses `git commit` and `git push` ([the set-up prompt](your-coding-agent-and-github-desktop.md#set-up-prompts)). Each one reads the repo's `AGENTS.md` (Claude Code through `CLAUDE.md`), which tells it never to commit or push and never to write a real person's or customer's details into a file.
 4. **Give your AI the least access it needs.** Let routine commands (installing, testing) run, and approve anything else yourself. Always refuse a `git push`, and any deploy or secret the step's prompt didn't ask for.
 5. **Set spending limits before anything can spend.** A monthly limit on your model workspace (a limit, not an alert) before step 2, and a Cloudflare billing notification before your first deploy. Keys go only in a git-ignored `.env` or `.dev.vars`, never in a prompt, a chat or a commit.
 
@@ -504,7 +504,7 @@ Two honest caveats belong under the table: time saved is not cash saved unless t
 | Support | Who answers questions, reviews flagged cases and fixes failures, and how fast |
 | 30-day review | When you meet the customer again, and what you will look at |
 
-### Claude Code or Codex, and real costs, or the free route
+### Claude Code (or Codex), and real costs, or the free route
 
 The academy is built for a paid plan with **Claude Code** (Claude Pro or higher) or **Codex** (ChatGPT Plus or higher), because your AI works on your own folder. From step 2 your worker also **calls a model itself**, so it needs a little API credit in your company's own workspace, capped by a monthly spending limit you set before step 2.
 
@@ -562,7 +562,7 @@ Real users still cost something once you launch, on any route: the free route co
 
 ## Exam-style practice: scenario-based questions
 
-PCSF-F is 105 questions in 180 minutes: about 1 minute 43 seconds a question. Most are short **scenarios** about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Every wrong choice sounds reasonable, so the skill being tested is judgment: picking the best answer for that situation, not recalling a definition.
+PCSF-F is 125 questions in 210 minutes: about 1 minute 41 seconds a question. Most are short **scenarios** about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Every wrong choice sounds reasonable, so the skill being tested is judgment: picking the best answer for that situation, not recalling a definition.
 
 An example, from step 7's practice questions:
 
@@ -580,7 +580,7 @@ An example, from step 7's practice questions:
 
 </details>
 
-The academy's two mocks spread their 105 questions over the exam guide's eight domains:
+The exam spreads its 125 questions over the guide's nine domains. The academy's two mocks cover the first eight (105 questions); Part II's full mocks cover all nine:
 
 | Domain | Questions |
 | --- | --- |
@@ -592,10 +592,11 @@ The academy's two mocks spread their 105 questions over the exam guide's eight d
 | 6. Product-Market Fit | 6 |
 | 7. Unit Economics, Pricing and Growth | 9 |
 | 8. Scaling a Company That Runs Without Its Founder | 4 |
+| 9. Ambient Workers and Model Independence (from Part II) | 20 |
 
 **Every step has practice questions: do them at home.** Steps 1 to 51 each end with ten to twelve questions in this style, 540 in all. After finishing a step, answer them all on your own, without AI, in under two minutes each. Then open the answers at the end of the section. Each answer says why every wrong choice is wrong, which domain and objective it tests, and which section to re-read for a miss. Record your score, and the domain of each miss and the section you re-read, in `NOTES.md`: the grader checks that record, never the score itself, and class 31 gathers them by domain.
 
-**In class,** the instructor works through a few of the harder homework questions with the class, and you argue them out in pairs before the answer is shown. The timed sittings come in class 31: a diagnostic, then the academy's two 105-question mocks, **Mock A** and **Mock B**, on different days, and a readiness gate set in advance before you book: Mock A at 75 percent or better (79 of 105), then Mock B at 80 percent or better (84 of 105) with no domain below 70 percent.
+**In class,** the instructor works through a few of the harder homework questions with the class, and you argue them out in pairs before the answer is shown. The timed sittings come in class 31: a diagnostic, then the academy's two Part I mocks, **Mock A** and **Mock B** (105 questions in 180 minutes, Domains 1 to 8), on different days, and a readiness gate set in advance: Mock A at 75 percent or better (79 of 105), then Mock B at 80 percent or better (84 of 105) with no domain below 70 percent. The final gate before you book comes in Part II, on two full 125-question mocks.
 
 **One rule:** never paste a mock or practice question into an AI chat, and never copy one into your fork. The point is to find out what you know.
 
@@ -607,11 +608,11 @@ The academy's two mocks spread their 105 questions over the exam guide's eight d
   <img src="../assets/class-milestones-light.png" alt="The 31 classes in eight milestones: classes 1 to 4, 5 to 9, 10 to 15, 16 and 17, 18 to 21, 22 to 25, 26 to 30, then 31. Classes 4, 9, 15, 17, 21, 25 and 30 end with a project defence. The stage gates are at classes 9, 17, 25 and 30. Class 31 is exam preparation, over at least two weeks." width="100%">
 </picture>
 
-Every class uses Claude Code or Codex (or the free route). A defence mark means the class ends a milestone, and its last step needs a recorded defence; a gate mark means that step is one of the four stage gates.
+Every class uses Claude Code (or Codex) (or the free route). A defence mark means the class ends a milestone, and its last step needs a recorded defence; a gate mark means that step is one of the four stage gates.
 
 ## Milestone 1: The Founder's Toolkit
 
-*You can:* Direct Claude Code or Codex from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon.
+*You can:* Direct Claude Code (or Codex) from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon.
 
 ### Class 1: Get set up: your founder workspace
 
@@ -622,16 +623,16 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 **By the end of this class, you can:**
 
 - pass the four founder checks and decide, from the seven toolkit tests, whether you take the Founder's Toolkit or test out of it
-- set up your fork, GitHub Desktop and Claude Code or Codex with least access, and start `venture/` with its instructions and its decision log
+- set up your fork, GitHub Desktop and Claude Code (or Codex) with least access, and start `venture/` with its instructions and its decision log
 - work the Panaversity AI Method once, on your founder bio: a four-part brief, Dr. Gilsdorf rounds, and a diff you read and commit yourself
 
-**Deliverables:** Your fork cloned with GitHub Desktop and opened in Claude Code or Codex; `step-00-readiness-check/NOTES.md` with the four founder checks (your hours, your monthly budget, your venture in two sentences, your role and your expert's role, with no personal details) and your toolkit-test results, tagged `step-00-done`; `venture/` with `CLAUDE.md`, `AGENTS.md`, `docs/decision-log.md` and your founder bio, improved in rounds, tagged `step-01-done`.
+**Deliverables:** Your fork cloned with GitHub Desktop and opened in Claude Code (or Codex); `step-00-readiness-check/NOTES.md` with the four founder checks (your hours, your monthly budget, your venture in two sentences, your role and your expert's role, with no personal details) and your toolkit-test results, tagged `step-00-done`; `venture/` with `CLAUDE.md`, `AGENTS.md`, `docs/decision-log.md` and your founder bio, improved in rounds, tagged `step-01-done`.
 
-**Description:** This academy is where you start a company whose work is done by AI Workers, and today you set up the place where all of it happens. In Part A you do Step 00: the four founder checks everyone needs (time for real people, accounts and a written budget, your venture, and your expert), and the seven toolkit tests that let experienced builders skip steps 1 to 6. In Part B you set up your workspace for good: your fork, GitHub Desktop, and Claude Code or Codex in its three roles, as your co-founder, your developer and your domain expert. You start `venture/`, the one folder your company grows in from step 1 to step 51, with the instructions your AI reads every session and the decision log you keep to the end. What you learn to check: nothing reaches your company's files until you have read its diff and committed it yourself.
+**Description:** This academy is where you start a company whose work is done by AI Workers, and today you set up the place where all of it happens. In Part A you do Step 00: the four founder checks everyone needs (time for real people, accounts and a written budget, your venture, and your expert), and the seven toolkit tests that let experienced builders skip steps 1 to 6. In Part B you set up your workspace for good: your fork, GitHub Desktop, and Claude Code (or Codex) in its three roles, as your co-founder, your developer and your domain expert. You start `venture/`, the one folder your company grows in from step 1 to step 51, with the instructions your AI reads every session and the decision log you keep to the end. What you learn to check: nothing reaches your company's files until you have read its diff and committed it yourself.
 
 **Main decisions in this class:** step 01, how your co-founder must work with you, in `venture/CLAUDE.md` (before the build).
 
-**In class:** Part A: fork and clone, open the folder in Claude Code or Codex with least access, and the four founder checks (Step 00, instructions 1 to 3); the toolkit tests are taken at home, one at a time. Part B: step 01 instructions 1 to 5: install the tools, start the session, start `venture/`, write the brief for your founder bio, and meet your co-founder.
+**In class:** Part A: fork and clone, open the folder in Claude Code (or Codex) with least access, and the four founder checks (Step 00, instructions 1 to 3); the toolkit tests are taken at home, one at a time. Part B: step 01 instructions 1 to 5: install the tools, start the session, start `venture/`, write the brief for your founder bio, and meet your co-founder.
 
 **Common setup problems.** If something goes wrong, look here first:
 
@@ -668,7 +669,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 - build a tiny AI Worker by hand for your venture: one model call, one tool, a loop with caps, and a trace of every call
 - test the worker from a recorded answer, with no key and no cost, and read its trace to say what it did and what it cost
-- write a spec and failure tests yourself, let Claude Code or Codex write the code until they pass, and review it with a checklist
+- write a spec and failure tests yourself, let Claude Code (or Codex) write the code until they pass, and review it with a checklist
 
 **Deliverables:** `venture/toolkit/tiny-worker/` with its caps, one tool, `trace.json` from one real run and a test from a recorded answer, tagged `step-02-done`; `venture/toolkit/match-bank-line/` (or your venture's function) with your `SPEC.md`, `match.test.ts` written by you, `match.ts` written by the AI, and your `REVIEW.md`, tagged `step-03-done`; your caps and your edge cases as your decisions in the decision log.
 
@@ -1661,7 +1662,7 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 - Step 53: Revise Your Weak Domains: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
 - Step 54: Timed Practice and Booking: no new book lessons; read the step and the [PCSF-F exam guide](pcsf-f-exam-guide.md)
 
-**If you read only one:** the [PCSF-F exam guide](pcsf-f-exam-guide.md), because class 31 maps its 34 objectives to your own evidence.
+**If you read only one:** the [PCSF-F exam guide](pcsf-f-exam-guide.md), because class 31 maps its 44 objectives to your own evidence.
 
 ## Milestone 8: Ready for PCSF-F
 
@@ -1671,17 +1672,17 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **Academy:** [Step 52: Know the Exam](../step-52-know-the-exam), [Step 53: Revise Your Weak Domains](../step-53-revise-weak-domains) and [Step 54: Timed Practice and Booking](../step-54-timed-practice)
 
-**New words:** **domain**, one of the PCSF-F guide's eight areas, such as Idea Validation or Building Universal AI Applications; **objective**, one of the guide's 34 skills, each mapped to the evidence in your fork; **distractor**, a wrong option written to sound right; in this exam it usually skips the evidence, trusts the AI or moves too fast; **diagnostic**, a short timed sitting that shows where you start in every domain; **fault drill**, finding a fault your co-founder planted on a throwaway `drill/` branch of your own product, from its logs alone, without AI; **readiness gate**, Mock A at 75 percent or better, then Mock B at 80 percent or better with no domain below 70, set before you sit Mock B.
+**New words:** **domain**, one of the PCSF-F guide's eight areas, such as Idea Validation or Building Universal AI Applications; **objective**, one of the guide's 43 skills, each mapped to the evidence in your fork; **distractor**, a wrong option written to sound right; in this exam it usually skips the evidence, trusts the AI or moves too fast; **diagnostic**, a short timed sitting that shows where you start in every domain; **fault drill**, finding a fault your co-founder planted on a throwaway `drill/` branch of your own product, from its logs alone, without AI; **readiness gate**, Mock A at 75 percent or better, then Mock B at 80 percent or better with no domain below 70, set before you sit Mock B.
 
 **By the end of this class, you can:**
 
-- explain what PCSF-F tests, map its 34 objectives to your fork, build and test a scorer, and measure a starting score in every domain
+- explain what PCSF-F tests, map its 44 objectives to your forks, build and test a scorer, and measure a starting score in every domain
 - revise your weakest objectives one at a time with case drills, fault drills on your own product, a skeptical examiner and one gap built for real
 - sit Mock A and Mock B, check yourself against the readiness gate, and decide from the evidence whether and when to book
 
 **Deliverables:** `step-52-know-the-exam/exam/` with `exam-facts.md`, `blueprint.md`, `scorer/` with its tests, `my-answers.md`, `readiness.md`, `patterns.md`, `diagnostic-1.md` and `baseline.md`, tagged; `step-53-revise-weak-domains/exam/` with `plan.md`, `drills/`, `examiner.md`, `gap.md`, `diagnostic-2.md` and `progress.md`, tagged; `step-54-timed-practice/work/` with `exam-day.md`, `sittings.md`, `missed-a.md`, `missed-b.md` and `booking.md`, tagged.
 
-**Description:** Fifty-one steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. PCSF-F asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, and under two minutes to choose the best option, with no AI to help. It has 105 questions in 180 minutes across eight domains, and about half of them are on building Universal AI Applications. In class you learn the exam's facts, map the 34 objectives to your fork, build a scorer for your practice answers, and decide where your revision starts. Then the work spreads over at least two weeks at home, because sittings are days apart: drills, a skeptical examiner, Mock A, revision, Mock B, and a booking decision against a gate set in advance. What you learn to check: a score is evidence, like an interview note, and no mock question is ever pasted into an AI.
+**Description:** Fifty-one steps taught you to make a founder's decisions with evidence, on your own company, with your AI co-founder beside you. PCSF-F asks for the same judgment in a different form: a short scenario about someone else's startup at a moment of decision, and under two minutes to choose the best option, with no AI to help. It has 125 questions in 210 minutes across nine domains; the most are on building Universal AI Applications, and 20 are on ambient workers, taught in the academy's Part II. In class you learn the exam's facts, map the 44 objectives to your forks, build a scorer for your practice answers, and decide where your revision starts. Then the work spreads over at least two weeks at home, because sittings are days apart: drills, a skeptical examiner, Mock A, revision, Mock B, and a booking decision against a gate set in advance. What you learn to check: a score is evidence, like an interview note, and no mock question is ever pasted into an AI.
 
 **How many meetings:** Plan two meetings, at least, over two weeks or more. The first covers step 52 up to the diagnostic and ends with your decision on where revision starts. The second, a few days later, makes step 53's revision plan and step 54's exam-day plan, with both decisions written and committed in the room. The diagnostic, the mocks and the booking decision happen at home.
 
@@ -1910,7 +1911,7 @@ Every word from the classes' **New words** lists, A to Z, with the class that in
 | **model router** | Code behind AI Gateway that picks the model for each activity and data class, with fallbacks that never send data where it may not go. | [18](#class-18-pay-down-the-debt-and-the-worker-platform) |
 | **moving the goalposts** | Changing a target after seeing the result, so a miss looks like a pass. | [17](#class-17-the-pmf-verdict) |
 | **OAuth for MCP** | The sign-in a customer's Claude or ChatGPT does through Better Auth, so every call carries the person and the company. | [13](#class-13-your-product-as-an-mcp-connector) |
-| **objective** | One of the guide's 34 skills, each mapped to the evidence in your fork. | [31](#class-31-get-ready-for-pcsf-f) |
+| **objective** | One of the guide's 43 skills, each mapped to the evidence in your fork. | [31](#class-31-get-ready-for-pcsf-f) |
 | **one object per conversation** | Each customer conversation gets its own Durable Object, with its own state, which survives a crash. | [11](#class-11-build-the-durable-worker) |
 | **order form** | The document a customer signs that names the plan, the price, the term and the contract of success it renews. | [22](#class-22-know-your-numbers-and-get-paid) |
 | **organization plugin** | Better Auth's support for customer companies, their people, roles and invitations. | [12](#class-12-workflows-execute-and-the-customer-door) |

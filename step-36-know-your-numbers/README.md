@@ -67,11 +67,11 @@ In `venture/docs/`:
 
 - [Step 35](../step-35-production-ready/), with at least one month of pilot usage
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Every number in `unit-economics.md` comes from code or a bill, not from a guess.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges the line in your numbers you trust least. As your **developer**, it builds the statement and checks it against the bills. As your **domain expert**, it explains your field's busy seasons and how they change costs. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it challenges the line in your numbers you trust least. As your **developer**, it builds the statement and checks it against the bills. As your **domain expert**, it explains your field's busy seasons and how they change costs. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 36, and write your "Done when" sentence at the top of `step-36-know-your-numbers/NOTES.md`.
 
@@ -97,7 +97,7 @@ Here are last month's bill totals by provider and service: [paste totals only]. 
 Write reports/sensitivity.ts for review rate, model mix and context length, and run it. Then help me write venture/docs/unit-economics.md: the statement, the biggest line and what would shrink it, a price floor at 50 and 70 percent margins, and CAC, LTV and payback from my pilot and outreach records in venture/evidence/. Show each calculation, and say plainly how few customers it rests on.
 ```
 
-**5. Talk it through with your co-founder.** Stress-test your numbers. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**5. Talk it through with your co-founder.** Stress-test your numbers. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Be the investor reading our contribution statement. Ask me what drives CAC, LTV and payback, and which number I'm least sure of. Then show me how payback changes if that number is 30 percent worse, and ask me what I would do. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

@@ -80,11 +80,11 @@ In `venture/product/`:
 
 - [Step 21](../step-21-your-product-as-an-mcp-connector/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Design the screen on paper first: what the person needs to see, and the one decision it helps them make.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks whether a screen is better than text for this moment. As your **developer**, it builds and tests the MCP App screen and its text answer. As your **domain expert**, it checks that the screen shows what a professional needs before they approve. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks whether a screen is better than text for this moment. As your **developer**, it builds and tests the MCP App screen and its text answer. As your **domain expert**, it checks that the screen shows what a professional needs before they approve. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 22, and write your "Done when" sentence at the top of `step-22-your-first-mcp-app/NOTES.md`.
 
@@ -112,7 +112,7 @@ Read the MCP Apps overview, the MCP Apps build guide and the @modelcontextprotoc
 
 **5. Try it in Claude and ChatGPT.** Deploy to staging, open your connector in Claude and in ChatGPT, and review a made-up company's work on the screen. Then turn off screens (or use an app without them) and do the same review by text. Save `claude.png`, `chatgpt.png` and `text.png`.
 
-**6. Talk it through with your co-founder.** Question the screen. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Question the screen. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Use our review screen as a busy customer would, and tell me where you would hesitate or click the wrong thing. Then ask me which decision the screen helps the customer make, and challenge anything on it that is there only because it looks good. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

@@ -78,11 +78,11 @@ In `venture/product/`:
 
 - [Step 33](../step-33-security-and-compliance-as-product/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the expected outcomes yourself: they are your product's promises in each client.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which failure in which client would cost you a customer. As your **developer**, it builds the eval runner, the CI gate and the scheduled run. As your **domain expert**, it writes requests the way a busy professional in your field would really type them. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which failure in which client would cost you a customer. As your **developer**, it builds the eval runner, the CI gate and the scheduled run. As your **domain expert**, it writes requests the way a busy professional in your field would really type them. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 34, and write your "Done when" sentence at the top of `step-34-every-client-every-release/NOTES.md`.
 
@@ -110,7 +110,7 @@ Read the Claude API MCP connector docs and Cloudflare's GitHub Actions guide. Re
 
 **5. The manual pass.** Follow `docs/client-matrix.md` in each app, as a made-up company, and fix or record every difference. Save `claude.png`, `claude-desktop.png` and `chatgpt.png`.
 
-**6. Talk it through with your co-founder.** Decide what a failure means. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Decide what a failure means. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Show me the three worst misses from the last eval run. For each, ask me whether the fix belongs in the tool description, the code or the expected outcome, and argue for your view. Then challenge my target score: is it high enough to protect a paying customer, and low enough that we still ship? Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

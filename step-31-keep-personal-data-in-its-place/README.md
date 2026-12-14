@@ -79,11 +79,11 @@ In `venture/toolkit/`: a `privacy-check` script that lists anything personal-loo
 - [Step 30](../step-30-tenant-walls-and-deletion/)
 - The Workers Paid plan for the Container. On the free plan, run the filter service on your own computer for the evaluation and tests, and write down in `NOTES.md` that production needs the paid plan (see the [Quratulain Zero-Cost AI Workflow](../docs/quratulain-zero-cost-ai-workflow.md)).
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the flows table and each flow's action yourself: they are policy, not code. Claude Code or Codex builds and measures; you decide.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the flows table and each flow's action yourself: they are policy, not code. Claude Code (or Codex) builds and measures; you decide.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which copies of your customers' personal data you could defend to a buyer, and argues against one of your flow decisions. As your **developer**, it builds the filter service, the privacy module, the evaluation and the canary tests. As your **domain expert**, it explains which personal data your field's documents usually carry and which of it the work genuinely needs, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which copies of your customers' personal data you could defend to a buyer, and argues against one of your flow decisions. As your **developer**, it builds the filter service, the privacy module, the evaluation and the canary tests. As your **domain expert**, it explains which personal data your field's documents usually carry and which of it the work genuinely needs, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 31, and write your "Done when" sentence at the top of `step-31-keep-personal-data-in-its-place/NOTES.md`.
 
@@ -127,7 +127,7 @@ Write venture/product/test/privacy/: plant unique made-up personal values (a per
 
 Then write `venture/toolkit/privacy-check` with your AI, run it on your own staged files before this step's commit, and note in `NOTES.md` what it found and what you did.
 
-**7. Talk it through with your co-founder.** Defend your flows. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Defend your flows. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play a privacy reviewer at an accounting practice that wants to resell my product. Take one flow I marked "pass" and argue that it should be masked, and one I marked "mask" and argue that masking makes the worker worse; make me answer from privacy-filter-eval.md. Then ask me what I would say if they asked "is the data anonymized?". Accept only answers that point to a measurement or a test. Ask one question at a time, say plainly when you disagree, don't recommend a choice before I have made mine, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md with who decided it.

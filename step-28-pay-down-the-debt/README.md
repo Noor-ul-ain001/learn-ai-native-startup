@@ -1,6 +1,6 @@
 # Step 28: Pay Down the Debt
 
-The Launch stage begins by paying for the speed of the MVP. Code written fast, by many AI sessions, under pilot pressure, has brittle parts, expensive shortcuts and thin tests. In this step Claude Code or Codex audits your whole product, Claude triages what it finds into fix now, fix in parallel and acceptable debt, and you sequence the fixes across sprints. You do the first sprint, with tests added, and write the decisions that lived only in your head into `CLAUDE.md`.
+The Launch stage begins by paying for the speed of the MVP. Code written fast, by many AI sessions, under pilot pressure, has brittle parts, expensive shortcuts and thin tests. In this step Claude Code (or Codex) audits your whole product, Claude triages what it finds into fix now, fix in parallel and acceptable debt, and you sequence the fixes across sprints. You do the first sprint, with tests added, and write the decisions that lived only in your head into `CLAUDE.md`.
 
 > 🚀 **For your venture:** the close Workflow that worked for two shops may have a query that scans every transaction, a retry that hides an error, and no test for a shop with two bank accounts. At fifty shops, each of those becomes an incident.
 
@@ -24,11 +24,11 @@ Debt isn't a moral failing; it is a loan you took to learn faster. The founders 
 
 ## The trap to avoid
 
-Debt that grows faster than you pay it. With Claude Code or Codex, every session adds code in minutes, so shortcuts pile up at the speed of your prompts, and each one looked reasonable when it was written. The playbook calls this the moment technical debt comes due. Don't try to fix everything at once, and don't ignore it until a customer finds it: audit, triage, pay the riskiest items first, and let checks that block keep new debt out while you do.
+Debt that grows faster than you pay it. With Claude Code (or Codex), every session adds code in minutes, so shortcuts pile up at the speed of your prompts, and each one looked reasonable when it was written. The playbook calls this the moment technical debt comes due. Don't try to fix everything at once, and don't ignore it until a customer finds it: audit, triage, pay the riskiest items first, and let checks that block keep new debt out while you do.
 
 ## What you will learn
 
-- Run an architectural audit with Claude Code or Codex, and read it critically
+- Run an architectural audit with Claude Code (or Codex), and read it critically
 - Triage debt into fix now, fix in parallel and acceptable
 - Sequence the work across sprints without stopping customer work
 - Add tests and checks that block a bad change
@@ -52,7 +52,7 @@ Debt that grows faster than you pay it. With Claude Code or Codex, every session
 
 ## Outline
 
-1. Claude Code or Codex audits the product
+1. Claude Code (or Codex) audits the product
 2. Read the audit critically
 3. Triage
 4. A sequence across sprints
@@ -64,11 +64,11 @@ Debt that grows faster than you pay it. With Claude Code or Codex, every session
 
 - [Step 27](../step-27-the-pmf-verdict/), with a decision to launch
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read the audit before you accept any finding: Claude can be wrong about its own code.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which debt would hurt a customer first. As your **developer**, it audits the code, fixes it in sprints and adds blocking checks. This step doesn't need its **domain expert** role.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks which debt would hurt a customer first. As your **developer**, it audits the code, fixes it in sprints and adds blocking checks. This step doesn't need its **domain expert** role.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 28, and write your "Done when" sentence at the top of `step-28-pay-down-the-debt/NOTES.md`.
 
@@ -100,7 +100,7 @@ Do sprint 1 of debt-plan.md. For each item, write a failing test that shows the 
 Add a GitHub Actions workflow to my fork that runs the type check, the tests, the cross-tenant suite and the tool-selection eval (from recorded answers, no key) on every push and pull request, and explain how I make it block merges to main in my fork's settings. Then list every decision you found in the audit that isn't in venture/product/CLAUDE.md, and add the ones I approve.
 ```
 
-**6. Talk it through with your co-founder.** Question every debt you keep. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Question every debt you keep. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Go through the debt plan with me as the co-founder who must explain it to a new engineer. For each item marked acceptable debt, ask me why we keep it and what event would make it urgent. Challenge any reason that really means 'we're busy'. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.

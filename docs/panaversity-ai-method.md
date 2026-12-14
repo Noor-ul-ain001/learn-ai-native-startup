@@ -33,7 +33,7 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 | --- | --- | --- |
 | **1. Understand and define the problem** | Decide what you want, why it matters and how you will know it is done. | Before you start a step, read its summary, `> 🚀 For your venture`, **What you will build** and the **Submission checklist**: they are the problem and the "done" test. Write your "Done when" sentence at the top of the step's `NOTES.md`. At the gates (steps 15, 27, 42 and 51), you define the decision yourself. |
 | **2. Set up the environment** | A safe place for the work that keeps every version, with Claude given only the access it needs. | Once, in [Step 00](../step-00-readiness-check/README.md) and [step 1](../step-01-your-founder-workspace/README.md): your fork, your local clone opened in Claude Code in Claude Desktop, "never commit or push" in its `CLAUDE.md`, least access, and your company's own Anthropic Console (with a spending limit), Cloudflare, Neon and Stripe (test mode) accounts. Then a new Claude Code session for each step. |
-| **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step's prompts under **Build it with Claude Code or Codex** are briefs written for you. Read each one before you paste it, add your venture's details, and in technical steps write the spec and failure tests yourself: they are the brief Claude Code builds to. |
+| **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step's prompts under **Build it with Claude Code (or Codex)** are briefs written for you. Read each one before you paste it, add your venture's details, and in technical steps write the spec and failure tests yourself: they are the brief Claude Code builds to. |
 | **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (6, 15, 24, 27, 35, 42 and 51), ask a second AI to review the work too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Check the evidence and run the product for real, read the diff in GitHub Desktop (no secrets, no personal details, no customer data), then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
 
@@ -102,9 +102,9 @@ You set it up once, in [Step 00](../step-00-readiness-check/README.md) and [step
 
 1. **Fork the academy repo** on GitHub. Your fork is where all your work goes.
 2. **Clone your fork** to your computer with GitHub Desktop. This local folder is where the work happens.
-3. **Open the folder in Claude Code or Codex**: Claude Code in the **Code** tab of Claude Desktop, or Codex in the Codex app. Pick one as your main tool; every prompt in the academy works in both. For long tasks while your computer is off, start a cloud session on your GitHub fork.
+3. **Open the folder in Claude Code (or Codex)**: Claude Code in the **Code** tab of Claude Desktop, or Codex in the Codex app. Pick one as your main tool; every prompt in the academy works in both. For long tasks while your computer is off, start a cloud session on your GitHub fork.
 4. **Your AI never commits or pushes,** as the repo's `CLAUDE.md` and `AGENTS.md` say, and you give it least access in its permission settings. Claude may read, edit and create files, run the step's commands and look at Git status and diffs. The one exception is a cloud session: there Claude commits to its own branch, never to `main`, and you review that branch in Step 5.
-5. **Work in sessions,** one new session for each step, with Claude Code or Codex as your co-founder, developer and domain expert: discuss, decide, then build. Your company's work lives in `venture/`, and each step's notes in its own folder.
+5. **Work in sessions,** one new session for each step, with Claude Code (or Codex) as your co-founder, developer and domain expert: discuss, decide, then build. Your company's work lives in `venture/`, and each step's notes in its own folder.
 6. **Open the same folder in VS Code** if you want to read or edit the files yourself, beside Claude.
 
 **The method outlasts the tools.** These are the tools we use as of November 2026. If one changes, keep the role and swap the tool.
@@ -210,7 +210,7 @@ Here is step 18, building the durable worker, through the five steps:
 | Step | What you do |
 | --- | --- |
 | **1. Define** | Read the venture line: the worker must never post an entry twice, and must wait days for the accountant without paying for it. You write in `NOTES.md`: "Done when every failure case in my spec has a passing test, a crash right after posting never posts twice, and fifty jobs are priced against my step 13 model." |
-| **2. Set up** | Already done in Step 00 and step 1. You start a new Claude Code or Codex session for step 18 and check that it can't push. |
+| **2. Set up** | Already done in Step 00 and step 1. You start a new Claude Code (or Codex) session for step 18 and check that it can't push. |
 | **3. Brief** | You write the failing tests from your spec first and commit them. Then you paste the step's prompts: build in the steps lesson 33.3 shows, with `api.memo()` before every outside call. |
 | **4. Improve** | Claude runs the tests and grades correctness, safety and tenant isolation, and clarity, improving to 9.5. You check the five mistakes of 33.8 yourself. A failed crash test sends it back, whatever the grade. |
 | **5. Check and commit** | You run fifty jobs, read the cost report and the diff, commit, tag `step-18-done`, push to your fork, and note what you learned. |
@@ -238,7 +238,7 @@ For a milestone step, then ask a second AI to review it: open the same folder in
 ## Checklist before you tag a step
 
 - [ ] The step's "Done when" sentence is written at the top of `NOTES.md`.
-- [ ] You worked in Claude Code or Codex, talked the step's main decision through with it, and it didn't commit or push.
+- [ ] You worked in Claude Code (or Codex), talked the step's main decision through with it, and it didn't commit or push.
 - [ ] No key, token, `.dev.vars`, real person's details or customer data is in the diff, and Claude had only the access the step needed.
 - [ ] Every test and checklist item passes on the final version, including the cross-tenant suite from step 30 on.
 - [ ] Each graded area reached 9.5, or you wrote down the gap in `NOTES.md`.

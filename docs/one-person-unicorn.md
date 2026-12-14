@@ -1,6 +1,6 @@
 # The One-Person Unicorn: One Human and AI
 
-The idea behind this academy is simple: **one human and AI, working together, can build a startup.** Your AI teammate, Claude Code or Codex (from Claude and ChatGPT), plays three roles, as your co-founder, your developer and your domain expert. You bring the judgment, the trust and the relationships that only a person can bring. Taken to its limit, this is the *one-person unicorn*.
+The idea behind this academy is simple: **one human and AI, working together, can build a startup.** Your AI teammate, Claude Code (or Codex) (from Claude and ChatGPT), plays three roles, as your co-founder, your developer and your domain expert. You bring the judgment, the trust and the relationships that only a person can bring. Taken to its limit, this is the *one-person unicorn*.
 
 ## What a one-person unicorn is
 
@@ -14,7 +14,7 @@ Treat the one-person unicorn as a direction, not a promise. A unicorn is rare fo
 
 ## One human, AI in three roles
 
-| Role | Claude Code or Codex does | You do |
+| Role | Claude Code (or Codex) does | You do |
 | --- | --- | --- |
 | **Co-founder** | Interviews you, challenges your assumptions with evidence, plays the sceptical customer, investor or competitor, and proposes options with their trade-offs | Decide, and talk to the real people |
 | **Developer** | Does all the development, testing and deployment: writes the code, the tests and the evals, runs them, fixes what fails, and deploys to your own accounts when you approve | Set the goal and the checks, read the results, approve each deploy, and commit |
@@ -37,7 +37,7 @@ AI-verified rules are enough to learn the field, write skills, build, test and r
 
 ## How AI makes solo scale possible, and where you practise it
 
-- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 24), and your own AI Workers run your company's back office in step 46.
+- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code (or Codex) builds your product in the build steps (16 to 24), and your own AI Workers run your company's back office in step 46.
 - **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 36, get paid in step 37 and sell across borders with [Founding across borders](founding-across-borders.md).
 - **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 42 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
 

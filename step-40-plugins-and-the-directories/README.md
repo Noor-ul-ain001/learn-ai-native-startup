@@ -76,11 +76,11 @@ A directory listing is a channel: customers who already use Claude or ChatGPT fi
 
 - [Step 39](../step-39-skills-over-mcp/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Submitting to a directory is outward-facing: you do it yourself, after review.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what a stranger needs to trust your listing. As your **developer**, it builds the plugin and the listing packages. As your **domain expert**, it writes listing examples in the words people in the field use. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what a stranger needs to trust your listing. As your **developer**, it builds the plugin and the listing packages. As your **domain expert**, it writes listing examples in the words people in the field use. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 40, and write your "Done when" sentence at the top of `step-40-plugins-and-the-directories/NOTES.md`.
 
@@ -114,7 +114,7 @@ Draft venture/docs/customer-setup.md: how a customer company installs the plugin
 
 Submit to each directory yourself, if your customers use it. Record the submission dates and the outcome in `NOTES.md`.
 
-**6. Talk it through with your co-founder.** Read your listing as a stranger. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Read your listing as a stranger. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Read our directory listing as a sceptical customer comparing three similar plugins. Tell me why you would skip ours, and the one change to the listing or the first-run experience that would make you try it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
