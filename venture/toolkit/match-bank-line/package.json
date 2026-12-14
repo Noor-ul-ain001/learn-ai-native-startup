@@ -1,0 +1,19 @@
+{
+  "name": "match-bank-line",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ledger Desk: match one bank line to a recorded transaction (step 3). Spec and tests by the founder; code by the AI.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
