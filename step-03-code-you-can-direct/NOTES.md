@@ -5,7 +5,7 @@
 ## What I did
 
 - **The function:** `matchBankLine` matches one bank line to the transaction already recorded for it, or says there is no match. It returns `matched` (one id), `several_possible` (all ids, in list order) or `no_match` (`[]`). All data is made up (a bakery's suppliers).
-- **The spec:** [SPEC.md](../venture/toolkit/match-bank-line/SPEC.md) has 8 rules and 16 cases. Every rule and case is my decision; the AI typed them in and pointed out gaps (it chose the made-up data for cases 13a, 13b and 14 from what we had probed). The awkward cases are 5 (two possible matches), 6 (the reference picks one), 7 (a refund must not match a payment), 8a/8b (exactly 3 days in, 4 days out), 13a/13b (bad dates) and 14 (an empty reference).
+- **The spec:** [SPEC.md](../venture/toolkit/match-bank-line/SPEC.md) had 8 rules and 16 cases at the tag; it now has 21, with cases 15 to 18 added by the AI after the tag (see "Gaps closed after the tag"). Every rule, and cases 1 to 14, are my decisions; the AI typed them in and pointed out gaps (it chose the made-up data for cases 13a, 13b and 14 from what we had probed). The awkward cases are 5 (two possible matches), 6 (the reference picks one), 7 (a refund must not match a payment), 8a/8b (exactly 3 days in, 4 days out), 13a/13b (bad dates) and 14 (an empty reference).
 - **No human expert:** I chose to have the AI act as the domain expert, under the academy's rules (it gives a source, I check it, a qualified person signs before a customer relies on it). Recorded in the decision log.
 - **Tests first:** I wrote every test in the chat, one case at a time, checked against the spec row (in case 2 I first copied case 1's amount and payee by mistake and fixed it). The AI pasted my tests into [match.test.ts](../venture/toolkit/match-bank-line/match.test.ts) exactly as I wrote them; for case 1 it joined my three pieces (bank line, transaction, expected result) into the `it(...)` block.
 - **Failing first:** before any code, the tests failed with `Cannot find module './match.js'`.
@@ -48,7 +48,7 @@ From the end-of-step review (2026-12-14), updated after the second round closed 
 
 | Area | Grade | Evidence |
 |---|---|---|
-| Correctness | 9.5 | 16/16 tests pass and the type check is clean; rules 1 to 8 and the empty-reference rule each have a test; the history shows tests before code (`1adb092` before `77519aa`, `3bf33f9` before `d18ce1f`, `4a7a546` before its fix); `git diff 1adb092 HEAD -- match.test.ts` has 82 added lines and 0 removed, so no test was changed. Remaining gaps are listed above |
+| Correctness | 9.5 | At the tag (`8535164`): 16/16 tests pass and the type check is clean. Now (`c071c68`): 21/21, with cases 15 to 18 added after the tag; rules 1 to 8 and the empty-reference rule each have a test; the history shows tests before code (`1adb092` before `77519aa`, `3bf33f9` before `d18ce1f`, `4a7a546` before its fix); `git diff 1adb092 step-03-done -- match.test.ts` has 82 added lines and 0 removed (136 and 0 up to `c071c68`), so no test was ever changed. Remaining gaps are listed above |
 | Safety, tenant isolation and privacy | 9.5 | All data is made up (a bakery and its suppliers); a scan of the step's files finds no keys, tokens or email addresses; `node_modules` is git-ignored. A pure function with no stored data, so there is no way across companies here |
 | Clarity | 9.5 | SPEC has a rule number for every case and its rows match the tests; every code check names its rule in a comment; REVIEW.md follows the step's checklist |
 

@@ -56,10 +56,15 @@ The text after those edits had never been graded, so I had Codex review it again
 | 5 | 9 | 8.5 | 9.5 | 320 | Rewrote the AI Worker reason as an untested belief and the accountant review as a plan not yet arranged; cut MCP, RAG and Express.js from the lists |
 | 6 | 8 | 9 | 9.5 | 300 | Gave the matcher a concrete boundary (amount, direction, currency, payee, 3 days); cut PromptToInvoice's extra features |
 | 7 (final) | 8 | 9 | 9.5 | 287 | Shortened the matcher sentence and the monthly-close sentence |
+| 8 (reverted) | 8 | 8 | 9 | 257 | Rewrote "Why Ledger Desk" in short, plain sentences, as Codex asked. Clear didn't move and the other two dropped, so I went back to round 7 |
 
 Word counts are mine (`wc -w` without headings); Codex's own counts were wrong twice (it said 244 and 302).
 
 **Where it stands:** Specific and Honest now meet my "at least 9" bar from an outside reviewer. **Clear is 8 from Codex, below my bar.** Its reason, every round, is that the middle section explaining the product is dense. Claude's own round 3 grade was 9.5, but that was the AI that wrote the bio grading itself. I count the stricter, independent grade, so my "Done when" bar for Clear is not met from an outside review. Going higher on Specific needs real evidence (owners I've spoken with, a demo of PromptToInvoice), not more rewording.
+
+**My decision (2026-12-14):** I'm stopping at round 7 and leaving the Clear part of my bar unmet, rather than changing the bar after seeing the grades. Round 8 showed that more rewording lowers the other scores. Recorded in the decision log.
+
+**The tag:** `step-01-done` first pointed at `c1222ce`, the bio before any outside review. I moved it to the commit that holds this re-grading, so the tagged snapshot matches these notes. Moving a pushed tag rewrites published history; I did it on purpose, and this line records it.
 
 ## What Claude may run without asking
 
