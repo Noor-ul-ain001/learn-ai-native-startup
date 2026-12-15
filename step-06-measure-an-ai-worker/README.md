@@ -4,6 +4,8 @@ A worker you can't measure is a worker you can't sell, price or improve. In this
 
 > 🚀 **For your venture:** your price, your margin and your promise to customers all rest on two numbers: how often the worker is right, and what each job costs. For Ledger Desk: twenty bank lines, the category an accountant would choose for each, and the cost of categorizing all twenty on two models.
 
+> 🎓 **In a class?** This step is part of **class 4 of 31**. Open the [class 4 workspace](../docs/classes/class-04.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 7, the practice questions and `NOTES.md`. Record defence 1 at home, then submit milestone 1. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 6 hours, plus the defence.
 
 ## Learn first
@@ -119,7 +121,7 @@ Look at our golden-set scores and our price per job with me. Which number would 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 6` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A founder improves their worker's prompt for two weeks, checking it each day against the same twenty cases, and the score climbs from 70 to 95 percent. A new customer's jobs score 72 percent. What most likely happened? *Choose one.*
 

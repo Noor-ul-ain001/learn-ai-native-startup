@@ -56,7 +56,7 @@ To avoid merge conflicts, don't edit the academy's own files (`README.md`, `AGEN
 - **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy your code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows step by step, and each step's `step-NN-done` tag is the snapshot the grader checks out. Each step folder holds that step's `NOTES.md`, screenshots and defence link.
 - Follow [the rhythm of every step](README.md#the-rhythm-of-every-step): sync, read, a new session, the prompts, the real-world work, talk it through, improve and check, then commit, tag and push.
 - Commit often, with clear messages, in GitHub Desktop. Claude doesn't commit for you, so every commit is one you have read.
-- **Ledger Desk first, then your own.** Most learners build the default venture, Ledger Desk, through step 51, then make a [Domain Switch Fork](docs/domain-switch-fork.md) for their own company. The switch fork is a separate repository; the grader still grades this fork at its tags.
+- **Ledger Desk first, then your own.** Most learners build the default venture, Ledger Desk, through step 51 and Parts II and III (or step 51, if they stop at Part I), then make a [Domain Switch Fork](docs/domain-switch-fork.md) for their own company. The switch fork is a separate repository; the grader still grades this fork at its tags.
 - **Waiting on people.** While you wait for interviews (step 12) or pilot cycles (step 26), you may start the next step's work, but you may not tag a gate step (15, 27, 42 or 51) until its evidence is in.
 
 ```
@@ -103,7 +103,7 @@ Tags are final. To fix something after tagging, commit the fix and add a new tag
 
 ## 8. Submit your work
 
-You submit **once**, through the form, and your work is judged from your fork.
+You submit through the form, and your work is judged from your fork. **On your own,** you submit **once**, at the end. **In a class** ([the semester edition](docs/semester-edition.md)), you submit **after each milestone**, by updating the same form: after classes 4, 9, 15, 17, 21, 25, 30 and 31, with the last step you completed (6, 15, 24, 27, 35, 42, 51 and 54). Each step is tagged `step-NN-done` and graded the same way on either route.
 
 **📝 Submission form:** the link will be added here before the first cohort starts.
 
@@ -141,7 +141,7 @@ Each step is graded out of 10, and passes at 7.
 
 **Capstone (step 51)** is graded out of 20: the 10 points above, plus the whole company working, shown as a Universal AI Application that passes the [five tests](docs/universal-ai-application.md#the-five-tests) (3), the evidence trail across the four stages (2), the numbers: contribution, price, CAC, LTV and payback (2), the moat and the week-away result (2), and the Demo Day recording (1). It passes at **14 of 20**, with at least 7 of the first 10. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after rereading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/), which service or product you sell, to whom, at what price per result, and how that changed since step 7. It earns no points, but a capstone without it is returned as incomplete.
 
-**Exam preparation (steps 52 to 54)** is graded pass or fail, outside the capstone and its score, on the evidence in each step's `exam/` or `work/` folder: every checklist item present, written by you, with each diagnostic and mock sat without AI. A step fails if a mock question or a practice question's text is pasted into an AI chat or copied into your fork outside the academy's own files, or if a mock folder is edited. These steps don't need a defence, and your mock scores aren't graded: the honesty of your readiness decision is. The practice questions in steps 1 to 51 aren't graded either; only the `Practice questions:` checklist item (your score and missed domains in `NOTES.md`) is checked.
+**Exam preparation (steps 52 to 54)** is graded pass or fail, outside the capstone and its score, on the evidence in each step's `exam/` or `work/` folder: every checklist item present, written by you, with each diagnostic sat without AI and each mock sat once, timed, on paper with every AI app closed or in the practice-questions skill's timed mode (no verdict and no help until the end). A step fails if a mock question or a practice question's text is pasted into an AI chat by you or copied into your fork outside the academy's own files, or if a mock folder is edited. Running the questions through the academy's own practice-questions skill, as [docs/practice-questions.md](docs/practice-questions.md) describes, is allowed: it shows each question word for word and gives the verdict only after you answer. These steps don't need a defence, and your mock scores aren't graded: the honesty of your readiness decision is. The practice questions in steps 1 to 51 aren't graded either; only the `Practice questions:` checklist item (your score and missed domains in `NOTES.md`) is checked.
 
 ## 10. Defend your project
 

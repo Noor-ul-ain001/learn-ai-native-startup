@@ -11,3 +11,7 @@ dist/
 
 # Your coding agent's own permission rules (docs/your-coding-agent-and-github-desktop.md)
 .claude/settings.local.json
+
+# Python caches from the academy skills
+__pycache__/
+*.pyc

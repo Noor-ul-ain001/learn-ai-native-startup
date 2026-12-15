@@ -4,6 +4,8 @@ The first of three exam-preparation steps, after the capstone. Fifty-one steps t
 
 > 🚀 **For your venture:** you know why Ledger Desk takes the company from the sign-in and never from a document, because you built it that way. Could you spot the same mistake in three lines about a stranger's payroll startup, in ninety seconds? This step measures that, domain by domain, before you spend an hour revising.
 
+> 🎓 **In a class?** This step is part of **class 31 of 31**, with steps 53 and 54. Open the [class 31 workspace](../docs/classes/class-31.md) for the day's plan and prompts. In class: instructions 1 to 6 (first meeting). At home: instructions 7 to 10 and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 6 to 8 hours, including one hour for the timed diagnostic.
 
 > 🧭 **This step deploys nothing.** It adds no code to your product, creates no Worker, branch or database, and changes nothing in `venture/` except your decision log. Your work goes in this step's `exam/` folder. Steps 52 to 54 are graded pass or fail on that evidence, outside the capstone.

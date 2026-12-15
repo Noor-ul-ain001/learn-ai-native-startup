@@ -4,6 +4,8 @@ Customers find tools for their AI apps in the apps' own directories. In this ste
 
 > 🚀 **For your venture:** an accountant searching the directory for "month-end close" finds Ledger Desk, adds it (the plugin in Claude, the app in ChatGPT, or the connector by its URL), signs in, and is asked to pay before their first close. The plugin is free to install; the work is what they pay for, on your server.
 
+> 🎓 **In a class?** This step is part of **class 24 of 31**, with step 41. Open the [class 24 workspace](../docs/classes/class-24.md) for the day's plan and prompts. In class: instructions 1 and 2 (first meeting). At home: instructions 3 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ✨ **Your Universal AI Application:** here you distribute what you built: the connector and apps listed in the Claude and ChatGPT directories, packaged as a plugin, with your standalone AI Worker still doing the paid work on your server. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
 **Time:** about 10 hours, plus the directories' review time.
@@ -129,7 +131,7 @@ Read our directory listing as a sceptical customer comparing three similar plugi
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all eleven against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Eleven questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 40` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** A founder prepares to distribute through AI apps. Which TWO options list only real deliverables, each prepared on its own? *Choose two.*
 

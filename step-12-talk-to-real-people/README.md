@@ -4,6 +4,8 @@ This is the step that separates founders from people with ideas. You hold at lea
 
 > 🚀 **For your venture:** ten shop owners and bookkeepers, each telling you about the last month they closed. Some will tell you the problem is real and painful. Some will tell you they solved it years ago. Both are worth hearing.
 
+> 🎓 **In a class?** This step is part of **class 7 of 31**, with step 11. Open the [class 7 workspace](../docs/classes/class-07.md) for the day's plan and prompts. In class: instruction 4 (second meeting). At home: instructions 1 to 3 (the interviews, between the two meetings), then instructions 5 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 15 hours of work, spread over two to six weeks of waiting for people's calendars.
 
 ## Learn first
@@ -103,7 +105,7 @@ Debrief this batch of interviews with me as a co-founder who wasn't there, from 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on your own with the answers at the end, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 12` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
 **1.** After eight interviews, a founder remembers the owner who said "I'd pay for that tomorrow" and forgets the three who shrugged. What practice counters this? *Choose one.*
 

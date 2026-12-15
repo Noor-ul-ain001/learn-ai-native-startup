@@ -259,7 +259,7 @@ Set your thresholds before you start, and treat a "no" as a result, not a failur
 
 ## Choosing your route and timing
 
-- **The switch route (recommended):** build Ledger Desk through all 51 steps, then make your [Domain Switch Fork](domain-switch-fork.md). Safer when your idea is untested, because you learn the whole company while the evidence builds.
+- **The switch route (recommended):** build Ledger Desk through all 51 steps and Parts II and III (or the 51 steps, if you stop at Part I), then make your [Domain Switch Fork](domain-switch-fork.md). Safer when your idea is untested, because you learn the whole company while the evidence builds.
 - **From step 7:** the academy lets founders who already have an idea tested with real people bring it from step 7. Our advice is to take this route only with a written design-partner commitment, level 4 on the ladder, and an expert who has agreed to review your rules; a paid pilot, level 5, is the strongest signal.
 - **The order of work:** earn first, learn the company, test the idea with real people, then launch. Each phase should pay for or prove the next, so nothing is bet on an untested idea.
 

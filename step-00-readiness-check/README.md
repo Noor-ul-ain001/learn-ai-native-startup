@@ -4,6 +4,8 @@ This academy answers [three questions](../README.md#three-questions-one-academy)
 
 > 🚀 **For your venture:** a company is built by people who show up every week. Before you spend money on a cloud account or an hour on code, decide what you are building, with whom, and when you will talk to strangers about it.
 
+> 🎓 **In a class?** This step is part of **class 1 of 31**, with step 1. Open the [class 1 workspace](../docs/classes/class-01.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instruction 4 and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 > ✨ **Your Universal AI Application:** by the end of this academy you build your product and distribute it through MCP connectors and interactive apps inside Claude and ChatGPT, and also as standalone AI Workers that do the work for your customers. These checks make sure you are ready to build both. New to the idea? Read [what a Universal AI Application is](../docs/universal-ai-application.md).
 
 > 📘 **Your strategy guide:** this academy follows Anthropic's [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup). Download it now and read it before step 7; every stage, gate and trap in the academy comes from it.
@@ -43,7 +45,7 @@ Everyone passes these before step 1 (or step 7, if you test out).
 
 ### C. Your venture
 
-**You're ready if** you have chosen what you will build. The recommended path is the default venture, **Ledger Desk**, an AI-native services firm that keeps the accounting books for small businesses and retailers and closes them every month, through all 51 steps, followed by a [Domain Switch Fork](../docs/domain-switch-fork.md) into your own domain or a client's problem. If you already have an idea you have tested with real people, you may build it instead. Step 7 screens your choice with eight tests, so a rough idea is enough today.
+**You're ready if** you have chosen what you will build. The recommended path is the default venture, **Ledger Desk**, an AI-native services firm that keeps the accounting books for small businesses and retailers and closes them every month, through all 51 steps and Parts II and III (or the 51 steps, if you stop at Part I), followed by a [Domain Switch Fork](../docs/domain-switch-fork.md) into your own domain or a client's problem. If you already have an idea you have tested with real people, you may build it instead. Step 7 screens your choice with eight tests, so a rough idea is enough today.
 
 **Check.** Write two sentences in `NOTES.md`: the work your company would do, and for whom.
 
@@ -130,10 +132,10 @@ Your fork, cloned and opened in Claude Code (or Codex), which never commits or p
 
 **1. Fork and clone.** The README's [Your first day](../README.md#your-first-day-from-fork-to-your-first-step) shows the whole path, and [The rhythm of every step](../README.md#the-rhythm-of-every-step) the routine you follow from step 1 on. Fork [panaversity/learn-ai-native-startup](https://github.com/panaversity/learn-ai-native-startup), then clone your fork in [GitHub Desktop](https://desktop.github.com/download/) (**File → Clone Repository**), choosing **For my own purposes**. If you have never used GitHub Desktop, [step 1](../step-01-your-founder-workspace/) walks you through it; come back here afterwards.
 
-**2. Open Claude Code, your co-founder.** Install the Claude desktop app, open its **Code** tab, set the environment to **Local**, and choose your local `learn-ai-native-startup` folder; it reads the repo's `CLAUDE.md`, which loads `AGENTS.md`. Codex ([app](https://learn.chatgpt.com/docs/app)) and [OpenCode](https://opencode.ai/docs/) are optional: open the same folder, and they read [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md) directly. Follow [Set up once](../docs/your-coding-agent-and-github-desktop.md#set-up-once), including its set-up prompt, which adds a permission rule that refuses `git commit` and `git push`. Either way, `AGENTS.md` tells it never to commit or push (you review, commit and push in GitHub Desktop) and never to put a real person's or customer's details in any file. Throughout the academy, your tool is your AI co-founder, developer and domain expert, and every prompt works in both: you will discuss every decision with it, and you decide. Start a new session for Step 00.
+**2. Open Claude Code, your co-founder.** Install the Claude desktop app, open its **Code** tab, set the environment to **Local**, and choose your local `learn-ai-native-startup` folder; it reads the repo's `CLAUDE.md`, which loads `AGENTS.md`. Codex ([app](https://learn.chatgpt.com/docs/app)) and [OpenCode](https://opencode.ai/docs/) are optional: open the same folder, and they read [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md) directly. Follow [Set up once](../docs/your-coding-agent-and-github-desktop.md#set-up-once), including its set-up prompt, which adds a permission rule that refuses `git commit` and `git push`. Either way, `AGENTS.md` tells it never to commit or push (you review, commit and push in GitHub Desktop) and never to put a real person's or customer's details in any file. Throughout the academy, your tool is your AI co-founder, developer and domain expert, and every prompt works in both: you will discuss every decision with it, and you decide. Your fork also brings the academy's two skills, which both tools find on their own (Claude Code in `.claude/skills/`, Codex in `.agents/skills/`): the [work-checker](../docs/work-checker.md), which checks a step before you commit it, and [practice-questions](../docs/practice-questions.md), which asks you a step's practice questions one at a time. Start a new session for Step 00.
 
 ```text
-Read AGENTS.md and step-00-readiness-check/README.md. Then tell me which permissions you have in this session, and check that you can't run git push. Finally, in a few lines, tell me how you will work as my co-founder in this academy, and what you will need from me. Don't change any files yet.
+Read AGENTS.md and step-00-readiness-check/README.md. Then tell me which permissions you have in this session, and check that you can't run git push. Then run the self-tests of the work-checker and practice-questions skills and tell me whether each passed. Finally, in a few lines, tell me how you will work as my co-founder in this academy, and what you will need from me. Don't change any files yet.
 ```
 
 **3. Record your results.**
@@ -149,6 +151,7 @@ Create step-00-readiness-check/NOTES.md with a heading for each of the four foun
 Step 00 isn't graded, but every later step builds on it.
 
 - [ ] Your fork is cloned and opened in Claude Code (or Codex), which never commits or pushes
+- [ ] The work-checker and practice-questions skills pass their self-tests in your session
 - [ ] `NOTES.md` answers the four founder checks: weekly hours, monthly budget, venture, and partner or expert (roles only, no personal details)
 - [ ] `NOTES.md` records each toolkit test you took and says whether you start at step 1 or step 7
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own

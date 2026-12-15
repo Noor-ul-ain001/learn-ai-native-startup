@@ -37,7 +37,7 @@ This academy is taught with the **Panaversity AI Learning Framework (PALF): Read
 
 - **Stage gates** at steps 15, 27, 42 and 51: you pass on the quality of your evidence and the honesty of your decision, never on whether the idea worked. Pivot and park can both pass; faking evidence never does.
 - **Project defences** at steps 6, 15, 24, 27, 35, 42 and 51, each pass or fail ([SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)).
-- **Reasoning without AI:** the AI-free challenges in classes 4, 9, 15, 17, 21, 25 and 30, your main decisions, and the practice questions at the end of every step.
+- **Reasoning without AI:** the AI-free challenges in classes 4, 9, 15, 17, 21, 25 and 30, your main decisions, and the practice questions at the end of every step, each answered on your own before you see its answer.
 - **Grading** against the public rubric in [SUBMITTING.md, section 9](../SUBMITTING.md#9-how-each-step-is-graded). An invented interview, user or payment fails a step outright.
 - **The exam:** steps 52 to 54 prepare you for PCSF-F with two timed mocks.
 

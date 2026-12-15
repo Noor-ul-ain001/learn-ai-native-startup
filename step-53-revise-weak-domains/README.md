@@ -4,6 +4,8 @@ The second exam-preparation step. Step 52 measured where you start; this step mo
 
 > 🚀 **For your venture:** your weakest domain might be one you built well but never had to explain, such as why Ledger Desk reconciles an unknown bank outcome instead of retrying. Finding that fault on a `drill/` branch of your own product, from its logs alone, is the fastest way to make the rule yours.
 
+> 🎓 **In a class?** This step is part of **class 31 of 31**, with steps 52 and 54. Open the [class 31 workspace](../docs/classes/class-31.md) for the day's plan and prompts. In class: instructions 1 and 2 (second meeting). At home: instructions 3 to 10 and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+
 **Time:** about 10 to 14 hours, depending on how many objectives your plan holds. Spread it over at least a week: revision that sleeps on it sticks.
 
 > 🧭 **This step deploys nothing.** Fault drills run on throwaway `drill/<objective>` branches that are never merged and never deployed, and the gap you build goes through your normal review. Your work goes in this step's `exam/` folder.

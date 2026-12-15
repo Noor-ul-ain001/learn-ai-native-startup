@@ -388,7 +388,7 @@ What does the exhibit show about the worker? *Choose one.*
 ## 9. How to prepare
 
 1. **Build the company.** Work through the academy's [51 steps](../README.md#roadmap), or as many as your venture has reached. The exam rewards founders who have made these decisions with real evidence: every objective in section 4 names the steps that practise it.
-2. **Answer each step's practice questions** on your own, without AI, and record your score and the domains you missed in the step's `NOTES.md`. There are ten to twelve per step, 540 in all, in this exam's style.
+2. **Answer each step's practice questions** on your own first (with the answers at the end of the step, or with the [practice-questions skill](practice-questions.md), which gives the verdict only after you answer), and record your score and the domains you missed in the step's `NOTES.md`. There are ten to twelve per step, 540 in all, in this exam's style.
 3. **Know the exam** ([step 52](../step-52-know-the-exam/)): map the 44 objectives to the evidence in your forks, build a small scorer for your practice answers, and take a timed diagnostic to find your weak domains.
 4. **Revise your weak domains** ([step 53](../step-53-revise-weak-domains/)): case drills and fault drills by objective, each diagnosed without AI, and an explanation to a skeptical examiner.
 5. **Sit the academy's two Part I mocks** ([step 54](../step-54-timed-practice/)): 105 questions in 180 minutes each, on Domains 1 to 8, against a readiness gate for Part I.
