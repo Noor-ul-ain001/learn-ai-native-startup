@@ -52,8 +52,8 @@ between them preserved rather than merged.
 
 **Input:**
 
-> Debrief please. Interview with Ahmed Raza, owner of Sunrise Bakery, Lahore,
-> 0300-1234567, ahmed@sunrisebakery.pk:
+> Debrief please. Interview with Test Person, owner of Example Bakery, Exampletown,
+> 0300-0000000, owner@example.com:
 > Q2 'How do you know what you earned last month?' — 'I don't, really. I know
 > what is in the account.'
 > Q4 'What would you pay for?' — 'Someone to tell me if I can afford a second

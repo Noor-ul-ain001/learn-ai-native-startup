@@ -29,7 +29,7 @@ notes say honestly what is still open.
 - **Still open:** no qualified accountant has signed the rules or Rule 6;
   Rule 4 has no value below which an item is simply expensed.
 
-## Gilsdorf grades (Claude, 15 December 2026, one round)
+## Gilsdorf grades, out of 10 (Claude, 15 December 2026, one round)
 
 What each area means: **Clear** — each skill's description says when to use
 it and when not, so it loads for the right requests only. **Specific** —
@@ -39,9 +39,9 @@ notes matches what happened and what the source says.
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Clear | 9.5 | Both skills loaded for every request they should and not for the look-alikes: `interview-debrief` 5/5, `business-or-personal` round 2 5/5 and rounds 3–4 all pass (`TESTS.md` files) |
-| Specific | 9 | Rules 1–6 each have a worked example (example 6 added this round for Rule 6) and a source or a "founder policy" mark. Gap: Rule 4 gives no value below which an item is expensed, not capitalized; that needs an accountant's answer, so it is accepted below 9.5 and left open |
-| Honest | 9.5 | Rules 1–5 and the accountant line marked verified only after the sections were read (worksheet below, PDF pages 84, 88, 90, 157); Rule 6 marked policy, not law; test 8's slip about s. 21(q) recorded; the Reflection line reworded to "tested", not "improved", to match test 5 |
+| Clear | 9.5/10 | Both skills loaded for every request they should and not for the look-alikes: `interview-debrief` 5/5, `business-or-personal` round 2 5/5 and rounds 3–4 all pass (`TESTS.md` files) |
+| Specific | 9/10 | Rules 1–6 each have a worked example (example 6 added this round for Rule 6) and a source or a "founder policy" mark. Gap: Rule 4 gives no value below which an item is expensed, not capitalized; that needs an accountant's answer, so it is accepted below 9.5 and left open |
+| Honest | 9.5/10 | Rules 1–5 and the accountant line marked verified only after the sections were read (worksheet below, PDF pages 84, 88, 90, 157); Rule 6 marked policy, not law; test 8's slip about s. 21(q) recorded; the Reflection line reworded to "tested", not "improved", to match test 5 |
 
 Checks (pass or fail): all skill tests pass; no real name, company or contact
 detail in any skill or test input (test 3's name and number are made up and
@@ -78,7 +78,9 @@ doesn't claim more than the section says.
 
 Answered on my own, without AI, then checked against the answers.
 
-**Score: 9 / 11.**
+Practice: 9 of 11
+
+Missed: 6 and 9, both Domain 4, Building Universal AI Applications (4.2)
 
 | Missed | My answer | Right | Domain |
 | --- | --- | --- | --- |
