@@ -58,9 +58,13 @@
 - Score: 10 / 11
 - Domains of my misses: Domain 4, Building Universal AI Applications (4.2): question 1. I chose a prompt line instead of caps the code enforces. Re-read Key concepts.
 
+Practice: 10 of 11
+
+Missed: 1, Domain 4, Building Universal AI Applications (4.2)
+
 ## Gilsdorf grades
 
-From the end-of-step review on 2026-12-14, graded by Claude Code (my AI co-founder), out of 10:
+From the end-of-step review on 2026-12-14, graded by Claude Code (my AI co-founder). Final Gilsdorf grades (out of 10): Correctness 9.5/10, Safety/tenant isolation/privacy 9.5/10, Clarity 9.5/10.
 
 | Area | Round 0 | Final (round 2) | Evidence |
 |---|---|---|---|

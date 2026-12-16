@@ -42,6 +42,10 @@ After `step-03-done`, the AI added cases 15 to 18 to SPEC.md and the tests, in a
 
 **Score: 10 / 10.** Missed domains: none. (All ten are Domain 1, 1.2 Directing Code You Did Not Write. Answered on my own, before opening the answers.)
 
+Practice: 10 of 10
+
+Missed: none
+
 ## Gilsdorf grades
 
 From the end-of-step review (2026-12-14), updated after the second round closed both open items (the empty reference, and the payee spelling in the spec rows for 13a/13b). A failed test or checklist item counts for more than any grade.

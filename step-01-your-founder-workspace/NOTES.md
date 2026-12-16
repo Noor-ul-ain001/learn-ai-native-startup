@@ -60,7 +60,9 @@ The text after those edits had never been graded, so I had Codex review it again
 
 Word counts are mine (`wc -w` without headings); Codex's own counts were wrong twice (it said 244 and 302).
 
-**Where it stands:** Specific and Honest now meet my "at least 9" bar from an outside reviewer. **Clear is 8 from Codex, below my bar.** Its reason, every round, is that the middle section explaining the product is dense. Claude's own round 3 grade was 9.5, but that was the AI that wrote the bio grading itself. I count the stricter, independent grade, so my "Done when" bar for Clear is not met from an outside review. Going higher on Specific needs real evidence (owners I've spoken with, a demo of PromptToInvoice), not more rewording.
+**Final Gilsdorf grades (round 7, Codex, out of 10):** Clear 8/10, Specific 9/10, Honest 9.5/10.
+
+**Where it stands:** Specific and Honest now meet my "at least 9" bar from an outside reviewer. **Clear is 8/10 from Codex, below my bar.** Its reason, every round, is that the middle section explaining the product is dense. Claude's own round 3 grade was 9.5, but that was the AI that wrote the bio grading itself. I count the stricter, independent grade, so my "Done when" bar for Clear is not met from an outside review. Going higher on Specific needs real evidence (owners I've spoken with, a demo of PromptToInvoice), not more rewording.
 
 **My decision (2026-12-14):** I'm stopping at round 7 and leaving the Clear part of my bar unmet, rather than changing the bar after seeing the grades. Round 8 showed that more rewording lowers the other scores. Recorded in the decision log.
 
@@ -85,6 +87,10 @@ Claude Code has no permission to commit or push. I review every diff and commit,
 ## Practice questions
 
 Score: 8 / 11, answered on my own without AI help. Missed Q4, Q5 and Q8, all in Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).
+
+Practice: 8 of 11
+
+Missed: 4, 5 and 8, all Domain 1, The AI-Native Founder's Toolkit (1.1)
 
 - **Q4:** an independent review by another company's AI catches invented figures; giving the agent the records doesn't check its output.
 - **Q5:** partners work on separate branches and meet in a reviewed pull request; an instruction can't stop two people editing one branch.

@@ -64,6 +64,16 @@ Not taken: I chose to do the toolkit. Result: do step 6.
 
 I chose not to take the toolkit tests, so **I start at step 1** and do the whole Founder's Toolkit (steps 1 to 6).
 
+## The academy skills' self-tests
+
+Rechecked on 15 December 2026 (step 5): on this Windows machine neither
+academy skill passes its self-test. work-checker passes 47 of 51 (the
+failures come from Windows writing paths with backslashes), and
+practice-questions stops on a missing file in its self-test. It's a bug in
+the skills, not in my work; I'm reporting it as an issue on the academy repo.
+Until it is fixed I run the checks by hand and don't rely on work-checker's
+report.
+
 ## Reflection
 
 - **What I learned:** I learned how to assess my readiness, understand my responsibilities, and identify what I need to learn before starting my venture.

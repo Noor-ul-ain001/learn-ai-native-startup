@@ -1,0 +1,10 @@
+# Copy to .dev.vars (git-ignored). Never commit .dev.vars.
+# You fill in only DATABASE_URL_OWNER (the Neon project owner's connection string);
+# `npm run migrate` writes the other two, each with a new random password.
+
+# Neon project owner (has BYPASSRLS): migrations and scripts only, never the Worker.
+DATABASE_URL_OWNER=postgresql://<owner>:<password>@<host>/<database>?sslmode=require
+# toolkit_worker (no BYPASSRLS, SELECT and INSERT only): what the Worker's /rows route uses.
+DATABASE_URL=postgresql://toolkit_worker:<password>@<host>/<database>?sslmode=require
+# toolkit_owner (owns the notes table, no BYPASSRLS): the RLS tests only.
+DATABASE_URL_TABLE_OWNER=postgresql://toolkit_owner:<password>@<host>/<database>?sslmode=require

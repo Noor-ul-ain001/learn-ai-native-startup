@@ -50,7 +50,7 @@ None found. That means these rules hold, not that the step is right: the review 
 | A lockfile is committed beside `venture/toolkit/match-bank-line/package.json` | yes |
 | A lockfile is committed beside `venture/toolkit/tiny-worker/package.json` | yes |
 | Tag step-04-done | yes |
-| Everything is committed | not checked: 4 changed or new file(s) in the step folder or venture/ not committed yet (review them in GitHub Desktop) |
+| Everything is committed | not checked: 2 changed or new file(s) in the step folder or venture/ not committed yet (review them in GitHub Desktop) |
 
 **Secrets**
 
@@ -77,4 +77,4 @@ None found. That means these rules hold, not that the step is right: the review 
 | `step-04-agent-skills\step-check.md` is unedited | yes |
 
 
-Seal (lets `stepcheck` confirm this report is unedited): 110a1557b0c98126
+Seal (lets `stepcheck` confirm this report is unedited): 80a986e950e351a8
