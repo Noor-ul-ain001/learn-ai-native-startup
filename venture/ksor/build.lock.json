@@ -1,0 +1,262 @@
+{
+  "format": 1,
+  "build_id": "sha256:574b56447aca6aaa24dbad3ab2541704297fb2d8cb5e2b235a800553b983688a",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-19T16:41:35.794Z",
+  "drafts": "hidden",
+  "instance_sha256": "147f5ccece4f997409114109b984355a43b9ee0f34f64c1c2c6836b5c356b666",
+  "policy_sha256": "cbe89e69b20f8d861451ea2f7440e08179a37f2a67ee32a41486508bb8cc5f03",
+  "people_sha256": "01755a5e3cf0b00cd93a6844a765547fff8c5e22e378098193e13044a9bb4721",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/01-write-the-entry-when-goods-leave.md",
+      "sha256": "6df3a1c5fdad25fd833eeea1507b80088c5c472d78eb6e590a4c92fa6483faa0",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/02-goods-taken-by-a-child.md",
+      "sha256": "eb9d8effbc3757094e096843035cd50d7b3d3bc70ba63aaae1a5fc706513c41a",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/03-a-payment-is-its-own-entry.md",
+      "sha256": "e0cc6b14d07ac61c2f99d8410537770e1d4757529e1eacf29000d2e7795a0883",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/04-fix-a-mistake-with-a-reversing-entry.md",
+      "sha256": "69917a47e7f31dc09bfbcc4637e33304186cca93ac07bb5b9024e91373537479",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/05-the-statement-shows-every-entry.md",
+      "sha256": "bc33b4c53f7860192f3de98e0ef0c00941c82870b4ebfd55f28096eef3d7a0aa",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/06-the-owner-approves-every-statement.md",
+      "sha256": "c5b98657984f6753a0d33f6fdf971db99935a4418ea37781076a22294df1d00a",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/07-a-disputed-entry-is-marked.md",
+      "sha256": "3f10033727e9e9299132ba7d1ff706e3b8c6da9592562d4c0b434159fe1e47ad",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/08-keep-the-customers-acknowledgment.md",
+      "sha256": "1f0b17c2be99a4600b7b2d2113e79cc9691ed2c1b0359a2ae7817144f20ab2bd",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/09-flag-old-udhaar-to-the-owner.md",
+      "sha256": "96a6a2aee2cc00162f60150ef58abe68abde3da834035e4cc8435187422ee978",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/10-a-customers-details-are-only-for-their-statement.md",
+      "sha256": "dfea6e1ea031c39bb839d18ff2ff7918521d57fa6177944ff78fb727986f023d",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/11-totals-are-computed-and-checked.md",
+      "sha256": "670ad928a17b9d71f401f7b4630d604298e498be3334d8cf936be944424b5910",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/12-amounts-are-exact-rupees.md",
+      "sha256": "829582384123fa48c2786eb97b6da20fa55803f294cfa7f7767244ffb1b7eb7f",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/13-the-price-agreed-at-sale-stays.md",
+      "sha256": "1e7e840623021954ea6e24a312887b8898e7cb74ad7c323d0fab57e4270bf106",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/14-no-interest-or-charges.md",
+      "sha256": "e4f4be379793e011f329f34e61e49c4cc30769ca102a17cbc8ab0f7718ea2603",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/15-messages-only-after-the-customer-opts-in.md",
+      "sha256": "96521412005877c45a998b420f3524a284c4154ebd4c8b19c52505a8aead73f6",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/16-reminders-are-private-polite-and-true.md",
+      "sha256": "ee139654152da6979e3e42159e8fed67a05dbe3f8df38d2c6d48d8ec9f2ad949",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/17-keep-records-while-the-debt-is-recoverable.md",
+      "sha256": "2315d6a892135fc2cac23a020deef18f7c6bfa95a6753095b5699daf26ad25e7",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/18-the-worker-records-only-what-the-owner-reported.md",
+      "sha256": "4406b0b697c6b03e9b93591a927de1e885ad6f91333a4cf320505af2bd545dc9",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/19-each-shop-sees-only-its-own-customers.md",
+      "sha256": "34598e70722ec876ba8d8854d47748091eda4e68873b5e5fd1120053fb7b7828",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/20-electronic-records-are-kept-complete.md",
+      "sha256": "a4910009bc4261e027a219f41c70836c99ddecf3937ac36a7b42db66113cda23",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "4d90a3f1407a2b7983ecefab1b3f906231631904a0f046cbc8ba2b4ff6daf00d"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "78ff07ed8f0e13b39b5636f6f6f096d2ba71f18689345203e13bdc3610ce8d21"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "ad615e41670fe3f06a9b879a11fc3cb832d574717973a210f59c0df2b39779a9",
+      "files": 19
+    }
+  ]
+}

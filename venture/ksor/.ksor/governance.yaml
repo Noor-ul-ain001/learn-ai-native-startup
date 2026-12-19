@@ -1,0 +1,13 @@
+# The Governance Policy: who has authority over this record.
+# Ledger Desk has no human domain expert yet (step 8, 2026-12-19). Until one
+# joins, the founder is the only approval authority, and approves a rule only
+# after checking its primary source ("AI expert, verified against [source]").
+# When a qualified expert joins, their role replaces human:founder here and
+# they re-approve every rule. An AI never approves anything in this record.
+# `public` is implicit; register a restricted audience here before any
+# document names it.
+version: "0.1"
+approval_authorities:
+  - actors: [human:founder]
+takedown_authorities:
+  actors: [human:founder]
