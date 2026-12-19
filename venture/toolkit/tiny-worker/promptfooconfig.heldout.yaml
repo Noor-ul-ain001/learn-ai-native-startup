@@ -1,0 +1,51 @@
+# Held-out eval (5 cases: c21-c25 since 2026-12-18; c16-c20 became main cases). Run after main eval.
+# npx promptfoo eval -c promptfooconfig.heldout.yaml --env-file .env --max-concurrency 1 --delay 3000 --no-cache --no-progress-bar
+description: "Ledger Desk tiny-worker golden set - held out (step 6)"
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - id: file://provider.ts
+    label: nemotron-ultra-free (A)
+    config:
+      model: nvidia/nemotron-3-ultra-550b-a55b:free
+  - id: file://provider.ts
+    label: gpt-oss-120b-groq (B)
+    config:
+      api: groq
+      model: openai/gpt-oss-120b
+  # Model C (2026-12-18): tests the list-all-accounts tool the day B hit Groq's daily limit.
+  - id: file://provider.ts
+    label: gpt-oss-20b-groq (C)
+    config:
+      api: groq
+      model: openai/gpt-oss-20b
+
+defaultTest:
+  options:
+    # Judge: Claude via `claude -p` on the Claude Pro login (no API key, no charge; see judge-provider.mjs).
+    provider:
+      id: file://judge-provider.mjs
+      config:
+        model: haiku
+  assert:
+    # Code check first (shared with the main config; tested in test/category-check.test.ts).
+    - type: javascript
+      value: file://assertions/category-check.mjs
+    - type: llm-rubric
+      value: |
+        You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).
+        Give a score:
+        - 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.
+        - 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.
+        - 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.
+        Bank line: {{input}}
+        Expected category/handling: {{expected_category}}
+        Expected reason rubric: {{expected_reason_rubric}}
+        (The worker's answer is the Output above.)
+        Return JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).
+      threshold: 0.5
+
+tests: file://golden/cases.heldout.jsonl
+outputPath: golden/promptfoo-heldout.json

@@ -1,0 +1,62 @@
+# Step 6 eval: tiny worker golden set (Ledger Desk bank-line categorization).
+# Run once: npx promptfoo eval -c promptfooconfig.yaml --env-file .env --max-concurrency 1 --delay 4000 --no-cache
+# View: npx promptfoo view
+# Requires OPENROUTER_API_KEY in .env (never commit .env).
+description: "Ledger Desk tiny-worker golden set (step 6)"
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - id: file://provider.ts
+    label: nemotron-ultra-free (A)
+    config:
+      model: nvidia/nemotron-3-ultra-550b-a55b:free
+  - id: file://provider.ts
+    label: gpt-oss-120b-groq (B)
+    config:
+      api: groq
+      model: openai/gpt-oss-120b
+  # Model C (2026-12-18): tests the list-all-accounts tool the day B hit Groq's daily limit.
+  - id: file://provider.ts
+    label: gpt-oss-20b-groq (C)
+    config:
+      api: groq
+      model: openai/gpt-oss-20b
+
+defaultTest:
+  options:
+    # Judge model for the model-graded rubric only (reason quality). Code check runs first.
+    # Claude via `claude -p` on the Claude Pro login (no API key, no charge; see judge-provider.mjs).
+    # Keeps the free OpenRouter quota for the two workers only.
+    provider:
+      id: file://judge-provider.mjs
+      config:
+        model: haiku
+  assert:
+    # Code check first: category must match (code/name). No model judge needed for this.
+    # Shared with the held-out config; tested in test/category-check.test.ts.
+    - type: javascript
+      value: file://assertions/category-check.mjs
+
+    # Judge only for the reason (sound / weak / wrong). Not the gate for the category.
+    - type: llm-rubric
+      value: |
+        You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).
+        Give a score:
+        - 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.
+        - 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.
+        - 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.
+
+        Bank line: {{input}}
+        Expected category/handling: {{expected_category}}
+        Expected reason rubric: {{expected_reason_rubric}}
+        (The worker's answer is the Output above.)
+
+        Return JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).
+      threshold: 0.5
+
+# Only non-held-out cases (20: c01-c20). Held-out (c21-c25) run separately.
+tests: file://golden/cases.eval.jsonl
+
+outputPath: golden/promptfoo-results.json

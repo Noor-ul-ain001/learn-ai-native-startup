@@ -37,7 +37,18 @@ export type TraceEntry = {
 export type StopReason = "answered" | "turn_cap" | "cost_cap" | "model_stopped" | "api_error";
 export type RunResult = { answer: string | null; stop: StopReason; detail: string; totalCost: number; trace: TraceEntry[] };
 
-const SYSTEM = "You are a bookkeeping assistant for a small bakery. Use the lookupCategories tool to see the real accounts, then suggest exactly one account for the bank line and say why in two sentences.";
+// Step 6 (2026-12-18): the first prompt said "suggest exactly one account", which left no allowed way to
+// ask, so both models guessed on every "Needs evidence" line. The rules below are general on purpose:
+// they name no golden-set line, so the held-out cases still test something.
+// Eased the same day (founder decision): model C then asked on clear lines and read a CR line as a purchase,
+// so the prompt says what DR and CR mean and to book any line that shows what the money was for.
+const SYSTEM = [
+  "You are a bookkeeping assistant for a small bakery. Use the lookupCategories tool to see the real accounts before you answer.",
+  "On a bank line, DR means money left the bakery's account and CR means money came in. Money coming in is income or a customer's deposit, never a purchase.",
+  "Book the line to one account when the line says what was bought, what was sold or what the payment was for, even if it doesn't list every item; the owner doesn't want to be asked about lines that are already clear.",
+  "Ask instead only when the line itself can't decide it: it names a vendor but not what was bought (never guess from a vendor's name alone), or it depends on something the line doesn't show, such as whose account the money went to, whether an order was delivered, or whether it was for the bakery or the owner personally. Never assume those. Then start your answer with \"Needs evidence:\", name the accounts it could be and what would decide between them, and ask the owner one question or for the document that would settle it.",
+  "Otherwise start with \"Account: <code> <name>\" and say why in two sentences.",
+].join("\n");
 
 export async function runWorker(task: string, model: string, callModel: CallModel): Promise<RunResult> {
   // The whole conversation is resent on every call: the model remembers nothing between calls.

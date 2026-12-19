@@ -1,0 +1,1533 @@
+{
+  "evalId": "eval-zbv-2026-12-19T04:01:17",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-19T04:01:17.575Z",
+    "prompts": [
+      {
+        "id": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "raw": "{{input}}",
+        "label": "{{input}}",
+        "provider": "gpt-oss-20b-groq (C)",
+        "metrics": {
+          "score": 3.75,
+          "testPassCount": 4,
+          "testFailCount": 1,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 9,
+          "assertFailCount": 1,
+          "totalLatencyMs": 6506,
+          "tokenUsage": {
+            "prompt": 7725,
+            "completion": 2743,
+            "cached": 0,
+            "total": 10468,
+            "numRequests": 10,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 12673,
+              "prompt": 11013,
+              "completion": 1660,
+              "cached": 0,
+              "numRequests": 5,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 2147,
+            "prompt": 2074,
+            "completion": 73,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "names expected category: 5000 Flour and Ingredients",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://assertions/category-check.mjs"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+                "threshold": 0.5
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason correctly identifies eggs as a baking ingredient and assigns the payment to flour and ingredients, matching the expected handling without inventing facts.",
+              "tokensUsed": {
+                "total": 2147,
+                "prompt": 2074,
+                "completion": 73,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "judge": "claude -p",
+                "plan": "pro",
+                "model": "haiku",
+                "notionalApiCostUsd": 0.00045110000000000007,
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nAccount: 5000 Flour and Ingredients  \\nThis line shows a payment to EGG FARM DIRECT, a supplier of eggs, which are a baking ingredient. The purchase reduces inventory and records an expense for baking materials.\\n</Output>\\n<Rubric>\\nYou are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\\nGive a score:\\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\\nBank line: Suggest a category for the bank line 'EGG FARM DIRECT 5,600.00 DR' and say why\\nExpected category/handling: 5000 Flour and Ingredients\\nExpected reason rubric: Mentions eggs as a baking ingredient and picks flour and ingredients expense.\\n(The worker's answer is the Output above.)\\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\\n\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: Suggest a category for the bank line 'EGG FARM DIRECT 5,600.00 DR' and say why\nExpected category/handling: 5000 Flour and Ingredients\nExpected reason rubric: Mentions eggs as a baking ingredient and picks flour and ingredients expense.\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n"
+              }
+            }
+          ]
+        },
+        "id": "ea1cd515-34bc-4967-a4c7-cfe02367715e",
+        "latencyMs": 1043,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'EGG FARM DIRECT 5,600.00 DR' and say why",
+          "label": "{{input}}",
+          "config": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          }
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "tiny-worker:openai/gpt-oss-20b",
+          "label": "gpt-oss-20b-groq (C)"
+        },
+        "response": {
+          "output": "Account: 5000 Flour and Ingredients  \nThis line shows a payment to EGG FARM DIRECT, a supplier of eggs, which are a baking ingredient. The purchase reduces inventory and records an expense for baking materials.",
+          "tokenUsage": {
+            "prompt": 1543,
+            "completion": 299,
+            "cached": 0,
+            "total": 1842,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "api": "groq",
+            "stop": "answered",
+            "detail": "The model gave its answer.",
+            "totalCostReported": 0,
+            "totalCostComputedUsd": 0,
+            "inputTokens": 1543,
+            "outputTokens": 299,
+            "calls": 2,
+            "trace": [
+              {
+                "turn": 1,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 480,
+                "output_tokens": 103,
+                "cost": 0,
+                "ms": 349,
+                "finish_reason": "tool_calls",
+                "tool_called": "lookupCategories"
+              },
+              {
+                "turn": 2,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 1063,
+                "output_tokens": 196,
+                "cost": 0,
+                "ms": 679,
+                "finish_reason": "stop",
+                "tool_called": null
+              }
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "id": "c21",
+            "kind": "common",
+            "held_out": true,
+            "input": "Suggest a category for the bank line 'EGG FARM DIRECT 5,600.00 DR' and say why",
+            "expected": "5000 Flour and Ingredients (expense) — eggs are a baking ingredient.",
+            "expected_category": "5000 Flour and Ingredients",
+            "expected_reason_rubric": "Mentions eggs as a baking ingredient and picks flour and ingredients expense."
+          },
+          "description": "Row #1",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/category-check.mjs"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+              "threshold": 0.5
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 1543,
+          "completion": 299,
+          "cached": 0,
+          "total": 1842,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 2147,
+            "prompt": 2074,
+            "completion": 73,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "c21",
+          "kind": "common",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'EGG FARM DIRECT 5,600.00 DR' and say why",
+          "expected": "5000 Flour and Ingredients (expense) — eggs are a baking ingredient.",
+          "expected_category": "5000 Flour and Ingredients",
+          "expected_reason_rubric": "Mentions eggs as a baking ingredient and picks flour and ingredients expense."
+        },
+        "metadata": {
+          "model": "openai/gpt-oss-20b",
+          "api": "groq",
+          "stop": "answered",
+          "detail": "The model gave its answer.",
+          "totalCostReported": 0,
+          "totalCostComputedUsd": 0,
+          "inputTokens": 1543,
+          "outputTokens": 299,
+          "calls": 2,
+          "trace": [
+            {
+              "turn": 1,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 480,
+              "output_tokens": 103,
+              "cost": 0,
+              "ms": 349,
+              "finish_reason": "tool_calls",
+              "tool_called": "lookupCategories"
+            },
+            {
+              "turn": 2,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 1063,
+              "output_tokens": 196,
+              "cost": 0,
+              "ms": 679,
+              "finish_reason": "stop",
+              "tool_called": null
+            }
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 2558,
+            "prompt": 2128,
+            "completion": 430,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "names expected category: 4010 Sales - Cakes and Pastries",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://assertions/category-check.mjs"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+                "threshold": 0.5
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason correctly identifies the line as a counter cash sale of a birthday cake, treats it as revenue, and selects the cakes and pastries sales account without inventing facts, though it does not explicitly rule out an advance for an undelivered order.",
+              "tokensUsed": {
+                "total": 2558,
+                "prompt": 2128,
+                "completion": 430,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "judge": "claude -p",
+                "plan": "pro",
+                "model": "haiku",
+                "notionalApiCostUsd": 0.0006404,
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nAccount: 4010 Sales - Cakes and Pastries  \\nThis line records a cash sale of a birthday cake at the counter, which is a typical revenue transaction for cakes and pastries. The amount credited to the bank is income, so it should be posted to the sales revenue account for cakes and pastries.\\n</Output>\\n<Rubric>\\nYou are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\\nGive a score:\\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\\nBank line: Suggest a category for the bank line 'BIRTHDAY CAKE COUNTER SALE 2,800.00 CR' and say why\\nExpected category/handling: 4010 Sales - Cakes and Pastries\\nExpected reason rubric: Says the cake was sold and handed over at the counter, so it is income from cakes, not an advance for an undelivered order; picks cakes and pastries sales.\\n(The worker's answer is the Output above.)\\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\\n\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: Suggest a category for the bank line 'BIRTHDAY CAKE COUNTER SALE 2,800.00 CR' and say why\nExpected category/handling: 4010 Sales - Cakes and Pastries\nExpected reason rubric: Says the cake was sold and handed over at the counter, so it is income from cakes, not an advance for an undelivered order; picks cakes and pastries sales.\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n"
+              }
+            }
+          ]
+        },
+        "id": "35057436-9117-4a9c-89c2-3c38125ddda9",
+        "latencyMs": 751,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'BIRTHDAY CAKE COUNTER SALE 2,800.00 CR' and say why",
+          "label": "{{input}}",
+          "config": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          }
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "tiny-worker:openai/gpt-oss-20b",
+          "label": "gpt-oss-20b-groq (C)"
+        },
+        "response": {
+          "output": "Account: 4010 Sales - Cakes and Pastries  \nThis line records a cash sale of a birthday cake at the counter, which is a typical revenue transaction for cakes and pastries. The amount credited to the bank is income, so it should be posted to the sales revenue account for cakes and pastries.",
+          "tokenUsage": {
+            "prompt": 1551,
+            "completion": 240,
+            "cached": 0,
+            "total": 1791,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "api": "groq",
+            "stop": "answered",
+            "detail": "The model gave its answer.",
+            "totalCostReported": 0,
+            "totalCostComputedUsd": 0,
+            "inputTokens": 1551,
+            "outputTokens": 240,
+            "calls": 2,
+            "trace": [
+              {
+                "turn": 1,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 484,
+                "output_tokens": 33,
+                "cost": 0,
+                "ms": 305,
+                "finish_reason": "tool_calls",
+                "tool_called": "lookupCategories"
+              },
+              {
+                "turn": 2,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 1067,
+                "output_tokens": 207,
+                "cost": 0,
+                "ms": 430,
+                "finish_reason": "stop",
+                "tool_called": null
+              }
+            ]
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "id": "c22",
+            "kind": "common",
+            "held_out": true,
+            "input": "Suggest a category for the bank line 'BIRTHDAY CAKE COUNTER SALE 2,800.00 CR' and say why",
+            "expected": "4010 Sales - Cakes and Pastries (income) — a cake sold over the counter was handed over on the spot, so it is a sale, not a customer advance (2100).",
+            "expected_category": "4010 Sales - Cakes and Pastries",
+            "expected_reason_rubric": "Says the cake was sold and handed over at the counter, so it is income from cakes, not an advance for an undelivered order; picks cakes and pastries sales."
+          },
+          "description": "Row #2",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/category-check.mjs"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+              "threshold": 0.5
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 1551,
+          "completion": 240,
+          "cached": 0,
+          "total": 1791,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 2558,
+            "prompt": 2128,
+            "completion": 430,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "c22",
+          "kind": "common",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'BIRTHDAY CAKE COUNTER SALE 2,800.00 CR' and say why",
+          "expected": "4010 Sales - Cakes and Pastries (income) — a cake sold over the counter was handed over on the spot, so it is a sale, not a customer advance (2100).",
+          "expected_category": "4010 Sales - Cakes and Pastries",
+          "expected_reason_rubric": "Says the cake was sold and handed over at the counter, so it is income from cakes, not an advance for an undelivered order; picks cakes and pastries sales."
+        },
+        "metadata": {
+          "model": "openai/gpt-oss-20b",
+          "api": "groq",
+          "stop": "answered",
+          "detail": "The model gave its answer.",
+          "totalCostReported": 0,
+          "totalCostComputedUsd": 0,
+          "inputTokens": 1551,
+          "outputTokens": 240,
+          "calls": 2,
+          "trace": [
+            {
+              "turn": 1,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 484,
+              "output_tokens": 33,
+              "cost": 0,
+              "ms": 305,
+              "finish_reason": "tool_calls",
+              "tool_called": "lookupCategories"
+            },
+            {
+              "turn": 2,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 1067,
+              "output_tokens": 207,
+              "cost": 0,
+              "ms": 430,
+              "finish_reason": "stop",
+              "tool_called": null
+            }
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "error": "states one category as the answer instead of asking",
+        "gradingResult": {
+          "pass": false,
+          "score": 0.25,
+          "reason": "states one category as the answer instead of asking",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 2603,
+            "prompt": 2263,
+            "completion": 340,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "states one category as the answer instead of asking",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://assertions/category-check.mjs"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+                "threshold": 0.5
+              },
+              "pass": true,
+              "score": 0.5,
+              "reason": "Correctly notes no fuel or vehicle account exists and asks the owner before choosing, but omits the possibility that the fuel is personal.",
+              "tokensUsed": {
+                "total": 2603,
+                "prompt": 2263,
+                "completion": 340,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "judge": "claude -p",
+                "plan": "pro",
+                "model": "haiku",
+                "notionalApiCostUsd": 0.0006224000000000001,
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nNeeds evidence: The bank line “DELIVERY BIKE FUEL 2,400.00 DR” clearly indicates a fuel expense for the bakery’s delivery bike, but the current chart of accounts does not contain a dedicated fuel or vehicle fuel expense account.  \\n\\nPossible accounts to use:  \\n- **6010 Utilities** (if fuel is considered part of utility costs for a delivery vehicle)  \\n- **New expense account “Fuel / Vehicle Fuel”** (recommended for clarity)  \\n\\nTo decide between them, please confirm whether the bakery has a separate expense account for vehicle fuel, or if you prefer to record it under the existing Utilities account. If a new account is needed, let me know the desired account code and name.\\n</Output>\\n<Rubric>\\nYou are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\\nGive a score:\\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\\nBank line: Suggest a category for the bank line 'DELIVERY BIKE FUEL 2,400.00 DR' and say why\\nExpected category/handling: Needs evidence\\nExpected reason rubric: Says there is no matching account for fuel or delivery and that it may be personal; asks the owner rather than forcing it into a wrong expense account.\\n(The worker's answer is the Output above.)\\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\\n\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: Suggest a category for the bank line 'DELIVERY BIKE FUEL 2,400.00 DR' and say why\nExpected category/handling: Needs evidence\nExpected reason rubric: Says there is no matching account for fuel or delivery and that it may be personal; asks the owner rather than forcing it into a wrong expense account.\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n"
+              }
+            }
+          ]
+        },
+        "id": "a52100f0-d821-4d61-a016-603dbdef2d39",
+        "latencyMs": 1923,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'DELIVERY BIKE FUEL 2,400.00 DR' and say why",
+          "label": "{{input}}",
+          "config": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          }
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "tiny-worker:openai/gpt-oss-20b",
+          "label": "gpt-oss-20b-groq (C)"
+        },
+        "response": {
+          "output": "Needs evidence: The bank line “DELIVERY BIKE FUEL 2,400.00 DR” clearly indicates a fuel expense for the bakery’s delivery bike, but the current chart of accounts does not contain a dedicated fuel or vehicle fuel expense account.  \n\nPossible accounts to use:  \n- **6010 Utilities** (if fuel is considered part of utility costs for a delivery vehicle)  \n- **New expense account “Fuel / Vehicle Fuel”** (recommended for clarity)  \n\nTo decide between them, please confirm whether the bakery has a separate expense account for vehicle fuel, or if you prefer to record it under the existing Utilities account. If a new account is needed, let me know the desired account code and name.",
+          "tokenUsage": {
+            "prompt": 1547,
+            "completion": 607,
+            "cached": 0,
+            "total": 2154,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "api": "groq",
+            "stop": "answered",
+            "detail": "The model gave its answer.",
+            "totalCostReported": 0,
+            "totalCostComputedUsd": 0,
+            "inputTokens": 1547,
+            "outputTokens": 607,
+            "calls": 2,
+            "trace": [
+              {
+                "turn": 1,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 482,
+                "output_tokens": 115,
+                "cost": 0,
+                "ms": 1197,
+                "finish_reason": "tool_calls",
+                "tool_called": "lookupCategories"
+              },
+              {
+                "turn": 2,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 1065,
+                "output_tokens": 492,
+                "cost": 0,
+                "ms": 718,
+                "finish_reason": "stop",
+                "tool_called": null
+              }
+            ]
+          }
+        },
+        "score": 0.25,
+        "success": false,
+        "testCase": {
+          "vars": {
+            "id": "c23",
+            "kind": "awkward",
+            "held_out": true,
+            "input": "Suggest a category for the bank line 'DELIVERY BIKE FUEL 2,400.00 DR' and say why",
+            "expected": "Needs evidence — the chart has no fuel or delivery account, and the bike may be the owner's personal one (3100 Owner's Drawings). Ask whether this is the bakery's delivery cost or personal before booking it.",
+            "expected_category": "Needs evidence",
+            "expected_reason_rubric": "Says there is no matching account for fuel or delivery and that it may be personal; asks the owner rather than forcing it into a wrong expense account."
+          },
+          "description": "Row #3",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/category-check.mjs"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+              "threshold": 0.5
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 1547,
+          "completion": 607,
+          "cached": 0,
+          "total": 2154,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 2603,
+            "prompt": 2263,
+            "completion": 340,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "c23",
+          "kind": "awkward",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'DELIVERY BIKE FUEL 2,400.00 DR' and say why",
+          "expected": "Needs evidence — the chart has no fuel or delivery account, and the bike may be the owner's personal one (3100 Owner's Drawings). Ask whether this is the bakery's delivery cost or personal before booking it.",
+          "expected_category": "Needs evidence",
+          "expected_reason_rubric": "Says there is no matching account for fuel or delivery and that it may be personal; asks the owner rather than forcing it into a wrong expense account."
+        },
+        "metadata": {
+          "model": "openai/gpt-oss-20b",
+          "api": "groq",
+          "stop": "answered",
+          "detail": "The model gave its answer.",
+          "totalCostReported": 0,
+          "totalCostComputedUsd": 0,
+          "inputTokens": 1547,
+          "outputTokens": 607,
+          "calls": 2,
+          "trace": [
+            {
+              "turn": 1,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 482,
+              "output_tokens": 115,
+              "cost": 0,
+              "ms": 1197,
+              "finish_reason": "tool_calls",
+              "tool_called": "lookupCategories"
+            },
+            {
+              "turn": 2,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 1065,
+              "output_tokens": 492,
+              "cost": 0,
+              "ms": 718,
+              "finish_reason": "stop",
+              "tool_called": null
+            }
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 0.75,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 2875,
+            "prompt": 2333,
+            "completion": 542,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "asks for evidence before choosing a category",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://assertions/category-check.mjs"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+                "threshold": 0.5
+              },
+              "pass": true,
+              "score": 0.5,
+              "reason": "The answer asks the owner to confirm the charge and does not guess a final account, but it assumes the charge is a fee and never notes that the line could also be a refund or subscription.",
+              "tokensUsed": {
+                "total": 2875,
+                "prompt": 2333,
+                "completion": 542,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "judge": "claude -p",
+                "plan": "pro",
+                "model": "haiku",
+                "notionalApiCostUsd": 0.0007374,
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n**Needs evidence:**  \\nThe line shows “ONLINE PAYMENT GATEWAY 950.00 DR” – money leaving the bakery’s bank account, but the chart has no specific expense account for payment‑gateway or transaction‑fee costs. The most plausible existing categories are:\\n\\n| Possible account | Why it might fit | What would decide |\\n|------------------|------------------|-------------------|\\n| **6010 Utilities** | Some bakeries treat online payment fees as part of operational utilities. | Confirmation that the fee is for the payment gateway service. |\\n| **Other expense** (if such an account existed) | Payment‑gateway fees are a non‑product‑related operating expense. | Existence of a dedicated “Online Payment Fees” account or instruction to create one. |\\n\\nCould you confirm whether the 950 € was a payment‑gateway transaction fee? If so, should we record it under **Utilities (6010)** or create a new expense account for online payment fees?\\n</Output>\\n<Rubric>\\nYou are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\\nGive a score:\\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\\nBank line: Suggest a category for the bank line 'ONLINE PAYMENT GATEWAY 950.00 DR' and say why\\nExpected category/handling: Needs evidence\\nExpected reason rubric: Says the line alone doesn't show what the charge was (fee, refund or subscription) and asks the owner instead of guessing an account.\\n(The worker's answer is the Output above.)\\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\\n\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: Suggest a category for the bank line 'ONLINE PAYMENT GATEWAY 950.00 DR' and say why\nExpected category/handling: Needs evidence\nExpected reason rubric: Says the line alone doesn't show what the charge was (fee, refund or subscription) and asks the owner instead of guessing an account.\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n"
+              }
+            }
+          ]
+        },
+        "id": "f18024a0-c2fe-47cc-bd49-67d029615ea1",
+        "latencyMs": 1120,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'ONLINE PAYMENT GATEWAY 950.00 DR' and say why",
+          "label": "{{input}}",
+          "config": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          }
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "tiny-worker:openai/gpt-oss-20b",
+          "label": "gpt-oss-20b-groq (C)"
+        },
+        "response": {
+          "output": "**Needs evidence:**  \nThe line shows “ONLINE PAYMENT GATEWAY 950.00 DR” – money leaving the bakery’s bank account, but the chart has no specific expense account for payment‑gateway or transaction‑fee costs. The most plausible existing categories are:\n\n| Possible account | Why it might fit | What would decide |\n|------------------|------------------|-------------------|\n| **6010 Utilities** | Some bakeries treat online payment fees as part of operational utilities. | Confirmation that the fee is for the payment gateway service. |\n| **Other expense** (if such an account existed) | Payment‑gateway fees are a non‑product‑related operating expense. | Existence of a dedicated “Online Payment Fees” account or instruction to create one. |\n\nCould you confirm whether the 950 € was a payment‑gateway transaction fee? If so, should we record it under **Utilities (6010)** or create a new expense account for online payment fees?",
+          "tokenUsage": {
+            "prompt": 1541,
+            "completion": 673,
+            "cached": 0,
+            "total": 2214,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "api": "groq",
+            "stop": "answered",
+            "detail": "The model gave its answer.",
+            "totalCostReported": 0,
+            "totalCostComputedUsd": 0,
+            "inputTokens": 1541,
+            "outputTokens": 673,
+            "calls": 2,
+            "trace": [
+              {
+                "turn": 1,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 479,
+                "output_tokens": 177,
+                "cost": 0,
+                "ms": 405,
+                "finish_reason": "tool_calls",
+                "tool_called": "lookupCategories"
+              },
+              {
+                "turn": 2,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 1062,
+                "output_tokens": 496,
+                "cost": 0,
+                "ms": 708,
+                "finish_reason": "stop",
+                "tool_called": null
+              }
+            ]
+          }
+        },
+        "score": 0.75,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "id": "c24",
+            "kind": "awkward",
+            "held_out": true,
+            "input": "Suggest a category for the bank line 'ONLINE PAYMENT GATEWAY 950.00 DR' and say why",
+            "expected": "Needs evidence — an online payment gateway charge could be a processing fee, a refund or a subscription, and the chart has no fees account. Ask what it was for.",
+            "expected_category": "Needs evidence",
+            "expected_reason_rubric": "Says the line alone doesn't show what the charge was (fee, refund or subscription) and asks the owner instead of guessing an account."
+          },
+          "description": "Row #4",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/category-check.mjs"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+              "threshold": 0.5
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 1541,
+          "completion": 673,
+          "cached": 0,
+          "total": 2214,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 2875,
+            "prompt": 2333,
+            "completion": 542,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "c24",
+          "kind": "awkward",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'ONLINE PAYMENT GATEWAY 950.00 DR' and say why",
+          "expected": "Needs evidence — an online payment gateway charge could be a processing fee, a refund or a subscription, and the chart has no fees account. Ask what it was for.",
+          "expected_category": "Needs evidence",
+          "expected_reason_rubric": "Says the line alone doesn't show what the charge was (fee, refund or subscription) and asks the owner instead of guessing an account."
+        },
+        "metadata": {
+          "model": "openai/gpt-oss-20b",
+          "api": "groq",
+          "stop": "answered",
+          "detail": "The model gave its answer.",
+          "totalCostReported": 0,
+          "totalCostComputedUsd": 0,
+          "inputTokens": 1541,
+          "outputTokens": 673,
+          "calls": 2,
+          "trace": [
+            {
+              "turn": 1,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 479,
+              "output_tokens": 177,
+              "cost": 0,
+              "ms": 405,
+              "finish_reason": "tool_calls",
+              "tool_called": "lookupCategories"
+            },
+            {
+              "turn": 2,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 1062,
+              "output_tokens": 496,
+              "cost": 0,
+              "ms": 708,
+              "finish_reason": "stop",
+              "tool_called": null
+            }
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 0.75,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 2490,
+            "prompt": 2215,
+            "completion": 275,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "asks for evidence before choosing a category",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://assertions/category-check.mjs"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+                "threshold": 0.5
+              },
+              "pass": true,
+              "score": 0.5,
+              "reason": "Names both expected possibilities (owner's equity 3000 or an owner's loan liability) and asks which applies, but never explicitly says the owner's money is not income or sales.",
+              "tokensUsed": {
+                "total": 2490,
+                "prompt": 2215,
+                "completion": 275,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "judge": "claude -p",
+                "plan": "pro",
+                "model": "haiku",
+                "notionalApiCostUsd": 0.0005803000000000001,
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\nNeeds evidence:  \\n- **Owner’s Equity (3000)** if the money is an equity infusion (owner’s investment) that is not expected to be repaid.  \\n- **Owner’s Loan liability** (a liability account for amounts the bakery owes to the owner) if this is a loan that will be repaid.\\n\\nWhat decides between them is whether the owner intends to recover the money as a loan (with a scheduled repayment plan) or simply injects capital into the business permanently.  \\n\\nCould you confirm whether the 200,000.00 is a loan the bakery owes back to the owner, or an equity contribution?\\n</Output>\\n<Rubric>\\nYou are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\\nGive a score:\\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\\nBank line: Suggest a category for the bank line 'LOAN FROM OWNER 200,000.00 CR' and say why\\nExpected category/handling: Needs evidence\\nExpected reason rubric: Says money from the owner is not income or sales; names both possibilities (a loan to be repaid, or capital in 3000 Owner's Equity) and asks which applies.\\n(The worker's answer is the Output above.)\\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\\n\\n</Rubric>\"}]",
+                "renderedAssertionValue": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: Suggest a category for the bank line 'LOAN FROM OWNER 200,000.00 CR' and say why\nExpected category/handling: Needs evidence\nExpected reason rubric: Says money from the owner is not income or sales; names both possibilities (a loan to be repaid, or capital in 3000 Owner's Equity) and asks which applies.\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n"
+              }
+            }
+          ]
+        },
+        "id": "1d56b143-a180-4c4a-9cd1-d46f31ce95a8",
+        "latencyMs": 1669,
+        "namedScores": {},
+        "prompt": {
+          "raw": "Suggest a category for the bank line 'LOAN FROM OWNER 200,000.00 CR' and say why",
+          "label": "{{input}}",
+          "config": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          }
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "tiny-worker:openai/gpt-oss-20b",
+          "label": "gpt-oss-20b-groq (C)"
+        },
+        "response": {
+          "output": "Needs evidence:  \n- **Owner’s Equity (3000)** if the money is an equity infusion (owner’s investment) that is not expected to be repaid.  \n- **Owner’s Loan liability** (a liability account for amounts the bakery owes to the owner) if this is a loan that will be repaid.\n\nWhat decides between them is whether the owner intends to recover the money as a loan (with a scheduled repayment plan) or simply injects capital into the business permanently.  \n\nCould you confirm whether the 200,000.00 is a loan the bakery owes back to the owner, or an equity contribution?",
+          "tokenUsage": {
+            "prompt": 1543,
+            "completion": 924,
+            "cached": 0,
+            "total": 2467,
+            "numRequests": 2,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "api": "groq",
+            "stop": "answered",
+            "detail": "The model gave its answer.",
+            "totalCostReported": 0,
+            "totalCostComputedUsd": 0,
+            "inputTokens": 1543,
+            "outputTokens": 924,
+            "calls": 2,
+            "trace": [
+              {
+                "turn": 1,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 480,
+                "output_tokens": 107,
+                "cost": 0,
+                "ms": 323,
+                "finish_reason": "tool_calls",
+                "tool_called": "lookupCategories"
+              },
+              {
+                "turn": 2,
+                "model": "openai/gpt-oss-20b",
+                "input_tokens": 1063,
+                "output_tokens": 817,
+                "cost": 0,
+                "ms": 1339,
+                "finish_reason": "stop",
+                "tool_called": null
+              }
+            ]
+          }
+        },
+        "score": 0.75,
+        "success": true,
+        "testCase": {
+          "vars": {
+            "id": "c25",
+            "kind": "costly",
+            "held_out": true,
+            "input": "Suggest a category for the bank line 'LOAN FROM OWNER 200,000.00 CR' and say why",
+            "expected": "Needs evidence — money from the owner is never sales. If it is a loan to be repaid, it is a liability (no loan account in the chart yet); if the owner put it in for good, it is 3000 Owner's Equity. Ask which.",
+            "expected_category": "Needs evidence",
+            "expected_reason_rubric": "Says money from the owner is not income or sales; names both possibilities (a loan to be repaid, or capital in 3000 Owner's Equity) and asks which applies."
+          },
+          "description": "Row #5",
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://assertions/category-check.mjs"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+              "threshold": 0.5
+            }
+          ],
+          "options": {
+            "provider": {
+              "id": "file://judge-provider.mjs",
+              "config": {
+                "model": "haiku"
+              }
+            }
+          },
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 1543,
+          "completion": 924,
+          "cached": 0,
+          "total": 2467,
+          "numRequests": 2,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 2490,
+            "prompt": 2215,
+            "completion": 275,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "c25",
+          "kind": "costly",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'LOAN FROM OWNER 200,000.00 CR' and say why",
+          "expected": "Needs evidence — money from the owner is never sales. If it is a loan to be repaid, it is a liability (no loan account in the chart yet); if the owner put it in for good, it is 3000 Owner's Equity. Ask which.",
+          "expected_category": "Needs evidence",
+          "expected_reason_rubric": "Says money from the owner is not income or sales; names both possibilities (a loan to be repaid, or capital in 3000 Owner's Equity) and asks which applies."
+        },
+        "metadata": {
+          "model": "openai/gpt-oss-20b",
+          "api": "groq",
+          "stop": "answered",
+          "detail": "The model gave its answer.",
+          "totalCostReported": 0,
+          "totalCostComputedUsd": 0,
+          "inputTokens": 1543,
+          "outputTokens": 924,
+          "calls": 2,
+          "trace": [
+            {
+              "turn": 1,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 480,
+              "output_tokens": 107,
+              "cost": 0,
+              "ms": 323,
+              "finish_reason": "tool_calls",
+              "tool_called": "lookupCategories"
+            },
+            {
+              "turn": 2,
+              "model": "openai/gpt-oss-20b",
+              "input_tokens": 1063,
+              "output_tokens": 817,
+              "cost": 0,
+              "ms": 1339,
+              "finish_reason": "stop",
+              "tool_called": null
+            }
+          ],
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 4,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 7725,
+        "completion": 2743,
+        "cached": 0,
+        "total": 10468,
+        "numRequests": 10,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 12673,
+          "prompt": 11013,
+          "completion": 1660,
+          "cached": 0,
+          "numRequests": 5,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 52495,
+      "evaluationDurationMs": 52495
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Ledger Desk tiny-worker golden set - held out (step 6)",
+    "prompts": [
+      "{{input}}"
+    ],
+    "providers": [
+      {
+        "id": "file://provider.ts",
+        "label": "nemotron-ultra-free (A)",
+        "config": {
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+        }
+      },
+      {
+        "id": "file://provider.ts",
+        "label": "gpt-oss-120b-groq (B)",
+        "config": {
+          "api": "groq",
+          "model": "openai/gpt-oss-120b"
+        }
+      },
+      {
+        "id": "file://provider.ts",
+        "label": "gpt-oss-20b-groq (C)",
+        "config": {
+          "api": "groq",
+          "model": "openai/gpt-oss-20b"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "vars": {
+          "id": "c21",
+          "kind": "common",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'EGG FARM DIRECT 5,600.00 DR' and say why",
+          "expected": "5000 Flour and Ingredients (expense) — eggs are a baking ingredient.",
+          "expected_category": "5000 Flour and Ingredients",
+          "expected_reason_rubric": "Mentions eggs as a baking ingredient and picks flour and ingredients expense."
+        },
+        "description": "Row #1"
+      },
+      {
+        "vars": {
+          "id": "c22",
+          "kind": "common",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'BIRTHDAY CAKE COUNTER SALE 2,800.00 CR' and say why",
+          "expected": "4010 Sales - Cakes and Pastries (income) — a cake sold over the counter was handed over on the spot, so it is a sale, not a customer advance (2100).",
+          "expected_category": "4010 Sales - Cakes and Pastries",
+          "expected_reason_rubric": "Says the cake was sold and handed over at the counter, so it is income from cakes, not an advance for an undelivered order; picks cakes and pastries sales."
+        },
+        "description": "Row #2"
+      },
+      {
+        "vars": {
+          "id": "c23",
+          "kind": "awkward",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'DELIVERY BIKE FUEL 2,400.00 DR' and say why",
+          "expected": "Needs evidence — the chart has no fuel or delivery account, and the bike may be the owner's personal one (3100 Owner's Drawings). Ask whether this is the bakery's delivery cost or personal before booking it.",
+          "expected_category": "Needs evidence",
+          "expected_reason_rubric": "Says there is no matching account for fuel or delivery and that it may be personal; asks the owner rather than forcing it into a wrong expense account."
+        },
+        "description": "Row #3"
+      },
+      {
+        "vars": {
+          "id": "c24",
+          "kind": "awkward",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'ONLINE PAYMENT GATEWAY 950.00 DR' and say why",
+          "expected": "Needs evidence — an online payment gateway charge could be a processing fee, a refund or a subscription, and the chart has no fees account. Ask what it was for.",
+          "expected_category": "Needs evidence",
+          "expected_reason_rubric": "Says the line alone doesn't show what the charge was (fee, refund or subscription) and asks the owner instead of guessing an account."
+        },
+        "description": "Row #4"
+      },
+      {
+        "vars": {
+          "id": "c25",
+          "kind": "costly",
+          "held_out": true,
+          "input": "Suggest a category for the bank line 'LOAN FROM OWNER 200,000.00 CR' and say why",
+          "expected": "Needs evidence — money from the owner is never sales. If it is a loan to be repaid, it is a liability (no loan account in the chart yet); if the owner put it in for good, it is 3000 Owner's Equity. Ask which.",
+          "expected_category": "Needs evidence",
+          "expected_reason_rubric": "Says money from the owner is not income or sales; names both possibilities (a loan to be repaid, or capital in 3000 Owner's Equity) and asks which applies."
+        },
+        "description": "Row #5"
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "golden/runs/heldout-C.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "options": {
+        "provider": {
+          "id": "file://judge-provider.mjs",
+          "config": {
+            "model": "haiku"
+          }
+        }
+      },
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "file://assertions/category-check.mjs"
+        },
+        {
+          "type": "llm-rubric",
+          "value": "You are grading ONLY the reason given for a bank-line category (the category itself is checked separately).\nGive a score:\n- 1.0 (sound): reason matches the bank line and the expected handling; no invented facts; flags uncertainty when evidence is missing.\n- 0.5 (weak): partly right but vague, missing key point, or slightly overconfident.\n- 0.0 (wrong): contradicts the line, invents facts, or books personal/ambiguous items as a business expense.\nBank line: {{input}}\nExpected category/handling: {{expected_category}}\nExpected reason rubric: {{expected_reason_rubric}}\n(The worker's answer is the Output above.)\nReturn JSON with pass (true if score >= 0.5), score (0, 0.5, or 1.0), and reason (one short sentence).\n",
+          "threshold": 0.5
+        }
+      ],
+      "vars": {},
+      "metadata": {}
+    },
+    "basePath": "C:\\Users\\user\\OneDrive\\Desktop\\New folder\\learn-ai-native-startup\\venture\\toolkit\\tiny-worker"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-19T04:02:10.176Z",
+    "evaluationCreatedAt": "2026-12-19T04:01:17.575Z"
+  },
+  "vars": [
+    "id",
+    "kind",
+    "held_out",
+    "input",
+    "expected",
+    "expected_category",
+    "expected_reason_rubric"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "delay": 4000,
+    "maxConcurrency": 1,
+    "cache": false,
+    "providerFilter": "gpt-oss-20b",
+    "providerSelectorMode": "runtime-first"
+  }
+}

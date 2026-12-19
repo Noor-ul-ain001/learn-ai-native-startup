@@ -1,0 +1,8 @@
+# Only the 2026-12-19 v5 runs that eval-report.md is built from go into Git (my decision, 2026-12-19).
+# Older runs, regrade backups and the failed 429 run stay on disk, untracked.
+*
+!.gitignore
+!main-A.json
+!heldout-A.json
+!main-C.json
+!heldout-C.json

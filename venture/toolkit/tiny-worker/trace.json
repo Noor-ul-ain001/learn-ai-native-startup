@@ -9,9 +9,9 @@
       "turn": 1,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "input_tokens": 407,
-      "output_tokens": 144,
+      "output_tokens": 118,
       "cost": 0,
-      "ms": 4095,
+      "ms": 2369,
       "finish_reason": "tool_calls",
       "tool_called": "lookupCategories"
     },
@@ -19,9 +19,9 @@
       "turn": 2,
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "input_tokens": 618,
-      "output_tokens": 131,
+      "output_tokens": 156,
       "cost": 0,
-      "ms": 3286,
+      "ms": 3263,
       "finish_reason": "stop",
       "tool_called": null
     }
