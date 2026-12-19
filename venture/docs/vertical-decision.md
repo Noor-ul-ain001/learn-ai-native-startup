@@ -2,7 +2,7 @@
 
 Step 7 draft, started 2026-12-18. Finalized at the Idea gate (step 15). Evidence so far comes from one owner I know (Owner A), observed first-hand; no interviews yet. Every score below is mine; Claude challenged them.
 
-**At a glance:** kirana udhaar and customer statements, for owners with 1-3 outlets · 10 of 16 on the eight tests, no 0s · beachhead: Owner A's own bazaar · sell the finished work · native first · stop line: fewer than 5 of 10 owners naming a monthly price unprompted, or no LOI or pilot by step 13. The monthly close for retailers is parked until step 12 (decision log, 2026-12-18).
+**At a glance:** kirana udhaar and customer statements, for owners with 1-3 outlets · 10 of 16 on the eight tests, no 0s · beachhead: copy-only owners in Owner A's own bazaar (narrowed in step 10) · sell the finished work · native first · stop line: fewer than 5 of 10 owners naming a monthly price unprompted, or no LOI or pilot by step 13. The monthly close for retailers is parked until step 12 (decision log, 2026-12-18).
 
 ## 1. The body of work
 
@@ -33,6 +33,8 @@ Total: 10 of 16 (two 2s, six 1s, no 0s). Six tests wait on evidence from steps 8
 
 **My choice:** kirana shops with 1-3 outlets in Owner A's own bazaar or neighbourhood.
 
+**Narrowed on 2026-12-19 (step 10):** only owners who keep udhaar in a copy and use no app. Owners who use an app or take QR payments are where free apps win (`market.md` section 6, decision log).
+
 **Why:** that's where I have a way in. I know Owner A, he can introduce me to other owners, and they can see the product working in a shop nearby.
 
 **Options I weighed:** (A) Owner A's own market, chosen; (B) the shops one wholesaler or distributor's salesman visits each week; (C) owners with 2-3 outlets, likely more pain and budget but fewer and harder to find.
@@ -44,7 +46,7 @@ Total: 10 of 16 (two 2s, six 1s, no 0s). Six tests wait on evidence from steps 8
 3. Neighbouring shops compete, and an owner may not want a service his neighbour uses holding his udhaar book.
 4. One bazaar may share one habit, so a yes there may not hold elsewhere.
 
-**Step 12 must answer:** how many kirana shops with 1-3 outlets are in Owner A's bazaar or neighbourhood, and how many of their owners will talk to me?
+**Step 12 must answer:** how many kirana shops with 1-3 outlets are in Owner A's bazaar or neighbourhood, how many of them keep only a copy and use no app, and how many of their owners will talk to me?
 
 **Backup route to twenty (Claude's suggestion): dropped by me on 2026-12-19** (decision log). It was Owner A's wholesaler or distributor's salesman (B), if the bazaar has fewer than twenty shops.
 
