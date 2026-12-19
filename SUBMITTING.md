@@ -56,7 +56,7 @@ To avoid merge conflicts, don't edit the academy's own files (`README.md`, `AGEN
 - **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy your code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows step by step, and each step's `step-NN-done` tag is the snapshot the grader checks out. Each step folder holds that step's `NOTES.md`, screenshots and defence link.
 - Follow [the rhythm of every step](README.md#the-rhythm-of-every-step): sync, read, a new session, the prompts, the real-world work, talk it through, improve and check, then commit, tag and push.
 - Commit often, with clear messages, in GitHub Desktop. Claude doesn't commit for you, so every commit is one you have read.
-- **Ledger Desk first, then your own.** Most learners build the default venture, Ledger Desk, through step 51 and Parts II and III (or step 51, if they stop at Part I), then make a [Domain Switch Fork](docs/domain-switch-fork.md) for their own company. The switch fork is a separate repository; the grader still grades this fork at its tags.
+- **Ledger Desk first, then your own.** Most learners build the default venture, Ledger Desk, through step 51 and Parts II to IV (or step 51, if they stop at Part I), then make a [Domain Switch Fork](docs/domain-switch-fork.md) for their own company. The switch fork is a separate repository; the grader still grades this fork at its tags.
 - **Waiting on people.** While you wait for interviews (step 12) or pilot cycles (step 26), you may start the next step's work, but you may not tag a gate step (15, 27, 42 or 51) until its evidence is in.
 
 ```

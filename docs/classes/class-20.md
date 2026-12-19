@@ -118,7 +118,7 @@ Tick each box before you leave. A box you can't tick is the first thing you do a
 
 Plan about 15 to 17 hours. Short of time? See [what to cut first](../semester-edition.md#your-home-work-budget). Each prompt below is exact: copy it as it is.
 
-**1. Finish the work.** Step 33: instructions 3 to 7, then tag `step-33-done` and push; Step 34: instructions 4 to 7, then tag `step-34-done` and push. In short: Step 33: build the three controls, write the customer-facing documents, keep them current, the talk-through and the commit, tagged; step 34: build the runner and the gate, the manual pass in three clients, the talk-through and the commit, tagged.
+**1. Finish the work.** Step 33: instructions 3 to 7, then tag `step-33-done` and push; Step 34: instructions 4 to 8, then tag `step-34-done` and push. In short: Step 33: build the three controls, write the customer-facing documents, keep them current, the talk-through and the commit, tagged; step 34: build the runner and the gate, the manual pass in three clients, the four-level verification and `VERIFICATION.md`, the talk-through and the commit, tagged.
 
 **2. Practice questions,** with the practice-questions skill, in a new session of Claude Code or Codex (or the Claude chat tab with the skill uploaded). Each question is shown one at a time; answer it on your own first, then the skill marks it from the key and Claude explains why, and answers your questions. At the end it gives you each step's `Practice:` and `Missed:` lines for its `NOTES.md` (your score and the domain of each miss), which step 52 gathers.
 

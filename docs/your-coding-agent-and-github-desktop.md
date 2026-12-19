@@ -43,7 +43,7 @@ The names above are Claude Desktop's as of December 2026 ([Claude Code on deskto
 
 ### After this academy
 
-Parts II and III are cloned into the same parent folder and read this fork by its path, so keep its name `learn-ai-native-startup`.
+Parts II to IV are cloned into the same parent folder, and Parts II and III read this fork by its path, so keep its name `learn-ai-native-startup`.
 
 ## Every step, in ten moves
 

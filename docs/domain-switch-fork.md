@@ -1,6 +1,6 @@
 # The Domain Switch Fork
 
-You finished the whole worked example on the default venture, **Ledger Desk**: all three parts of the Academy, or Part I if you stop there. You now have a working Universal AI Application, built and defended step by step: an AI Worker that does real work, an MCP connector and apps inside Claude and ChatGPT, the three governed records, the tenant walls, the evals, billing and the PPP strategy. The **Domain Switch Fork** is how you turn that into **your own company**: you make a second copy of your finished work, and with Claude Code (or Codex) you rewrite it from bookkeeping to the domain you want to build in, or to the client problem you were brought in to solve.
+You finished the whole worked example on the default venture, **Ledger Desk**: all four parts of the Academy, or Part I if you stop there. You now have a working Universal AI Application, built and defended step by step: an AI Worker that does real work, an MCP connector and apps inside Claude and ChatGPT, the three governed records, the tenant walls, the evals, billing and the PPP strategy. The **Domain Switch Fork** is how you turn that into **your own company**: you make a second copy of your finished work, and with Claude Code (or Codex) you rewrite it from bookkeeping to the domain you want to build in, or to the client problem you were brought in to solve.
 
 This is the second half of the academy's **structured way of starting your own AI-native startup**: first learn the whole company on a guided example, then switch it to your own market and follow the same stages, gates and checks a second time, on your own venture. You don't start from a blank page; you start from a working company you built and understand.
 
@@ -15,7 +15,7 @@ It works because most of what you built doesn't know it is about accounting. The
 - **A Forward Deployed Engineer** who has a client problem to solve. Choose the [type of problem](#types-of-problem-you-can-solve) below that fits it, and rewrite Ledger Desk for that client's work, with the differences in [If you are an FDE](#if-you-are-an-fde-solving-one-clients-problem).
 - **A founder who started with their own idea** and wants a second venture later. The same steps apply, starting from your own finished fork.
 
-The Domain Switch Fork comes **after the whole worked example**: these 51 steps, then [Part II](https://github.com/panaversity/learn-ambient-ai-workers) and [Part III](https://github.com/panaversity/learn-composable-ai-workers) on Ledger Desk. If you stop at Part I, it comes after step 51. It isn't one of the 51 graded steps, and you don't need it for PCSF-F. It is where the academy ends and your company begins.
+The Domain Switch Fork comes **after the whole worked example**: these 51 steps, then [Part II](https://github.com/panaversity/learn-ambient-ai-workers), [Part III](https://github.com/panaversity/learn-composable-ai-workers) and [Part IV](https://github.com/panaversity/learn-physical-ai) on Ledger Desk. If you stop at Part I, it comes after step 51. It isn't one of the 51 graded steps, and you don't need it for PCSF-F. It is where the academy ends and your company begins.
 
 ## Before you switch
 
