@@ -1,6 +1,8 @@
-# Vertical decision (draft)
+# Vertical decision (final)
 
-Step 7 draft, started 2026-12-18. Finalized at the Idea gate (step 15). Evidence so far comes from one owner I know (Owner A), observed first-hand; no interviews yet. Every score below is mine; Claude challenged them.
+**Final, 2026-12-20, at the step 15 Idea gate.** See [section 7](#7-final-at-the-idea-gate-2026-12-20) for what the gate confirmed and changed. Sections 1 to 6 are kept as written in step 7, so the starting reasoning stays visible.
+
+Step 7 draft, started 2026-12-18. Evidence so far comes from one owner I know (Owner A), observed first-hand; no interviews yet. Every score below is mine; Claude challenged them.
 
 **At a glance:** kirana udhaar and customer statements, for owners with 1-3 outlets · 10 of 16 on the eight tests, no 0s · beachhead: copy-only owners in Owner A's own bazaar (narrowed in step 10) · sell the finished work · native first · stop line: fewer than 5 of 10 owners naming a monthly price unprompted, or no LOI or pilot by step 13. The monthly close for retailers is parked until step 12 (decision log, 2026-12-18).
 
@@ -97,3 +99,17 @@ Systems my buyers run today: at Owner A, a paper register for udhaar and a phone
 **Why:** udhaar is on paper today, so there is no incumbent system to work inside (PPP questions 1 and 2 are no). Ledger Desk keeps its own records first, and adds an adapter for another system only when owners ask for it.
 
 **What would change my mind:** "Agar step 12 me pata chale ke zyada tar owners udhaar pehle se kisi ek app ya wholesaler ke system me rakhte hain, to main native first chhor kar usi par piggyback first par sochunga." In English: if step 12 finds that most owners already keep udhaar in one app or a wholesaler's system, I'll consider leaving native first for piggyback first on that system. I revisit the route at each gate.
+
+## 7. Final at the Idea gate (2026-12-20)
+
+Full evidence in [idea-gate.md](idea-gate.md); decision in [decision-log.md](decision-log.md), 2026-12-20.
+
+| Part | Final | What the evidence says |
+| --- | --- | --- |
+| **Vertical** | Kept: the daily udhaar of kirana shops with 1–3 outlets, settled monthly | Gate 1 partly passed: 8 of 10 owners carry 20+ udhaar customers; missed entries in a rush ([INT-03](../evidence/interviews/INT-03.md), [INT-07](../evidence/interviews/INT-07.md), [INT-08](../evidence/interviews/INT-08.md)); disputes settled from the copy ([INT-01](../evidence/interviews/INT-01.md), [INT-02](../evidence/interviews/INT-02.md), [INT-06](../evidence/interviews/INT-06.md)). Time and money cost per month still not measured |
+| **Beachhead** | Kept: copy-only owners in my own bazaar | 7 of 10 interviewed owners are copy-only ([discovery-tracker.csv](../evidence/discovery-tracker.csv)). The bazaar's shops are still not counted |
+| **Work or software** | Kept: sell the finished work, with the nightly page photo as the owner's only new habit | [solution-concept.md](solution-concept.md) version 2; five prototype sessions |
+| **Gate exit** | **Start as a service first** until 31 Jan 2027: month-end closes done by hand with AI help, PKR 1,000 each. The MVP starts only after at least 3 of 10 new owners (not from the prototype sessions, not through Owner A) pay. P1–P5 test the nightly photo habit. No close starts before the data rule is met | Gate 3 not passed; changed from "proceed" after the second AI's review ([idea-gate.md](idea-gate.md), section 3) |
+| **Entry route** | **Native first, confirmed.** Checked against the interviews: 7 of 10 owners are copy-only and 3 use a basic khata app; no single app or wholesaler system holds most owners' udhaar, which was my condition for piggyback first (section 6). App users still keep paper ([INT-04](../evidence/interviews/INT-04.md), [INT-10](../evidence/interviews/INT-10.md)) | Which apps the three app users run was not recorded, so a piggyback route through one of them can't be judged yet |
+| **Stop line** | **Replaced.** The 2026-12-18 line (5 of 10 name a price, or a letter of intent or pilot by step 13) was reached. New, stricter line: by 31 Jan 2027, at least 3 of 10 new owners (not from the prototype sessions, not through Owner A) pay PKR 1,000 cash for one closed month; otherwise park | Gate 3 not passed: 0 pilots, 0 letters of intent, 0 prices named (never asked) ([idea-gate.md](idea-gate.md)) |
+| **Still open** | Willingness to pay; time and money cost per month; whether owners share records; a domain expert and the lawyer's review (test 8); late and unpaid udhaar as a possibly bigger pain ([idea-gate.md](idea-gate.md), section 5) | |
