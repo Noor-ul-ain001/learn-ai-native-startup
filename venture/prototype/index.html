@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Ledger Desk — Nightly page check (prop)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">LD</span>
+        <span class="brand-name">Ledger Desk</span>
+      </div>
+      <span class="prop-badge">Prop · synthetic data only</span>
+    </header>
+
+    <main>
+      <!-- Step 1: capture -->
+      <section id="stage-capture" class="stage stage-capture" aria-labelledby="capture-title">
+        <div class="capture-card">
+          <p class="eyebrow">Aaj ka udhaar</p>
+          <h1 id="capture-title">Snap today's page at closing time.</h1>
+          <p class="lead">One photo of the day's handwritten udhaar page. We turn it into entries and ask you only about anything unclear.</p>
+
+          <button id="take-photo" class="primary-btn" type="button">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8.5h3l1.4-2h7.2L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v7.5A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5V10A1.5 1.5 0 0 1 4 8.5Z"/>
+              <circle cx="12" cy="13.5" r="3.4"/>
+            </svg>
+            Take photo of today's page
+          </button>
+
+          <p class="capture-hint">Prop note: this opens a made-up sample page. No camera, sign-in, database or real customer data is used.</p>
+
+          <div class="notice" role="note">
+            <strong>What this can record:</strong> only entries visible on the photographed page. Entries never written on the page cannot be detected.
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: reading -->
+      <section id="stage-reading" class="stage stage-reading" hidden aria-live="polite">
+        <div class="reading-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <h2>Reading today's page…</h2>
+          <p class="muted">Finding the entries and marking anything unclear.</p>
+        </div>
+      </section>
+
+      <!-- Step 3: review -->
+      <section id="stage-review" class="stage stage-review" hidden aria-labelledby="review-title">
+        <div class="review-layout">
+          <aside class="photo-panel" aria-label="Today's page photo">
+            <div class="photo-head">
+              <div>
+                <p class="eyebrow">Today's page</p>
+                <p class="photo-date">20 / 12 · one day</p>
+              </div>
+              <button id="zoom-photo" class="text-btn" type="button">Enlarge</button>
+            </div>
+            <button id="photo-thumb" class="photo-thumb" type="button" aria-label="Enlarge today's page photo">
+              <img src="assets/day-page.svg" alt="Synthetic sample of a handwritten udhaar page for today with fourteen numbered rows.">
+            </button>
+            <p class="photo-caption">Tap the page to enlarge. Line numbers match the entries.</p>
+          </aside>
+
+          <div class="review-panel">
+            <div class="review-head">
+              <div>
+                <p class="eyebrow">Nightly page check</p>
+                <h1 id="review-title">Check today's entries</h1>
+              </div>
+              <p id="review-progress" class="progress-pill" aria-live="polite">3 entries need your check</p>
+            </div>
+
+            <div id="questions" class="questions"></div>
+
+            <details class="clear-entries">
+              <summary>
+                <span><strong>11 entries read clearly</strong> <span class="muted">from the photo</span></span>
+                <span class="toggle-label">Show</span>
+              </summary>
+              <ul id="clear-list" class="clear-list"></ul>
+            </details>
+
+            <div class="confirm-area">
+              <button id="confirm-btn" class="primary-btn" type="button" disabled>Confirm today's entries</button>
+              <p id="confirm-helper" class="helper" aria-live="polite">Answer the 3 checks above to continue.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4: done -->
+      <section id="stage-done" class="stage stage-done" hidden aria-labelledby="done-title">
+        <div class="done-card">
+          <div class="done-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 12.5 9.6 17.6 19.5 7.2"/>
+            </svg>
+          </div>
+          <p class="eyebrow">Nightly page check</p>
+          <h1 id="done-title">Today's page is checked.</h1>
+          <p id="done-summary" class="lead">14 entries from today's page are ready for month-end.</p>
+
+          <div class="notice" role="note">
+            <strong>Remember:</strong> only entries visible on the photographed page were recorded. Entries never written on the page cannot be detected.
+          </div>
+
+          <button id="start-over" class="secondary-btn" type="button">Start over for the next person</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Prop for Step 14 · one interaction only</span>
+      <span>No real customers, no real records</span>
+    </footer>
+  </div>
+
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-bar">
+      <h2 id="dialog-title">Today's page photo</h2>
+      <button id="close-dialog" class="secondary-btn small-btn" type="button">Close</button>
+    </div>
+    <div class="dialog-body">
+      <img src="assets/day-page.svg" alt="Enlarged synthetic sample of today's handwritten udhaar page with fourteen numbered rows. Line 4 has an overwritten amount, line 8 has an ink blot over the customer number, and line 12 repeats Customer 06 with Rs 500.">
+    </div>
+    <p class="dialog-note">Synthetic sample page · Line 4: amount overwritten · Line 8: customer number smudged · Line 12: repeats line 6.</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
