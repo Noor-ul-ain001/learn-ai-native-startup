@@ -1,1 +1,11 @@
 interview_id,role,segment,company_size_band,channel,status,date
+INT-01,owner,copy-only no app,1 outlet 20-25 udhaar customers,in-person,done,2026-12-20
+INT-02,owner,copy-only no app,1 outlet 20-30 udhaar customers,in-person,done,2026-12-20
+INT-03,owner,copy-only no app,1 outlet 15-20 udhaar customers,in-person,done,2026-12-20
+INT-04,owner,basic khata app user,1 outlet 30-40 udhaar customers,in-person,done,2026-12-20
+INT-05,owner,copy-only no app,2 outlets 40-50 udhaar customers,in-person,done,2026-12-20
+INT-06,owner,copy-only no app,1 outlet 10-15 udhaar customers,in-person,done,2026-12-20
+INT-07,owner,basic khata app user,1 outlet 50-60 udhaar customers,in-person,done,2026-12-20
+INT-08,owner,copy-only no app,1 outlet 25-35 udhaar customers,in-person,done,2026-12-20
+INT-09,owner,copy-only no app,1 outlet 60-70 udhaar customers,in-person,done,2026-12-20
+INT-10,owner,basic khata app user,1 outlet 20-30 udhaar customers,in-person,done,2026-12-20

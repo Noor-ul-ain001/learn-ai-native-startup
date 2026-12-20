@@ -47,13 +47,19 @@ The problem Ledger Desk is built to solve, written so that step 12's interviews 
 | How badly | Clear and countable: hours, wrong totals, disputes, rupees |
 | What they do now | Clear |
 
-## Version 4, the current statement (2026-12-19, round 3 answer)
+## Version 4 (2026-12-19, round 3 answer)
 
 > Kirana owners with 1 to 3 outlets in one bazaar, each carrying 30 to 40 customers on udhaar and writing 15 to 20 credit entries a day by hand in a copy. At every month-end the owner adds up each customer's total by hand, which takes 2 to 3 hours, and 8 to 10 of the 30 to 40 totals come out wrong: mostly in the adding, sometimes because an amount was written wrong during a rush. 4 to 5 customers a month dispute their total; the owner re-adds the copy in front of them and, if it still doesn't match, accepts the customer's figure, usually Rs 300 to 500 lower and sometimes up to Rs 1,000, so the shop loses about Rs 1,200 to 2,500 a month. Today they use nothing but the copy and their own hand.
 
 **What changed:** the founder chose to name the place as "one bazaar", the beachhead from step 7, rather than a city or the country, so that step 12's owners are the ones this statement is about.
 
 **Round 4 grade: 8.5 out of 10.** (Graded by Claude.) Each part is specific and countable, and each number can be confirmed or denied by an owner from last month. It stops short of 9 because every number comes from one shop, recalled, and the statement assumes all owners in the bazaar look like Owner A; step 12 tests that.
+
+## Version 5, the current statement (2026-12-20, after step 12's ten interviews)
+
+> Kirana owners with 1 to 3 outlets in one bazaar who keep udhaar by hand in a copy or register (copy-only, or using a basic khata app as well). Of the 10 owners interviewed, 8 carried 20 or more udhaar customers; copy-only owners kept separate customer pages and often missed entries during rush periods. At month-end, adding totals by hand took one owner 1 to 2 hours and took extra time for an owner with 2 outlets; owners rechecked or corrected mistakes, and customers sometimes disputed old balances (for example saying they had already paid), with the copy or register used as proof. One smaller shop (10-15 customers) said the diary was enough and checked cash daily; app users still kept a paper backup and worried about phone or backup loss. Last month's exact totals time, number of wrong totals, disputes and money lost, willingness to pay a monthly price, and willingness to share records outside the family were not measured.
+
+**What changed:** This version uses only what the ten step-12 interviews support (`venture/evidence/interviews/INT-01.md` to `INT-10.md`, `synthesis-1.md` and `synthesis-2.md`). It drops Owner A's unverified counts (30-40 customers, 15-20 entries a day, 2-3 hours, 8-10 wrong totals, 4-5 disputes, Rs 1,200-2,500 loss) as facts about the bazaar because no interview measured them. It keeps the problem core — manual udhaar records, month-end adding work, missed entries in a rush, and disputes settled from old entries — and states plainly that the money and sharing questions (assumptions 2 and 3) are still untested.
 
 ## The three riskiest assumptions
 
