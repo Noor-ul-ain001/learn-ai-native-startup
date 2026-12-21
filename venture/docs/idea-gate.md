@@ -54,7 +54,7 @@ Step 15, started 2026-12-20. The co-founder drafted sections 1, 2 and 4's eviden
 
 **Signals (actions) found**
 
-- **Time given:** ten owners each gave an interview, and five owners each gave a prototype session of about 20 minutes ([discovery-tracker.csv](../evidence/discovery-tracker.csv); [prototype-sessions.md](../evidence/prototype-sessions.md)). This is the weakest kind of signal: it was what the founder asked for, and it ended with the session.
+- **Time given:** ten owners each gave an interview, and five owners each gave a prototype session of about 20 minutes (P3's consent to notes was not recorded; see gate 2) ([discovery-tracker.csv](../evidence/discovery-tracker.csv); [prototype-sessions.md](../evidence/prototype-sessions.md)). This is the weakest kind of signal: it was what the founder asked for, and it ended with the session.
 
 **Signals not found**
 

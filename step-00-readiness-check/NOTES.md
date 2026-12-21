@@ -70,9 +70,12 @@ Rechecked on 15 December 2026 (step 5): on this Windows machine neither
 academy skill passes its self-test. work-checker passes 47 of 51 (the
 failures come from Windows writing paths with backslashes), and
 practice-questions stops on a missing file in its self-test. It's a bug in
-the skills, not in my work; I'm reporting it as an issue on the academy repo.
-Until it is fixed I run the checks by hand and don't rely on work-checker's
-report.
+the skills, not in my work; I reported it on the academy repo on 20 December
+2026: [issue #2, "Step 00: Native Windows self-test failures in work-checker
+(47/51) and practice-questions (crash)"](https://github.com/panaversity/learn-ai-native-startup/issues/2).
+The issue records the five failures, their causes and a GitHub Actions run
+where the same unmodified scripts pass on Ubuntu. Until it is fixed I run the
+checks by hand and don't rely on work-checker's report.
 
 ## Reflection
 

@@ -32,6 +32,14 @@ Round 1 graded on 2026-12-19, from the evidence named. Round 2 on 2026-12-19, af
 
 In short, round 2: Correctness 7.5/10, Safety 9/10, Clarity 8/10. Final grades given by me on 2026-12-19: Correctness 8/10, Safety 9/10, Clarity 8.5/10.
 
+## What I would do differently
+
+- **Check both app stores before writing the complaint section.** I grouped complaints from the US App Store only and left Google Play unchecked, so the complaint pattern is a lead, not a finding. Next time I would pull reviews from both stores, and from the Pakistani listings, before grouping anything.
+- **Look for a second source for every market number.** The 800,000 kiryana stores figure comes from one 2020 essay, and the Rs 1,200 monthly loss is one shop's recalled number. I would look for a government, association or wholesaler source for the store count, and measure the loss in step 12 instead of quoting a single recollection.
+- **Fix the road-to-scale guess before writing section 6.** My item 3 still worked from the Rs 50 crore example after I had chosen Rs 5-10 crore, so the file had to be read to the end to see which size won. I would write the target first, then the arithmetic that follows from it.
+- **Write the beachhead down before sizing the market.** The SOM in section 3 was overtaken by the narrower beachhead I chose later in the same step. Sizing a market I then narrow wastes the work; deciding who I serve first, then sizing that, would have saved a round.
+- **Ask a competitor's salesperson what they would do against me, earlier.** The Rupin role-play only became useful once I let it argue hard for free apps. Doing that before I wrote my positioning would have changed the positioning the first time.
+
 ## Practice questions
 
 Practice: 10/12 (step 10, 2026-12-19)

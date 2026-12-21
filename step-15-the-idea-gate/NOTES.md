@@ -31,6 +31,10 @@ Later, in the investor session, the test in point 3 changed again: payment now c
 
 What did not change: Codex confirmed every interview quote and every count it checked (8 of 10 with 20+ customers, 5 of 7 copy-only, 0 pilots, 0 letters of intent, the PKR 600 / 102-minute margin figures).
 
+### Second review of the final (service-first) version, 2026-12-21
+
+Codex reviewed the earlier "proceed" version. The final version, after the investor session's changes, was reviewed read-only on 2026-12-21 by another AI (DeepSeek via OpenCode). That review was **not blind**: the reviewer had already read this NOTES file. Its grades: evidence real and linked 9/10, evidence against weighed fairly 9/10, decision follows from the evidence 8/10. It re-checked the tracker counts (8 of 10 with 20+ customers, 5 of 7 copy-only, 3 app users) and 12 quotes in `idea-gate.md` against the interview files; all matched. Its one finding: gate 3 said "five owners each gave a prototype session of about 20 minutes" although P3's consent was not recorded. Changed: that line now records P3's consent gap; the decision, price and tests did not change.
+
 ## Dr. Gilsdorf grades (out of 10) with evidence
 
 Grades for `idea-gate.md`, from instruction 4, before the second AI's review:
@@ -42,7 +46,7 @@ End-of-step review (instruction 8), whole step, 2026-12-20. Testing targets: bot
 
 - **Round 1:** correctness 9, safety and privacy 9.5, clarity 8. Evidence: every count and quote checked by me and by Codex. No phone numbers, emails or names in the step's files, and the data rule keeps real photos out of the repo. But section 3 of `idea-gate.md` holds three change records (investor session, Codex, co-founder's note) without saying their order. And one line in section 5 used a gendered word for the founder, which no file states.
 - **Round 2:** correctness 9.5, safety and privacy 9.5, clarity 9. Evidence: added a "How the decision got here, in order" line at the top of section 3, and made section 5 neutral. Every "3 of 5" left in the files is a dated record of an earlier version, followed by what replaced it.
-- **Still open, not fixable by editing:** Defence 2 is not recorded yet. The whole decision rests on a test that hasn't run. Codex graded the "proceed" version 4/10 for following from the evidence; the service-first version has not had a second review.
+- **Still open, not fixable by editing:** Defence 2 is not recorded yet. The whole decision rests on a test that hasn't run. Codex graded the "proceed" version 4/10 for following from the evidence; the final service-first version was reviewed by another AI on 2026-12-21 (see above; not blind, decision follows graded 8/10), and not yet by Codex.
 
 ## What I would do differently
 

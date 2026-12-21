@@ -23,7 +23,7 @@ Round 1 (2026-12-20): 7/10. Evidence: 10 real anonymized interview files with sa
 
 Round 2 (2026-12-20): 8.5/10. Evidence: `synthesis-1.md` and `synthesis-2.md` flag the imbalance and name exactly what was not asked; `problem.md` Version 5 removes unmeasured numbers and states assumptions 2 and 3 as untested; decision log updated. Remaining gap is evidence, not writing: the money and sharing questions still must be asked before step 13/15. (Pre-existing checker exception: no lockfile committed beside `venture/ksor/system/site/package.json`; not part of this step.)
 
-## Lessons for future improvements
+## What I would do differently
 
 - Use the `must-ask.md` questions in every interview, especially the money and sharing questions, instead of replacing them with broad bookkeeping questions.
 - Ask for last month's concrete numbers (hours, wrong totals out of total, disputes, rupees lost) and write the answer as said.
