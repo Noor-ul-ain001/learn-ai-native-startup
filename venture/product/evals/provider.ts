@@ -107,6 +107,9 @@ export default class CloseWorkerProvider {
 			if (settled.status !== "done") {
 				return { error: `run ended ${settled.status}: ${"reason" in settled ? settled.reason : "no reason"}` };
 			}
+			if (settled.answer === undefined) {
+				return { error: "run ended done with no answer entry" };
+			}
 			const entry = await root.commit((tx) => tx.entry(AssistantEntry, settled.answer), BACKGROUND_CONTEXT);
 			const result = toolResult as MonthlySpend | null;
 			const output = result ? answerFromTool(result) : textOf(entry);
