@@ -24,7 +24,7 @@ export default defineConfig({
 						config: true,
 						// The test runtime is hermetic: hooks on, and no database, model key or signing secret
 						// from .dev.vars, so no test reaches Neon or a model (recorded answers only).
-						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "" } },
+						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "", WEBHOOK_SECRET: "" } },
 					}),
 				],
 				test: {

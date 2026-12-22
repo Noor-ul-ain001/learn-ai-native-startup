@@ -298,6 +298,7 @@ export class LedgerWorker extends DurableObject<Env> {
 
 	#toolBase(tenant: TenantContext): ToolCallContext {
 		const books = this.#books();
+		const pages = (this.env as { PAGES?: R2Bucket }).PAGES;
 		return {
 			tenant,
 			door: this.#getDoor(),
@@ -306,7 +307,8 @@ export class LedgerWorker extends DurableObject<Env> {
 			// The founder's free image model when its key is bound; without one, no page is read (the owner reads the lines out).
 			extractor: this.#extractor(),
 			// Page photos go to R2 under the signed-in company's key; the door keeps the reference.
-			...(this.env.PAGES ? { evidence: r2EvidenceStore(this.env.PAGES) } : {}),
+			// PAGES is bound only once R2 is enabled (cloudflare.config.ts).
+			...(pages ? { evidence: r2EvidenceStore(pages) } : {}),
 			approvals: {
 				// The link goes to the owner only (rule 6). Here: the test outbox; a channel arrives in step 20.
 				send: async (_to, _companyId, link) => {

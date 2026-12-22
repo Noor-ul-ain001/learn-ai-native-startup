@@ -27,3 +27,17 @@ export function workerSecrets(env: { SESSION_SECRET?: string; LINK_SECRET?: stri
 	fallback ??= { session: randomHex(32), link: randomHex(32) };
 	return fallback;
 }
+
+let webhookFallback: string | undefined;
+
+/** The root secret for payments web events (WEBHOOK_SECRET, step 19); each shop's secret is derived from it. */
+export function webhookSecret(env: { WEBHOOK_SECRET?: string; TEST_HOOKS?: string }): string {
+	const value = env.WEBHOOK_SECRET?.trim();
+	if (value) {
+		if (value.length < 32) throw new Error("WEBHOOK_SECRET must be at least 32 characters");
+		return value;
+	}
+	if (env.TEST_HOOKS !== "on") throw new MissingSecretError("WEBHOOK_SECRET");
+	webhookFallback ??= randomHex(32);
+	return webhookFallback;
+}

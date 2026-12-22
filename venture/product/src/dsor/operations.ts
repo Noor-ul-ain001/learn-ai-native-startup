@@ -287,6 +287,24 @@ export const OPERATIONS = {
 		},
 		execute: (port, scope, input, key) => port.closeMonth(scope, input, key),
 	}),
+
+	// The process-level approval (lesson 34.6): the MonthlyClose Workflow closes the month only after
+	// the owner approves the close itself, on top of each statement's approval.
+	approve_close: op({
+		name: "approve_close",
+		kind: "write",
+		roles: OWNER,
+		input: z.object({ month: Month, totals: z.record(z.string(), z.string().regex(/^-?\d+$/)) }),
+		rules: [6, 11, 12, 17, 19, 20],
+		semantics: "IDEMPOTENT",
+		requiresApproval: true,
+		exclusiveOver: (input) => `close:${input.month}`,
+		downstreamIdempotent: true,
+		precondition: async (port, scope, input) => {
+			if (await port.readPeriod(scope, input.month)) throw new Refusal("MONTH_CLOSED", `${input.month} is already closed`);
+		},
+		execute: (port, scope, input, key) => port.closeMonth(scope, input, key),
+	}),
 } as const;
 
 export type OperationName = keyof typeof OPERATIONS;

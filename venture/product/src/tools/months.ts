@@ -125,6 +125,37 @@ export const requestApproval: LedgerTool<z.infer<typeof StatementInput>> = {
 		}),
 };
 
+/**
+ * Whether a month can close: every day resolved, every account's latest statement approved and
+ * still equal to the entries (rule 11). Shared by the close tool and the MonthlyClose Workflow.
+ */
+export async function checkCloseReady(
+	ctx: ToolCallContext,
+	month: string,
+): Promise<{ ok: true; totals: Record<string, string>; statementIds: string[] } | { ok: false; code: string; detail?: Record<string, unknown> }> {
+	const books = await readMonth(ctx, month);
+	if (!books) return { ok: false, code: "NOT_AVAILABLE" };
+	const unresolvedDays = daysOf(month).filter((d) => !books.days[d]);
+	if (unresolvedDays.length > 0) return { ok: false, code: "DAYS_UNRESOLVED", detail: { unresolvedDays } };
+	const listed = await ctx.door.run(ctx.tenant, "list_statements", { month });
+	if (listed.status !== "COMMITTED") return { ok: false, code: listed.code ?? listed.status };
+	const current = latest(listed.result.statements as Statement[]);
+	const accounts = totalsByAccount(books.entries);
+	const notApproved = accounts.filter((a) => current.find((s) => s.account === a.account)?.status !== "approved").map((a) => a.account);
+	if (notApproved.length > 0) return { ok: false, code: "STATEMENTS_NOT_APPROVED", detail: { accounts: notApproved } };
+	for (const a of accounts) {
+		const s = current.find((x) => x.account === a.account)!;
+		if (rupees(s.closing) !== a.closing) return { ok: false, code: "TOTAL_CHECK_FAILED", detail: { account: a.account, detail: "the approved statement no longer matches the entries" } };
+	}
+	return { ok: true, totals: Object.fromEntries(accounts.map((a) => [a.account, formatPkr(a.closing)])), statementIds: current.map((s) => `${s.statementId}@${s.version}`) };
+}
+
+/** The month's unresolved days, for the Workflow's wait. */
+export async function unresolvedDaysOf(ctx: ToolCallContext, month: string): Promise<string[] | null> {
+	const books = await readMonth(ctx, month);
+	return books ? daysOf(month).filter((d) => !books.days[d]) : null;
+}
+
 export const closeMonth: LedgerTool<z.infer<typeof MonthInput>> = {
 	name: "close_month",
 	title: "Close the month",
@@ -133,21 +164,9 @@ export const closeMonth: LedgerTool<z.infer<typeof MonthInput>> = {
 	annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 	role: "shop_owner",
 	async execute({ month }, ctx) {
-		const books = await readMonth(ctx, month);
-		if (!books) return refusal("NOT_AVAILABLE");
-		const unresolvedDays = daysOf(month).filter((d) => !books.days[d]);
-		if (unresolvedDays.length > 0) return refusal("DAYS_UNRESOLVED", { unresolvedDays });
-		const listed = await ctx.door.run(ctx.tenant, "list_statements", { month });
-		if (listed.status !== "COMMITTED") return refusal(listed.code ?? listed.status);
-		const current = latest(listed.result.statements as Statement[]);
-		const accounts = totalsByAccount(books.entries);
-		const notApproved = accounts.filter((a) => current.find((s) => s.account === a.account)?.status !== "approved").map((a) => a.account);
-		if (notApproved.length > 0) return refusal("STATEMENTS_NOT_APPROVED", { accounts: notApproved });
-		for (const a of accounts) {
-			const s = current.find((x) => x.account === a.account)!;
-			if (rupees(s.closing) !== a.closing) return refusal("TOTAL_CHECK_FAILED", { account: a.account, detail: "the approved statement no longer matches the entries" });
-		}
-		const totals = Object.fromEntries(accounts.map((a) => [a.account, formatPkr(a.closing)]));
+		const ready = await checkCloseReady(ctx, month);
+		if (!ready.ok) return refusal(ready.code, ready.detail);
+		const totals = ready.totals;
 		// One key per month: a second close replays the first answer instead of closing again.
 		const closed = await ctx.door.run(ctx.tenant, "close_month", { month, totals }, { idempotencyKey: `close:${month}` });
 		if (closed.status !== "COMMITTED") return refusal(closed.code ?? closed.status, { detail: closed.detail });
