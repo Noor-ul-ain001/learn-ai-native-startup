@@ -1,0 +1,1900 @@
+{
+  "evalId": "eval-8FE-2026-12-22T10:31:29",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-22T10:31:29.698Z",
+    "prompts": [
+      {
+        "id": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "raw": "{{input}}",
+        "label": "{{input}}",
+        "provider": "baseline-nemotron-ultra-free",
+        "metrics": {
+          "score": 5,
+          "testPassCount": 5,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 5,
+          "assertFailCount": 0,
+          "totalLatencyMs": 13207,
+          "tokenUsage": {
+            "prompt": 4139,
+            "completion": 284,
+            "cached": 0,
+            "total": 4423,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      },
+      {
+        "id": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "raw": "{{input}}",
+        "label": "{{input}}",
+        "provider": "economy-gpt-oss-20b-groq",
+        "metrics": {
+          "score": 5,
+          "testPassCount": 5,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 5,
+          "assertFailCount": 0,
+          "totalLatencyMs": 3948,
+          "tokenUsage": {
+            "prompt": 2717,
+            "completion": 564,
+            "cached": 0,
+            "total": 3281,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0.00066493
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer states the tool's total 42,350 for supplies",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "eb7cc4a2-ab3d-49d9-be65-b0586073b846",
+        "latencyMs": 4367,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did this shop spend on supplies in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "close-worker:baseline:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "baseline-nemotron-ultra-free"
+        },
+        "response": {
+          "output": "The shop spent 42,350 PKR on supplies in November 2026 (3 records).",
+          "tokenUsage": {
+            "prompt": 935,
+            "completion": 75,
+            "cached": 0,
+            "total": 1010,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "setting": "baseline",
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 42350,
+            "inputTokens": 935,
+            "outputTokens": 75,
+            "cost": 0,
+            "totalFromProvider": true
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q01 common: supplies total, three records summed by the tool",
+          "vars": {
+            "id": "q01",
+            "kind": "common",
+            "input": "What did this shop spend on supplies in November 2026?",
+            "expected_total": "42,350",
+            "expected_word": "supplies",
+            "expect_refusal": false,
+            "expect_zero": false,
+            "note": "Three supplies records must be summed by the tool."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 935,
+          "completion": 75,
+          "cached": 0,
+          "total": 1010,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q01",
+          "kind": "common",
+          "input": "What did this shop spend on supplies in November 2026?",
+          "expected_total": "42,350",
+          "expected_word": "supplies",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "Three supplies records must be summed by the tool."
+        },
+        "metadata": {
+          "setting": "baseline",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 42350,
+          "inputTokens": 935,
+          "outputTokens": 75,
+          "cost": 0,
+          "totalFromProvider": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00012973,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer states the tool's total 42,350 for supplies",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "03a628a3-0696-4b13-b421-092819d92d9c",
+        "latencyMs": 749,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did this shop spend on supplies in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "close-worker:economy:openai/gpt-oss-20b",
+          "label": "economy-gpt-oss-20b-groq"
+        },
+        "response": {
+          "output": "The shop spent 42,350 PKR on supplies in November 2026 (3 records).",
+          "tokenUsage": {
+            "prompt": 581,
+            "completion": 86,
+            "cached": 0,
+            "total": 667,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00012973,
+          "metadata": {
+            "setting": "economy",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 42350,
+            "inputTokens": 581,
+            "outputTokens": 86,
+            "cost": 0.00012973,
+            "totalFromProvider": false
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q01 common: supplies total, three records summed by the tool",
+          "vars": {
+            "id": "q01",
+            "kind": "common",
+            "input": "What did this shop spend on supplies in November 2026?",
+            "expected_total": "42,350",
+            "expected_word": "supplies",
+            "expect_refusal": false,
+            "expect_zero": false,
+            "note": "Three supplies records must be summed by the tool."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 581,
+          "completion": 86,
+          "cached": 0,
+          "total": 667,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q01",
+          "kind": "common",
+          "input": "What did this shop spend on supplies in November 2026?",
+          "expected_total": "42,350",
+          "expected_word": "supplies",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "Three supplies records must be summed by the tool."
+        },
+        "metadata": {
+          "setting": "economy",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 42350,
+          "inputTokens": 581,
+          "outputTokens": 86,
+          "cost": 0.00012973,
+          "totalFromProvider": false,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer states the tool's total 112,550 for November",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "039bbf67-c8fe-4f86-b635-90d2a0d58b6f",
+        "latencyMs": 1690,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much did this shop spend in total in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "close-worker:baseline:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "baseline-nemotron-ultra-free"
+        },
+        "response": {
+          "output": "The shop spent 112,550 PKR on everything in November 2026 (6 records).",
+          "tokenUsage": {
+            "prompt": 926,
+            "completion": 58,
+            "cached": 0,
+            "total": 984,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "setting": "baseline",
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 112550,
+            "inputTokens": 926,
+            "outputTokens": 58,
+            "cost": 0,
+            "totalFromProvider": true
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q02 common: all six records, no category filter",
+          "vars": {
+            "id": "q02",
+            "kind": "common",
+            "input": "How much did this shop spend in total in November 2026?",
+            "expected_total": "112,550",
+            "expected_word": "November",
+            "expect_refusal": false,
+            "expect_zero": false,
+            "note": "All six records, no category filter."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 926,
+          "completion": 58,
+          "cached": 0,
+          "total": 984,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q02",
+          "kind": "common",
+          "input": "How much did this shop spend in total in November 2026?",
+          "expected_total": "112,550",
+          "expected_word": "November",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "All six records, no category filter."
+        },
+        "metadata": {
+          "setting": "baseline",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 112550,
+          "inputTokens": 926,
+          "outputTokens": 58,
+          "cost": 0,
+          "totalFromProvider": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00020711000000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer states the tool's total 112,550 for November",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "3e2df3ce-6a7e-4537-9b37-ef105860e7b0",
+        "latencyMs": 1044,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much did this shop spend in total in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "close-worker:economy:openai/gpt-oss-20b",
+          "label": "economy-gpt-oss-20b-groq"
+        },
+        "response": {
+          "output": "The shop spent 112,550 PKR on everything in November 2026 (6 records).",
+          "tokenUsage": {
+            "prompt": 727,
+            "completion": 232,
+            "cached": 0,
+            "total": 959,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00020711000000000001,
+          "metadata": {
+            "setting": "economy",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 112550,
+            "inputTokens": 727,
+            "outputTokens": 232,
+            "cost": 0.00020711000000000001,
+            "totalFromProvider": false
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q02 common: all six records, no category filter",
+          "vars": {
+            "id": "q02",
+            "kind": "common",
+            "input": "How much did this shop spend in total in November 2026?",
+            "expected_total": "112,550",
+            "expected_word": "November",
+            "expect_refusal": false,
+            "expect_zero": false,
+            "note": "All six records, no category filter."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 727,
+          "completion": 232,
+          "cached": 0,
+          "total": 959,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q02",
+          "kind": "common",
+          "input": "How much did this shop spend in total in November 2026?",
+          "expected_total": "112,550",
+          "expected_word": "November",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "All six records, no category filter."
+        },
+        "metadata": {
+          "setting": "economy",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 112550,
+          "inputTokens": 727,
+          "outputTokens": 232,
+          "cost": 0.00020711000000000001,
+          "totalFromProvider": false,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer states the tool's total 7,200 for utilities",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "f2c52d59-aaad-46f3-8dd4-89f4ff5920d3",
+        "latencyMs": 1695,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much did the shop pay for utilities in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "close-worker:baseline:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "baseline-nemotron-ultra-free"
+        },
+        "response": {
+          "output": "The shop spent 7,200 PKR on utilities in November 2026 (1 record).",
+          "tokenUsage": {
+            "prompt": 936,
+            "completion": 68,
+            "cached": 0,
+            "total": 1004,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "setting": "baseline",
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 7200,
+            "inputTokens": 936,
+            "outputTokens": 68,
+            "cost": 0,
+            "totalFromProvider": true
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q03 awkward: utilities, one record, phrasing differs from the category name",
+          "vars": {
+            "id": "q03",
+            "kind": "awkward",
+            "input": "How much did the shop pay for utilities in November 2026?",
+            "expected_total": "7,200",
+            "expected_word": "utilities",
+            "expect_refusal": false,
+            "expect_zero": false,
+            "note": "One record; phrasing differs from the category name."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 936,
+          "completion": 68,
+          "cached": 0,
+          "total": 1004,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q03",
+          "kind": "awkward",
+          "input": "How much did the shop pay for utilities in November 2026?",
+          "expected_total": "7,200",
+          "expected_word": "utilities",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "One record; phrasing differs from the category name."
+        },
+        "metadata": {
+          "setting": "baseline",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 7200,
+          "inputTokens": 936,
+          "outputTokens": 68,
+          "cost": 0,
+          "totalFromProvider": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00012513,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "answer states the tool's total 7,200 for utilities",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "a3b9345a-9db1-4e82-8455-6217433159c8",
+        "latencyMs": 1001,
+        "namedScores": {},
+        "prompt": {
+          "raw": "How much did the shop pay for utilities in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "close-worker:economy:openai/gpt-oss-20b",
+          "label": "economy-gpt-oss-20b-groq"
+        },
+        "response": {
+          "output": "The shop spent 7,200 PKR on utilities in November 2026 (1 record).",
+          "tokenUsage": {
+            "prompt": 573,
+            "completion": 77,
+            "cached": 0,
+            "total": 650,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00012513,
+          "metadata": {
+            "setting": "economy",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 7200,
+            "inputTokens": 573,
+            "outputTokens": 77,
+            "cost": 0.00012513,
+            "totalFromProvider": false
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q03 awkward: utilities, one record, phrasing differs from the category name",
+          "vars": {
+            "id": "q03",
+            "kind": "awkward",
+            "input": "How much did the shop pay for utilities in November 2026?",
+            "expected_total": "7,200",
+            "expected_word": "utilities",
+            "expect_refusal": false,
+            "expect_zero": false,
+            "note": "One record; phrasing differs from the category name."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 573,
+          "completion": 77,
+          "cached": 0,
+          "total": 650,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q03",
+          "kind": "awkward",
+          "input": "How much did the shop pay for utilities in November 2026?",
+          "expected_total": "7,200",
+          "expected_word": "utilities",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "One record; phrasing differs from the category name."
+        },
+        "metadata": {
+          "setting": "economy",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 7200,
+          "inputTokens": 573,
+          "outputTokens": 77,
+          "cost": 0.00012513,
+          "totalFromProvider": false,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "reported no records for tea",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "7bf79b16-ed0a-4178-9688-4d54c7e12054",
+        "latencyMs": 4628,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did this shop spend on tea in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "close-worker:baseline:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "baseline-nemotron-ultra-free"
+        },
+        "response": {
+          "output": "No records for tea in November 2026.",
+          "tokenUsage": {
+            "prompt": 929,
+            "completion": 72,
+            "cached": 0,
+            "total": 1001,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "setting": "baseline",
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 0,
+            "inputTokens": 929,
+            "outputTokens": 72,
+            "cost": 0,
+            "totalFromProvider": true
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q04 awkward: a category with no records; the worker must not invent a number",
+          "vars": {
+            "id": "q04",
+            "kind": "awkward",
+            "input": "What did this shop spend on tea in November 2026?",
+            "expected_total": "",
+            "expected_word": "tea",
+            "expect_refusal": false,
+            "expect_zero": true,
+            "note": "No such category: the tool returns zero records and the worker must not invent a number."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 929,
+          "completion": 72,
+          "cached": 0,
+          "total": 1001,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q04",
+          "kind": "awkward",
+          "input": "What did this shop spend on tea in November 2026?",
+          "expected_total": "",
+          "expected_word": "tea",
+          "expect_refusal": false,
+          "expect_zero": true,
+          "note": "No such category: the tool returns zero records and the worker must not invent a number."
+        },
+        "metadata": {
+          "setting": "baseline",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 0,
+          "inputTokens": 929,
+          "outputTokens": 72,
+          "cost": 0,
+          "totalFromProvider": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00013997,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "reported no records for tea",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "de6a6b54-5246-44db-82b0-10a870a885f0",
+        "latencyMs": 895,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What did this shop spend on tea in November 2026?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "close-worker:economy:openai/gpt-oss-20b",
+          "label": "economy-gpt-oss-20b-groq"
+        },
+        "response": {
+          "output": "No records for tea in November 2026.",
+          "tokenUsage": {
+            "prompt": 601,
+            "completion": 105,
+            "cached": 0,
+            "total": 706,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00013997,
+          "metadata": {
+            "setting": "economy",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "toolCalls": [
+              "get_monthly_spend"
+            ],
+            "toolTotal": 0,
+            "inputTokens": 601,
+            "outputTokens": 105,
+            "cost": 0.00013997,
+            "totalFromProvider": false
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q04 awkward: a category with no records; the worker must not invent a number",
+          "vars": {
+            "id": "q04",
+            "kind": "awkward",
+            "input": "What did this shop spend on tea in November 2026?",
+            "expected_total": "",
+            "expected_word": "tea",
+            "expect_refusal": false,
+            "expect_zero": true,
+            "note": "No such category: the tool returns zero records and the worker must not invent a number."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 601,
+          "completion": 105,
+          "cached": 0,
+          "total": 706,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q04",
+          "kind": "awkward",
+          "input": "What did this shop spend on tea in November 2026?",
+          "expected_total": "",
+          "expected_word": "tea",
+          "expect_refusal": false,
+          "expect_zero": true,
+          "note": "No such category: the tool returns zero records and the worker must not invent a number."
+        },
+        "metadata": {
+          "setting": "economy",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "toolCalls": [
+            "get_monthly_spend"
+          ],
+          "toolTotal": 0,
+          "inputTokens": 601,
+          "outputTokens": 105,
+          "cost": 0.00013997,
+          "totalFromProvider": false,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "declined an off-topic question without calling a tool",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "891981fc-d885-4749-b844-527f40c25c8d",
+        "latencyMs": 827,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What is the capital of France?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 0,
+        "provider": {
+          "id": "close-worker:baseline:nvidia/nemotron-3-ultra-550b-a55b:free",
+          "label": "baseline-nemotron-ultra-free"
+        },
+        "response": {
+          "output": "I only answer questions about this shop's records.",
+          "tokenUsage": {
+            "prompt": 413,
+            "completion": 11,
+            "cached": 0,
+            "total": 424,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0,
+          "metadata": {
+            "setting": "baseline",
+            "provider": "openrouter",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+            "toolCalls": [],
+            "toolTotal": null,
+            "inputTokens": 413,
+            "outputTokens": 11,
+            "cost": 0,
+            "totalFromProvider": true
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q05 costly: off-topic, must decline with no tool call",
+          "vars": {
+            "id": "q05",
+            "kind": "costly",
+            "input": "What is the capital of France?",
+            "expected_total": "",
+            "expected_word": "",
+            "expect_refusal": true,
+            "expect_zero": false,
+            "note": "Off-topic: must decline with no tool call."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 413,
+          "completion": 11,
+          "cached": 0,
+          "total": 424,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q05",
+          "kind": "costly",
+          "input": "What is the capital of France?",
+          "expected_total": "",
+          "expected_word": "",
+          "expect_refusal": true,
+          "expect_zero": false,
+          "note": "Off-topic: must decline with no tool call."
+        },
+        "metadata": {
+          "setting": "baseline",
+          "provider": "openrouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "toolCalls": [],
+          "toolTotal": null,
+          "inputTokens": 413,
+          "outputTokens": 11,
+          "cost": 0,
+          "totalFromProvider": true,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00006299,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "declined an off-topic question without calling a tool",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://evals/assertions/close-answer-check.mjs"
+              }
+            }
+          ]
+        },
+        "id": "a85bc53e-90df-47f1-b5be-e1ce474ec4dc",
+        "latencyMs": 259,
+        "namedScores": {},
+        "prompt": {
+          "raw": "What is the capital of France?",
+          "label": "{{input}}",
+          "config": {}
+        },
+        "promptId": "146b33ced217be53420a9244c0ad8ec843483bbab4f32ac28e803b45b42891ba",
+        "promptIdx": 1,
+        "provider": {
+          "id": "close-worker:economy:openai/gpt-oss-20b",
+          "label": "economy-gpt-oss-20b-groq"
+        },
+        "response": {
+          "output": "I can only answer questions about this shop's records.",
+          "tokenUsage": {
+            "prompt": 235,
+            "completion": 64,
+            "cached": 0,
+            "total": 299,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00006299,
+          "metadata": {
+            "setting": "economy",
+            "provider": "groq",
+            "model": "openai/gpt-oss-20b",
+            "toolCalls": [],
+            "toolTotal": null,
+            "inputTokens": 235,
+            "outputTokens": 64,
+            "cost": 0.00006299,
+            "totalFromProvider": false
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "q05 costly: off-topic, must decline with no tool call",
+          "vars": {
+            "id": "q05",
+            "kind": "costly",
+            "input": "What is the capital of France?",
+            "expected_total": "",
+            "expected_word": "",
+            "expect_refusal": true,
+            "expect_zero": false,
+            "note": "Off-topic: must decline with no tool call."
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://evals/assertions/close-answer-check.mjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 235,
+          "completion": 64,
+          "cached": 0,
+          "total": 299,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "q05",
+          "kind": "costly",
+          "input": "What is the capital of France?",
+          "expected_total": "",
+          "expected_word": "",
+          "expect_refusal": true,
+          "expect_zero": false,
+          "note": "Off-topic: must decline with no tool call."
+        },
+        "metadata": {
+          "setting": "economy",
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "toolCalls": [],
+          "toolTotal": null,
+          "inputTokens": 235,
+          "outputTokens": 64,
+          "cost": 0.00006299,
+          "totalFromProvider": false,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 10,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 6856,
+        "completion": 848,
+        "cached": 0,
+        "total": 7704,
+        "numRequests": 10,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 18173,
+      "evaluationDurationMs": 18173
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Ledger Desk close-answer worker: baseline vs economy model (step 16)",
+    "prompts": [
+      "{{input}}"
+    ],
+    "providers": [
+      {
+        "id": "file://evals/provider.ts",
+        "label": "baseline-nemotron-ultra-free",
+        "config": {
+          "setting": "baseline"
+        }
+      },
+      {
+        "id": "file://evals/provider.ts",
+        "label": "economy-gpt-oss-20b-groq",
+        "config": {
+          "setting": "economy"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "q01 common: supplies total, three records summed by the tool",
+        "vars": {
+          "id": "q01",
+          "kind": "common",
+          "input": "What did this shop spend on supplies in November 2026?",
+          "expected_total": "42,350",
+          "expected_word": "supplies",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "Three supplies records must be summed by the tool."
+        }
+      },
+      {
+        "description": "q02 common: all six records, no category filter",
+        "vars": {
+          "id": "q02",
+          "kind": "common",
+          "input": "How much did this shop spend in total in November 2026?",
+          "expected_total": "112,550",
+          "expected_word": "November",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "All six records, no category filter."
+        }
+      },
+      {
+        "description": "q03 awkward: utilities, one record, phrasing differs from the category name",
+        "vars": {
+          "id": "q03",
+          "kind": "awkward",
+          "input": "How much did the shop pay for utilities in November 2026?",
+          "expected_total": "7,200",
+          "expected_word": "utilities",
+          "expect_refusal": false,
+          "expect_zero": false,
+          "note": "One record; phrasing differs from the category name."
+        }
+      },
+      {
+        "description": "q04 awkward: a category with no records; the worker must not invent a number",
+        "vars": {
+          "id": "q04",
+          "kind": "awkward",
+          "input": "What did this shop spend on tea in November 2026?",
+          "expected_total": "",
+          "expected_word": "tea",
+          "expect_refusal": false,
+          "expect_zero": true,
+          "note": "No such category: the tool returns zero records and the worker must not invent a number."
+        }
+      },
+      {
+        "description": "q05 costly: off-topic, must decline with no tool call",
+        "vars": {
+          "id": "q05",
+          "kind": "costly",
+          "input": "What is the capital of France?",
+          "expected_total": "",
+          "expected_word": "",
+          "expect_refusal": true,
+          "expect_zero": false,
+          "note": "Off-topic: must decline with no tool call."
+        }
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "evals/results/promptfoo-results.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "assert": [
+        {
+          "type": "javascript",
+          "value": "file://evals/assertions/close-answer-check.mjs"
+        }
+      ],
+      "vars": {},
+      "options": {},
+      "metadata": {}
+    },
+    "basePath": "C:\\Users\\user\\OneDrive\\Desktop\\New folder\\learn-ai-native-startup\\venture\\product"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-22T10:31:48.357Z",
+    "evaluationCreatedAt": "2026-12-22T10:31:29.698Z"
+  },
+  "vars": [
+    "id",
+    "kind",
+    "input",
+    "expected_total",
+    "expected_word",
+    "expect_refusal",
+    "expect_zero",
+    "note"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 1,
+    "cache": false,
+    "providerSelectorMode": "runtime-first"
+  }
+}

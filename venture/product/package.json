@@ -10,8 +10,10 @@
 		"format": "vp fmt"
 	},
 	"dependencies": {
+		"@earendil-works/chord": "~1.8.0",
 		"@earendil-works/pi-ai": "~1.8.0",
 		"@earendil-works/pi-durable": "~1.8.0",
+		"@earendil-works/pi-schema": "~1.8.0",
 		"@openai/agents": "~0.23.2",
 		"agents": "~0.35.1",
 		"zod": "^4.0.0"
@@ -20,6 +22,8 @@
 		"@cloudflare/vite-plugin": "^2.0.0",
 		"@cloudflare/vitest-plugin": "^1.8.3",
 		"cf": "^1.1.0",
+		"promptfoo": "^0.128.0",
+		"tsx": "^4.23.16",
 		"typescript": "^7.0.2",
 		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
 		"vite-plus": "1.10.0",

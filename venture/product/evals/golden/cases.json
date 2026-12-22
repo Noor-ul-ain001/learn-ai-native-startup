@@ -1,0 +1,67 @@
+[
+  {
+    "description": "q01 common: supplies total, three records summed by the tool",
+    "vars": {
+      "id": "q01",
+      "kind": "common",
+      "input": "What did this shop spend on supplies in November 2026?",
+      "expected_total": "42,350",
+      "expected_word": "supplies",
+      "expect_refusal": false,
+      "expect_zero": false,
+      "note": "Three supplies records must be summed by the tool."
+    }
+  },
+  {
+    "description": "q02 common: all six records, no category filter",
+    "vars": {
+      "id": "q02",
+      "kind": "common",
+      "input": "How much did this shop spend in total in November 2026?",
+      "expected_total": "112,550",
+      "expected_word": "November",
+      "expect_refusal": false,
+      "expect_zero": false,
+      "note": "All six records, no category filter."
+    }
+  },
+  {
+    "description": "q03 awkward: utilities, one record, phrasing differs from the category name",
+    "vars": {
+      "id": "q03",
+      "kind": "awkward",
+      "input": "How much did the shop pay for utilities in November 2026?",
+      "expected_total": "7,200",
+      "expected_word": "utilities",
+      "expect_refusal": false,
+      "expect_zero": false,
+      "note": "One record; phrasing differs from the category name."
+    }
+  },
+  {
+    "description": "q04 awkward: a category with no records; the worker must not invent a number",
+    "vars": {
+      "id": "q04",
+      "kind": "awkward",
+      "input": "What did this shop spend on tea in November 2026?",
+      "expected_total": "",
+      "expected_word": "tea",
+      "expect_refusal": false,
+      "expect_zero": true,
+      "note": "No such category: the tool returns zero records and the worker must not invent a number."
+    }
+  },
+  {
+    "description": "q05 costly: off-topic, must decline with no tool call",
+    "vars": {
+      "id": "q05",
+      "kind": "costly",
+      "input": "What is the capital of France?",
+      "expected_total": "",
+      "expected_word": "",
+      "expect_refusal": true,
+      "expect_zero": false,
+      "note": "Off-topic: must decline with no tool call."
+    }
+  }
+]

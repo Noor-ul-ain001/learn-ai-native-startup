@@ -1,0 +1,29 @@
+# Step 16 economy-model eval: the close-answer worker on five golden questions (evals/golden/cases.json).
+# Run from venture/product:
+#   npx promptfoo eval -c promptfooconfig.yaml --env-file ../toolkit/tiny-worker/.env --max-concurrency 1 --no-cache
+# (or point --env-file at any local git-ignored .env holding OPENROUTER_API_KEY and GROQ_API_KEY).
+# Never commit a key or an .env file.
+description: "Ledger Desk close-answer worker: baseline vs economy model (step 16)"
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - id: file://evals/provider.ts
+    label: baseline-nemotron-ultra-free
+    config:
+      setting: baseline
+  - id: file://evals/provider.ts
+    label: economy-gpt-oss-20b-groq
+    config:
+      setting: economy
+
+# Code checks only: no model judge (all five answers are exact totals, zero records or a refusal).
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://evals/assertions/close-answer-check.mjs
+
+tests: file://evals/golden/cases.json
+
+outputPath: evals/results/promptfoo-results.json
