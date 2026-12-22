@@ -1,17 +1,69 @@
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig } from "vite-plus";
 
+/** One value from the git-ignored .dev.vars, read for the neon-dev project only; never printed. */
+function devVar(name: string): string | undefined {
+	if (!existsSync(".dev.vars")) return undefined;
+	const line = readFileSync(".dev.vars", "utf8").split(/\r?\n/).find((l) => l.startsWith(`${name}=`));
+	const value = line?.slice(name.length + 1).trim();
+	return value ? value : undefined;
+}
+
+// Two projects, one command (`npm test`):
+// - workers: tests that need the Workers runtime (Durable Objects, Pi Durable, the HTTP worker).
+// - node: the door, the adapters' contract and cross-tenant suites, the tools and the failure cases.
+//   They run in Node because the native-neon adapter is tested against PGlite, a local Postgres
+//   stand-in (decision log, 2026-12-22): same SQL and forced row-level security, no cloud resource.
 export default defineConfig({
-	plugins: [cloudflareTest({ config: true })],
 	test: {
-		include: ["test/**/*.test.ts"],
-		deps: {
-			optimizer: {
-				ssr: {
-					enabled: true,
-					include: ["partial-json", "debug"],
+		projects: [
+			{
+				plugins: [
+					cloudflareTest({
+						config: true,
+						// The test runtime is hermetic: hooks on, and no database, model key or signing secret
+						// from .dev.vars, so no test reaches Neon or a model (recorded answers only).
+						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "" } },
+					}),
+				],
+				test: {
+					name: "workers",
+					include: ["test/*.test.ts", "test/worker/**/*.test.ts"],
+					deps: {
+						optimizer: {
+							ssr: {
+								enabled: true,
+								include: ["partial-json", "debug"],
+							},
+						},
+					},
 				},
 			},
-		},
+			{
+				test: {
+					name: "node",
+					environment: "node",
+					include: ["test/node/**/*.test.ts", "test/contract/**/*.test.ts"],
+					// Each native-neon test starts and migrates a fresh PGlite database, which takes
+					// several seconds on a laptop; the default 5 s timeout cut those tests off.
+					testTimeout: 30_000,
+					hookTimeout: 30_000,
+				},
+			},
+			{
+				// `npm run test:neon` only (not part of `npm test`): the contract and cross-tenant
+				// suites on the real Neon dev branch, each adapter in its own throwaway schema.
+				test: {
+					name: "neon-dev",
+					environment: "node",
+					include: ["test/contract/**/*.test.ts"],
+					env: { LEDGER_PG: "neon-dev", ...(devVar("DATABASE_URL") ? { DATABASE_URL: devVar("DATABASE_URL") } : {}) },
+					testTimeout: 60_000,
+					hookTimeout: 60_000,
+					fileParallelism: false,
+				},
+			},
+		],
 	},
 });

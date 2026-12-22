@@ -5,15 +5,19 @@
 	"scripts": {
 		"dev": "cf dev",
 		"build": "cf build",
-		"test": "vp test",
+		"test": "vp test --project workers --project node",
+		"test:neon": "vp test --run --project neon-dev",
 		"typecheck": "cf workers types && vp check --no-fmt --no-lint",
-		"format": "vp fmt"
+		"format": "vp fmt",
+		"ksor:rules": "node scripts/admit-ksor-rules.mjs",
+		"cost:run": "tsx scripts/cost-run.ts"
 	},
 	"dependencies": {
 		"@earendil-works/chord": "~1.8.0",
 		"@earendil-works/pi-ai": "~1.8.0",
 		"@earendil-works/pi-durable": "~1.8.0",
 		"@earendil-works/pi-schema": "~1.8.0",
+		"@neondatabase/serverless": "^1.2.2",
 		"@openai/agents": "~0.23.2",
 		"agents": "~0.35.1",
 		"zod": "^4.0.0"
@@ -21,8 +25,10 @@
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "^2.0.0",
 		"@cloudflare/vitest-plugin": "^1.8.3",
+		"@electric-sql/pglite": "^0.6.4",
 		"cf": "^1.1.0",
 		"promptfoo": "^0.128.0",
+		"sharp": "^0.35.5",
 		"tsx": "^4.23.16",
 		"typescript": "^7.0.2",
 		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",

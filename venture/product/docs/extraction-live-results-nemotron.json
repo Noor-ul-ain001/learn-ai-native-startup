@@ -1,0 +1,35 @@
+{
+  "ranAt": "2026-12-22T14:10:50.820Z",
+  "model": {
+    "provider": "openrouter",
+    "id": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  "page": {
+    "source": "prototype/assets/day-page.svg (synthetic)",
+    "width": 1200,
+    "height": 1720,
+    "bytes": 1319697,
+    "planted": {
+      "rows": 14,
+      "unclear": [
+        4,
+        8
+      ],
+      "repeatOf12": true
+    }
+  },
+  "runs": [
+    {
+      "run": 1,
+      "ok": false,
+      "reason": "the extraction model failed: 503: {\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"content safety screening is temporarily unavailable\\\"}}\",\"provider_name\":\"Nvidia\",\"is_byok\":false}}\n{\"error\":{\"message\":\"content safety screening is temporarily unavailable\"}}"
+    }
+  ],
+  "measured": {
+    "okRuns": 0,
+    "avgInputTokens": null,
+    "avgOutputTokens": null,
+    "avgCostUsd": null,
+    "avgMs": null
+  }
+}

@@ -15,10 +15,25 @@ export default defineConfig({
 			// Self-bindings so the failure tests reach each worker through its own namespace.
 			PiWorker: bindings.durableObject({ worker: "ledger-desk-dev", exportName: "PiWorker" }),
 			SdkWorker: bindings.durableObject({ worker: "ledger-desk-dev", exportName: "SdkWorker" }),
+			// Step 18: the durable udhaar worker, one object per conversation.
+			LedgerWorker: bindings.durableObject({ worker: "ledger-desk-dev", exportName: "LedgerWorker" }),
+			// Signing secrets for sessions and approval links (src/worker/secrets.ts). Values are set by the
+			// founder: in .dev.vars locally, with `cf workers secrets update` for a deployed Worker.
+			SESSION_SECRET: bindings.secret(),
+			LINK_SECRET: bindings.secret(),
+			// The free image model that reads page photos (decision log, 2026-12-22). Without it the
+			// worker reads no photo and asks the owner to read the lines out.
+			OPENROUTER_API_KEY: bindings.secret(),
+			// Page photos as evidence, under companies/<companyId>/pages/ (src/evidence.ts).
+			PAGES: bindings.r2({ name: "ledger-desk-dev-pages" }),
+			// The hard tests' hooks (kill, crash, clock). Off everywhere; vitest.config.ts turns it on
+			// for the test runtime only.
+			TEST_HOOKS: bindings.text("off"),
 		},
 		exports: {
 			PiWorker: exports.durableObject({ storage: "sqlite" }),
 			SdkWorker: exports.durableObject({ storage: "sqlite" }),
+			LedgerWorker: exports.durableObject({ storage: "sqlite" }),
 		},
 	},
 });

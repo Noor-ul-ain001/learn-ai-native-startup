@@ -1,3 +1,8 @@
-# Copy to .dev.vars (git-ignored). Never commit .dev.vars.
-# The Neon dev branch's connection string, for local runs only.
+# Copy to .dev.vars (git-ignored). Never commit .dev.vars. Fill the values yourself, outside any chat.
+# The Neon dev branch's connection string, for local runs and `npm run test:neon` only.
 DATABASE_URL=postgresql://<role>:<password>@<host>/<database>?sslmode=require
+# Signing secrets for sessions and approval links: 64 random hex characters each.
+SESSION_SECRET=<random>
+LINK_SECRET=<random>
+# The OpenRouter key for the free image model that reads page photos.
+OPENROUTER_API_KEY=<key>
