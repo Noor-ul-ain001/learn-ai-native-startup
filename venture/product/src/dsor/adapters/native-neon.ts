@@ -70,6 +70,7 @@ create policy tenant on ${t} using (company_id = current_setting('app.company_id
 ).join("\n")}
 
 grant usage on schema ${schema} to ${APP_ROLE};
+grant delete on memberships to ${APP_ROLE};
 grant select, insert, update on memberships, assignments, accounts, page_photos, day_checks, statements, holds, periods, idempotency, proposals to ${APP_ROLE};
 grant select, insert on days, entries, audit to ${APP_ROLE};
 grant usage on all sequences in schema ${schema} to ${APP_ROLE};
@@ -414,6 +415,10 @@ export async function createNativeNeonAdapter(sql: SqlClient, options: { schema?
 			setRole: (companyId, userId, role) =>
 				tenant(companyId, async () => {
 					await q("update memberships set role = $2 where user_id = $1", [userId, role]);
+				}),
+			removeMembership: (companyId, userId) =>
+				tenant(companyId, async () => {
+					await q("delete from memberships where user_id = $1", [userId]);
 				}),
 			audit: (companyId) =>
 				tenant(companyId, async () => {

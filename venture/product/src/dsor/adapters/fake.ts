@@ -288,6 +288,9 @@ export function createFakeAdapter(): LedgerAdapter {
 			async setRole(companyId, userId, role) {
 				company(companyId).members.set(userId, role);
 			},
+			async removeMembership(companyId, userId) {
+				company(companyId).members.delete(userId);
+			},
 			async audit(companyId) {
 				return company(companyId).audit.map(clone);
 			},

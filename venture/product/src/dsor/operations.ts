@@ -66,6 +66,8 @@ const op = <I, R>(c: OperationContract<I, R>): OperationContract<I, R> => {
 };
 
 const OWNER: readonly Role[] = ["shop_owner"];
+/** Reads: every member of the shop (step 20 role table, src/roles.ts). */
+const READERS: readonly Role[] = ["shop_owner", "reviewer", "viewer"];
 
 /** Rule 11: opening + credits - payments = closing, recomputed from the entries the statement cites. */
 export async function checkStatement(port: UdhaarBookPort, scope: TenantScope, statement: Statement): Promise<string | null> {
@@ -113,7 +115,7 @@ export const OPERATIONS = {
 	find_photos: op({
 		name: "find_photos",
 		kind: "read",
-		roles: OWNER,
+		roles: READERS,
 		input: z.object({ day: Day }),
 		rules: [19],
 		semantics: "READ_ONLY",
@@ -141,7 +143,7 @@ export const OPERATIONS = {
 	read_day_check: op({
 		name: "read_day_check",
 		kind: "read",
-		roles: OWNER,
+		roles: READERS,
 		input: z.object({ day: Day }),
 		rules: [19],
 		semantics: "READ_ONLY",
@@ -152,7 +154,7 @@ export const OPERATIONS = {
 	read_day: op({
 		name: "read_day",
 		kind: "read",
-		roles: OWNER,
+		roles: READERS,
 		input: z.object({ day: Day }),
 		rules: [19],
 		semantics: "READ_ONLY",
@@ -166,7 +168,7 @@ export const OPERATIONS = {
 	read_month: op({
 		name: "read_month",
 		kind: "read",
-		roles: OWNER,
+		roles: READERS,
 		input: z.object({ month: Month }),
 		rules: [11, 12, 19],
 		semantics: "READ_ONLY",
@@ -233,7 +235,7 @@ export const OPERATIONS = {
 	list_statements: op({
 		name: "list_statements",
 		kind: "read",
-		roles: OWNER,
+		roles: READERS,
 		input: z.object({ month: Month }),
 		rules: [5, 19],
 		semantics: "READ_ONLY",

@@ -72,8 +72,9 @@ describe("DSoR pipeline order and evidence", () => {
 
 describe("DSoR authority and permission", () => {
 	it("DSOR-EXE-01b: a role is re-checked in the database on every command, not trusted from the token", async () => {
-		await app.adapter.admin.setRole(SHOP_A, OWNER_A, "helper");
-		const result = await app.door.run(app.ownerA, "read_month", { month: "2026-12" });
+		await app.adapter.admin.setRole(SHOP_A, OWNER_A, "viewer");
+		// Step 20: a viewer may read, so the demoted owner is refused a write instead.
+		const result = await app.door.run(app.ownerA, "store_page_photo", { day: DAY_1, sha256: "c".repeat(64), contentType: "image/jpeg", bytes: "AAAA" });
 		expect(result).toMatchObject({ status: "DENIED", code: "PERMISSION_DENIED" });
 	});
 

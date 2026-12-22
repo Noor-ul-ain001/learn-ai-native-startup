@@ -97,6 +97,8 @@ export interface AdapterAdmin {
 	migrate(): Promise<void>;
 	addMembership(companyId: string, userId: string, role: Role): Promise<void>;
 	setRole(companyId: string, userId: string, role: Role): Promise<void>;
+	/** A member leaves the shop (Better Auth removeMember): the door refuses them from the next request. */
+	removeMembership(companyId: string, userId: string): Promise<void>;
 	audit(companyId: string): Promise<AuditRow[]>;
 	entryCount(companyId: string): Promise<number>;
 	tryRewriteAudit(companyId: string): Promise<void>;

@@ -37,6 +37,15 @@ export default defineConfig({
 			OUTBOX: bindings.queue<PendingOutboxEvent>({ name: "ledger-desk-dev-outbox" }),
 			// The root secret each shop's payments webhook secret is derived from (src/process/web-events.ts).
 			WEBHOOK_SECRET: bindings.secret(),
+			// Step 20: Better Auth's signing secret, and the WhatsApp channel's secrets (src/customer-door.ts).
+			BETTER_AUTH_SECRET: bindings.secret(),
+			WHATSAPP_APP_SECRET: bindings.secret(),
+			WHATSAPP_VERIFY_TOKEN: bindings.secret(),
+			WHATSAPP_TOKEN: bindings.secret(),
+			// The key numbers are hashed with, so no phone number is stored in clear.
+			PHONE_HASH_SECRET: bindings.secret(),
+			// The WhatsApp Cloud API test number's ID (not a secret). Empty: no messages are sent.
+			WHATSAPP_PHONE_NUMBER_ID: bindings.text(""),
 		},
 		triggers: [
 			// 01:00 UTC on the 1st: start last month's close for each shop. Must match CLOSE_CRON in src/index.ts.

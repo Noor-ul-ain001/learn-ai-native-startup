@@ -73,7 +73,7 @@ export interface TestApp {
 export async function makeApp(adapterName: AdapterName = "fake"): Promise<TestApp> {
 	const adapter = await makeAdapter(adapterName);
 	await adapter.admin.addMembership(SHOP_A, OWNER_A, "shop_owner");
-	await adapter.admin.addMembership(SHOP_A, HELPER_A, "helper");
+	await adapter.admin.addMembership(SHOP_A, HELPER_A, "viewer");
 	await adapter.admin.addMembership(SHOP_B, OWNER_B, "shop_owner");
 	const clock = { now: DEC_1 };
 	const door = new Door({

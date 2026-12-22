@@ -72,6 +72,13 @@ export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
 		if (url.pathname === "/health") return Response.json({ ok: true });
+		// Step 20: Better Auth (/api/auth/*), the slice's API (/api/v1/*) and the WhatsApp channel.
+		// Loaded only for these routes: Better Auth is large, and the other routes never need it.
+		if (/^\/(api\/auth|api\/v1)\/|^\/channels\/whatsapp$/.test(url.pathname)) {
+			const { customerDoor } = await import("./customer-door.ts");
+			const door = await customerDoor(request, env);
+			if (door) return door;
+		}
 		// A string, not the config literal: the test runtime binds "on" (vitest.config.ts).
 		const testHooks = (env.TEST_HOOKS as string) === "on";
 

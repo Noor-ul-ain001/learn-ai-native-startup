@@ -7,6 +7,7 @@
 import { APPROVAL_TTL_MS, signApprovalLink, verifyApprovalLink, type ApprovalSignalValue } from "../approvals.ts";
 import { payloadHash } from "../crypto.ts";
 import { cite } from "../ksor/rules.ts";
+import { can } from "../roles.ts";
 import type { Role, TenantContext } from "../tenant.ts";
 import { OutcomeUnknownError, SimulatedCrash, type AdapterName, type AuditRow, type ClaimInput, type ClaimRecord, type LedgerAdapter, type Proposal } from "./adapter.ts";
 import { OPERATIONS, Refusal, type OperationContract, type OperationName } from "./operations.ts";
@@ -104,7 +105,7 @@ export class Door {
 		const caller = prelude.caller;
 		caller.trace.push("authorize");
 		if (ctx.principal !== "human") return this.#deny(caller, "proposal.approve", "AGENT_CANNOT_APPROVE", "relayed input is not approval evidence", [6], input.proposalId);
-		if (caller.role !== "shop_owner") return this.#deny(caller, "proposal.approve", "PERMISSION_DENIED", "only the shop owner approves", [6], input.proposalId);
+		if (!can(caller.role, "approve")) return this.#deny(caller, "proposal.approve", "PERMISSION_DENIED", "this role may not approve", [6], input.proposalId);
 		const proposal = await caller.adapter.getProposal(caller.scope, input.proposalId);
 		if (!proposal) return this.#deny(caller, "proposal.approve", "NOT_FOUND", "no such proposal", [6]);
 		const contract = OPERATIONS[proposal.operation as OperationName] as unknown as OperationContract;

@@ -4,7 +4,8 @@
 // door re-checks it in the company's own records on every command.
 import { hmacHex, sameText } from "./crypto.ts";
 
-export type Role = "shop_owner" | "helper";
+/** Ledger Desk roles in the books. Better Auth's organization roles map onto them (src/auth.ts). */
+export type Role = "shop_owner" | "reviewer" | "viewer";
 
 export interface TenantContext {
 	readonly companyId: string;

@@ -9,7 +9,8 @@ import { createNativeNeonAdapter, type SqlClient } from "../dsor/adapters/native
 import { Door } from "../dsor/door.ts";
 import { CaseFile, memoryCaseStore, type CaseStore } from "../ssor/case-file.ts";
 import { createNeonCaseStore } from "../ssor/neon-case-store.ts";
-import { asAgent, type TenantContext } from "../tenant.ts";
+import type { MembershipSync } from "../auth.ts";
+import { asAgent, type Role, type TenantContext } from "../tenant.ts";
 import { workerSecrets } from "../worker/secrets.ts";
 import type { CloseDeps } from "./close-process.ts";
 import { COORDINATOR_NAME, type Coordinator } from "./coordinator-object.ts";
@@ -25,6 +26,12 @@ export interface ProcessRuntime {
 	readonly coordinator: CoordinatorClient;
 	/** The system read for the Cron: each shop and its owner (one owner per shop in this slice). */
 	shopOwners(): Promise<{ companyId: string; ownerUserId: string }[]>;
+	/** A member's role in the books' own records (the door's check), for channels that are not the door. */
+	membership(companyId: string, userId: string): Promise<Role | null>;
+	/** Better Auth's membership changes, copied into the books (src/auth.ts). */
+	readonly memberships: MembershipSync;
+	/** The system tables' connection (phone links, channel inbox): absent in the hermetic test runtime. */
+	readonly sql?: SqlClient;
 	/** Releases the database connection; the next use opens a new one. A Workflow calls it after every step. */
 	close(): Promise<void>;
 }
@@ -69,7 +76,7 @@ export async function processRuntime(env: Env): Promise<ProcessRuntime> {
 		if ((env.TEST_HOOKS as string) !== "on") throw new Error("DATABASE_URL is not set");
 		memory ??= { adapter: createFakeAdapter(), store: memoryCaseStore() };
 		const door = new Door({ adapters: { fake: memory.adapter }, settings: { adapterFor: async () => "fake" }, now: () => Date.now(), linkSecret: secrets.link });
-		return { door, store: memory.store, caseFile: new CaseFile(memory.store, () => Date.now()), coordinator, shopOwners: async () => [], close: async () => undefined };
+		return { door, store: memory.store, caseFile: new CaseFile(memory.store, () => Date.now()), coordinator, shopOwners: async () => [], membership: (c, u) => memory!.adapter.membership({ companyId: c }, u), memberships: syncInto(memory.adapter), close: async () => undefined };
 	}
 	const { sql, end } = connect(url);
 	const adapter = await createNativeNeonAdapter(sql);
@@ -85,8 +92,15 @@ export async function processRuntime(env: Env): Promise<ProcessRuntime> {
 			const { rows } = await sql.query("select company_id, min(user_id) as user_id from memberships where role = 'shop_owner' group by company_id");
 			return rows.map((r) => ({ companyId: String(r.company_id), ownerUserId: String(r.user_id) }));
 		},
+		membership: (c, u) => adapter.membership({ companyId: c }, u),
+		memberships: syncInto(adapter),
+		sql,
 		close: end,
 	};
+}
+
+function syncInto(adapter: { admin: { addMembership(c: string, u: string, r: Role): Promise<void>; removeMembership(c: string, u: string): Promise<void> } }): MembershipSync {
+	return { set: (c, u, r) => adapter.admin.addMembership(c, u, r), remove: (c, u) => adapter.admin.removeMembership(c, u) };
 }
 
 /** The close's dependencies inside the Workflow. The worker acts as an agent for the shop's owner. */

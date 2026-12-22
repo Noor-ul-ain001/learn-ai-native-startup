@@ -9,3 +9,10 @@ OPENROUTER_API_KEY=<key>
 
 # Root secret for payments web events (step 19), at least 32 characters. Set your own value.
 WEBHOOK_SECRET=
+# Step 20: Better Auth's signing secret (at least 32 characters) and the WhatsApp channel's secrets,
+# from your Meta app (App secret, the verify token you choose, a test access token). Set your own values.
+BETTER_AUTH_SECRET=
+WHATSAPP_APP_SECRET=
+WHATSAPP_VERIFY_TOKEN=
+WHATSAPP_TOKEN=
+PHONE_HASH_SECRET=

@@ -24,12 +24,37 @@ export default defineConfig({
 						config: true,
 						// The test runtime is hermetic: hooks on, and no database, model key or signing secret
 						// from .dev.vars, so no test reaches Neon or a model (recorded answers only).
-						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "", WEBHOOK_SECRET: "" } },
+						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "", WEBHOOK_SECRET: "", BETTER_AUTH_SECRET: "", WHATSAPP_APP_SECRET: "", WHATSAPP_VERIFY_TOKEN: "", WHATSAPP_TOKEN: "", PHONE_HASH_SECRET: "" } },
 					}),
 				],
 				test: {
 					name: "workers",
 					include: ["test/*.test.ts", "test/worker/**/*.test.ts"],
+					exclude: ["test/worker/customer-door.test.ts"],
+					deps: {
+						optimizer: {
+							ssr: {
+								enabled: true,
+								include: ["partial-json", "debug"],
+							},
+						},
+					},
+				},
+			},
+			{
+				plugins: [
+					cloudflareTest({
+						config: true,
+						// The test runtime is hermetic: hooks on, and no database, model key or signing secret
+						// from .dev.vars, so no test reaches Neon or a model (recorded answers only).
+						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "", WEBHOOK_SECRET: "", BETTER_AUTH_SECRET: "", WHATSAPP_APP_SECRET: "", WHATSAPP_VERIFY_TOKEN: "", WHATSAPP_TOKEN: "", PHONE_HASH_SECRET: "" } },
+					}),
+				],
+				test: {
+					name: "workers-auth",
+					// Better Auth in its own workerd: in one runtime with the other Worker tests, the runtime
+					// exited mid-run on this laptop ("Worker exited unexpectedly").
+					include: ["test/worker/customer-door.test.ts"],
 					deps: {
 						optimizer: {
 							ssr: {
@@ -44,7 +69,7 @@ export default defineConfig({
 				test: {
 					name: "node",
 					environment: "node",
-					include: ["test/node/**/*.test.ts", "test/contract/**/*.test.ts"],
+					include: ["test/node/**/*.test.ts", "test/contract/**/*.test.ts", "test/tenant/**/*.test.ts"],
 					// Each native-neon test starts and migrates a fresh PGlite database, which takes
 					// several seconds on a laptop; the default 5 s timeout cut those tests off.
 					testTimeout: 30_000,
