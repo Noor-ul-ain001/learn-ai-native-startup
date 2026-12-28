@@ -90,7 +90,7 @@ export interface DoorStore {
 }
 
 /** Operations an adapter's test hooks can name: the door operations that reach the port. */
-export type HookedOperation = "store_page_photo" | "post_confirmed_day" | "mark_no_udhaar" | "set_statement_status" | "close_month" | "record_hold";
+export type HookedOperation = "store_page_photo" | "post_confirmed_day" | "mark_no_udhaar" | "set_statement_status" | "close_month" | "record_hold" | "import_opening";
 
 /** Seeding and inspection for tests and the local cost run. Never reachable from a tool or a face. */
 export interface AdapterAdmin {

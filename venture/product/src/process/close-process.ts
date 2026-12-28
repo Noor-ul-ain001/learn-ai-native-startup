@@ -9,6 +9,8 @@
 // each wait the process re-reads the proposal in the books. A review that never comes, a stop, a
 // missing budget or a lock held elsewhere ends the process with a clear state in the case file.
 // The Workflow class (src/workflows/monthly-close.ts) only adapts Cloudflare's `step` to this.
+import type { Crew } from "../platform/workers.ts";
+import { closeJob, correlationId, type UsageLog } from "../platform/usage.ts";
 import { signApprovalLink } from "../approvals.ts";
 import type { Door } from "../dsor/door.ts";
 import type { Statement } from "../dsor/port.ts";
@@ -60,11 +62,15 @@ export interface CloseDeps {
 	readonly door: Door;
 	readonly caseFile: CaseFile;
 	readonly coordinator: CoordinatorClient;
+	/** How each close ended (step 25). */
+	readonly usage?: UsageLog;
 	/** The worker acting for the shop's owner: an agent principal, never able to approve. */
 	agent(companyId: string): TenantContext;
 	/** The shop owner's user ID (the one person who approves). */
 	owner(companyId: string): Promise<string>;
 	readonly linkSecret: string;
+	/** Whether the person this close acts for may still run it: their CURRENT membership and role, read again before each step. */
+	mayContinue?(companyId: string): Promise<boolean>;
 	now(): number;
 	readonly reviewTimeout: string;
 	readonly daysTimeout: string;
@@ -72,7 +78,7 @@ export interface CloseDeps {
 
 export type CloseOutcome =
 	| { state: "closed"; totals: Record<string, string> }
-	| { state: "stopped" | "budget_exhausted" | "locked" | "wrong_company" }
+	| { state: "stopped" | "budget_exhausted" | "locked" | "wrong_company" | "not_authorized" }
 	| { state: "days_unresolved"; days: string[] }
 	| { state: "review_timed_out"; subject: string }
 	| { state: "statement_rejected"; statementId: string; reason: string }
@@ -111,6 +117,8 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 		approvals: { send: async () => undefined },
 	};
 	const lock = { companyId, period: month, holder: instanceId };
+	const job = closeJob(month);
+	const correlation = await correlationId(companyId, job);
 
 	const record = (kind: "episode" | "claim" | "decision", summary: string, extra: { key: string; source?: Source; data?: Record<string, unknown>; evidence?: string[]; ksor?: string[]; outbox?: OutboxEvent[] }) =>
 		deps.caseFile.append(
@@ -129,18 +137,28 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 			extra.outbox ?? [],
 		);
 
+	/** A notice for the company's MCP event feed (step 23): that something waits, never what a record holds. */
+	const notice = (type: "close.waiting_for_you" | "close.ready_to_approve", waitingFor: "days" | "statements" | "close"): OutboxEvent => ({ eventId: `close-${month}-${waitingFor}`, type, payload: { month, waitingFor } });
+
 	/** Ends the process: one claim with the final state, then the lock is released. */
 	const end = async <O extends CloseOutcome>(outcome: O, summary: string): Promise<O> => {
 		await step.do(`end: ${outcome.state}`, async () => {
 			await record("claim", summary, { key: `end:${outcome.state}`, data: { state: outcome.state, outcome } });
 			await deps.coordinator.release(lock);
+			// A closed month was counted when the door carried it out; a run that ends otherwise is counted here.
+			if (outcome.state !== "closed") await deps.usage?.record(companyId, { job, kind: "close_ended", key: `close-ended:${instanceId}:${outcome.state}`, at: deps.now(), outcome: outcome.state === "statement_rejected" ? "rejected" : "failed" });
+			console.log(JSON.stringify({ event: "close_ended", companyId, correlationId: correlation, state: outcome.state }));
 			return true;
 		});
 		return outcome;
 	};
 	/** Before each new step: the stop switch and the budget. A step already running is never cut off. */
-	const gate = (name: string): Promise<Grant> => step.do(`gate: ${name}`, () => deps.coordinator.charge({ units: 1 }));
-	const refused = (g: Grant) => {
+	const allowed = async () => !deps.mayContinue || (await deps.mayContinue(companyId));
+	type Gate = Grant | { ok: false; reason: "not_authorized" };
+	const gate = (name: string): Promise<Gate> => step.do<Gate>(`gate: ${name}`, async () => ((await allowed()) ? deps.coordinator.charge({ units: 1 }) : { ok: false, reason: "not_authorized" }));
+	const notAuthorized = () => end({ state: "not_authorized" }, "Stopped: the person this close was started for was removed or no longer has the role. Nothing new was started.");
+	const refused = (g: Gate) => {
+		if (!g.ok && g.reason === "not_authorized") return notAuthorized();
 		const reason = g.ok ? "stopped" : g.reason === "budget_exhausted" ? "budget_exhausted" : "stopped";
 		return end({ state: reason }, reason === "stopped" ? "Stopped by the worker's stop switch before the next step; nothing new was started." : "The worker's budget for today ran out; nothing new was started.");
 	};
@@ -148,7 +166,7 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 	// 1. The matter, and the company-period lock.
 	await step.do("open the matter", async () => {
 		await deps.caseFile.open(companyId, matterId, "monthly_close", month);
-		await record("episode", "The MonthlyClose Workflow is running.", { key: "running", data: { event: "process_running" } });
+		await record("episode", "The MonthlyClose Workflow is running.", { key: "running", data: { event: "process_running", correlationId: correlation } });
 		return true;
 	});
 	const locked = await step.do("take the lock", () => deps.coordinator.acquire(lock));
@@ -166,7 +184,7 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 	let unresolved = await step.do("check days", async () => (await unresolvedDaysOf(ctx, month)) ?? []);
 	if (unresolved.length > 0) {
 		await step.do("claim: waiting for days", () =>
-			record("claim", `Waiting for the owner to resolve ${unresolved.length} day(s).`, { key: "waiting-days", data: { state: "waiting_for_days", waitingOn: { kind: "days", days: unresolved } } }).then(() => true),
+			record("claim", `Waiting for the owner to resolve ${unresolved.length} day(s).`, { key: "waiting-days", data: { state: "waiting_for_days", waitingOn: { kind: "days", days: unresolved } }, outbox: [notice("close.waiting_for_you", "days")] }).then(() => true),
 		);
 		try {
 			await step.waitForEvent("days resolved", { type: "days-resolved", timeout: deps.daysTimeout });
@@ -189,7 +207,7 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 	if (!drafts.ok) return end({ state: "not_ready", code: drafts.code }, `The statements could not be drafted (${drafts.code}).`);
 
 	/** Asks the owner (a proposal, a signed link sent through the outbox), then waits and acts on what the books record. */
-	const askAndWait = async (subject: string, operation: "approve_statement" | "approve_close", input: Record<string, unknown>, ksor: string[]) => {
+	const askAndWait = async (first: boolean, subject: string, operation: "approve_statement" | "approve_close", input: Record<string, unknown>, ksor: string[]) => {
 		const asked = await step.do(`ask owner: ${subject}`, async () => {
 			await record("decision", `Ask the owner to approve ${subject}.`, { key: `decide-ask:${subject}`, ksor, data: { action: operation, subject } });
 			const proposed = await deps.door.run(agent, operation, input, { idempotencyKey: `${instanceId}:${operation}:${subject}` });
@@ -202,7 +220,11 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 				evidence: [proposed.proposalId],
 				data: { state: "waiting_for_owner", waitingOn: { kind: operation === "approve_close" ? "close_approval" : "statement_approval", proposalId: proposed.proposalId, subject } },
 				// The link goes to the owner only (rule 6), sent by the outbox consumer, once.
-				outbox: [{ eventId: `approval-link:${proposed.proposalId}`, type: "approval_link", payload: { proposalId: proposed.proposalId, to, link } }],
+				outbox: [
+					{ eventId: `approval-link:${proposed.proposalId}`, type: "approval_link", payload: { proposalId: proposed.proposalId, to, link } },
+					// One notice for all the statements, not one each: thirty notices would be noise.
+					...(first ? [operation === "approve_close" ? notice("close.ready_to_approve", "close") : notice("close.waiting_for_you", "statements")] : []),
+				],
 			});
 			return { ok: true as const, proposalId: proposed.proposalId };
 		});
@@ -216,6 +238,8 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 		}
 		// The event only wakes the process. What the owner decided is read from the books, through the door.
 		const acted = await step.do(`act on decision: ${subject}`, async () => {
+			// Hours may have passed: the person's rights are checked again now, not when the work started.
+			if (!(await allowed())) return { state: "not_authorized" as const };
 			await record("decision", `Carry out what the books record for ${subject}.`, { key: `decide-act:${subject}`, ksor, data: { action: operation === "approve_close" ? "close_month" : operation, subject } });
 			const done = await deps.door.execute(agent, asked.proposalId);
 			if (done.status === "COMMITTED") {
@@ -246,13 +270,14 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 	};
 
 	// 4. Worker level: each statement, approved by the owner (rule 6).
-	for (const s of drafts.statements) {
+	for (const [i, s] of drafts.statements.entries()) {
 		const subject = `statement ${s.statementId}@${s.version}`;
 		g = await gate(`ask owner: ${subject}`);
 		if (!g.ok) return refused(g);
-		const r = await askAndWait(subject, "approve_statement", { statementId: s.statementId, version: s.version }, [cite(6), cite(11), cite(19)]);
+		const r = await askAndWait(i === 0, subject, "approve_statement", { statementId: s.statementId, version: s.version }, [cite(6), cite(11), cite(19)]);
 		if (r.kind === "refused") return end({ state: "not_ready", code: r.code }, `Could not ask the owner about ${subject} (${r.code}).`);
 		if (r.kind === "timed_out") return end({ state: "review_timed_out", subject }, `Nobody approved ${subject} in time; the request expired and nothing changed.`);
+		if (r.state === "not_authorized") return notAuthorized();
 		if (r.state === "rejected") return end({ state: "statement_rejected", statementId: s.statementId, reason: r.reason }, `The owner rejected ${subject}; it is held for a person.`);
 		if (r.state === "not_approved") return end({ state: "not_approved_in_books", subject, code: r.code }, `The books do not record an approval of ${subject} (${r.code}); nothing changed.`);
 	}
@@ -264,9 +289,10 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 	if (!ready.ok) return end({ state: "not_ready", code: ready.code, ...(ready.detail ? { detail: ready.detail } : {}) }, `The month is not ready to close (${ready.code}).`);
 	g = await gate("ask owner: the close");
 	if (!g.ok) return refused(g);
-	const closed = await askAndWait(`the close of ${month}`, "approve_close", { month, totals: ready.totals }, [cite(6), cite(11), cite(17)]);
+	const closed = await askAndWait(true, `the close of ${month}`, "approve_close", { month, totals: ready.totals }, [cite(6), cite(11), cite(17)]);
 	if (closed.kind === "refused") return end({ state: "not_ready", code: closed.code }, `Could not ask the owner to approve the close (${closed.code}).`);
 	if (closed.kind === "timed_out") return end({ state: "review_timed_out", subject: `the close of ${month}` }, "Nobody approved the close in time; nothing changed.");
+	if (closed.state === "not_authorized") return notAuthorized();
 	if (closed.state !== "approved") return end({ state: "not_approved_in_books", subject: `the close of ${month}`, code: closed.state === "rejected" ? "PROPOSAL_REJECTED" : closed.code }, "The books do not record an approval of the close.");
 	return end({ state: "closed", totals: ready.totals }, `Closed ${month}: every statement and the close approved by the owner.`);
 }
@@ -302,9 +328,11 @@ export interface WorkflowLike {
  * recorded, the retry finds the instance and records the start once.
  */
 export async function startClose(
-	deps: { workflow: WorkflowLike; caseFile: CaseFile; now: () => number },
+	deps: { workflow: WorkflowLike; caseFile: CaseFile; now: () => number; crew?: Crew },
 	input: { companyId: string; month: string; ownerUserId?: string; source: Source },
 ): Promise<{ id: string; created: boolean }> {
+	// A suspended or retired worker starts nothing (step 29).
+	await deps.crew?.forProcess(input.companyId, "monthly-close");
 	const id = closeId(input.companyId, input.month);
 	const instanceId = workflowInstanceId(input.companyId, input.month);
 	await deps.caseFile.open(input.companyId, id, "monthly_close", input.month);

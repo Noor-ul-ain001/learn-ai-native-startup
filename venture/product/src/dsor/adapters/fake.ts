@@ -2,6 +2,7 @@
 // own bucket, keyed only by the scope the door passes, and behaves like native-neon under one
 // contract suite (test/contract/). Not for customers: nothing survives the process.
 
+import { monthAfter, monthBefore } from "../../opening-balances.ts";
 import { rupees } from "../../money.ts";
 import type { Role } from "../../tenant.ts";
 import {
@@ -26,6 +27,7 @@ interface Company {
 	accounts: Map<string, string>; // exact label -> account
 	statements: Statement[];
 	holds: { holdId: string; key: string }[];
+	opening?: { month: string; key: string; balances: { account: string; label: string; amount: string }[] };
 	periods: Map<string, Period & { key: string }>;
 	claims: Map<string, { payloadHash: string; record?: ClaimRecord }>;
 	proposals: Map<string, Proposal>;
@@ -63,14 +65,18 @@ export function createFakeAdapter(): LedgerAdapter {
 		return c;
 	};
 
-	const accountFor = (c: Company, entry: ConfirmedEntryInput): string => {
+	const accountFor = (c: Company, entry: Pick<ConfirmedEntryInput, "account" | "label">): string => {
 		if (entry.account) {
 			if (!c.accounts.has(entry.label)) c.accounts.set(entry.label, entry.account);
 			return entry.account;
 		}
 		const known = c.accounts.get(entry.label);
 		if (known) return known;
-		const next = `C${String(c.accounts.size + 1).padStart(2, "0")}`;
+		// A code somebody typed for another customer is never handed out again: that would join two people's udhaar.
+		const used = new Set(c.accounts.values());
+		let n = c.accounts.size + 1;
+		while (used.has(`C${String(n).padStart(2, "0")}`)) n++;
+		const next = `C${String(n).padStart(2, "0")}`;
 		c.accounts.set(entry.label, next);
 		return next;
 	};
@@ -223,6 +229,27 @@ export function createFakeAdapter(): LedgerAdapter {
 				if (prior) throw new Error(`${input.month} is already closed`);
 				c.periods.set(input.month, { month: input.month, status: "closed", totals: { ...input.totals }, key });
 				return { closed: true };
+			});
+		},
+
+		async openingFor(scope, month) {
+			const c = company(scope);
+			const last = [...c.periods.keys()].filter((m) => m < month).sort().at(-1);
+			const openMonths = [...[...c.days.keys()].map((d) => d.slice(0, 7)), ...(c.opening ? [c.opening.month] : [])].filter((m) => m < month && (!last || m > last)).sort();
+			if (openMonths[0]) return { state: "earlier_month_open", month: openMonths[0] };
+			if (!last) return { state: "known", balances: c.opening?.month === month ? clone(c.opening.balances) : [] };
+			if (last !== monthBefore(month)) return { state: "earlier_month_open", month: monthAfter(last) };
+			const label = (account: string) => c.statements.filter((s) => s.month === last && s.account === account).at(-1)?.label ?? account;
+			return { state: "known", balances: Object.entries(c.periods.get(last)!.totals).map(([account, amount]) => ({ account, label: label(account), amount })) };
+		},
+
+		async importOpening(scope, input, key) {
+			return hooks.around("import_opening", async () => {
+				const c = company(scope);
+				if (c.opening?.key === key) return { imported: false, customers: c.opening.balances.length };
+				if (c.opening) throw new Error("opening balances were already brought in");
+				c.opening = { month: input.month, key, balances: input.balances.map((b) => ({ account: accountFor(c, { account: null, label: b.label }), label: b.label, amount: b.amount })) };
+				return { imported: true, customers: input.balances.length };
 			});
 		},
 

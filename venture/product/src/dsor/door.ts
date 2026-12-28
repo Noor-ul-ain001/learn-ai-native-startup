@@ -11,7 +11,8 @@ import { can } from "../roles.ts";
 import type { Role, TenantContext } from "../tenant.ts";
 import { OutcomeUnknownError, SimulatedCrash, type AdapterName, type AuditRow, type ClaimInput, type ClaimRecord, type LedgerAdapter, type Proposal } from "./adapter.ts";
 import { OPERATIONS, Refusal, type OperationContract, type OperationName } from "./operations.ts";
-import type { TenantScope } from "./port.ts";
+import type { DayCheck, TenantScope } from "./port.ts";
+import type { Settled } from "../platform/usage.ts";
 
 interface ResultBase {
 	readonly trace: string[];
@@ -32,9 +33,28 @@ export type DoorResult =
 	| (ResultBase & { readonly status: "OUTCOME_UNKNOWN" })
 	| (ResultBase & { readonly status: "FAILED"; readonly code: string });
 
+/** One stored proposal as a person or a screen sees it. */
+export interface ProposalView {
+	readonly companyId: string;
+	readonly proposalId: string;
+	readonly requestedBy: string;
+	readonly operation: string;
+	readonly payload: unknown;
+	readonly payloadHash: string;
+	readonly expiresAt: number;
+	readonly status: string;
+}
+
+/** How long a pass on a screen lasts. The proposal itself still expires after 48 hours. */
+export const PASS_TTL_MS = 30 * 60 * 1000;
+
+const viewOf = (companyId: string, p: Proposal): ProposalView => ({ companyId, proposalId: p.proposalId, requestedBy: p.requestedBy, operation: p.operation, payload: p.payload, payloadHash: p.payloadHash, expiresAt: p.expiresAt, status: p.status });
+
 export interface DoorOptions {
 	readonly adapters: Partial<Record<AdapterName, LedgerAdapter>>;
 	/** Which adapter a company uses comes from its settings, never from tool input. */
+	/** Told after a person's decision was carried out or was a rejection (step 25). It can't change or stop either. */
+	readonly settled?: (event: Settled) => Promise<void>;
 	readonly settings: { adapterFor(companyId: string): Promise<AdapterName> };
 	readonly now: () => number;
 	readonly linkSecret: string;
@@ -95,7 +115,25 @@ export class Door {
 		if (proposal.status === "rejected") return this.#deny(caller, contract.name, "PROPOSAL_REJECTED", proposal.reason ?? "the owner rejected it", contract.rules, proposal.proposalId);
 		if (proposal.status === "expired") return this.#deny(caller, contract.name, "PROPOSAL_EXPIRED", "the approval window passed", contract.rules, proposal.proposalId);
 		caller.trace.push("validate");
-		return this.#pipeline(caller, contract, proposal.payload, { key: proposal.proposalId, proposal });
+		const done = await this.#pipeline(caller, contract, proposal.payload, { key: proposal.proposalId, proposal });
+		if (done.status === "COMMITTED") await this.#tellSettled(caller, proposal, "carried_out");
+		return done;
+	}
+
+	async #tellSettled(caller: Caller, proposal: Proposal, decision: Settled["decision"]): Promise<void> {
+		try {
+			await this.#o.settled?.({
+				companyId: caller.scope.companyId,
+				operation: proposal.operation,
+				proposalId: proposal.proposalId,
+				payload: proposal.payload,
+				decision,
+				dayCheck: (day): Promise<DayCheck | null> => caller.adapter.readDayCheck(caller.scope, day),
+			});
+		} catch (error) {
+			// Counting never undoes or repeats what was done in the books.
+			console.error(JSON.stringify({ event: "usage_not_recorded", proposalId: proposal.proposalId, kind: error instanceof Error ? error.name : "unknown" }));
+		}
 	}
 
 	/** A person approves or rejects a proposal. Only a human principal, in the owner's role (DSOR-APR-05a). */
@@ -133,6 +171,7 @@ export class Door {
 				caller.adapter.setStatementStatus(caller.scope, { ...payload, status: "rejected", reason: input.reason ?? "rejected by the owner", decisionId }, `reject:${proposal.proposalId}`),
 			);
 		}
+		if (to === "rejected") await this.#tellSettled(caller, proposal, "rejected");
 		const signal: ApprovalSignalValue = { proposalId: proposal.proposalId, decision: to, decisionId, ...(input.reason ? { reason: input.reason } : {}) };
 		return { status: "COMMITTED", result: { signal }, semantics: "IDEMPOTENT", decisionId, trace: caller.trace, proposalId: proposal.proposalId };
 	}
@@ -158,13 +197,41 @@ export class Door {
 	}
 
 	/** What the link page shows the owner: the door's own rendering of the stored payload (DSOR-APR-06a). */
-	async viewByLink(link: string): Promise<{ ok: true; operation: string; payload: unknown; expiresAt: number; status: string } | { ok: false; code: string }> {
+	async viewByLink(link: string): Promise<({ ok: true; reviewer: string } & ProposalView) | { ok: false; code: string }> {
 		const checked = await verifyApprovalLink(this.#o.linkSecret, link, this.#o.now());
 		if (!checked.ok) return { ok: false, code: checked.reason === "expired" ? "LINK_EXPIRED" : "INVALID_LINK" };
 		const adapter = await this.#adapterFor(checked.claims.companyId);
 		const proposal = adapter && (await adapter.getProposal({ companyId: checked.claims.companyId }, checked.claims.proposalId));
 		if (!proposal) return { ok: false, code: "INVALID_LINK" };
-		return { ok: true, operation: proposal.operation, payload: proposal.payload, expiresAt: proposal.expiresAt, status: proposal.status };
+		return { ok: true, reviewer: checked.claims.reviewer, ...viewOf(checked.claims.companyId, proposal) };
+	}
+
+	/** One proposal of the caller's own company, for a member who may read the books. */
+	async viewProposal(ctx: TenantContext, proposalId: string): Promise<ProposalView | null> {
+		const prelude = await this.#prelude(ctx);
+		if (!prelude.ok || !can(prelude.caller.role, "read")) return null;
+		const proposal = await prelude.caller.adapter.getProposal(prelude.caller.scope, proposalId);
+		return proposal ? viewOf(ctx.companyId, proposal) : null;
+	}
+
+	/** The open proposal over one resource (for example `day:2026-12-03`), for a member who may read the books. */
+	async pendingFor(ctx: TenantContext, operation: OperationName, exclusiveOver: string): Promise<ProposalView | null> {
+		const prelude = await this.#prelude(ctx);
+		if (!prelude.ok || !can(prelude.caller.role, "read")) return null;
+		const proposal = await prelude.caller.adapter.findOpenProposal(prelude.caller.scope, operation, exclusiveOver);
+		return proposal ? viewOf(ctx.companyId, proposal) : null;
+	}
+
+	/**
+	 * A short-lived pass for the signed-in person to decide one proposal of their own company, for a
+	 * screen or page they are looking at. Never for an agent, and never for a role that may not approve.
+	 */
+	async issuePass(ctx: TenantContext, proposalId: string, ttlMs = PASS_TTL_MS): Promise<string | null> {
+		const prelude = await this.#prelude(ctx);
+		if (!prelude.ok || ctx.principal !== "human" || !can(prelude.caller.role, "approve")) return null;
+		const proposal = await prelude.caller.adapter.getProposal(prelude.caller.scope, proposalId);
+		if (!proposal || proposal.status !== "pending") return null;
+		return signApprovalLink(this.#o.linkSecret, { companyId: ctx.companyId, proposalId, reviewer: ctx.userId, exp: Math.min(proposal.expiresAt, this.#o.now() + ttlMs) });
 	}
 
 	/** Signs the link for a pending proposal of the caller's own company. */

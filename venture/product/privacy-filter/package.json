@@ -1,0 +1,8 @@
+{
+	"name": "ledger-desk-privacy-filter",
+	"private": true,
+	"type": "module",
+	"engines": { "node": ">=24" },
+	"scripts": { "start": "node server.ts", "fetch-model": "node fetch-model.ts" },
+	"dependencies": { "@huggingface/transformers": "4.3.2", "zod": "^4.0.0" }
+}

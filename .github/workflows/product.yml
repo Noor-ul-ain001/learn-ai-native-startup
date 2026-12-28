@@ -1,0 +1,46 @@
+# Checks Ledger Desk on every push and pull request (step 28). It needs no key and no secret: the tests
+# use recorded model answers and a local Postgres.
+name: product
+on:
+  push:
+    paths: ["venture/product/**", "venture/ksor/**", ".github/workflows/product.yml"]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: product-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: venture/product
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: types
+            run: npm run typecheck
+          - name: shop walls
+            run: npx vp test --run --project node test/cross-tenant test/tenant test/contract
+          - name: tool choice (recorded answers)
+            run: npx vp test --run --project node test/platform/recorded-tool-choice.test.ts
+          - name: node tests
+            run: npx vp test --run --project node
+          - name: worker tests
+            run: npx vp test --run --project workers && npx vp test --run --project workers-auth
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - run: npm run build:screens
+      - run: ${{ matrix.run }}

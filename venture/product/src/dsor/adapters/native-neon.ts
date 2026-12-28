@@ -4,10 +4,11 @@
 // updated or deleted (grants and a trigger). Learning code (decision log, 2026-12-22): tested on
 // PGlite locally; before any pilot the same contract suite runs on a Neon dev branch with approval.
 // Page photos are kept in a table here until R2 is approved (architecture.md: R2 is "later").
+import { monthAfter, monthBefore } from "../../opening-balances.ts";
 import { rupees } from "../../money.ts";
 import type { Role } from "../../tenant.ts";
 import { TestHooks, type AuditRow, type ClaimRecord, type LedgerAdapter, type Proposal } from "../adapter.ts";
-import type { DayCheck, DayStatus, Entry, Statement, TenantScope } from "../port.ts";
+import type { DayCheck, DayStatus, Entry, Opening, Statement, TenantScope } from "../port.ts";
 
 export interface SqlClient {
 	query(text: string, params?: readonly unknown[]): Promise<{ rows: Record<string, unknown>[] }>;
@@ -26,6 +27,7 @@ const TENANT_TABLES = [
 	"statements",
 	"holds",
 	"periods",
+	"opening_balances",
 	"idempotency",
 	"proposals",
 	"audit",
@@ -48,18 +50,26 @@ create table if not exists days (company_id text not null, day date not null, st
 create table if not exists entries (seq bigserial primary key, entry_id text not null unique, company_id text not null, day date not null, account text not null, label text not null,
   amount numeric(14,0) not null check (amount > 0), currency text not null check (currency = 'PKR'), direction text not null check (direction in ('credit','payment')),
   collected_by text, source_line int, idem_key text not null);
+create index if not exists entries_company_day on entries (company_id, day);
 create table if not exists statements (company_id text not null, statement_id text not null, version int not null, month text not null, account text not null, label text not null,
   opening numeric(14,0) not null, credits numeric(14,0) not null, payments numeric(14,0) not null, closing numeric(14,0) not null, entry_ids jsonb not null,
   status text not null check (status in ('draft','approved','rejected')), reason text, decision_id text, primary key (company_id, statement_id, version));
 create table if not exists holds (company_id text not null, hold_id text not null, idem_key text not null, kind text not null, subject text not null, reason text not null, detail jsonb, primary key (company_id, idem_key));
 create table if not exists periods (company_id text not null, month text not null, status text not null, totals jsonb not null, idem_key text not null, primary key (company_id, month));
+alter table periods add column if not exists closed_at timestamptz not null default now();
+create table if not exists opening_balances (company_id text not null, month text not null, account text not null, label text not null, amount numeric(14,0) not null, idem_key text not null, primary key (company_id, account));
 create table if not exists idempotency (company_id text not null, principal_id text not null, operation text not null, idem_key text not null, payload_hash text not null, record jsonb,
   primary key (company_id, principal_id, operation, idem_key));
 create table if not exists proposals (company_id text not null, proposal_id text not null, operation text not null, exclusive_over text not null, payload jsonb not null, payload_hash text not null,
   requested_by text not null, expires_at bigint not null, status text not null, reason text, decided_by text, primary key (company_id, proposal_id));
 create table if not exists audit (seq bigserial primary key, company_id text not null, at bigint not null, body jsonb not null);
 
-create or replace function audit_is_append_only() returns trigger language plpgsql as $f$ begin raise exception 'audit is append-only'; end $f$;
+create or replace function audit_is_append_only() returns trigger language plpgsql as $f$ begin
+  -- One exception (step 30): an erasure may take a row's free text away, and nothing else.
+  if tg_op = 'UPDATE' and current_setting('app.erasure', true) = 'on' and (new.seq, new.company_id, new.at) is not distinct from (old.seq, old.company_id, old.at)
+    and new.body = (old.body - 'detail' - 'evidence' - 'payloadHash' - 'idempotencyKey') || '{"erased": true}'::jsonb
+  then return new; end if;
+  raise exception 'audit is append-only'; end $f$;
 drop trigger if exists audit_append_only on audit;
 create trigger audit_append_only before update or delete on audit for each row execute function audit_is_append_only();
 
@@ -72,7 +82,7 @@ create policy tenant on ${t} using (company_id = current_setting('app.company_id
 grant usage on schema ${schema} to ${APP_ROLE};
 grant delete on memberships to ${APP_ROLE};
 grant select, insert, update on memberships, assignments, accounts, page_photos, day_checks, statements, holds, periods, idempotency, proposals to ${APP_ROLE};
-grant select, insert on days, entries, audit to ${APP_ROLE};
+grant select, insert on days, entries, opening_balances, audit to ${APP_ROLE};
 grant usage on all sequences in schema ${schema} to ${APP_ROLE};
 `;
 }
@@ -111,6 +121,16 @@ export async function createNativeNeonAdapter(sql: SqlClient, options: { schema?
 	const q = sql.query.bind(sql);
 	const id = (scope: TenantScope | string) => (typeof scope === "string" ? scope : scope.companyId);
 
+	/** The next free account code for a new label. A code already used for another customer is never handed out again. */
+	const newAccount = async (companyId: string, label: string): Promise<string> => {
+		const used = new Set((await q("select account from accounts")).rows.map((r) => String(r.account)));
+		const count = await q("select count(*)::int as n from accounts");
+		let n = Number(count.rows[0]?.n ?? 0) + 1;
+		while (used.has(`C${String(n).padStart(2, "0")}`)) n++;
+		const account = `C${String(n).padStart(2, "0")}`;
+		await q("insert into accounts (company_id, label, account) values ($1, $2, $3)", [companyId, label, account]);
+		return account;
+	};
 	const toEntry = (r: Record<string, unknown>): Entry => ({
 		entryId: String(r.entry_id),
 		day: String(r.day),
@@ -233,12 +253,7 @@ export async function createNativeNeonAdapter(sql: SqlClient, options: { schema?
 						} else {
 							// Exact label only: two spellings stay two accounts until the owner says otherwise.
 							const known = await q("select account from accounts where label = $1", [e.label]);
-							account = known.rows[0] ? String(known.rows[0].account) : null;
-							if (!account) {
-								const count = await q("select count(*)::int as n from accounts");
-								account = `C${String(Number(count.rows[0]?.n ?? 0) + 1).padStart(2, "0")}`;
-								await q("insert into accounts (company_id, label, account) values ($1, $2, $3)", [id(scope), e.label, account]);
-							}
+							account = known.rows[0] ? String(known.rows[0].account) : await newAccount(id(scope), e.label);
 						}
 						const entryId = `e-${crypto.randomUUID()}`;
 						entryIds.push(entryId);
@@ -333,6 +348,42 @@ export async function createNativeNeonAdapter(sql: SqlClient, options: { schema?
 					if (prior.rows[0]) throw new Error(`${input.month} is already closed`);
 					await q("insert into periods (company_id, month, status, totals, idem_key) values ($1, $2, 'closed', $3, $4)", [id(scope), input.month, JSON.stringify(input.totals), key]);
 					return { closed: true };
+				}),
+			),
+
+		openingFor: (scope, month): Promise<Opening> =>
+			tenant(id(scope), async () => {
+				const last = (await q("select max(month) as m from periods where month < $1", [month])).rows[0]?.m as string | null;
+				const open = (
+					await q(
+						`select min(m) as m from (select to_char(day, 'YYYY-MM') as m from days union all select month from opening_balances) x
+						 where m < $1 and ($2::text is null or m > $2::text)`,
+						[month, last],
+					)
+				).rows[0]?.m as string | null;
+				if (open) return { state: "earlier_month_open", month: open };
+				if (last && last !== monthBefore(month)) return { state: "earlier_month_open", month: monthAfter(last) };
+				if (!last) {
+					const { rows } = await q("select account, label, amount::text from opening_balances where month = $1 order by account", [month]);
+					return { state: "known", balances: rows.map((r) => ({ account: String(r.account), label: String(r.label), amount: String(r.amount) })) };
+				}
+				const totals = (await q("select totals from periods where month = $1", [last])).rows[0]!.totals as Record<string, string>;
+				const labels = new Map((await q("select account, label from statements where month = $1 order by version", [last])).rows.map((r) => [String(r.account), String(r.label)]));
+				return { state: "known", balances: Object.entries(totals).map(([account, amount]) => ({ account, label: labels.get(account) ?? account, amount })) };
+			}),
+
+		importOpening: (scope, input, key) =>
+			hooks.around("import_opening", () =>
+				tenant(id(scope), async () => {
+					const prior = await q("select idem_key, count(*)::int as n from opening_balances group by idem_key");
+					if (prior.rows[0]?.idem_key === key) return { imported: false, customers: Number(prior.rows[0].n) };
+					if (prior.rows[0]) throw new Error("opening balances were already brought in");
+					for (const b of input.balances) {
+						const known = await q("select account from accounts where label = $1", [b.label]);
+						const account = known.rows[0] ? String(known.rows[0].account) : await newAccount(id(scope), b.label);
+						await q("insert into opening_balances (company_id, month, account, label, amount, idem_key) values ($1, $2, $3, $4, $5::numeric, $6)", [id(scope), input.month, account, b.label, b.amount, key]);
+					}
+					return { imported: true, customers: input.balances.length };
 				}),
 			),
 

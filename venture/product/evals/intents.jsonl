@@ -1,0 +1,20 @@
+{"id":1,"request":"How is December 2026 going?","parts":["figure","status_board"]}
+{"id":2,"request":"2026-12 ka poora haal dikhao.","parts":["figure","status_board"]}
+{"id":3,"request":"Who owes me the most in 2026-12? Show me.","parts":["comparison"]}
+{"id":4,"request":"Sab se zyada udhaar kin logon par hai? 2026-12, dikhao.","parts":["comparison"]}
+{"id":5,"request":"Show udhaar given each day in 2026-11.","parts":["trend"]}
+{"id":6,"request":"2026-11 mein roz kitni wasooli hui, graph mein dikhao.","parts":["trend"]}
+{"id":7,"request":"Compare what I gave and what I got back in 2026-12.","parts":["comparison"]}
+{"id":8,"request":"2026-12 mein diya hua udhaar aur wapsi ka muqabla dikhao.","parts":["comparison"]}
+{"id":9,"request":"Which days of 2026-12 still need me? Let me open them.","parts":["action_list","status_board"]}
+{"id":10,"request":"2026-12 ke jo din reh gaye hain un ki list do, main ek ek khol loon.","parts":["action_list","status_board"]}
+{"id":11,"request":"Show me a calendar of 2026-12 with the days that are done.","parts":["status_board"]}
+{"id":12,"request":"Show total owed, and the days left before I can close 2026-12.","parts":["figure","status_board","action_list"]}
+{"id":13,"request":"Give me one screen for 2026-12: money given, money received and who owes most.","parts":["figure","comparison"]}
+{"id":14,"request":"Is udhaar going up or down through 2026-12? Show the trend.","parts":["trend"]}
+{"id":15,"request":"2026-12 mahina band karne ke liye kya kya baqi hai? Screen par dikhao.","parts":["action_list","status_board"]}
+{"id":16,"request":"Show the biggest balances and the unsettled days for 2026-12.","parts":["comparison","action_list","status_board"]}
+{"id":17,"request":"Show received each day and the total received in 2026-12.","parts":["trend","figure"]}
+{"id":18,"request":"C07 ka 2026-12 ka baqaya kitna hai? Bas raqam bata do.","parts":[]}
+{"id":19,"request":"Shukriya!","parts":[]}
+{"id":20,"request":"What does 'no udhaar' mean?","parts":[]}

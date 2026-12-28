@@ -9,9 +9,20 @@ import { createNativeNeonAdapter, type SqlClient } from "../dsor/adapters/native
 import { Door } from "../dsor/door.ts";
 import { CaseFile, memoryCaseStore, type CaseStore } from "../ssor/case-file.ts";
 import { createNeonCaseStore } from "../ssor/neon-case-store.ts";
+import { memoryEventFeed, neonEventFeed, type EventFeed } from "../mcp/events.ts";
+import { memoryFeedback, neonFeedback, type FeedbackStore } from "../platform/feedback.ts";
+import { memoryUsage, neonUsage, settledToUsage, type UsageLog } from "../platform/usage.ts";
+import { tenantDb } from "../platform/tenant-db.ts";
+import { can } from "../roles.ts";
 import type { MembershipSync } from "../auth.ts";
 import { asAgent, type Role, type TenantContext } from "../tenant.ts";
-import { workerSecrets } from "../worker/secrets.ts";
+import { neonPlatform, type Platform } from "../platform/index.ts";
+import { detectorFor, forgetPlaceholders, privacy, type Privacy } from "../privacy/index.ts";
+import { allCharges, weeklyBrief } from "../platform/brief.ts";
+import { removeExpired } from "../platform/retention.ts";
+import { neonSearch, workersAiEmbedder } from "../search/index.ts";
+import { settledToExperience } from "../learning/store.ts";
+import { webhookSecret, workerSecrets } from "../worker/secrets.ts";
 import type { CloseDeps } from "./close-process.ts";
 import { COORDINATOR_NAME, type Coordinator } from "./coordinator-object.ts";
 import type { CoordinatorClient } from "./coordinator.ts";
@@ -24,6 +35,16 @@ export interface ProcessRuntime {
 	readonly caseFile: CaseFile;
 	readonly store: CaseStore;
 	readonly coordinator: CoordinatorClient;
+	/** Each company's MCP events (step 23). */
+	readonly feed: EventFeed;
+	/** What each job cost, and whether a person corrected it (step 25). */
+	readonly usage: UsageLog;
+	readonly feedback: FeedbackStore;
+	/** Workers, API keys, limits and webhooks (step 29): absent in the hermetic test runtime. */
+	readonly platform?: Platform;
+	/** The one privacy filter (step 31), and the clean-ups that go with it: absent in the hermetic test runtime. */
+	readonly privacy?: Privacy;
+	readonly upkeep?: { forgetPlaceholders(now: number): Promise<unknown>; removeExpired(now: number): Promise<Record<string, number>>; brief(now: number): Promise<string> };
 	/** The system read for the Cron: each shop and its owner (one owner per shop in this slice). */
 	shopOwners(): Promise<{ companyId: string; ownerUserId: string }[]>;
 	/** A member's role in the books' own records (the door's check), for channels that are not the door. */
@@ -60,7 +81,7 @@ function connect(url: string): { sql: SqlClient; end: () => Promise<void> } {
 }
 
 /** In-memory books for the hermetic test runtime, kept per isolate like the step 18 worker's. */
-let memory: { adapter: ReturnType<typeof createFakeAdapter>; store: CaseStore } | undefined;
+let memory: { adapter: ReturnType<typeof createFakeAdapter>; store: CaseStore; feed: EventFeed; usage: UsageLog; feedback: FeedbackStore } | undefined;
 
 export async function processRuntime(env: Env): Promise<ProcessRuntime> {
 	const ns = env.Coordinator as unknown as DurableObjectNamespace<Coordinator>;
@@ -74,16 +95,37 @@ export async function processRuntime(env: Env): Promise<ProcessRuntime> {
 	const url = env.DATABASE_URL as string | undefined;
 	if (!url) {
 		if ((env.TEST_HOOKS as string) !== "on") throw new Error("DATABASE_URL is not set");
-		memory ??= { adapter: createFakeAdapter(), store: memoryCaseStore() };
-		const door = new Door({ adapters: { fake: memory.adapter }, settings: { adapterFor: async () => "fake" }, now: () => Date.now(), linkSecret: secrets.link });
-		return { door, store: memory.store, caseFile: new CaseFile(memory.store, () => Date.now()), coordinator, shopOwners: async () => [], membership: (c, u) => memory!.adapter.membership({ companyId: c }, u), memberships: syncInto(memory.adapter), close: async () => undefined };
+		memory ??= { adapter: createFakeAdapter(), store: memoryCaseStore(), feed: memoryEventFeed(), usage: memoryUsage(), feedback: memoryFeedback() };
+		const door = new Door({ settled: settledToUsage(memory.usage, () => Date.now()), adapters: { fake: memory.adapter }, settings: { adapterFor: async () => "fake" }, now: () => Date.now(), linkSecret: secrets.link });
+		return { door, usage: memory.usage, feedback: memory.feedback, feed: memory.feed, store: memory.store, caseFile: new CaseFile(memory.store, () => Date.now()), coordinator, shopOwners: async () => [], membership: (c, u) => memory!.adapter.membership({ companyId: c }, u), memberships: syncInto(memory.adapter), close: async () => undefined };
 	}
 	const { sql, end } = connect(url);
 	const adapter = await createNativeNeonAdapter(sql);
 	const store = await createNeonCaseStore(sql);
-	const door = new Door({ adapters: { "native-neon": adapter }, settings: { adapterFor: async () => "native-neon" }, now: () => Date.now(), linkSecret: secrets.link });
+	const db = tenantDb(sql);
+	const usage = neonUsage(db);
+	const e = env as unknown as Record<string, string | undefined> & { AI?: Parameters<typeof workersAiEmbedder>[0] };
+	const filter = privacy(detectorFor({ url: (e.PRIVACY_FILTER_URL ?? "").trim(), madeUp: e.MADE_UP_DATA === "on" }), db, () => Date.now());
+	const platform = neonPlatform(db, webhookSecret(env), {
+		// Without the Workers AI binding there is no search, and the tool says so.
+		...(e.AI ? { search: neonSearch(db, filter, workersAiEmbedder(e.AI)) } : {}),
+		...(e.PAID_CHECK === "on" ? { paidCheck: () => Date.now() } : {}),
+	});
+	const count = settledToUsage(usage, () => Date.now());
+	const learn = settledToExperience(platform.learning, usage, () => Date.now());
+	const settled = async (event: Parameters<typeof count>[0]) => {
+		await count(event);
+		await learn(event);
+	};
+	const door = new Door({ settled, adapters: { "native-neon": adapter }, settings: { adapterFor: async () => "native-neon" }, now: () => Date.now(), linkSecret: secrets.link });
 	return {
 		door,
+		usage,
+		platform,
+		privacy: filter,
+		upkeep: { forgetPlaceholders: (now) => forgetPlaceholders(db, now), removeExpired: (now) => removeExpired(db, now), brief: async (now) => weeklyBrief(await usage.all(), await allCharges(db), now) },
+		feedback: neonFeedback(db),
+		feed: neonEventFeed(db),
 		store,
 		caseFile: new CaseFile(store, () => Date.now()),
 		coordinator,
@@ -108,10 +150,12 @@ export function closeDeps(rt: ProcessRuntime, linkSecret: string, ownerUserId: s
 	return {
 		door: rt.door,
 		caseFile: rt.caseFile,
+		usage: rt.usage,
 		coordinator: rt.coordinator,
 		agent: (companyId): TenantContext => asAgent({ companyId, userId: ownerUserId, sessionId: `workflow:${companyId}`, principal: "human" }),
 		owner: async () => ownerUserId,
 		linkSecret,
+		mayContinue: async (companyId) => can(await rt.membership(companyId, ownerUserId), "start_close"),
 		now: () => Date.now(),
 		reviewTimeout: "48 hours",
 		daysTimeout: "7 days",

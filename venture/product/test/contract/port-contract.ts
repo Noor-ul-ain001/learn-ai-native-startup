@@ -112,6 +112,33 @@ export function portContract(name: AdapterName): void {
 			expect((await adapter.getProposal(A, proposal.proposalId))?.status).toBe("rejected");
 		});
 
+		it("opening balances: from the owner's list once, then from the last closed month", async () => {
+			const adapter = await fresh();
+			const list = [{ label: "Customer 08", amount: "3200" }, { label: "Customer 09", amount: "-150" }];
+			expect(await adapter.importOpening(A, { month: MONTH, balances: list }, "import")).toEqual({ imported: true, customers: 2 });
+			expect(await adapter.importOpening(A, { month: MONTH, balances: list }, "import")).toEqual({ imported: false, customers: 2 });
+			await expect(adapter.importOpening(A, { month: MONTH, balances: list }, "other")).rejects.toThrow(/already brought in/);
+			expect(await adapter.openingFor(A, MONTH)).toEqual({ state: "known", balances: [{ account: "C01", label: "Customer 08", amount: "3200" }, { account: "C02", label: "Customer 09", amount: "-150" }] });
+			expect(await adapter.openingFor(B, MONTH)).toEqual({ state: "known", balances: [] });
+
+			// The next month can't start until this one is closed, and a month is never skipped.
+			expect(await adapter.openingFor(A, "2027-01")).toEqual({ state: "earlier_month_open", month: MONTH });
+			await adapter.saveStatementDraft(A, { month: MONTH, account: "C01", label: "Customer 08", opening: "3200", credits: "0", payments: "0", closing: "3200", entryIds: [] });
+			await adapter.closeMonth(A, { month: MONTH, totals: { C01: "3200" } }, "close");
+			expect(await adapter.openingFor(A, "2027-01")).toEqual({ state: "known", balances: [{ account: "C01", label: "Customer 08", amount: "3200" }] });
+			expect(await adapter.openingFor(A, "2027-02")).toEqual({ state: "earlier_month_open", month: "2027-01" });
+		});
+
+		it("never gives a new customer a code already used for another one", async () => {
+			const adapter = await fresh();
+			await adapter.postConfirmedDay(A, { day: DAY_1, entries: [
+				{ account: "C02", label: "Customer 05", amount: { amount: "10", currency: "PKR" }, direction: "credit" },
+				{ account: null, label: "Customer 06", amount: { amount: "20", currency: "PKR" }, direction: "credit" },
+			] }, "k");
+			const { entries } = await adapter.readMonth(A, MONTH);
+			expect(new Set(entries.map((e) => e.account)).size).toBe(2);
+		});
+
 		it("closes a month once and keeps the close record", async () => {
 			const adapter = await fresh();
 			const first = await adapter.closeMonth(A, { month: MONTH, totals: { C01: "300" } }, "close");

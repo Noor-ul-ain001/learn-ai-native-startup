@@ -4,20 +4,20 @@
 import { z } from "zod";
 import { cite } from "../ksor/rules.ts";
 import { formatPkr, rupees, sumRupees } from "../money.ts";
-import type { DayStatus, Entry, Statement } from "../dsor/port.ts";
+import type { DayStatus, Entry, Opening, Statement } from "../dsor/port.ts";
 import { proposeAndWait } from "./approval-wait.ts";
 import { refusal, result, type LedgerTool, type ToolCallContext } from "./runner.ts";
 
 const Month = z.string().regex(/^\d{4}-\d{2}$/);
 const MonthInput = z.object({ month: Month });
 
-function daysOf(month: string): string[] {
+export function daysOf(month: string): string[] {
 	const [y, m] = month.split("-").map(Number) as [number, number];
 	const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
 	return Array.from({ length: last }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`);
 }
 
-async function readMonth(ctx: ToolCallContext, month: string) {
+export async function readMonth(ctx: ToolCallContext, month: string) {
 	const read = await ctx.door.run(ctx.tenant, "read_month", { month });
 	if (read.status !== "COMMITTED") return null;
 	return read.result as { days: Record<string, DayStatus>; entries: Entry[] };
@@ -30,8 +30,20 @@ function latest(statements: Statement[]): Statement[] {
 	return [...byId.values()].sort((a, b) => a.account.localeCompare(b.account));
 }
 
-function totalsByAccount(entries: Entry[]) {
-	const accounts = new Map<string, { label: string; credits: string[]; payments: string[]; entryIds: string[] }>();
+type Balances = Extract<Opening, { state: "known" }>["balances"];
+
+/** What each customer owed when the month began, or the earlier month that has to be closed first. */
+export async function readOpening(ctx: ToolCallContext, month: string): Promise<{ balances: Balances } | { refused: string; detail: Record<string, unknown> }> {
+	const read = await ctx.door.run(ctx.tenant, "read_opening", { month });
+	if (read.status !== "COMMITTED") return { refused: read.code ?? read.status, detail: {} };
+	const opening = read.result as Opening;
+	return opening.state === "known" ? { balances: opening.balances } : { refused: "EARLIER_MONTH_OPEN", detail: { month: opening.month, message: `${opening.month} is not closed yet, so what each customer owed at the start isn't known. Close it first.` } };
+}
+
+/** Every customer with an entry this month or something still owed from before. */
+export function totalsByAccount(entries: Entry[], balances: Balances) {
+	const accounts = new Map<string, { label: string; opening?: string; credits: string[]; payments: string[]; entryIds: string[] }>();
+	for (const b of balances) if (rupees(b.amount) !== 0n) accounts.set(b.account, { label: b.label, opening: b.amount, credits: [], payments: [], entryIds: [] });
 	for (const e of entries) {
 		const a = accounts.get(e.account) ?? { label: e.label, credits: [], payments: [], entryIds: [] };
 		(e.direction === "credit" ? a.credits : a.payments).push(e.amount.amount);
@@ -43,7 +55,8 @@ function totalsByAccount(entries: Entry[]) {
 		.map(([account, a]) => {
 			const credits = sumRupees(a.credits);
 			const payments = sumRupees(a.payments);
-			return { account, label: a.label, credits, payments, closing: credits - payments, entryIds: a.entryIds };
+			const opening = rupees(a.opening ?? "0");
+			return { account, label: a.label, opening, credits, payments, closing: opening + credits - payments, entryIds: a.entryIds };
 		});
 }
 
@@ -53,7 +66,7 @@ export const getMonthSummary: LedgerTool<z.infer<typeof MonthInput>> = {
 	description: "Show the month so far: which days are confirmed, reported as no udhaar, or still unresolved, and how many entries are recorded. An unresolved day is never assumed to be empty.",
 	input: MonthInput,
 	annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	action: "read",
 	async execute({ month }, ctx) {
 		const books = await readMonth(ctx, month);
 		if (!books) return refusal("NOT_AVAILABLE");
@@ -67,23 +80,24 @@ export const getMonthSummary: LedgerTool<z.infer<typeof MonthInput>> = {
 export const draftStatements: LedgerTool<z.infer<typeof MonthInput>> = {
 	name: "draft_statements",
 	title: "Draft the month's statements",
-	description: "Once every day of the month is confirmed or reported as no udhaar, draft one statement per customer account from the confirmed entries. Totals are computed in code. Nothing is sent to anyone.",
+	description: "Draft one statement per customer account for a month from the confirmed entries, when the owner asks for the month's statements. Call it directly: it checks the days itself, so there is no need to call get_month_summary first. If any day is unresolved it drafts nothing and lists those days. Totals are computed in code. Nothing is sent to anyone.",
 	input: MonthInput,
 	annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-	role: "shop_owner",
+	action: "propose",
 	async execute({ month }, ctx) {
 		const books = await readMonth(ctx, month);
 		if (!books) return refusal("NOT_AVAILABLE");
 		const unresolvedDays = daysOf(month).filter((d) => !books.days[d]);
 		if (unresolvedDays.length > 0) return refusal("DAYS_UNRESOLVED", { unresolvedDays });
+		const before = await readOpening(ctx, month);
+		if ("refused" in before) return refusal(before.refused, before.detail);
 		const statements: Record<string, unknown>[] = [];
-		for (const t of totalsByAccount(books.entries)) {
-			// The opening balance is 0 in the slice's first month: there is no earlier closed period yet.
+		for (const t of totalsByAccount(books.entries, before.balances)) {
 			const draft = {
 				month,
 				account: t.account,
 				label: t.label,
-				opening: "0",
+				opening: formatPkr(t.opening),
 				credits: formatPkr(t.credits),
 				payments: formatPkr(t.payments),
 				closing: formatPkr(t.closing),
@@ -107,7 +121,7 @@ export const requestApproval: LedgerTool<z.infer<typeof StatementInput>> = {
 	description: "Check a drafted statement's totals again and send the owner a signed link to approve or reject it, then wait. Only the owner decides; a rejected statement is kept with its reason and nothing is changed.",
 	input: StatementInput,
 	annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	action: "propose",
 	execute: (input, ctx) =>
 		proposeAndWait(ctx, "approve_statement", input, {
 			approved: async () => result({ statementId: input.statementId, version: input.version, statementStatus: "approved" }),
@@ -140,7 +154,9 @@ export async function checkCloseReady(
 	const listed = await ctx.door.run(ctx.tenant, "list_statements", { month });
 	if (listed.status !== "COMMITTED") return { ok: false, code: listed.code ?? listed.status };
 	const current = latest(listed.result.statements as Statement[]);
-	const accounts = totalsByAccount(books.entries);
+	const before = await readOpening(ctx, month);
+	if ("refused" in before) return { ok: false, code: before.refused, detail: before.detail };
+	const accounts = totalsByAccount(books.entries, before.balances);
 	const notApproved = accounts.filter((a) => current.find((s) => s.account === a.account)?.status !== "approved").map((a) => a.account);
 	if (notApproved.length > 0) return { ok: false, code: "STATEMENTS_NOT_APPROVED", detail: { accounts: notApproved } };
 	for (const a of accounts) {
@@ -159,10 +175,10 @@ export async function unresolvedDaysOf(ctx: ToolCallContext, month: string): Pro
 export const closeMonth: LedgerTool<z.infer<typeof MonthInput>> = {
 	name: "close_month",
 	title: "Close the month",
-	description: "Close the month once every day is resolved and every customer's latest statement is approved by the owner. Closing twice changes nothing.",
+	description: "Close the month when every day is resolved and every customer's latest statement is approved by the owner. Call it directly when the owner asks to close a month: it checks readiness itself and, if anything is still open, closes nothing and says what is missing. Closing twice changes nothing.",
 	input: MonthInput,
-	annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
+	action: "start_close",
 	async execute({ month }, ctx) {
 		const ready = await checkCloseReady(ctx, month);
 		if (!ready.ok) return refusal(ready.code, ready.detail);
@@ -188,7 +204,7 @@ export const askBooks: LedgerTool<z.infer<typeof AskInput>> = {
 		"Answer one typed question about the month from the confirmed entries: a customer's balance, the month's totals, or the unresolved days. Computed in code, with the entries it used and an as-of time. Not for any other question.",
 	input: AskInput,
 	annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	action: "read",
 	async execute({ month, query }, ctx) {
 		const books = await readMonth(ctx, month);
 		if (!books) return refusal("NOT_AVAILABLE");
@@ -196,14 +212,18 @@ export const askBooks: LedgerTool<z.infer<typeof AskInput>> = {
 		const rules = [cite(11), cite(12)];
 		const unresolvedDays = daysOf(month).filter((d) => !books.days[d]);
 		if (query.kind === "unresolved_days") return result({ month, unresolvedDays, asOf, citations: [], rules });
+		const before = await readOpening(ctx, month);
+		if ("refused" in before) return refusal(before.refused, before.detail);
 		if (query.kind === "month_totals") {
+			const opening = sumRupees(before.balances.map((b) => b.amount));
 			const credits = sumRupees(books.entries.filter((e) => e.direction === "credit").map((e) => e.amount.amount));
 			const payments = sumRupees(books.entries.filter((e) => e.direction === "payment").map((e) => e.amount.amount));
 			return result({
 				month,
+				opening: { amount: formatPkr(opening), currency: "PKR" },
 				credits: { amount: formatPkr(credits), currency: "PKR" },
 				payments: { amount: formatPkr(payments), currency: "PKR" },
-				outstanding: { amount: formatPkr(credits - payments), currency: "PKR" },
+				outstanding: { amount: formatPkr(opening + credits - payments), currency: "PKR" },
 				asOf,
 				complete: unresolvedDays.length === 0,
 				citations: books.entries.map((e) => e.entryId),
@@ -211,7 +231,7 @@ export const askBooks: LedgerTool<z.infer<typeof AskInput>> = {
 			});
 		}
 		const own = books.entries.filter((e) => e.account === query.account);
-		const t = totalsByAccount(own)[0];
+		const t = totalsByAccount(own, before.balances.filter((b) => b.account === query.account))[0];
 		return result({
 			month,
 			account: query.account,

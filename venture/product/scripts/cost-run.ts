@@ -8,10 +8,10 @@
 // measured. Every customer, page and amount here is generated: no real person or shop.
 //
 // Run: npm run cost:run   (writes docs/cost-run-results.json)
+import { photoSha256 } from "../src/evidence.ts";
 import { PGlite } from "@electric-sql/pglite";
 import { writeFileSync } from "node:fs";
 import { z } from "zod";
-import { sha256Hex } from "../src/crypto.ts";
 import { createNativeNeonAdapter, type SqlClient } from "../src/dsor/adapters/native-neon.ts";
 import { Door } from "../src/dsor/door.ts";
 import { scriptedExtractor, type RecordedExtraction } from "../src/extraction.ts";
@@ -169,7 +169,7 @@ async function main() {
 			}
 			lines += page.length;
 			const bytes = Buffer.from(`synthetic page job ${job} day ${day}`).toString("base64");
-			const submitted = await tool("submit_page_photo", { day, photo: { sha256: await sha256Hex(bytes), contentType: "image/jpeg", base64: bytes } }, { lines: page });
+			const submitted = await tool("submit_page_photo", { day, photo: { sha256: (await photoSha256(bytes))!, contentType: "image/jpeg", base64: bytes } }, { lines: page });
 			const duplicateAnswers: unknown[] = [];
 			if (submitted.kind === "result" && ((submitted.output.flags as number) > 0 || (submitted.output.duplicates as number) > 0)) {
 				// The worker shows the check and asks; the owner answers every question in one reply.

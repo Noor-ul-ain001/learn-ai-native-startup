@@ -77,6 +77,10 @@ export async function checkStatement(port: UdhaarBookPort, scope: TenantScope, s
 	if (opening + credits - payments !== rupees(statement.closing)) {
 		return `opening ${statement.opening} + credits ${statement.credits} - payments ${statement.payments} is ${formatPkr(opening + credits - payments)}, not the closing ${statement.closing}`;
 	}
+	const before = await port.openingFor(scope, statement.month);
+	if (before.state !== "known") return `${before.month} is not closed yet, so the opening balance can't be known`;
+	const owed = before.balances.find((b) => b.account === statement.account)?.amount ?? "0";
+	if (rupees(owed) !== opening) return `the opening balance is ${owed}, not ${statement.opening}`;
 	const month = await port.readMonth(scope, statement.month);
 	const own = month.entries.filter((e) => e.account === statement.account);
 	const fromEntries = {
@@ -210,6 +214,43 @@ export const OPERATIONS = {
 			if (month.days[input.day]) throw new Refusal("DAY_ALREADY_CONFIRMED", `${input.day} is already ${month.days[input.day]}`);
 		},
 		execute: (port, scope, input, key) => port.markNoUdhaar(scope, input, key),
+	}),
+
+	read_opening: op({
+		name: "read_opening",
+		kind: "read",
+		roles: READERS,
+		input: z.object({ month: Month }),
+		rules: [5, 11, 19],
+		semantics: "READ_ONLY",
+		downstreamIdempotent: true,
+		execute: (port, scope, input) => port.openingFor(scope, input.month),
+	}),
+
+	// What customers already owed when the shop started: the owner's own list, approved by the owner.
+	import_opening_balances: op({
+		name: "import_opening_balances",
+		kind: "write",
+		roles: OWNER,
+		input: z.object({
+			month: Month,
+			balances: z.array(z.object({ label: z.string().min(1).max(120), amount: z.string().regex(/^-?[1-9]\d{0,10}$/) })).min(1).max(2_000),
+			sourceSha256: z.string().regex(/^[0-9a-f]{64}$/),
+		}),
+		rules: [5, 11, 12, 18, 19, 20],
+		semantics: "IDEMPOTENT",
+		requiresApproval: true,
+		exclusiveOver: () => "opening",
+		downstreamIdempotent: true,
+		evidence: (input) => [`opening-list:sha256:${input.sourceSha256}`],
+		precondition: async (port, scope, input) => {
+			if (new Set(input.balances.map((b) => b.label)).size !== input.balances.length) throw new Refusal("INVALID_INPUT", "a customer is on the list twice");
+			const before = await port.openingFor(scope, input.month);
+			if (before.state !== "known" || before.balances.length > 0 || (await port.readPeriod(scope, input.month)) || (await port.listStatements(scope, input.month)).some((s) => s.status === "approved")) {
+				throw new Refusal("OPENING_ALREADY_SET", "opening balances can be brought in once, for the shop's first month, before any statement is approved");
+			}
+		},
+		execute: (port, scope, input, key) => port.importOpening(scope, { month: input.month, balances: input.balances }, key),
 	}),
 
 	save_statement_draft: op({

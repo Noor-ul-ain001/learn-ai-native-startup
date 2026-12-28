@@ -4,16 +4,17 @@
 // to; every read of the shop's books still goes through the governed door under row-level security.
 import type { SqlClient } from "../dsor/adapters/native-neon.ts";
 import { sha256Hex } from "../crypto.ts";
-import { CODE_TTL_MS, type PhoneLinkStore } from "./whatsapp.ts";
+import { CODE_TTL_MS, LINK_TRIES, LINK_WINDOW_MS, type PhoneLinkStore } from "./whatsapp.ts";
 
 export const phoneLinksSql = `
 create table if not exists phone_links (phone_hash text primary key, company_id text not null, user_id text not null, linked_at timestamptz not null default now());
 create unique index if not exists phone_links_member on phone_links (company_id, user_id);
 create table if not exists phone_link_codes (code_hash text primary key, company_id text not null, user_id text not null, expires_at bigint not null, used boolean not null default false);
+create table if not exists phone_link_tries (phone_hash text primary key, since bigint not null, n int not null);
 create table if not exists channel_inbox (message_id text primary key, received_at timestamptz not null default now());
 `;
 
-export function createNeonPhoneLinks(sql: SqlClient): PhoneLinkStore & { migrate(): Promise<void>; claim(messageId: string): Promise<boolean> } {
+export function createNeonPhoneLinks(sql: SqlClient): PhoneLinkStore & { migrate(): Promise<void>; claim(messageId: string): Promise<boolean>; release(messageId: string): Promise<void> } {
 	return {
 		async migrate() {
 			await sql.exec(phoneLinksSql);
@@ -41,6 +42,19 @@ export function createNeonPhoneLinks(sql: SqlClient): PhoneLinkStore & { migrate
 		},
 		async unlink(phoneHash) {
 			await sql.query("delete from phone_links where phone_hash = $1", [phoneHash]);
+		},
+		async mayTry(phoneHash, now) {
+			// One statement, so two attempts at once are both counted.
+			const { rows } = await sql.query(
+				`insert into phone_link_tries (phone_hash, since, n) values ($1, $2, 1) on conflict (phone_hash) do update set
+				   n = case when phone_link_tries.since <= $3 then 1 else phone_link_tries.n + 1 end,
+				   since = case when phone_link_tries.since <= $3 then excluded.since else phone_link_tries.since end returning n`,
+				[phoneHash, now, now - LINK_WINDOW_MS],
+			);
+			return Number(rows[0]!.n) <= LINK_TRIES;
+		},
+		async release(messageId) {
+			await sql.query("delete from channel_inbox where message_id = $1", [messageId]);
 		},
 		async claim(messageId) {
 			const { rows } = await sql.query("insert into channel_inbox (message_id) values ($1) on conflict do nothing returning message_id", [messageId]);

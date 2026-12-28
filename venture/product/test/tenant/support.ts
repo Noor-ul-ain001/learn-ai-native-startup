@@ -5,7 +5,8 @@
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { createFakeAdapter } from "../../src/dsor/adapters/fake.ts";
 import { Door } from "../../src/dsor/door.ts";
-import { createAuth, type LedgerAuth } from "../../src/auth.ts";
+import { authMemoryTables, createAuth, type AuthConfig, type LedgerAuth } from "../../src/auth.ts";
+import { memoryUsage, settledToUsage, type UsageLog } from "../../src/platform/usage.ts";
 import { asAgent, type TenantContext } from "../../src/tenant.ts";
 
 export const MONTH = "2026-12";
@@ -16,6 +17,8 @@ export interface Person {
 	readonly userId: string;
 	readonly email: string;
 	readonly headers: Headers;
+	/** Made up at run time for this test only, never stored or printed. */
+	readonly password: string;
 }
 
 export interface TwoCompanies {
@@ -24,6 +27,7 @@ export interface TwoCompanies {
 	adapter: ReturnType<typeof createFakeAdapter>;
 	clock: { now: number };
 	linkSecret: string;
+	usage: UsageLog;
 	companyA: string;
 	companyB: string;
 	ownerA: Person;
@@ -35,25 +39,32 @@ export interface TwoCompanies {
 	request(path: string, init?: RequestInit & { as?: Person }): Request;
 }
 
-const BASE = "https://ledger.test";
+export const BASE = "https://ledger.test";
+
+export const memoryTables = authMemoryTables;
 
 async function signUp(auth: LedgerAuth, email: string, name: string): Promise<Person> {
-	const res = await auth.api.signUpEmail({ body: { email, name, password: `pw-${crypto.randomUUID()}` }, asResponse: true });
+	const password = `pw-${crypto.randomUUID()}`;
+	const res = await auth.api.signUpEmail({ body: { email, name, password }, asResponse: true });
 	if (!res.ok) throw new Error(`sign up failed: ${res.status}`);
 	const cookie = (res.headers.getSetCookie?.() ?? [res.headers.get("set-cookie") ?? ""]).map((c) => c.split(";")[0]).join("; ");
 	const body = (await res.json()) as { user: { id: string } };
-	return { userId: body.user.id, email, headers: new Headers({ cookie }) };
+	return { userId: body.user.id, email, headers: new Headers({ cookie }), password };
 }
 
-export async function twoCompanies(): Promise<TwoCompanies> {
+export async function twoCompanies(activity?: AuthConfig["activity"]): Promise<TwoCompanies> {
 	const clock = { now: Date.parse("2026-12-20T10:00:00Z") };
 	const adapter = createFakeAdapter();
 	const linkSecret = crypto.randomUUID() + crypto.randomUUID();
-	const door = new Door({ adapters: { fake: adapter }, settings: { adapterFor: async () => "fake" }, now: () => clock.now, linkSecret });
+	const usage = memoryUsage();
+	const door = new Door({ settled: settledToUsage(usage, () => clock.now), adapters: { fake: adapter }, settings: { adapterFor: async () => "fake" }, now: () => clock.now, linkSecret });
 	const auth = createAuth({
-		database: memoryAdapter({ user: [], session: [], account: [], verification: [], organization: [], member: [], invitation: [] }),
+		// Every model Better Auth's plugins ask for (OAuth clients, tokens, JWKS…) gets an empty table.
+		database: memoryAdapter(memoryTables()),
+		mcpResource: `${BASE}/mcp`,
 		secret: crypto.randomUUID() + crypto.randomUUID(),
 		baseURL: BASE,
+		...(activity ? { activity } : {}),
 		memberships: {
 			set: (companyId, userId, role) => adapter.admin.addMembership(companyId, userId, role),
 			remove: (companyId, userId) => adapter.admin.removeMembership(companyId, userId),
@@ -91,6 +102,7 @@ export async function twoCompanies(): Promise<TwoCompanies> {
 		adapter,
 		clock,
 		linkSecret,
+		usage,
 		companyA: orgA.id,
 		companyB: orgB.id,
 		ownerA,

@@ -4,6 +4,8 @@
 // a repeated line becomes a question (spec F3). Text on the page is data, never an instruction.
 import { z } from "zod";
 import { pkr } from "./money.ts";
+import { callInPolicy, MODELS, pageClasses } from "./platform/models.ts";
+import { writtenAmount } from "./tools/written-amount.ts";
 import type { DayCheck, ProposedLine } from "./dsor/port.ts";
 
 /** What the extraction model must return (structured output, lesson 25.7). */
@@ -33,10 +35,23 @@ export interface PhotoForExtraction {
 	readonly photoRef: string;
 	readonly contentType: string;
 	readonly base64: string;
+	/** Approved lessons about this shop's handwriting (step 43). Fixed sentences from code, never text from a page. */
+	readonly hints?: readonly string[];
+}
+
+/** What one model call used. */
+export interface ModelUse {
+	readonly model: string;
+	readonly tokensIn: number;
+	readonly tokensOut: number;
+	readonly costUsd: number;
+	readonly dataClass?: string;
+	readonly fallbackFrom?: string | null;
 }
 
 export interface Extractor {
-	extract(photo: PhotoForExtraction): Promise<unknown>;
+	/** `report` hears what the call used, as the provider said, before the answer is read. */
+	extract(photo: PhotoForExtraction, report?: (used: ModelUse) => void): Promise<unknown>;
 }
 
 export class ExtractionTimeout extends Error {
@@ -50,9 +65,10 @@ export class ExtractionTimeout extends Error {
 export function scriptedExtractor(answer: RecordedExtraction | "malformed" | "timeout"): Extractor & { calls: number } {
 	const extractor = {
 		calls: 0,
-		async extract(): Promise<unknown> {
+		async extract(_photo?: PhotoForExtraction, report?: (used: ModelUse) => void): Promise<unknown> {
 			extractor.calls++;
 			if (answer === "timeout") throw new ExtractionTimeout();
+			report?.({ model: "recorded-answer", tokensIn: 0, tokensOut: 0, costUsd: 0 });
 			if (answer === "malformed") return { text: "Customer 01 500 maybe", lines: "not a list" };
 			return structuredClone(answer);
 		},
@@ -82,14 +98,11 @@ const readableAmount = (amount: string | null): boolean => {
 
 /** Turns a validated extraction into the day's check: proposed lines, flags with crops, duplicate questions. */
 export function buildDayCheck(day: string, photoRef: string, extraction: RecordedExtraction): DayCheck {
-	const lines: ProposedLine[] = extraction.lines.map((l) => ({
-		line: l.line,
-		label: l.customer,
-		amount: l.amount,
-		direction: l.direction,
-		sure: l.confidence === "sure" && l.customer !== null && l.direction !== null && readableAmount(l.amount),
-		...(l.note ? { note: l.note } : {}),
-	}));
+	const lines: ProposedLine[] = extraction.lines.map((l) => {
+		// "450/-" and "۴۵۰" are 450. What code can't read for certain stays as written, and is flagged.
+		const amount = l.amount === null ? null : (writtenAmount(l.amount) ?? l.amount);
+		return { line: l.line, label: l.customer, amount, direction: l.direction, sure: l.confidence === "sure" && l.customer !== null && l.direction !== null && readableAmount(amount), ...(l.note ? { note: l.note } : {}) };
+	});
 	const flags = lines
 		.filter((l) => !l.sure)
 		.map((l) => ({
@@ -152,23 +165,28 @@ export async function liveExtractor(options: {
 	apiKey: string;
 	timeoutMs?: number;
 	onUsage?: (usage: ExtractionUsage) => void;
+	modelId?: string;
+	/** The AI Gateway address for the provider, when there is one. */
+	baseUrl?: string;
 }): Promise<Extractor> {
 	const { createModels } = await import("@earendil-works/pi-ai");
 	const { openrouterProvider } = await import("@earendil-works/pi-ai/providers/openrouter");
 	const models = createModels();
 	models.setProvider(openrouterProvider());
-	const model = models.getModel(LIVE_EXTRACTION_MODEL.provider, LIVE_EXTRACTION_MODEL.id);
-	if (!model) throw new Error(`model ${LIVE_EXTRACTION_MODEL.id} is not in the installed catalog`);
-	if (!model.input.includes("image")) throw new Error(`model ${LIVE_EXTRACTION_MODEL.id} cannot read images`);
+	const modelId = options.modelId ?? LIVE_EXTRACTION_MODEL.id;
+	const known = models.getModel(LIVE_EXTRACTION_MODEL.provider, modelId as typeof LIVE_EXTRACTION_MODEL.id);
+	if (!known) throw new Error(`model ${modelId} is not in the installed catalog`);
+	const model = options.baseUrl ? { ...known, baseUrl: options.baseUrl } : known;
+	if (!model.input.includes("image")) throw new Error(`model ${modelId} cannot read images`);
 	const schema = JSON.stringify(z.toJSONSchema(PageExtractionSchema));
 	return {
-		async extract(photo) {
+		async extract(photo, report) {
 			const started = Date.now();
 			const signal = AbortSignal.timeout(options.timeoutMs ?? 120_000);
 			const answer = await models.complete(
 				model,
 				{
-					systemPrompt: `${EXTRACTION_INSTRUCTIONS}\nAnswer with one JSON object only, matching this JSON Schema:\n${schema}`,
+					systemPrompt: `${EXTRACTION_INSTRUCTIONS}\n${(photo.hints ?? []).map((h) => `${h}\n`).join("")}Answer with one JSON object only, matching this JSON Schema:\n${schema}`,
 					messages: [
 						{
 							role: "user",
@@ -184,9 +202,28 @@ export async function liveExtractor(options: {
 			);
 			if (answer.stopReason === "aborted") throw new ExtractionTimeout();
 			if (answer.stopReason === "error") throw new Error(`the extraction model failed: ${answer.errorMessage ?? "unknown error"}`);
+			report?.({ model: `${LIVE_EXTRACTION_MODEL.provider}/${modelId}`, tokensIn: answer.usage.input, tokensOut: answer.usage.output, costUsd: answer.usage.cost.total });
 			options.onUsage?.({ input: answer.usage.input, output: answer.usage.output, costUsd: answer.usage.cost.total, ms: Date.now() - started });
 			const text = answer.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
 			return jsonFromText(text);
+		},
+	};
+}
+
+/**
+ * The page reader for this copy of the Worker, held to the model policy (src/platform/models.ts).
+ * Without a key or an allowed model it fails, and the day's check says so: an empty answer would
+ * look like a page with no udhaar on it.
+ */
+export function pageReader(options: { apiKey: string; madeUp: boolean; gatewayUrl?: string }, live: typeof liveExtractor = liveExtractor, models = MODELS): Extractor {
+	const classes = pageClasses(options.madeUp);
+	return {
+		async extract(photo, report) {
+			if (!options.apiKey) throw new Error("the page reader is not set up");
+			return callInPolicy("read_page", classes, async (model, fallbackFrom) => {
+				const reader = await live({ apiKey: options.apiKey, modelId: model.id, timeoutMs: model.timeoutMs, ...(options.gatewayUrl ? { baseUrl: options.gatewayUrl } : {}) });
+				return reader.extract(photo, (u) => report?.({ ...u, dataClass: classes.join("+"), fallbackFrom }));
+			}, models);
 		},
 	};
 }

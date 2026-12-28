@@ -2,6 +2,7 @@
 // list the worker loads (src/ksor/admitted-rules.json). Only documents with status `stable` that the
 // build admitted to an audience get in; drafts (rules 4, 7 and 14 today) never reach the worker.
 // Run after every `ksor build`: `npm run ksor:rules`. The worker never reads venture/ksor/ at run time.
+import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +12,7 @@ const ksor = join(here, "..", "..", "ksor");
 const lock = JSON.parse(await readFile(join(ksor, "build.lock.json"), "utf8"));
 
 const rules = [];
+const texts = [];
 for (const doc of lock.documents) {
 	if (!doc.path.startsWith("rules/") || doc.path.endsWith("index.md")) continue;
 	if (doc.status !== "stable" || !Array.isArray(doc.admitted) || doc.admitted.length === 0) continue;
@@ -19,6 +21,11 @@ for (const doc of lock.documents) {
 	const order = Number(/^order:\s*(\d+)$/m.exec(text)?.[1]);
 	if (!Number.isInteger(order)) throw new Error(`${doc.path}: no order in its front matter`);
 	// The version is the admitted document's own hash: any edit to the rule is a new version.
+	if (createHash("sha256").update(text).digest("hex") !== doc.sha256) throw new Error(`${doc.path}: changed since the last ksor build`);
+	// What search indexes (step 32): the admitted text without its front matter, line for line.
+	const lines = text.split(/\r?\n/);
+	const body = lines.indexOf("---", 1) + 1;
+	texts.push({ path: doc.path, version: doc.sha256.slice(0, 12), title, text: lines.map((l, i) => (i < body ? "" : l)).join("\n") });
 	rules.push({ order, path: doc.path, title, status: doc.status, version: doc.sha256.slice(0, 12) });
 }
 rules.sort((a, b) => a.order - b.order);
@@ -30,4 +37,5 @@ const out = {
 	rules,
 };
 await writeFile(join(here, "..", "src", "ksor", "admitted-rules.json"), `${JSON.stringify(out, null, "\t")}\n`);
+await writeFile(join(here, "..", "src", "ksor", "admitted-texts.json"), `${JSON.stringify(texts, null, "\t")}\n`);
 console.log(`admitted ${rules.length} rules: ${rules.map((r) => r.order).join(", ")}`);

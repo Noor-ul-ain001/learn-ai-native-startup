@@ -91,7 +91,7 @@ describe("F2: an unreadable or uncertain line", () => {
 		expect(output(blocked)).toMatchObject({ code: "NEEDS_ANSWERS", unanswered: [2] });
 		const answered = await app.tool("confirm_day", {
 			day: DAY_1,
-			corrections: [{ line: 2, account: "C02", label: "Customer 02", amount: { amount: "1150", currency: "PKR" }, direction: "credit" }],
+			corrections: [{ line: 2, account: "C02", label: "Customer 02", amount: "1150", direction: "credit" }],
 			duplicateAnswers: [],
 		});
 		const done = output(await ownerDecides(answered, "approve"));
@@ -206,7 +206,7 @@ describe("F8: concurrent corrections, or a correction for a confirmed day", () =
 		const late = output(
 			await app.tool("confirm_day", {
 				day: DAY_1,
-				corrections: [{ line: 1, account: "C01", label: "Customer 01", amount: { amount: "600", currency: "PKR" }, direction: "credit" }],
+				corrections: [{ line: 1, account: "C01", label: "Customer 01", amount: "600", direction: "credit" }],
 				duplicateAnswers: [],
 			}),
 		);
@@ -217,11 +217,11 @@ describe("F8: concurrent corrections, or a correction for a confirmed day", () =
 
 describe("F9: zero, negative, fractional, foreign or charge-like amounts", () => {
 	it.each([
-		[{ amount: "0", currency: "PKR" }, "credit"],
-		[{ amount: "-50", currency: "PKR" }, "credit"],
-		[{ amount: "99.5", currency: "PKR" }, "credit"],
-		[{ amount: "20", currency: "USD" }, "credit"],
-		[{ amount: "100", currency: "PKR" }, "interest"],
+		["0", "credit"],
+		["-50", "credit"],
+		["99.5", "credit"],
+		["20 USD", "credit"],
+		["100", "interest"],
 	])("refuses %j as %s", async (amount, direction) => {
 		await app.tool("submit_page_photo", { day: DAY_1, photo: fakePhoto("f9") }, undefined, page({ line: 1, customer: "Customer 01", amount: null, direction: null, confidence: "unsure" }));
 		const refused = output(await app.tool("confirm_day", { day: DAY_1, corrections: [{ line: 1, account: "C01", label: "Customer 01", amount, direction }], duplicateAnswers: [] }));
@@ -237,7 +237,7 @@ describe("F10: an ambiguous customer, or goods collected by a child", () => {
 		expect(check.flags).toEqual([expect.objectContaining({ line: 1 })]);
 		const parked = await app.tool("confirm_day", {
 			day: DAY_1,
-			corrections: [{ line: 1, account: "C06-B", label: "Customer 06 (second)", amount: { amount: "300", currency: "PKR" }, direction: "credit", collectedBy: "Customer 06's child" }],
+			corrections: [{ line: 1, account: "C06-B", label: "Customer 06 (second)", amount: "300", direction: "credit", collectedBy: "Customer 06's child" }],
 			duplicateAnswers: [],
 		});
 		await ownerDecides(parked, "approve");

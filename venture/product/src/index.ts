@@ -2,8 +2,14 @@
 // run); step 18's durable udhaar worker is LedgerWorker, one Durable Object per conversation.
 // Learning code only: local, made-up data, never deployed for customers (decision log).
 import { linkConversation } from "./approvals.ts";
+import { decideBySignedLink, viewSignedLink } from "./approvals-http.ts";
+import { deliverToFeed } from "./mcp/events.ts";
+import { correlationId, jobOfInput } from "./platform/usage.ts";
+import { notifyCloseVia } from "./process/close-notify.ts";
 import { startClose, workflowInstanceId, type CloseParams } from "./process/close-process.ts";
+import { eachAlone } from "./process/each.ts";
 import { consumeOutboxEvent, relayOutbox } from "./process/outbox.ts";
+import { upkeep } from "./process/upkeep.ts";
 import { processRuntime } from "./process/runtime.ts";
 import { acceptPaymentEvent, verifyWebEvent } from "./process/web-events.ts";
 import type { PendingOutboxEvent } from "./ssor/case-file.ts";
@@ -16,6 +22,8 @@ export { LedgerWorker } from "./worker/ledger-worker.ts";
 // Step 19: the month-end close as a Workflow, and the coordinator (budget, locks, stop switch).
 export { MonthlyClose } from "./process/monthly-close-workflow.ts";
 export { Coordinator } from "./process/coordinator-object.ts";
+// Step 22: each person's half-finished reviews.
+export { ReviewDrafts } from "./screens/drafts-object.ts";
 
 const CLOSE_CONVERSATION = /^close-(\d{4}-\d{2})$/;
 const RESEND_AFTER_MS = 5 * 60_000;
@@ -72,9 +80,39 @@ export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
 		if (url.pathname === "/health") return Response.json({ ok: true });
+		if (url.pathname === "/status" && request.method === "GET") {
+			const { statusPage } = await import("./pages/status-page.ts");
+			return statusPage(async () => {
+				const rt = await processRuntime(env);
+				try {
+					await rt.sql?.query("select 1");
+				} finally {
+					await rt.close();
+				}
+			});
+		}
+		// Step 21: the connector's sign-in and consent pages (Better Auth's OAuth provider sends people here).
+		if ((url.pathname === "/sign-in" || url.pathname === "/consent") && request.method === "GET") {
+			const { signInPage, consentPage } = await import("./pages/oauth-pages.ts");
+			return url.pathname === "/sign-in" ? signInPage(url.searchParams.get("next")) : consentPage();
+		}
+		// Step 22: the approval page, the same React component as the review screen in the chat.
+		if (url.pathname === "/approve" && request.method === "GET") {
+			const { approvePage } = await import("./pages/approve-page.ts");
+			return approvePage();
+		}
+		if (url.pathname === "/approvals/view" && request.method === "POST") {
+			const body = (await request.json().catch(() => null)) as { link?: unknown } | null;
+			const rt = await processRuntime(env);
+			try {
+				return await viewSignedLink(rt.door, body?.link);
+			} finally {
+				await rt.close();
+			}
+		}
 		// Step 20: Better Auth (/api/auth/*), the slice's API (/api/v1/*) and the WhatsApp channel.
 		// Loaded only for these routes: Better Auth is large, and the other routes never need it.
-		if (/^\/(api\/auth|api\/v1)\/|^\/channels\/whatsapp$/.test(url.pathname)) {
+		if (/^\/(api\/auth|api\/v1)\/|^\/channels\/whatsapp$|^\/mcp$|^\/\.well-known\/oauth-(protected-resource|authorization-server)/.test(url.pathname)) {
 			const { customerDoor } = await import("./customer-door.ts");
 			const door = await customerDoor(request, env);
 			if (door) return door;
@@ -85,13 +123,28 @@ export default {
 		// The owner's signed link: the link alone is the proof; the door in the object verifies it.
 		if (url.pathname === "/approvals" && request.method === "POST") {
 			const body = await request.text();
-			const link = (JSON.parse(body || "{}") as { link?: unknown }).link;
+			let sent: { link?: unknown; decision?: unknown; reason?: unknown };
+			try {
+				sent = (JSON.parse(body) ?? {}) as typeof sent;
+			} catch {
+				return Response.json({ error: "invalid body" }, { status: 400 });
+			}
+			const link = sent.link;
 			const parts = typeof link === "string" ? link.split(".") : [];
 			const conversation = typeof link === "string" ? linkConversation(link) : undefined;
+			// A pass from the review screen's page belongs to no waiting conversation: decided and carried out here.
+			if (typeof link === "string" && parts.length === 7 && !conversation) {
+				const rt = await processRuntime(env);
+				try {
+					return await decideBySignedLink(rt.door, link, sent, notifyCloseVia(env.MONTHLY_CLOSE as unknown as { get(id: string): Promise<unknown> }));
+				} finally {
+					await rt.close();
+				}
+			}
 			const companyId = parts[1] ?? "";
 			if (!conversation || !ID.test(conversation) || !ID.test(companyId)) return Response.json({ error: "invalid link" }, { status: 403 });
 			const close = CLOSE_CONVERSATION.exec(conversation);
-			if (close) return decideClose(env, link as string, companyId, close[1]!, JSON.parse(body) as { decision?: unknown; reason?: unknown });
+			if (close) return decideClose(env, link as string, companyId, close[1]!, sent);
 			const stub = env.LedgerWorker.get(env.LedgerWorker.idFromName(objectName(companyId, conversation)));
 			return stub.fetch(new Request("https://ledger-worker/approvals", { method: "POST", headers: { "content-type": "application/json" }, body }));
 		}
@@ -120,7 +173,10 @@ export default {
 			}
 		}
 
-		// The owner asks for the month's close (until step 20, the test shop's session only).
+		// Step 18 and 19's own session token, from before sign-in: only the hard tests hold one, so these two
+		// routes are closed everywhere else. People use /api/v1, the connector and the channel.
+		if (!testHooks && /^\/(close|conversations)\//.test(url.pathname)) return new Response("Not found", { status: 404 });
+
 		const closeStart = /^\/close\/(\d{4}-\d{2})$/.exec(url.pathname);
 		if (closeStart && request.method === "POST") {
 			const token = (request.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
@@ -134,7 +190,7 @@ export default {
 			const rt = await processRuntime(env);
 			try {
 				const started = await startClose(
-					{ workflow: env.MONTHLY_CLOSE as unknown as Parameters<typeof startClose>[0]["workflow"], caseFile: rt.caseFile, now: () => Date.now() },
+					{ workflow: env.MONTHLY_CLOSE as unknown as Parameters<typeof startClose>[0]["workflow"], caseFile: rt.caseFile, now: () => Date.now(), ...(rt.platform ? { crew: rt.platform.crew } : {}) },
 					{ companyId: tenant.companyId, month: closeStart[1]!, ownerUserId: tenant.userId, source: { kind: "person", userId: tenant.userId, role: "shop_owner" } },
 				);
 				return Response.json(started, { status: started.created ? 201 : 200 });
@@ -174,14 +230,16 @@ export default {
 		try {
 			if (controller.cron === CLOSE_CRON) {
 				const month = previousMonth(controller.scheduledTime);
-				for (const shop of await rt.shopOwners()) {
+				await eachAlone(await rt.shopOwners(), async (shop) => {
 					await startClose(
-						{ workflow: env.MONTHLY_CLOSE as unknown as Parameters<typeof startClose>[0]["workflow"], caseFile: rt.caseFile, now: () => Date.now() },
+						{ workflow: env.MONTHLY_CLOSE as unknown as Parameters<typeof startClose>[0]["workflow"], caseFile: rt.caseFile, now: () => Date.now(), ...(rt.platform ? { crew: rt.platform.crew } : {}) },
 						{ companyId: shop.companyId, month, ownerUserId: shop.ownerUserId, source: { kind: "system", system: "cron" } },
 					);
-				}
+				}, (shop, error) => console.error(JSON.stringify({ event: "close_not_started", companyId: shop.companyId, month, kind: error instanceof Error ? error.name : "unknown" })));
 			}
 			await relayOutbox(rt.store, { send: async (m) => void (await env.OUTBOX.send(m)) }, Date.now(), RESEND_AFTER_MS);
+			await rt.platform?.webhooks.deliverDue(Date.now());
+			await upkeep(rt, controller.scheduledTime, (env.RETENTION_JOB as string) === "on");
 		} finally {
 			await rt.close();
 		}
@@ -191,12 +249,21 @@ export default {
 	async queue(batch: MessageBatch<PendingOutboxEvent>, env: Env): Promise<void> {
 		const rt = await processRuntime(env);
 		try {
-			for (const message of batch.messages) {
+			await eachAlone(batch.messages, async (message) => {
 				// No channel reaches the owner until step 20 (WhatsApp): delivery is logged by event ID only,
 				// never with the link or the owner's ID.
-				await consumeOutboxEvent({ store: rt.store, deliver: async (e) => console.log(`outbox deliver ${e.type} ${e.eventId}`), now: () => Date.now() }, message.body);
+				await consumeOutboxEvent({ store: rt.store, deliver: async (e) => {
+					if (!(await deliverToFeed(rt.feed, e))) console.log(JSON.stringify({ event: "outbox_deliver", type: e.type, eventId: e.eventId, correlationId: await correlationId(e.companyId, jobOfInput(e.payload) ?? e.eventId) }));
+					// The shop's own systems hear that the close is ready; the sweep sends it.
+					const month = e.payload.month;
+					if (e.type === "close.ready_to_approve" && typeof month === "string") await rt.platform?.webhooks.enqueue(e.companyId, { id: e.eventId, type: "close.ready", at: e.createdAt, data: { month } });
+				}, now: () => Date.now() }, message.body);
 				message.ack();
-			}
+			}, (message, error) => {
+				// Only this message is tried again; after its retries the Queue puts it in the dead letters.
+				console.error(JSON.stringify({ event: "outbox_not_handled", eventId: message.body.eventId, kind: error instanceof Error ? error.name : "unknown" }));
+				message.retry();
+			});
 		} finally {
 			await rt.close();
 		}

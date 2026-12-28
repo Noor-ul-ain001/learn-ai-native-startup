@@ -86,7 +86,18 @@ export interface Period {
 	readonly totals: Record<string, string>;
 }
 
+/**
+ * What each customer owed when a month began: the last closed month's totals, or for a shop's first
+ * month the balances its owner brought in. While an earlier month is still open it can't be known.
+ */
+export type Opening =
+	| { readonly state: "known"; readonly balances: readonly { account: string; label: string; amount: string }[] }
+	| { readonly state: "earlier_month_open"; readonly month: string };
+
 export interface UdhaarBookPort {
+	openingFor(scope: TenantScope, month: string): Promise<Opening>;
+	/** Once for each shop, before its first close. */
+	importOpening(scope: TenantScope, input: { month: string; balances: readonly { label: string; amount: string }[] }, key: string): Promise<{ imported: boolean; customers: number }>;
 	membership(scope: TenantScope, userId: string): Promise<Role | null>;
 	openAssignment(scope: TenantScope, input: { conversation: string; startedAt: number }, key: string): Promise<{ created: boolean }>;
 	storePagePhoto(scope: TenantScope, input: { day: string; sha256: string; contentType: string; bytes: string }, key: string): Promise<{ photoRef: string; created: boolean }>;

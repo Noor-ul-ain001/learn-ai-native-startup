@@ -30,8 +30,16 @@ create unique index if not exists case_records_superseded_once on case_records (
 create table if not exists inbox (company_id text not null, consumer text not null, event_id text not null, accepted_at bigint not null, primary key (company_id, consumer, event_id));
 create table if not exists outbox (company_id text not null, event_id text not null, type text not null, payload jsonb not null, created_at bigint not null, sent_at bigint,
   primary key (company_id, event_id));
+create index if not exists outbox_unsent on outbox (created_at) where sent_at is null;
+create index if not exists case_records_matter on case_records (company_id, matter_id, seq);
 
-create or replace function case_records_append_only() returns trigger language plpgsql as $f$ begin raise exception 'the case file is append-only'; end $f$;
+create or replace function case_records_append_only() returns trigger language plpgsql as $f$ begin
+  -- One exception (step 30): an erasure, run by the database owner, may blank what a record said. The app role has no update right at all.
+  if tg_op = 'UPDATE' and current_setting('app.erasure', true) = 'on' and new.summary = '[erased]' and new.data is null and new.evidence is null
+    and (new.seq, new.record_id, new.company_id, new.matter_id, new.kind, new.origin, new.valid_at, new.recorded_at, new.ksor, new.supersedes, new.idem_key)
+      is not distinct from (old.seq, old.record_id, old.company_id, old.matter_id, old.kind, old.origin, old.valid_at, old.recorded_at, old.ksor, old.supersedes, old.idem_key)
+  then return new; end if;
+  raise exception 'the case file is append-only'; end $f$;
 drop trigger if exists case_records_append_only on case_records;
 create trigger case_records_append_only before update or delete on case_records for each row execute function case_records_append_only();
 

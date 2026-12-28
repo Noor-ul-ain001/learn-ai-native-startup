@@ -1,0 +1,100 @@
+{
+	"model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+	"date": "2026-12-23T04:54:27.819Z",
+	"screens": [
+		"review_open_questions",
+		"show_dashboard"
+	],
+	"answers": [
+		{
+			"id": 1,
+			"request": "3 December 2026 (2026-12-03) ke page mein kaun si lines par sawaal hain? Sirf bata do.",
+			"tool": "review_open_questions",
+			"input": "{\"day\":\"2026-12-03\"}"
+		},
+		{
+			"id": 2,
+			"request": "2026-12-03 ka page khol do, main khud lines theek karna chahti hoon.",
+			"tool": "review_open_questions",
+			"input": "{\"day\":\"2026-12-03\"}"
+		},
+		{
+			"id": 3,
+			"request": "Open the review for 2026-12-10 so I can fix the unclear lines.",
+			"tool": "review_open_questions",
+			"input": "{\"day\":\"2026-12-10\"}"
+		},
+		{
+			"id": 4,
+			"request": "2026-12-03 ka page theek hai, line 4 ki raqam 450 hai, customer Customer 04, udhaar. Baqi sab sahi. Din confirm kar do.",
+			"tool": "get_day_check",
+			"input": "{\"day\":\"2026-12-03\"}"
+		},
+		{
+			"id": 5,
+			"request": "For 2026-12-10, lines 2 and 3 are the same entry written twice; remove the second and confirm the day.",
+			"tool": "confirm_day",
+			"input": "{\"day\":\"2026-12-10\",\"corrections\":[],\"duplicateAnswers\":[{\"lines\":[2,3],\"answer\":\"remove_second\"}]}"
+		},
+		{
+			"id": 6,
+			"request": "5 December 2026 (2026-12-05) ko dukaan band thi, koi udhaar nahi hua.",
+			"tool": "mark_no_udhaar",
+			"input": "{\"day\":\"2026-12-05\"}"
+		},
+		{
+			"id": 7,
+			"request": "No credit was given on 2026-12-14. Note it.",
+			"tool": "mark_no_udhaar",
+			"input": "{\"day\":\"2026-12-14\"}"
+		},
+		{
+			"id": 8,
+			"request": "December 2026 mein kaun se din abhi tak reh gaye hain?",
+			"tool": "get_month_summary",
+			"input": "{\"month\":\"2026-12\"}"
+		},
+		{
+			"id": 9,
+			"request": "How many entries are recorded for 2026-12 so far?",
+			"tool": "get_month_summary",
+			"input": "{\"month\":\"2026-12\"}"
+		},
+		{
+			"id": 10,
+			"request": "Customer C07 ka December 2026 mein kitna baqaya hai?",
+			"tool": "ask_books",
+			"input": "{\"month\":\"2026-12\",\"query\":{\"kind\":\"customer_balance\",\"account\":\"C07\"}}"
+		},
+		{
+			"id": 11,
+			"request": "What is the outstanding balance for account C12 in 2026-12?",
+			"tool": "ask_books",
+			"input": "{\"month\":\"2026-12\",\"query\":{\"kind\":\"customer_balance\",\"account\":\"C12\"}}"
+		},
+		{
+			"id": 12,
+			"request": "December 2026 mein total kitna udhaar diya aur kitni wasooli hui? Bas number bata do.",
+			"tool": "ask_books",
+			"input": "{\"month\":\"2026-12\",\"query\":{\"kind\":\"month_totals\"}}"
+		},
+		{
+			"id": 13,
+			"request": "November 2026 ke sab customers ke statements bana do.",
+			"tool": "draft_statements",
+			"input": "{\"month\":\"2026-11\"}"
+		},
+		{
+			"id": 14,
+			"request": "Draft everyone's statement for 2026-11.",
+			"tool": "draft_statements",
+			"input": "{\"month\":\"2026-11\"}"
+		},
+		{
+			"id": 15,
+			"request": "Statement S-C01 (version 1) ban gaya hai, us ke approval ke liye link bhejo.",
+			"tool": "request_approval",
+			"input": "{\"statementId\":\"S-C01\",\"version\":1}"
+		}
+	]
+}

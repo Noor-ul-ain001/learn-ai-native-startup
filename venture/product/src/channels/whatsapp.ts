@@ -33,6 +33,8 @@ export interface PhoneLinkStore {
 	consume(code: string, phoneHash: string, now: number): Promise<LinkedMember | null>;
 	lookup(phoneHash: string): Promise<LinkedMember | null>;
 	unlink(phoneHash: string): Promise<void>;
+	/** Counts a LINK attempt; false once a number has made too many in the hour (codes are only six digits). */
+	mayTry(phoneHash: string, now: number): Promise<boolean>;
 }
 
 export interface WhatsAppDeps {
@@ -40,7 +42,8 @@ export interface WhatsAppDeps {
 	verifyToken: string;
 	phoneKey: string;
 	links: PhoneLinkStore;
-	inbox: { claim(messageId: string): Promise<boolean> };
+	/** `release` gives a message back when handling it failed, so the platform's retry is not taken for a duplicate. */
+	inbox: { claim(messageId: string): Promise<boolean>; release?(messageId: string): Promise<void> };
 	/** The member's role, re-checked in the books' records on every message. */
 	membership(companyId: string, userId: string): Promise<Role | null>;
 	fetchMedia(mediaId: string): Promise<{ contentType: string; base64: string }>;
@@ -51,6 +54,8 @@ export interface WhatsAppDeps {
 }
 
 export const CODE_TTL_MS = 10 * 60_000;
+export const LINK_TRIES = 5;
+export const LINK_WINDOW_MS = 60 * 60_000;
 
 const Message = z.object({
 	from: z.string().regex(/^\d{6,15}$/),
@@ -97,7 +102,13 @@ export async function handleWhatsApp(request: Request, deps: WhatsAppDeps): Prom
 	for (const change of body.entry.flatMap((e) => e.changes)) {
 		for (const item of change.value.messages ?? []) {
 			const parsed = Message.safeParse(item);
-			if (parsed.success) await handleMessage(parsed.data, deps);
+			if (!parsed.success || !(await deps.inbox.claim(parsed.data.id))) continue;
+			try {
+				await handleMessage(parsed.data, deps);
+			} catch (error) {
+				await deps.inbox.release?.(parsed.data.id);
+				throw error;
+			}
 		}
 	}
 	// Meta retries anything but a 200, so every handled or ignored message gets one.
@@ -105,13 +116,12 @@ export async function handleWhatsApp(request: Request, deps: WhatsAppDeps): Prom
 }
 
 async function handleMessage(m: z.infer<typeof Message>, deps: WhatsAppDeps): Promise<void> {
-	if (!(await deps.inbox.claim(m.id))) return;
 	const phoneHash = await hmacHex(deps.phoneKey, m.from);
 	const text = m.text?.body ?? m.image?.caption ?? "";
 
 	const code = LINK.exec(text);
 	if (code) {
-		const linked = await deps.links.consume(code[1]!, phoneHash, deps.now());
+		const linked = (await deps.links.mayTry(phoneHash, deps.now())) && (await deps.links.consume(code[1]!, phoneHash, deps.now()));
 		await deps.send(m.from, linked ? "This number is now linked to your Ledger Desk account." : "That code is not valid. Ask for a new one in the Ledger Desk app.");
 		return;
 	}
@@ -148,7 +158,14 @@ async function handleMessage(m: z.infer<typeof Message>, deps: WhatsAppDeps): Pr
 export function memoryPhoneLinks(): PhoneLinkStore {
 	const codes = new Map<string, LinkedMember & { exp: number }>();
 	const links = new Map<string, LinkedMember>();
+	const tries = new Map<string, { since: number; n: number }>();
 	return {
+		async mayTry(phoneHash, now) {
+			const old = tries.get(phoneHash);
+			const t = old && now - old.since < LINK_WINDOW_MS ? old : { since: now, n: 0 };
+			tries.set(phoneHash, { since: t.since, n: t.n + 1 });
+			return t.n < LINK_TRIES;
+		},
 		async issueCode(companyId, userId, now) {
 			const code = String(crypto.getRandomValues(new Uint32Array(1))[0]! % 1_000_000).padStart(6, "0");
 			codes.set(code, { companyId, userId, exp: now + CODE_TTL_MS });

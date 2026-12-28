@@ -8,6 +8,7 @@
 // Learning code, local only (decision log, 2026-12-22): the shop's books here are the in-memory fake
 // adapter, kept outside the object so a simulated kill does not lose them (they stand for the outside
 // system of record); a fixed test company until step 20; recorded model answers only.
+import { memoryUsage, settledToUsage, type UsageLog } from "../platform/usage.ts";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import { createModels } from "@earendil-works/pi-ai/models";
 import { fauxProvider, type FauxResponseStep } from "@earendil-works/pi-ai/providers/faux";
@@ -32,7 +33,7 @@ import { SimulatedCrash, type LedgerAdapter } from "../dsor/adapter.ts";
 import { createFakeAdapter } from "../dsor/adapters/fake.ts";
 import { Door } from "../dsor/door.ts";
 import { r2EvidenceStore } from "../evidence.ts";
-import { liveExtractor, scriptedExtractor, type Extractor } from "../extraction.ts";
+import { pageReader, scriptedExtractor, type Extractor } from "../extraction.ts";
 import { TEST_MODEL } from "../model-setting.ts";
 import { asAgent, type TenantContext } from "../tenant.ts";
 import { TOOLS } from "../tools/registry.ts";
@@ -76,7 +77,7 @@ interface WorkerState {
 }
 
 /** The shop's books, outside the object: a kill of the conversation does not touch them. */
-const BOOKS = new Map<string, { adapter: LedgerAdapter; outbox: string[] }>();
+const BOOKS = new Map<string, { adapter: LedgerAdapter; outbox: string[]; usage: UsageLog }>();
 
 const CLEAN_PAGE = {
 	lines: [
@@ -166,7 +167,9 @@ export class LedgerWorker extends DurableObject<Env> {
 			if (route === "/test/tick" && request.method === "POST") return await this.#tick();
 			return Response.json({ error: "not found" }, { status: 404 });
 		} catch (error) {
-			return Response.json({ error: error instanceof Error ? error.message : String(error) }, { status: 500 });
+			// The reason goes to the log by kind only; the caller gets no internal detail.
+			console.error(JSON.stringify({ event: "worker_error", route, kind: error instanceof Error ? error.name : "unknown" }));
+			return Response.json({ error: "something went wrong; try again" }, { status: 500 });
 		}
 	}
 
@@ -204,7 +207,7 @@ export class LedgerWorker extends DurableObject<Env> {
 		await this.#save();
 		// Synthetic books for the test company: made-up customers, no real data.
 		const adapter = createFakeAdapter();
-		BOOKS.set(name, { adapter, outbox: [] });
+		BOOKS.set(name, { adapter, outbox: [], usage: memoryUsage() });
 		await adapter.admin.addMembership(companyId, userId, "shop_owner");
 		const owner: TenantContext = { companyId, userId, sessionId: "test-start", principal: "human" };
 		if (scenario.startsWith("ask-balance")) {
@@ -306,6 +309,7 @@ export class LedgerWorker extends DurableObject<Env> {
 			memo: memoInMemory(),
 			// The founder's free image model when its key is bound; without one, no page is read (the owner reads the lines out).
 			extractor: this.#extractor(),
+			usage: books.usage,
 			// Page photos go to R2 under the signed-in company's key; the door keeps the reference.
 			// PAGES is bound only once R2 is enabled (cloudflare.config.ts).
 			...(pages ? { evidence: r2EvidenceStore(pages) } : {}),
@@ -489,8 +493,8 @@ export class LedgerWorker extends DurableObject<Env> {
 
 	#extractor(): Extractor {
 		const apiKey = this.env.OPENROUTER_API_KEY?.trim();
-		if (!apiKey) return scriptedExtractor({ lines: [] });
-		return { extract: async (photo) => (await liveExtractor({ apiKey })).extract(photo) };
+		if ((this.env.TEST_HOOKS as string) === "on") return scriptedExtractor({ lines: [] });
+		return pageReader({ apiKey: apiKey ?? "", madeUp: (this.env.MADE_UP_DATA as string) === "on", gatewayUrl: this.env.AI_GATEWAY_URL });
 	}
 
 	#books() {
@@ -503,6 +507,7 @@ export class LedgerWorker extends DurableObject<Env> {
 		this.#door ??= new Door({
 			adapters: { fake: this.#lazyAdapter() },
 			settings: { adapterFor: async () => "fake" },
+			settled: (e) => settledToUsage(this.#books().usage, () => this.#now())(e),
 			now: () => this.#now(),
 			linkSecret: workerSecrets(this.env).link,
 		});

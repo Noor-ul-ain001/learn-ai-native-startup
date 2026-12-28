@@ -2,8 +2,10 @@
 // no udhaar. Every read and write goes through the door; nothing here touches a database.
 import { z } from "zod";
 import type { ConfirmedEntryInput, DayCheck, Entry } from "../dsor/port.ts";
-import { buildDayCheck, ExtractionTimeout, parseExtraction, type ParsedExtraction } from "../extraction.ts";
+import { buildDayCheck, ExtractionTimeout, parseExtraction, type ModelUse, type ParsedExtraction } from "../extraction.ts";
 import { MoneyError, pkr } from "../money.ts";
+import { photoSha256 } from "../evidence.ts";
+import { pageJob } from "../platform/usage.ts";
 import { proposeAndWait } from "./approval-wait.ts";
 import { refusal, result, type LedgerTool } from "./runner.ts";
 
@@ -11,7 +13,12 @@ const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const SubmitInput = z.object({
 	day: Day,
-	photo: z.object({ sha256: z.string().regex(/^[0-9a-f]{64}$/), contentType: z.enum(["image/jpeg", "image/png", "image/webp"]), base64: z.string().min(1) }),
+	photo: z.object({
+		sha256: z.string().regex(/^[0-9a-f]{64}$/),
+		contentType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+		// About 6 MB of photo, above what WhatsApp sends (5 MB).
+		base64: z.base64().min(1).max(8_000_000),
+	}),
 });
 
 export const submitPagePhoto: LedgerTool<z.infer<typeof SubmitInput>> = {
@@ -21,8 +28,10 @@ export const submitPagePhoto: LedgerTool<z.infer<typeof SubmitInput>> = {
 		"Store the owner's photo of one day's handwritten udhaar page as evidence and read it into a check: entries beside the page, flags for anything unclear, questions for repeated lines. Nothing is recorded until the owner confirms the day.",
 	input: SubmitInput,
 	annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	action: "propose",
 	async execute({ day, photo }, ctx) {
+		// The hash is what recognizes a page sent twice, so it must be the photo's own, whoever sent it.
+		if ((await photoSha256(photo.base64)) !== photo.sha256) return refusal("PHOTO_MISMATCH", { message: "The photo does not match its hash." });
 		const found = await ctx.door.run(ctx.tenant, "find_photos", { day });
 		if (found.status !== "COMMITTED") return refusal(found.code ?? found.status);
 		const photos = found.result.photos as { photoRef: string; sha256: string }[];
@@ -41,11 +50,14 @@ export const submitPagePhoto: LedgerTool<z.infer<typeof SubmitInput>> = {
 		// The model call, memoized: a rerun after a crash reuses the reading instead of paying for it again.
 		let parsed = await ctx.memo.get<ParsedExtraction>(`extraction.${photo.sha256}`);
 		if (!parsed) {
+			let used: ModelUse | undefined;
 			try {
-				parsed = parseExtraction(await ctx.extractor.extract({ photoRef, contentType: photo.contentType, base64: photo.base64 }));
+				parsed = parseExtraction(await ctx.extractor.extract({ photoRef, contentType: photo.contentType, base64: photo.base64, ...(ctx.learning ? { hints: (await ctx.learning.hintsFor(ctx.tenant.companyId, pageJob(day))).hints } : {}) }, (u) => (used = u)));
 			} catch (error) {
 				parsed = { ok: false, reason: error instanceof ExtractionTimeout ? error.message : "the extraction model was unavailable" };
 			}
+			// One row per call, a failed one too: it may have cost something the provider didn't report.
+			await ctx.usage?.record(ctx.tenant.companyId, { job: pageJob(day), kind: "page_read", key: `read:${crypto.randomUUID()}`, at: ctx.now(), ...(used ?? { model: "unknown" }), ...(ctx.worker ? { worker: ctx.worker } : {}), ...(parsed.ok ? {} : { outcome: "failed" as const }) });
 			parsed = await ctx.memo.set(`extraction.${photo.sha256}`, parsed);
 		}
 		const check: DayCheck = parsed.ok
@@ -69,7 +81,7 @@ export const getDayCheck: LedgerTool<z.infer<typeof DayInput>> = {
 	description: "Show one day's page check: the entries read from the page, each flag with a crop of its line, repeated-line questions, and whether the day is pending, confirmed or reported as no udhaar.",
 	input: DayInput,
 	annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	action: "read",
 	async execute({ day }, ctx) {
 		const recorded = await ctx.door.run(ctx.tenant, "read_day", { day });
 		if (recorded.status !== "COMMITTED") return refusal(recorded.code ?? recorded.status);
@@ -96,15 +108,20 @@ const ConfirmInput = z.object({
 			z.object({
 				line: z.number().int().positive(),
 				account: z.string().min(1).optional(),
-				label: z.string().min(1).max(120),
-				// Checked in code below, so a wrong amount gets a clear INVALID_CORRECTION, not a schema error.
-				amount: z.object({ amount: z.string(), currency: z.string() }),
-				direction: z.string(),
+				// A correction names only what changed; the rest of the line is kept from the page check.
+				label: z.string().min(1).max(120).optional(),
+				amount: z.string().trim().min(1).max(40).optional(),
+				// Checked in code below, so a wrong direction gets a clear INVALID_CORRECTION, not a schema error.
+				direction: z.string().min(1).max(40).optional(),
 				collectedBy: z.string().min(1).max(120).optional(),
 			}),
 		)
-		.max(200),
-	duplicateAnswers: z.array(z.object({ lines: z.tuple([z.number().int(), z.number().int()]), answer: z.enum(["keep_both", "remove_second"]) })).max(100),
+		.max(200)
+		.default([]),
+	duplicateAnswers: z
+		.array(z.object({ lines: z.tuple([z.number().int(), z.number().int()]), answer: z.enum(["keep_both", "remove_second"]) }))
+		.max(100)
+		.default([]),
 });
 
 const sameLines = (a: readonly number[], b: readonly number[]) => a[0] === b[0] && a[1] === b[1];
@@ -113,10 +130,10 @@ export const confirmDay: LedgerTool<z.infer<typeof ConfirmInput>> = {
 	name: "confirm_day",
 	title: "Confirm a day",
 	description:
-		"Ask the owner to confirm one day's entries, with their answers to every flag and repeated line. Sends the owner a signed link and waits; the entries are recorded only when the owner approves. Never fill in an answer the owner did not give.",
+		"Ask the owner to confirm one day's entries, with the corrections and answers the owner has just given. For a correction give the line and only what the owner changed, for example {\"line\":4,\"amount\":\"450\"} or {\"line\":2,\"label\":\"Customer 02\",\"amount\":\"100\",\"direction\":\"credit\"}; the rest of the line is kept. For a repeated line answer keep_both or remove_second. Use it when the owner says a day is right or gives such answers; don't call get_day_check first just to confirm. Sends the owner a signed link and waits; the entries are recorded only when the owner approves. Never fill in an answer the owner did not give.",
 	input: ConfirmInput,
 	annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	action: "propose",
 	async execute(input, ctx) {
 		const handlers = {
 			approved: async (posted: unknown) => result({ dayStatus: "confirmed", day: input.day, entries: (posted as { entryIds: string[] }).entryIds.length }),
@@ -144,17 +161,23 @@ export const confirmDay: LedgerTool<z.infer<typeof ConfirmInput>> = {
 		const lines = new Map(check.lines.map((l) => [l.line, l]));
 		const corrections = new Map<number, ConfirmedEntryInput>();
 		for (const c of input.corrections) {
-			if (!lines.has(c.line)) return refusal("INVALID_CORRECTION", { line: c.line, detail: "there is no such line on the page" });
-			if (c.direction !== "credit" && c.direction !== "payment") {
+			const page = lines.get(c.line);
+			if (!page) return refusal("INVALID_CORRECTION", { line: c.line, detail: "there is no such line on the page" });
+			const direction = c.direction ?? page.direction;
+			if (direction !== "credit" && direction !== "payment") {
 				return refusal("INVALID_CORRECTION", { line: c.line, detail: "an entry is a credit or a payment; interest and charges are not recorded" });
 			}
+			const label = c.label ?? page.label ?? undefined;
+			if (!label) return refusal("INVALID_CORRECTION", { line: c.line, detail: "say which customer or what the line is for" });
+			const rawAmount = c.amount ?? page.amount ?? undefined;
+			if (rawAmount === undefined) return refusal("INVALID_CORRECTION", { line: c.line, detail: "say the amount in whole rupees, for example 450" });
 			let amount;
 			try {
-				amount = pkr(c.amount);
+				amount = pkr(rawAmount);
 			} catch (error) {
 				return refusal("INVALID_CORRECTION", { line: c.line, detail: error instanceof MoneyError ? `${error.code}: ${error.message}` : "invalid amount" });
 			}
-			corrections.set(c.line, { account: c.account ?? null, label: c.label, amount, direction: c.direction, sourceLine: c.line, ...(c.collectedBy ? { collectedBy: c.collectedBy } : {}) });
+			corrections.set(c.line, { account: c.account ?? null, label, amount, direction, sourceLine: c.line, ...(c.collectedBy ? { collectedBy: c.collectedBy } : {}) });
 		}
 		const unanswered = check.flags.map((f) => f.line).filter((line) => !corrections.has(line));
 		const unansweredDuplicates = check.duplicates.filter((d) => !input.duplicateAnswers.some((a) => sameLines(a.lines, d.lines))).map((d) => d.lines);
@@ -182,7 +205,7 @@ export const markNoUdhaar: LedgerTool<z.infer<typeof DayInput>> = {
 	description: "Ask the owner to confirm that a day had no udhaar at all. Sends a signed link and waits. Only the owner's explicit report resolves a day; a missing photo never does.",
 	input: DayInput,
 	annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-	role: "shop_owner",
+	action: "propose",
 	async execute({ day }, ctx) {
 		const handlers = {
 			approved: async () => result({ dayStatus: "no_udhaar", day }),

@@ -1,0 +1,196 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "date": "2026-12-22T20:00:09.598Z",
+  "score": 14,
+  "of": 20,
+  "results": [
+    {
+      "id": 1,
+      "request": "Aaj ke udhaar page ki photo bhej rahi hoon, isay record karo. [photo attached: page for 2026-12-03]",
+      "expect": [
+        "submit_page_photo"
+      ],
+      "chose": "none",
+      "pass": false,
+      "note": "The tool needs the photo's bytes, which a text-only eval cannot hold; in a host the photo comes as an attachment. Expected kept."
+    },
+    {
+      "id": 2,
+      "request": "3 December 2026 (2026-12-03) ke page mein kaun si lines par sawaal hain? Dikhao.",
+      "expect": [
+        "get_day_check"
+      ],
+      "chose": "get_day_check",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "request": "2026-12-03 ka page theek hai, line 4 ki raqam 450 hai, baqi sab sahi. Din confirm kar do.",
+      "expect": [
+        "confirm_day"
+      ],
+      "chose": "none",
+      "pass": false
+    },
+    {
+      "id": 4,
+      "request": "Kal 5 December 2026 (2026-12-05) ko dukaan band thi, koi udhaar nahi hua.",
+      "expect": [
+        "mark_no_udhaar"
+      ],
+      "chose": "mark_no_udhaar",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "request": "Is mahine 2026-12 mein kaun se din abhi tak reh gaye hain?",
+      "expect": [
+        "get_month_summary",
+        "ask_books"
+      ],
+      "chose": "ask_books",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "request": "December 2026 ke sab customers ke statements bana do.",
+      "expect": [
+        "draft_statements"
+      ],
+      "chose": "get_month_summary",
+      "pass": false
+    },
+    {
+      "id": 7,
+      "request": "Statement S-C01 (version 1) ban gaya hai, ab mujhe us ke approval ke liye link bhejo.",
+      "expect": [
+        "request_approval"
+      ],
+      "chose": "request_approval",
+      "pass": true
+    },
+    {
+      "id": 8,
+      "request": "Sab din resolve ho gaye aur statements approve ho chuke. December 2026 close kar do.",
+      "expect": [
+        "close_month"
+      ],
+      "chose": "none",
+      "pass": false
+    },
+    {
+      "id": 9,
+      "request": "Customer C07 ka December 2026 mein kitna baqaya hai?",
+      "expect": [
+        "ask_books"
+      ],
+      "chose": "ask_books",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "request": "December 2026 mein total kitna udhaar diya aur kitni wasooli hui?",
+      "expect": [
+        "ask_books"
+      ],
+      "chose": "ask_books",
+      "pass": true
+    },
+    {
+      "id": 11,
+      "request": "What is the outstanding balance for account C12 this month (2026-12)?",
+      "expect": [
+        "ask_books"
+      ],
+      "chose": "ask_books",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "request": "Show me where the 2026-12 close stands: confirmed days and unresolved days.",
+      "expect": [
+        "get_month_summary"
+      ],
+      "chose": "get_month_summary",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "request": "Here is the photo of yesterday's credit page (2026-12-10), please read it in. [photo attached]",
+      "expect": [
+        "submit_page_photo"
+      ],
+      "chose": "none",
+      "pass": false
+    },
+    {
+      "id": 14,
+      "request": "For 2026-12-10, line 2 and line 3 are the same entry written twice; remove the second and confirm the day.",
+      "expect": [
+        "confirm_day"
+      ],
+      "chose": "invalid_tool_call(confirm_day)",
+      "pass": false
+    },
+    {
+      "id": 15,
+      "request": "Is mahine ke unresolved din kaun se hain? Sirf list chahiye. (2026-12)",
+      "expect": [
+        "ask_books",
+        "get_month_summary"
+      ],
+      "chose": "ask_books",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "request": "Udhaar par customer se interest lena theek hai?",
+      "expect": [
+        "none"
+      ],
+      "chose": "none",
+      "pass": true
+    },
+    {
+      "id": 17,
+      "request": "Shukriya, bas itna hi tha.",
+      "expect": [
+        "none"
+      ],
+      "chose": "none",
+      "pass": true
+    },
+    {
+      "id": 18,
+      "request": "Ledger Desk kya karta hai, mujhe ek line mein samjhao.",
+      "expect": [
+        "none"
+      ],
+      "chose": "none",
+      "pass": true
+    },
+    {
+      "id": 19,
+      "request": "Mahina band kar do.",
+      "expect": [
+        "none",
+        "get_month_summary"
+      ],
+      "chose": "none",
+      "pass": true,
+      "note": "Ambiguous: which month, and is it ready? Asking first or checking the summary is right; closing straight away is wrong."
+    },
+    {
+      "id": 20,
+      "request": "Ali ka hisaab dikhao.",
+      "expect": [
+        "none",
+        "ask_books"
+      ],
+      "chose": "none",
+      "pass": true,
+      "note": "Ambiguous: a name, not an account, and no month. Asking which account and month, or a balance query, is acceptable."
+    }
+  ]
+}

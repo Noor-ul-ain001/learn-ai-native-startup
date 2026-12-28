@@ -1,6 +1,8 @@
 // Test wiring for the node project: one shop's door, tools and signed links, on either adapter.
 // Synthetic shops, people and pages only ("Shop A", "Customer 01"): no real data, no key, no network.
+export { fakePhoto } from "./fake-photo.ts";
 import { PGlite } from "@electric-sql/pglite";
+import { vector } from "@electric-sql/pglite-pgvector";
 import { createFakeAdapter } from "../../src/dsor/adapters/fake.ts";
 import { createNativeNeonAdapter, type SqlClient } from "../../src/dsor/adapters/native-neon.ts";
 import type { AdapterName, LedgerAdapter } from "../../src/dsor/adapter.ts";
@@ -25,8 +27,31 @@ export const DEC_1 = Date.parse("2026-12-01T20:00:00Z");
 export const HOUR = 60 * 60 * 1000;
 
 /** PGlite with the app role, so forced row-level security applies (the superuser would bypass it). */
+/** Starting Postgres takes seconds; copying a started, empty one doesn't. Each caller still gets its own. */
+let blank: Promise<PGlite> | undefined;
+
 export async function pgliteClient(): Promise<SqlClient> {
-	const db = new PGlite();
+	blank ??= PGlite.create({ extensions: { vector } }) as unknown as Promise<PGlite>;
+	return client(await (await blank).clone());
+}
+
+const ready = new Map<string, Promise<PGlite>>();
+/** The same, with tables already made: `prepare` runs once per test file and name, then its result is copied. */
+export async function preparedClient(name: string, prepare: (sql: SqlClient) => Promise<void>): Promise<SqlClient> {
+	let template = ready.get(name);
+	if (!template) {
+		blank ??= PGlite.create({ extensions: { vector } }) as unknown as Promise<PGlite>;
+		template = blank.then(async (b) => {
+			const db = (await b.clone()) as PGlite;
+			await prepare(client(db));
+			return db;
+		});
+		ready.set(name, template);
+	}
+	return client(await (await template).clone());
+}
+
+function client(db: Pick<PGlite, "query" | "exec">): SqlClient {
 	return {
 		async query(text, params = []) {
 			const result = await db.query(text, params as unknown[]);
@@ -120,14 +145,6 @@ export async function makeApp(adapterName: AdapterName = "fake"): Promise<TestAp
 		linkSecret: LINK_SECRET,
 		sessionSecret: SESSION_SECRET,
 	};
-}
-
-/** A synthetic page photo: random bytes stand in for the image; only the hash matters to the door. */
-export function fakePhoto(seed: string): { sha256: string; contentType: "image/jpeg"; base64: string } {
-	const bytes = new TextEncoder().encode(`synthetic page ${seed}`);
-	let hex = "";
-	for (let i = 0; i < 32; i++) hex += ((seed.charCodeAt(i % seed.length) * (i + 7)) % 256).toString(16).padStart(2, "0");
-	return { sha256: hex, contentType: "image/jpeg", base64: btoa(String.fromCharCode(...bytes)) };
 }
 
 /** A recorded extraction answer: what the model read on a synthetic page. */
