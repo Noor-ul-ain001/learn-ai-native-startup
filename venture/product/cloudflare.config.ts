@@ -5,19 +5,26 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 // Step 16 learning workers: two implementations of one spec (spec.md), on Pi Durable
 // and on the OpenAI Agents SDK, each in its own Durable Object.
 // Learning code only (decision log, 2026-12-21): local, made-up data, never deployed for customers.
-export default defineConfig({
+// Three copies of the one Worker, each with its own name, objects, queue, Workflow and secrets, so
+// none can reach another's data (step 26). No mode is the dev Worker; the founder approves every deploy.
+//   cf deploy --mode staging      cf deploy --mode prod
+const NAMES: Record<string, string> = { staging: "ledger-desk-staging", prod: "ledger-desk-prod" };
+
+export default defineConfig(({ mode }) => {
+	const name = NAMES[mode ?? ""] ?? "ledger-desk-dev";
+	return {
 	worker: {
-		name: "ledger-desk-dev",
+		name,
 		compatibilityDate: "2026-12-21",
 		entrypoint,
 		env: {
 			// Neon dev branch connection string. Locally from .dev.vars only.
 			DATABASE_URL: bindings.secret(),
 			// Self-bindings so the failure tests reach each worker through its own namespace.
-			PiWorker: bindings.durableObject({ worker: "ledger-desk-dev", exportName: "PiWorker" }),
-			SdkWorker: bindings.durableObject({ worker: "ledger-desk-dev", exportName: "SdkWorker" }),
+			PiWorker: bindings.durableObject({ worker: name, exportName: "PiWorker" }),
+			SdkWorker: bindings.durableObject({ worker: name, exportName: "SdkWorker" }),
 			// Step 18: the durable udhaar worker, one object per conversation.
-			LedgerWorker: bindings.durableObject({ worker: "ledger-desk-dev", exportName: "LedgerWorker" }),
+			LedgerWorker: bindings.durableObject({ worker: name, exportName: "LedgerWorker" }),
 			// Signing secrets for sessions and approval links (src/worker/secrets.ts). Values are set by the
 			// founder: in .dev.vars locally, with `cf workers secrets update` for a deployed Worker.
 			SESSION_SECRET: bindings.secret(),
@@ -27,14 +34,31 @@ export default defineConfig({
 			OPENROUTER_API_KEY: bindings.secret(),
 			// Page photos as evidence, under companies/<companyId>/pages/ (src/evidence.ts). Off until R2 is
 			// enabled on the account (decision log, 2026-12-22): without it the worker keeps photos as before.
-			// PAGES: bindings.r2({ name: "ledger-desk-dev-pages" }),
+			// PAGES: bindings.r2({ name: `${name}-pages` }),
 			// The hard tests' hooks (kill, crash, clock). Off everywhere; vitest.config.ts turns it on
 			// for the test runtime only.
 			TEST_HOOKS: bindings.text("off"),
+			// Step 29: dev and staging hold made-up shops only. Production pages are real, so only a model
+			// allowed for personal data may read them (src/platform/models.ts).
+			MADE_UP_DATA: bindings.text(mode === "prod" ? "off" : "on"),
+			// The AI Gateway address for OpenRouter, once the founder has made a gateway. Empty: straight to it.
+			AI_GATEWAY_URL: bindings.text(""),
+			// Step 31: the privacy filter's address (privacy-filter/). Empty: made-up data gets fixed formats
+			// only, and real data is refused rather than sent unfiltered.
+			PRIVACY_FILTER_URL: bindings.text(""),
+			// Step 32: bge-m3 for search by meaning, inside Workers AI's free daily allowance. The founder
+			// turns it on; without it search_documents says it isn't set up.
+			// AI: bindings.ai(),
+			// Step 33: removes expired data. Off until the founder has decided the periods (docs/deletion.md).
+			RETENTION_JOB: bindings.text("off"),
+			// Step 37: holds new work back for a shop that hasn't paid. Off until prices are agreed.
+			PAID_CHECK: bindings.text("off"),
 			// Step 19: the month-end close (src/process/), its coordinator, and the outbox queue.
-			MONTHLY_CLOSE: bindings.workflow({ name: "ledger-desk-dev-monthly-close", worker: "ledger-desk-dev", exportName: "MonthlyClose" }),
-			Coordinator: bindings.durableObject({ worker: "ledger-desk-dev", exportName: "Coordinator" }),
-			OUTBOX: bindings.queue<PendingOutboxEvent>({ name: "ledger-desk-dev-outbox" }),
+			MONTHLY_CLOSE: bindings.workflow({ name: `${name}-monthly-close`, worker: name, exportName: "MonthlyClose" }),
+			Coordinator: bindings.durableObject({ worker: name, exportName: "Coordinator" }),
+			// Step 22: half-finished reviews, one object per person per company (src/screens/drafts.ts).
+			ReviewDrafts: bindings.durableObject({ worker: name, exportName: "ReviewDrafts" }),
+			OUTBOX: bindings.queue<PendingOutboxEvent>({ name: `${name}-outbox` }),
 			// The root secret each shop's payments webhook secret is derived from (src/process/web-events.ts).
 			WEBHOOK_SECRET: bindings.secret(),
 			// Step 20: Better Auth's signing secret, and the WhatsApp channel's secrets (src/customer-door.ts).
@@ -52,14 +76,16 @@ export default defineConfig({
 			triggers.scheduled({ schedule: "0 1 1 * *" }),
 			// Every 5 minutes: re-send outbox rows that were not confirmed (delivery at least once).
 			triggers.scheduled({ schedule: "*/5 * * * *" }),
-			triggers.queue({ name: "ledger-desk-dev-outbox", deadLetterQueue: "ledger-desk-dev-outbox-dlq", maxBatchSize: 10, maxRetries: 5 }),
+			triggers.queue({ name: `${name}-outbox`, deadLetterQueue: `${name}-outbox-dlq`, maxBatchSize: 10, maxRetries: 5 }),
 		],
 		exports: {
 			PiWorker: exports.durableObject({ storage: "sqlite" }),
 			SdkWorker: exports.durableObject({ storage: "sqlite" }),
 			LedgerWorker: exports.durableObject({ storage: "sqlite" }),
 			Coordinator: exports.durableObject({ storage: "sqlite" }),
-			MonthlyClose: exports.workflow({ name: "ledger-desk-dev-monthly-close" }),
+			ReviewDrafts: exports.durableObject({ storage: "sqlite" }),
+			MonthlyClose: exports.workflow({ name: `${name}-monthly-close` }),
 		},
 	},
+	};
 });
