@@ -14,16 +14,27 @@ create table if not exists phone_link_tries (phone_hash text primary key, since 
 create table if not exists channel_inbox (message_id text primary key, received_at timestamptz not null default now());
 `;
 
-export function createNeonPhoneLinks(sql: SqlClient): PhoneLinkStore & { migrate(): Promise<void>; claim(messageId: string): Promise<boolean>; release(messageId: string): Promise<void> } {
+const newCode = () => String(crypto.getRandomValues(new Uint32Array(1))[0]! % 1_000_000).padStart(6, "0");
+
+export function createNeonPhoneLinks(sql: SqlClient, nextCode: () => string = newCode): PhoneLinkStore & { migrate(): Promise<void>; claim(messageId: string): Promise<boolean>; release(messageId: string): Promise<void> } {
 	return {
 		async migrate() {
 			await sql.exec(phoneLinksSql);
 		},
 		async issueCode(companyId, userId, now) {
-			const code = String(crypto.getRandomValues(new Uint32Array(1))[0]! % 1_000_000).padStart(6, "0");
-			await sql.query("delete from phone_link_codes where company_id = $1 and user_id = $2", [companyId, userId]);
-			await sql.query("insert into phone_link_codes (code_hash, company_id, user_id, expires_at) values ($1, $2, $3, $4) on conflict (code_hash) do nothing", [await sha256Hex(code), companyId, userId, now + CODE_TTL_MS]);
-			return code;
+			// A code is unique among live rows: if this six-digit code already belongs to another
+			// member (or an old row), take a new one instead of returning a code that points elsewhere.
+			for (let tries = 0; tries < 5; tries++) {
+				const code = nextCode();
+				const { rows } = await sql.query(
+					"insert into phone_link_codes (code_hash, company_id, user_id, expires_at) values ($1, $2, $3, $4) on conflict (code_hash) do nothing returning code_hash",
+					[await sha256Hex(code), companyId, userId, now + CODE_TTL_MS],
+				);
+				if (rows.length === 0) continue;
+				await sql.query("delete from phone_link_codes where company_id = $1 and user_id = $2 and code_hash <> $3", [companyId, userId, String(rows[0]!.code_hash)]);
+				return code;
+			}
+			throw new Error("could not issue a phone link code");
 		},
 		async consume(code, phoneHash, now) {
 			// Used once: the update succeeds for one caller only.

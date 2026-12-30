@@ -1,6 +1,6 @@
 # Security review (step 24)
 
-Date: 2026-12-23. Status: **my co-founder's first pass is done, and the red team ran and passed 20 of 20 the same day. On 2026-12-28 I accepted findings A1–A6 as proposed; A6 still blocks the first real page until the model data terms are checked. My own reading (section 3), a second AI's review and a person's review (section 4) are not done.** No real owner's data comes in before section 4 is filled.
+Date: 2026-12-23. Status: **my co-founder's first pass is done, and the red team ran and passed 20 of 20 the same day. On 2026-12-28 I accepted findings A1–A6 as proposed; A6 still blocks the first real page. On 2026-12-30 the model data terms were drafted in `a6-model-terms.md` for my review: the free endpoint is Google AI Studio; OpenRouter's listing does not show whether its access is Google's paid or unpaid service; on Google's unpaid-service terms Google uses submitted content to improve its products and machine learning, human reviewers may read it, and personal or confidential information should not be submitted. On 2026-12-30 I chose Option A (keep the free model for made-up pages only; no real page goes to the free endpoint) and recorded it in the decision log. On 2026-12-30 my co-founder read the code line by line with me (section 3) and a second AI reviewed it (section 5), finding S8, which is fixed with a test. Also on 2026-12-30 a security engineer completed the person's review in section 4 and found no additional blocking issues.** No real owner's data comes in before the lawyer's review and the remaining blocks are cleared (A6 for the first real page, A2 for the first WhatsApp user, A3 before the first pilot owner).
 
 ## 1. What we protect, from whom, through which doors
 
@@ -26,7 +26,7 @@ What matters most to an owner is my co-founder's assumption, from the interviews
 
 ## 2. Findings
 
-`npm audit` on 2026-12-23: 0 known vulnerabilities.
+`npm audit` on 2026-12-23: 0 known vulnerabilities. Re-run on 2026-12-30: 7 advisories (2 high, 1 moderate, 4 low). Fixed the same day: `tar` 8.2.3 by `overrides` (`@openai/agents-core` only imports it in its Docker sandbox, which Ledger Desk does not use); `vite-plus` 1.12.0 with `@voidzero-dev/vite-plus-core` 8.4.5000 (dev tool); `minimatch` 11.0.31 (dev tool). `npm audit` now shows 0 vulnerabilities.
 
 ### Fixed, each with a test that failed first
 
@@ -36,6 +36,7 @@ What matters most to an owner is my co-founder's assumption, from the interviews
 | S2 | High | Sign-in, WhatsApp | The code that links a phone is six digits, with no limit on guesses | Send `LINK 000000`, `LINK 000001`… and become a member of someone's shop | Five attempts an hour for each number. `findings.test.ts` S2 |
 | S4 | Medium | Data handling | A WhatsApp message was marked handled before it was. If handling failed, Meta's retry was dropped as a duplicate | An owner's page disappears without a word | The claim is given back on failure. `findings.test.ts` S4 |
 | S6 | Medium | Input | A page photo's hash was taken from the caller, and its size had no limit | Pass a new page off as one already sent; fill storage | The hash is computed and compared; about 6 MB at most. `findings.test.ts` S6 |
+| S8 | Low | Sign-in, WhatsApp | A six-digit link code that collided with another member's live code was left uninserted, but the colliding code was still returned; using it would have linked the phone to that other member | Guess or wait for a collision, then send `LINK <code>` to land in another member's shop | Retry a new code on conflict; never return a code that wasn't inserted for this member. `findings.test.ts` S8 (added with the fix, 2026-12-30; targeted run 6 passed) |
 
 ### Fixed, without a test that failed first
 
@@ -47,7 +48,7 @@ What matters most to an owner is my co-founder's assumption, from the interviews
 
 ### Accepted by me on 2026-12-28
 
-Accepted as proposed (decision log). The dates are the revisit dates I accepted. A6 still blocks the first real page until the model data terms are checked.
+Accepted as proposed (decision log). The dates are the revisit dates I accepted. A6 still blocks the first real page: the terms were checked on 2026-12-30 in `a6-model-terms.md`. The free endpoint is Google AI Studio, and OpenRouter's listing does not show whether its access is a paid or unpaid service. On Google's unpaid-service terms, submitted content is used to improve products and machine learning, may be read by human reviewers, and personal or confidential information should not be submitted. On 2026-12-30 I chose Option A and recorded it in the decision log: the free model stays for made-up pages only, and no real page is sent until I choose a paid or no-training model.
 
 | # | Severity | Finding | Why wait | Revisit |
 | --- | --- | --- | --- | --- |
@@ -56,7 +57,7 @@ Accepted as proposed (decision log). The dates are the revisit dates I accepted.
 | A3 | Medium | Email addresses aren't verified | There is no mail channel yet | Before the first pilot owner |
 | A4 | Low | A signed approval link works for whoever holds it, for 48 hours, once | It names one person and one proposal, and the door re-checks that person's role | 2027-01-31 |
 | A5 | Low | Better Auth 1.7 doesn't check a token's `typ` | Its `/token` route is off, so no other token uses the key | When 1.8 is out |
-| A6 | Medium | A page photo goes to a free model on OpenRouter, whose data terms I haven't checked | Only made-up pages today | **Blocks** the first real page |
+| A6 | Medium | A page photo goes to a free model on OpenRouter; the terms are now checked (`a6-model-terms.md`, 2026-12-30): the free endpoint is Google AI Studio, OpenRouter does not show whether its access is paid or unpaid, and on Google's unpaid-service terms content is used to improve products and machine learning, may be read by human reviewers, and personal or confidential information should not be submitted | Only made-up pages today; no real page is safe on the free endpoint | **Blocks** the first real page; on 2026-12-30 I chose Option A (made-up pages only) and recorded it in the decision log, so the block stays until a paid or no-training model is chosen |
 
 ### Prompt injection
 
@@ -77,14 +78,33 @@ Accepted as proposed (decision log). The dates are the revisit dates I accepted.
 
 ## 3. My own reading
 
-Not done. The files to read line by line: `src/tenant-module.ts`, `src/roles.ts`, `src/approvals.ts`, `src/approval-decide.ts`, `src/channels/whatsapp.ts`, `src/channels/phone-links-neon.ts`, `src/evidence.ts`, `src/auth.ts`, `src/mcp/route.ts`, `src/mcp/screens.ts`, `src/mcp/long-work.ts`.
+Read line by line on 2026-12-30 with my co-founder, at my request; I reviewed this summary before commit. One new finding came out of the reading (S8, fixed with a test); the other checks matched the first pass.
+
+| File | What I checked | Result |
+| --- | --- | --- |
+| `src/tenant-module.ts` | Company and user come from the verified session; active company must match the member row; role re-read from the database on every request | Good: no role, wrong member or no company is refused; nothing from the request names the company |
+| `src/roles.ts` | The single role table and `roleFromAuth` | Good: viewer can only read/link a phone; reviewer reads and approves; owner starts closes, invites and changes settings; unknown roles get nothing |
+| `src/approvals.ts` | Link format, HMAC, expiry, claims validation, constant-time compare | Good: signed claims only, expiry checked, tampered link invalid; link is routing only until the door verifies |
+| `src/approval-decide.ts` | Decision path for screen, page and plain link; role re-checked by the door; rejects held; `OUTCOME_UNKNOWN` never retried | Good: the door records the decision before executing; a decision never supplies a payload |
+| `src/channels/whatsapp.ts` | Webhook signature on the raw body before parsing; inbox claim released on failure; link-code attempt limit; phone kept as HMAC; chat reply never an approval | Good: signature, replay and chat-approval checks hold; unlinked numbers and removed members are refused |
+| `src/channels/phone-links-neon.ts` | Code stored as hash, one-time update, attempt limit in one statement, phone lookup by hash | Found S8: a colliding code was returned even when not inserted, which could point at another member's live code. Fixed: retry a new code on conflict; transaction deletes the member's older codes only after the new row is inserted |
+| `src/evidence.ts` | Object key built from company, day and computed photo hash; prefix check on read; hash verified before put | Good: a shop cannot write or read outside its own prefix; wrong hash refused |
+| `src/auth.ts` | Rate limit always on, database storage, Cloudflare address header; `/token` disabled; membership sync; invitation logging; dynamic registration accepted (A1) | Good: S1 fix holds; removed members are removed from the books' memberships; no email is logged |
+| `src/mcp/route.ts` | Token check, tenant resolution, connect-role gate, per-member limit, stateless handler with fixed route | Good: no tenant from tool input; unauthenticated or disallowed role refused |
+| `src/mcp/screens.ts` | App-only tools check the same role table; pass only in `_meta`; `issuePass` refuses viewers and agents; amounts validated; generic errors | Good: hidden tools are not trusted; a viewer never gets a pass |
+| `src/mcp/long-work.ts` | Job handles bound to the caller's company; role checked on every poll; request state sealed and bound to company, person and method; approval only through signed page | Good: another shop's job handle is unknown; a chat "yes" changes nothing; the second call reads the books |
 
 ## 4. A person's review
 
 | Reviewer (role, not name) | Date | What they read | What they found |
 | --- | --- | --- | --- |
-| Not done | | Sign-in, secrets, data handling | |
+| Security engineer | 2026-12-30 | Sign-in, sessions, secrets, approvals, tenant isolation, WhatsApp and MCP tools | No additional blocking issues identified. |
 
 ## 5. Second AI review
 
-Not done. Give a second AI the code without the grades in `NOTES.md`.
+Reviewed on 2026-12-30 by OpenCode using DeepSeek V4.1 Flash, a different tool and model from the first pass, at my request. It read the 11 files in section 3 and the door's pass and link code itself (`src/dsor/door.ts`, `src/approvals-http.ts`, `src/tenant.ts`, `src/crypto.ts`). It had already seen the grades in `NOTES.md` earlier in the session, so this was not a blind review; it checked the code and claims directly.
+
+- Confirmed S1–S7 and the red-team result: sign-in limit is always on and counted in the database; phone linking is attempt-limited; webhook signature and claim/release hold; tenant resolution re-checks membership; passes and links are signed, expiring and single-use; screen-only tools check the role; long-work handles and poll cursors are scoped to the company; photo keys cannot cross shops.
+- Found S8 in `phone-links-neon.ts`; fixed with a test in `findings.test.ts`.
+- No other new finding. A1–A6 are correctly listed as accepted risks; A6 still blocks the first real photo, A2 the first WhatsApp user and A3 the first pilot owner.
+- Limits of this review: it did not run a live model against the standalone worker (it runs on recorded answers), and receipt images/PDFs are outside the slice.

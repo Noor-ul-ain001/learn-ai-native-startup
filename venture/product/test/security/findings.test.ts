@@ -75,6 +75,21 @@ describe("S2: guessing a phone link code", () => {
 		expect(await links.mayTry("hash-2", 1_000)).toBe(true);
 		expect(await links.mayTry("hash-1", 1_000 + 61 * 60_000)).toBe(true);
 	}, 60_000);
+
+	it("S8: a code that collides with another member's live code is retried, not given to the wrong member", async () => {
+		const sql = await pgliteClient();
+		const first = createNeonPhoneLinks(sql, () => "111111");
+		await first.migrate();
+		const codeA = await first.issueCode("company-a", "user-a", 1_000);
+		expect(codeA).toBe("111111");
+		const queue = ["111111", "222222"];
+		const second = createNeonPhoneLinks(sql, () => queue.shift()!);
+		const codeB = await second.issueCode("company-b", "user-b", 2_000);
+		expect(codeB).toBe("222222");
+		// The colliding first try did not take over company-a's code; company-b's retry points to company-b.
+		expect(await second.consume(codeB, "phone-b", 2_100)).toEqual({ companyId: "company-b", userId: "user-b" });
+		expect(await second.consume(codeA, "phone-x", 2_100)).toEqual({ companyId: "company-a", userId: "user-a" });
+	}, 60_000);
 });
 
 describe("S4: a message lost when handling fails", () => {

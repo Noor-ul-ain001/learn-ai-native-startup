@@ -2,7 +2,7 @@ Done when: `metrics.md` has my targets and what a false positive looks like for 
 
 # Step 25 notes: Measure Before Launch
 
-**Written by my co-founder on 2026-12-23. The code and drafts are done. On 2026-12-28 I accepted the targets in `metrics.md` as recorded (decision log), to be committed on their own before any user. My predictions, practice score and reflection are not done.**
+**Written by my co-founder on 2026-12-23. The code and drafts are done. On 2026-12-28 I accepted the targets in `metrics.md` as recorded (decision log), to be committed on their own before any user. On 2026-12-30 my co-founder added my predictions, the practice result I gave (11 of 11), what I would do differently and a reflection draft, at my request, for my review before commit.**
 
 ## What was built
 
@@ -45,19 +45,35 @@ Targeted run on 2026-12-23 (`test/platform`, including `usage.test.ts`): part of
 
 ## My predictions, before any data
 
-Mine to write: activation, Day 7, Day 30, revenue, referral.
+Written on 2026-12-30, before any pilot data. These are my guesses, separate from the targets in `metrics.md`:
+
+| Measure | My prediction | Target |
+| --- | --- | --- |
+| Activation | 5 of 10 shops | 6 of 10 |
+| Day 7 retention | 4 of 10 | 5 of 10 |
+| Day 30 retention | 3 of 10 | 4 of 10 |
+| Revenue | 2 of 10 new owners by 2027-01-31 | 3 of 10 |
+| Referral | 0 of 10 | 1 of 10 |
+
+I expect the pilot to fall a little short of at least one target. Which one falls short (activation or revenue) decides whether I fix the first-use work or park the vertical.
 
 ## Practice
 
-Mine to do.
+Practice: 11 of 11 (step 25), answered on 2026-12-30.
+Missed: none.
+
+## What I would do differently
+
+I would write the targets and predictions before my co-founder built the usage rows and report, so the definitions came from my own reading of the evidence and not from code already built. I would also commit `metrics.md` on the day I accepted it instead of leaving it uncommitted across later steps.
 
 ## Reflection
 
-Mine to write.
+- **What I learned:** Targets written before the first user can't be bent afterwards, and a target only checks me if I also write what a fake version of it would look like: sign-ups without activation, revenue from a friend. Usage rows with one correlation ID make cost and accepted-without-correction measurable without keeping customer details.
+- **What was hard and how I got past it:** Deciding what activation and Day 30 mean for a shop that still keeps a paper book. I had to choose a concrete, checkable action (five pages confirmed in the first seven days; a page confirmed in days 30 to 36 after month-end), not a feeling. The empty dev-branch report felt like a failure at first, but it is the honest baseline before a pilot.
+- **What I will learn next on my own:** I will learn how to read cohort retention and a Sean Ellis survey on a small sample without overclaiming, and compare my predictions with the first pilot's real numbers and write down what would change my mind.
 
 ## Not done yet
 
 - Commit `metrics.md` on its own before any user arrives.
-- What I would do differently, practice score and reflection, in my own words.
 - The standalone worker keeps its rows in memory, like its books.
 - Commit, tag `step-25-done`, push.

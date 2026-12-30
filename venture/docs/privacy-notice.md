@@ -14,7 +14,7 @@
 
 | Who | What they see | Under what terms |
 | --- | --- | --- |
-| The service that reads your page | The page photo | **Not confirmed. No real page is sent until it is** |
+| The service that reads your page | The page photo | **Not chosen for real pages yet. No real page is sent until it is.** Today's free test reader is Google AI Studio through OpenRouter. OpenRouter's listing does not show whether Google treats that access as paid or unpaid; on Google's unpaid-service terms, Google uses the content to improve its products and machine learning and human reviewers may read it, so only made-up pages go there. A real page will go only to a provider whose terms allow it |
 | Claude or ChatGPT, if you connect one | What you ask, and the answers | Your own agreement with them |
 | WhatsApp (Meta), if you use it | Your messages and photos | Meta's terms. Meta keeps its own copy |
 
