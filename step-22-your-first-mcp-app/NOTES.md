@@ -2,7 +2,7 @@ Done when: the day's review opens as a screen inside the chat, built with the st
 
 # Step 22 notes: Your First MCP App
 
-**Written by my co-founder on 2026-12-23. The code and its tests are done. On 2026-12-28 I reviewed and accepted `docs/screens.md` and its two answers (decision log): a reviewer may approve a day, and the pass lasts 30 minutes. The step is not done yet: see "Not done yet".**
+**Written by my co-founder on 2026-12-23. The code and its tests are done. On 2026-12-28 I reviewed and accepted `docs/screens.md` and its two answers (decision log): a reviewer may approve a day, and the pass lasts 30 minutes. On 2026-12-30 I checked the review screen in Claude and ChatGPT and the same review as text alone, using made-up data for 5 December 2026 in a test shop: see `claude.png`, `chatgpt.png` and `text.png`.**
 
 ## What was built
 
@@ -33,15 +33,25 @@ Done when: the day's review opens as a screen inside the chat, built with the st
 
 ## Practice
 
-Mine to do: score out of the step's questions, and the domains I missed.
+Practice: 9 of 10 (step 22), answered on 2026-12-28.
+Missed: Domain 4, Building Universal AI Applications (4.9 MCP Apps and Generative UI) — question 9 (use the standard MCP Apps API only, with no client-specific calls).
+
+## What I would do differently
+
+Next time I would write the screen's sketch in `docs/screens.md` myself and the failing tests before any code was written. In this step my co-founder wrote the screen and its tests in the same pass, so I did not see the tests fail first. I would also try the screen in Claude and ChatGPT earlier, so what the hosts actually support shapes the design before the rest is finished.
 
 ## Reflection
 
-Mine to write: what I learned, what was hard, what I learn next.
+- **What I learned:** An MCP App is only an interface onto my server. Every click must be checked again on the server as the signed-in person; a tool hidden from the model is not protected; and the signed pass must stay outside the model's context. The same tool also needs a complete text answer, and the screen must use only the standard MCP Apps API so it works in Claude, ChatGPT and the approval page.
+- **What was hard and how I got past it:** The hardest idea was why a hidden tool still needs a signed pass — the model can call it by name. Reading how the pass lives in `_meta` and is checked by the door made it click. I got 9 of 10 practice questions right; question 9 reminded me why client-specific calls would break the other app.
+- **What I will learn next on my own:** I will read the MCP Apps security and host docs, try the review screen in both hosts, and practise writing failing tests before building the next screen.
+
+## Evidence checked on 2026-12-30
+
+- `claude.png`: in Claude, asking "Use the Ledger Desk connector and review 5 December 2026" opened the interactive review screen for a made-up day in a test shop (3 things need an answer: lines 2 and 5 unclear, lines 3 and 4 repeat).
+- `chatgpt.png`: the same request in ChatGPT, with the Ledger Desk connector enabled, opened the same review screen.
+- `text.png`: a text-only MCP Inspector CLI call to `review_open_questions` for `2026-12-05` returned the same review as text (no screen rendered).
 
 ## Not done yet
 
-- `claude.png`, `chatgpt.png`, `text.png` in Claude, ChatGPT and a text-only app (needs my sign-in).
-- What I would do differently, in my own words.
-- Practice score and reflection, in my own words.
 - Commit, tag `step-22-done`, push.
