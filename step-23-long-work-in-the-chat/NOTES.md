@@ -2,7 +2,7 @@ Done when: the month-end close runs as an MCP Task backed by my step 19 Workflow
 
 # Step 23 notes: Long Work in the Chat
 
-**Written by my co-founder on 2026-12-23. The code and its tests are done. On 2026-12-28 I reviewed and accepted `docs/long-work.md` and its three answers (decision log): the day-one notice for open days stands, no reminder before 48 hours, and no webhook before the pilot. The step is not done yet: see "Not done yet".**
+**Written by my co-founder on 2026-12-23. The code and its tests are done. On 2026-12-28 I reviewed and accepted `docs/long-work.md` and its three answers (decision log): the day-one notice for open days stands, no reminder before 48 hours, and no webhook before the pilot. On 2026-12-30 I ran it live in Claude and ChatGPT and saved `claude.png` and `chatgpt.png`.**
 
 ## What was built
 
@@ -24,28 +24,36 @@ Done when: the month-end close runs as an MCP Task backed by my step 19 Workflow
 
 ## Fallbacks each app needs
 
-From the client matrix read on 2026-12-23, not from a live try: no listed app supports Tasks, so Claude and ChatGPT both use `get_job_status`. Events by poll are listed for Claude Code only.
+From the client matrix read on 2026-12-23: no listed app supports Tasks, so Claude and ChatGPT both use `get_job_status`. Events by poll are listed for Claude Code only.
+
+**What the live try on 2026-12-30 showed (Claude and ChatGPT, Test Shop A).** Both apps took `start_close` as an ordinary tool answer with a job ID, not an MCP Task, and followed the job with `get_job_status` (for December 2026 the status was `waiting_for_days`). For `close_month` on the ready month (November 2026, 2 customers, Rs 1,550 outstanding) both apps used the two-call fallback: the tool returned a link to the signed approval page, the person decides there, then calls `close_month` again. Neither app opened the approval page itself. `claude.png` shows the start and the confirmation link; `chatgpt.png` shows the started job (with its Job ID) and the "Awaiting your confirmation" summary with the approval page link.
+
+To have a month that was ready to close, I seeded November 2026 for Test Shop A (all days resolved, both statements approved) through the door before the try. The screenshots were taken at the confirmation step; the approval itself was not clicked then, so the confirmation stayed on screen.
 
 ## Gilsdorf grades (my co-founder's grading; accepted by me on 2026-12-28)
 
 | Round | Grade | Why |
 | --- | --- | --- |
-| Correctness | 7/10 | 14 tests pass, including the full close. The event table is now on the Neon dev branch and the dev Worker is deployed. No live app yet. |
+| Correctness | 7/10 | 14 tests pass, including the full close. The event table is now on the Neon dev branch and the dev Worker is deployed. The live try in Claude and ChatGPT on 2026-12-30 reached the started job and the confirmation link. |
 | Safety | 9/10 | The role is re-read before each step, the state is sealed, and the app can't answer for the person. |
 | Clarity | 7/10 | One page says what is long, what is heard and what can't be undone. I haven't reviewed it. |
 
 ## Practice
 
-Mine to do.
+Practice: 10 of 10 (step 23), answered on 2026-12-30.
+Missed: none.
+
+## What I would do differently
+
+I would write the failing tests before the code. My co-founder wrote the code and its tests together, so I did not see them fail first, and the bug in `close_month` after a decision (it kept saying "waiting") was found by a test written alongside the fix. I would also sketch `docs/long-work.md` myself before the co-founder drafted it, and try `start_close` and the confirmation in Claude and ChatGPT earlier, so the real client fallbacks shape the design from the start.
 
 ## Reflection
 
-Mine to write.
+- **What I learned:** Long work in a chat is mostly about state the server can read back. The job is read from the case file, so a stateless server can report it with `get_job_status`; the confirmation is sealed with `requestState`, bound to the person, the company, the tool and its arguments, and expires; and the person's "yes" is read from the books, never from what the app reports back. Where an app can't open the page, the two-call fallback keeps the same rule: a link to the signed approval page, then call again.
+- **What was hard and how I got past it:** The door replays its first answer for the same request, so after a person decided, `close_month` kept saying "waiting", and a rejected close could never have been asked again. The reject, reject, approve test exposed it; the fix gives the retry a new idempotency key so a fresh proposal is made and the decision is still read from the books. Trying it live also showed that Claude and ChatGPT both use the status tool and the two-call link, not MCP Tasks or URL elicitation yet.
+- **What I will learn next on my own:** I will read the MCP Tasks and Events specifications more closely and try a host that supports Tasks when one is available, keeping `get_job_status` and the two-call link as the fallbacks. I will also add the new tools to the tool-selection eval when I decide to spend on the paid run.
 
 ## Not done yet
 
-- `claude.png` and `chatgpt.png`, and the real list of fallbacks from trying it.
 - Four new tools and four screen tools are not in the tool-selection eval (not covered by the 2026-12-28 acceptance; the paid Groq eval is a separate spending decision).
-- What I would do differently, in my own words.
-- Practice score and reflection, in my own words.
 - Commit, tag `step-23-done`, push.
