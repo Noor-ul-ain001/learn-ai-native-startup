@@ -22,7 +22,8 @@ jobs:
       matrix:
         include:
           - name: types
-            run: npm run typecheck
+            # The privacy filter keeps its own packages; the check needs their types, not their install scripts.
+            run: npm ci --prefix privacy-filter --ignore-scripts && npm run typecheck
           - name: shop walls
             run: npx vp test --run --project node test/cross-tenant test/tenant test/contract
           - name: tool choice (recorded answers)
