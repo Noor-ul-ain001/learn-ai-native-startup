@@ -39,6 +39,21 @@ for (const adapterName of ["fake", "native-neon"] as const) {
 			expect(await app.adapter.admin.entryCount(SHOP_A)).toBe(0);
 		});
 
+		it("an approval let go is never carried out and can be asked for again; shop B can't let go of shop A's", async () => {
+			const app = await makeApp(adapterName);
+			const ask = (idempotencyKey: string) => app.door.run(app.agentA, "post_confirmed_day", { day: DAY_1, entries: confirmedEntries() }, { idempotencyKey });
+			const proposed = await ask("first");
+			const proposalId = proposed.status === "REQUIRE_APPROVAL" ? proposed.proposalId : "";
+			expect(await app.door.withdraw(app.agentA, proposalId, "not approved yet")).toBe(false);
+			await app.door.decide(app.ownerA, { proposalId, payloadHash: proposed.payloadHash, decision: "approve" });
+			expect(await app.door.withdraw(app.ownerB, proposalId, "another shop")).toBe(false);
+			expect((await ask("second")).status).toBe("DENIED");
+			expect(await app.door.withdraw(app.agentA, proposalId, "the pause ended")).toBe(true);
+			expect((await app.door.execute(app.agentA, proposalId)).status).not.toBe("COMMITTED");
+			expect(await app.adapter.admin.entryCount(SHOP_A)).toBe(0);
+			expect((await ask("third")).status).toBe("REQUIRE_APPROVAL");
+		});
+
 		it("a link signed for shop A used by shop B's owner changes nothing", async () => {
 			const app = await makeApp(adapterName);
 			const proposed = await app.door.run(app.agentA, "post_confirmed_day", { day: DAY_1, entries: confirmedEntries() });

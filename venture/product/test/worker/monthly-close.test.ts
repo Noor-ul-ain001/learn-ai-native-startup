@@ -37,6 +37,22 @@ describe("the MonthlyClose Workflow (real binding)", () => {
 		await expect(instance.waitForStatus("complete")).resolves.not.toThrow();
 		expect(await instance.getOutput()).toEqual({ state: "wrong_company" });
 	});
+
+	it("the stop switch pauses the real Workflow, and it goes on by itself afterwards", async () => {
+		const id = workflowInstanceId("company-shop-paused", MONTH);
+		await using instance = await introspectWorkflowInstance(env.MONTHLY_CLOSE, id);
+		await instance.modify(async (m) => {
+			await m.disableSleeps();
+			// On at the first look, off at the second.
+			await m.mockStepResult({ name: "take the lock" }, { ok: false, reason: "stopped" });
+		});
+		await env.MONTHLY_CLOSE.create({ id, params: { companyId: "company-shop-paused", month: MONTH, ownerUserId: "user-paused" } });
+		expect(await instance.waitForStepResult({ name: "take the lock (check 2)" })).toEqual({ ok: true });
+		expect(await instance.waitForStepResult({ name: "claim: resumed at take the lock" })).toBe(true);
+		await expect(instance.waitForStatus("complete")).resolves.not.toThrow();
+		// This runtime has no such member, so the next check ends it: a pause skips no check.
+		expect(await instance.getOutput()).toEqual({ state: "not_authorized" });
+	});
 });
 
 describe("the coordinator Durable Object", () => {
@@ -49,6 +65,14 @@ describe("the coordinator Durable Object", () => {
 		expect(await stub.charge({ units: 1 })).toMatchObject({ ok: false, reason: "stopped" });
 		await stub.start("founder");
 		expect(await stub.charge({ units: 1 })).toEqual({ ok: true });
+		// The founder's press is kept in storage, in the order it was made.
+		expect(await stub.press("stop", "founder", 2)).toBe(true);
+		expect(await stub.press("start", "founder", 1)).toBe(false);
+		expect(await stub.status()).toMatchObject({ stopped: true, switchedAt: 2 });
+	});
+
+	it("the founder's switch has no address while OPERATOR_SECRET isn't set", async () => {
+		expect((await SELF.fetch("https://worker.test/operator/closes/stop", { method: "POST" })).status).toBe(404);
 	});
 });
 

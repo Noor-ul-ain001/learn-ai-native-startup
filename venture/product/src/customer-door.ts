@@ -60,7 +60,10 @@ async function open(env: Env, baseURL: string): Promise<DoorParts> {
 	}
 	const pool = new Pool({ connectionString: url, max: 1 });
 	const log = rt.platform!.activity;
+	// Company sign-in is off until a customer needs it: its table is made first (scripts/migrate-step20.ts --sso).
+	const sso = (env as unknown as { COMPANY_SIGN_IN?: string }).COMPANY_SIGN_IN === "on" ? (await import("./sso.ts")).companySignIn : undefined;
 	const auth = createAuth({
+		...(sso ? { sso } : {}),
 		database: pool,
 		secret: secret(env, "BETTER_AUTH_SECRET"),
 		baseURL,

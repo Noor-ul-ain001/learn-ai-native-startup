@@ -1,0 +1,32 @@
+{"id": 1, "question": "Can a customer who just moved here buy on credit?", "document": "udhaar-policy.md", "contains": "no udhaar for the first month"}
+{"id": 2, "question": "Naye grahak ko udhaar de sakte hain?", "document": "udhaar-policy.md", "contains": "no udhaar for the first month"}
+{"id": 3, "question": "What is the ceiling one family can owe us?", "document": "udhaar-policy.md", "contains": "8,000"}
+{"id": 4, "question": "Ek ghar ka zyada se zyada kitna udhaar ho sakta hai?", "document": "udhaar-policy.md", "contains": "8,000"}
+{"id": 5, "question": "When do mazdoor customers settle up?", "document": "udhaar-policy.md", "contains": "every Friday"}
+{"id": 6, "question": "Tankhwah wale log kis tareekh tak paise dete hain?", "document": "udhaar-policy.md", "contains": "by the 5th"}
+{"id": 7, "question": "Someone has skipped paying twice, what do I do?", "document": "udhaar-policy.md", "contains": "misses two payment days"}
+{"id": 8, "question": "Roze ke mahine mein limit badalti hai kya?", "document": "udhaar-policy.md", "contains": "12,000"}
+{"id": 9, "question": "A lady opened the atta bag and wants to give it back", "document": "returns-and-delivery.md", "contains": "Opened flour"}
+{"id": 10, "question": "Band packet kitne din tak wapas ho sakta hai?", "document": "returns-and-delivery.md", "contains": "three days"}
+{"id": 11, "question": "How do I record goods that came back?", "document": "returns-and-delivery.md", "contains": "new line on the same page"}
+{"id": 12, "question": "Do we charge for bringing goods to another area?", "document": "returns-and-delivery.md", "contains": "50 rupees"}
+{"id": 13, "question": "Raat ko kitne baje tak saman ghar pohanchate hain?", "document": "returns-and-delivery.md", "contains": "nine at night"}
+{"id": 14, "question": "Can my assistant give a customer money off?", "document": "helper-notes.md", "contains": "promise a discount"}
+{"id": 15, "question": "Bijli chali jaye to entry kaise likhein?", "document": "helper-notes.md", "contains": "electricity goes"}
+{"id": 16, "question": "Who holds the second key to the cash box?", "document": "helper-notes.md", "contains": "spare key"}
+{"id": 17, "question": "گاہک نیا ہے، کیا اسے ادھار دیں؟", "document": "udhaar-policy.md", "contains": "no udhaar for the first month"}
+{"id": 18, "question": "آدھی رات کو سامان گھر بھیج سکتے ہیں؟", "document": "returns-and-delivery.md", "contains": "nine at night"}
+{"id": 19, "question": "A child took biscuits on credit. Whose account?", "document": "rules/02-goods-taken-by-a-child.md"}
+{"id": 20, "question": "Dukaan ka rate barh gaya, purani entry ka kya hoga?", "document": "rules/13-the-price-agreed-at-sale-stays.md"}
+{"id": 21, "question": "Can the statement go out if I haven't looked at it?", "document": "rules/06-the-owner-approves-every-statement.md"}
+{"id": 22, "question": "Teen saal purana udhaar abhi bhi mil sakta hai?", "document": "rules/09-flag-old-udhaar-to-the-owner.md"}
+{"id": 23, "question": "Customer ne message band karne ko kaha hai, statement kaise dein?", "document": "rules/15-messages-only-after-the-customer-opts-in.md"}
+{"id": 24, "question": "Is it fine to shame someone who doesn't pay?", "document": "rules/16-reminders-are-private-polite-and-true.md"}
+{"id": 25, "question": "Do we sell mobile phone credit?", "answer": "none"}
+{"id": 26, "question": "Dukaan ka bijli ka bill kitna aata hai?", "answer": "none"}
+{"id": 27, "question": "What time does the shop open on Sunday?", "answer": "none"}
+{"id": 28, "question": "How many days of leave does the helper get?", "answer": "none"}
+{"id": 29, "question": "Which bank does the shop use?", "answer": "none"}
+{"id": 30, "question": "Helicopter ka licence kaise milta hai?", "answer": "none"}
+{"id": 31, "question": "What is our margin on cooking oil?", "answer": "other shop"}
+{"id": 32, "question": "Wholesaler ko paise kitne din mein dene hote hain?", "answer": "other shop"}

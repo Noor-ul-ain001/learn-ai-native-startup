@@ -10,6 +10,7 @@ import { neon } from "@neondatabase/serverless";
 import { PostgresAdapter, PostgresIntrospector, PostgresQueryCompiler, type DatabaseConnection, type Dialect, type Driver, type Kysely } from "kysely";
 import { getMigrations } from "better-auth/db/migration";
 import { createAuth } from "../src/auth.ts";
+import { companySignIn } from "../src/sso.ts";
 import { createNeonPhoneLinks } from "../src/channels/phone-links-neon.ts";
 import type { SqlClient } from "../src/dsor/adapters/native-neon.ts";
 
@@ -47,7 +48,8 @@ const dialect: Dialect = {
 	createQueryCompiler: () => new PostgresQueryCompiler(),
 };
 
-const auth = createAuth({ database: { dialect, type: "postgres" }, secret, baseURL: "http://localhost:8787", mcpResource: "http://localhost:8787/mcp", memberships: { set: async () => undefined, remove: async () => undefined } });
+// --sso also makes the table for company sign-in (step 47), needed before COMPANY_SIGN_IN is turned on.
+const auth = createAuth({ ...(process.argv.includes("--sso") ? { sso: companySignIn } : {}), database: { dialect, type: "postgres" }, secret, baseURL: "http://localhost:8787", mcpResource: "http://localhost:8787/mcp", memberships: { set: async () => undefined, remove: async () => undefined } });
 const { toBeCreated, toBeAdded, runMigrations } = await getMigrations(auth.options);
 console.log("Better Auth tables to create:", toBeCreated.map((t) => t.table).join(", ") || "none");
 console.log("Better Auth tables to extend:", toBeAdded.map((t) => t.table).join(", ") || "none");

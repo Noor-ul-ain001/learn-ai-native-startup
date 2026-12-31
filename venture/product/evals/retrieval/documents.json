@@ -1,0 +1,22 @@
+{
+	"a": [
+		{
+			"name": "udhaar-policy.md",
+			"text": "# Hamari udhaar policy\n\nNew customers get no udhaar for the first month. They pay cash until we know them.\n\nThe most any household may owe is 8,000 rupees. Above that, the owner decides.\n\n## Payment days\n\nSalaried customers pay by the 5th. Daily-wage customers pay every Friday.\n\nIf somebody misses two payment days, stop new udhaar and tell the owner. Do not argue at the counter.\n\n## Ramzan\n\nIn Ramzan the limit goes up to 12,000 rupees, and everything is settled before Chand Raat."
+		},
+		{
+			"name": "returns-and-delivery.md",
+			"text": "# Wapsi aur delivery\n\nSealed packets come back within three days with no questions. Opened flour, rice or sugar is not taken back.\n\nA returned item is written as a new line on the same page. The old line is never cut.\n\nHome delivery is free inside the mohalla. Outside it, delivery costs 50 rupees.\n\nDelivery stops at nine at night."
+		},
+		{
+			"name": "helper-notes.md",
+			"text": "# Notes for the shop helper\n\nThe helper may write udhaar, but may not promise a discount.\n\nIf the electricity goes, write on the paper page first and take the photo when the light is back.\n\nThe spare key of the cash drawer stays with the owner only."
+		}
+	],
+	"b": [
+		{
+			"name": "wholesale-agreement.md",
+			"text": "# Agreement with our wholesaler\n\nOur margin on cooking oil is eleven percent.\n\nThe wholesaler gives us fifteen days to pay for a full truck.\n\nDamaged cartons are replaced on the next Tuesday visit."
+		}
+	]
+}

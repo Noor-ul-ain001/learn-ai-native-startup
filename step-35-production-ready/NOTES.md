@@ -1,0 +1,32 @@
+Done when: ten times the pilot's work runs without a wrong or lost record, I restored a backup and checked it, someone used the runbook in a drill, and Defence 5 is linked here.
+
+# Step 35 notes: Production Ready
+
+**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+
+## What is ready
+
+- The three service levels in code and the status page (2026-12-23).
+- Added 2026-12-31: `docs/service-levels.md`, `docs/runbook.md`, `docs/restore-drill.md`.
+
+## What isn't, and what we found
+
+- **The load test, and it did not pass on staging.** 100 made-up shops closed on my laptop. On staging 9 of 11 months closed: the free plan stops the server after 10 ms of work, and it uncovered a lost approval, now fixed in the code (`docs/load-report.md`).
+- **No restore and no drill.**
+- The stop switch for all closes can be pressed now (`scripts/closes-switch.ts`). I chose a pause: after `start`, each close goes on by itself within 4 hours. After 7 days paused it ends. An approval given during the stop is kept and carried out after `start`.
+- Nothing sends an alert.
+
+## Practice
+
+Mine to do.
+
+## Reflection
+
+Mine to write.
+
+## What only I can do
+
+1. Choose from the load test: pay for Cloudflare's plan, or have each request do less. Then run the test again. The fix for the lost approval is on staging already.
+2. Restore a backup in Neon and fill in the table.
+3. Do the 2 a.m. drill, and record Defence 5.
+4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-35-done`, push.

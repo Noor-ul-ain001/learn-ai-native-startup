@@ -69,7 +69,7 @@ export default defineConfig({
 				test: {
 					name: "node",
 					environment: "node",
-					include: ["test/node/**/*.test.ts", "test/contract/**/*.test.ts", "test/tenant/**/*.test.ts", "test/mcp/**/*.test.ts", "test/screens/**/*.test.{ts,tsx}", "test/long-work/**/*.test.ts", "test/security/**/*.test.ts", "test/platform/**/*.test.ts", "test/cross-tenant/**/*.test.ts", "test/privacy/**/*.test.ts", "test/search/**/*.test.ts", "test/learning/**/*.test.ts", "test/reports/**/*.test.ts", "test/edge-cases/**/*.test.ts", "test/company/**/*.test.ts"],
+					include: ["test/node/**/*.test.ts", "test/contract/**/*.test.ts", "test/tenant/**/*.test.ts", "test/mcp/**/*.test.ts", "test/screens/**/*.test.{ts,tsx}", "test/long-work/**/*.test.ts", "test/security/**/*.test.ts", "test/platform/**/*.test.ts", "test/cross-tenant/**/*.test.ts", "test/privacy/**/*.test.ts", "test/search/**/*.test.ts", "test/learning/**/*.test.ts", "test/reports/**/*.test.ts", "test/edge-cases/**/*.test.ts", "test/company/**/*.test.ts", "test/load/**/*.test.ts"],
 					// Each native-neon test starts and migrates a fresh PGlite database, which takes
 					// several seconds on a laptop; the default 5 s timeout cut those tests off.
 					testTimeout: 60_000,

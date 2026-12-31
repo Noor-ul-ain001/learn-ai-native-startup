@@ -5,10 +5,10 @@
 | Copy | Command | Database | Who uses it |
 | --- | --- | --- | --- |
 | `ledger-desk-dev` | `npx cf deploy` | Neon `dev` | Me. Already deployed, with a made-up shop |
-| `ledger-desk-staging` | `npx cf deploy --mode staging` | Neon `dev` | Me, before each release. Not created yet |
+| `ledger-desk-staging` | `npx cf deploy --mode staging`; the first time, `scripts/first-deploy-staging.ts` | Its own database, `ledger_desk_staging`, on the Neon `dev` branch | Me, before each release. First deployed 2026-12-31 |
 | `ledger-desk-prod` | `npx cf deploy --mode prod` | Neon `production` | Pilot shops. Not created yet |
 
-Each copy has its own name, objects, queue, Workflow and secrets.
+Each copy has its own name, objects, queue, Workflow, secrets and database. Two copies can't share a database: the sign-in keys in it are encrypted with one copy's secret. Staging has no schedules, so the month's close and the re-sending of stuck notices don't start by themselves there.
 
 ## Before the first production deploy
 
@@ -26,9 +26,10 @@ Each copy has its own name, objects, queue, Workflow and secrets.
    - `node --env-file=<file> --import tsx scripts/migrate-step20.ts` (sign-in, now with the `rateLimit` table)
    - `node --env-file=<file> --import tsx scripts/migrate-platform.ts` (the books, events, usage, feedback)
    - Each copy has its own git-ignored env file. I check which database it names before I run it.
-3. Deploy to staging. Sign in as a made-up shop, open a review, reject one, approve one.
+3. Deploy to staging. Sign in as a made-up shop, open a review, reject one, approve one. Then run the wall check in step 5 on staging too.
+   If the release changes who handles data, what is kept or how people sign in, change `../../docs/security/` in the same commit.
 4. Deploy to production.
-5. Two made-up shops on production: each sees only its own month. Never open a real shop to check.
+5. `node --import tsx scripts/check-walls-live.ts https://<worker address>`. It makes two shops of its own and checks 11 things: each opens its own list, and neither can open, name, list or enter the other. All 11 must pass, or no real shop comes in. It covers the web door only; the connector, WhatsApp and page photos are covered by `npm test`, not on the live copy. Delete its two shops afterwards with `scripts/delete-company.ts`. Never open a real shop to check.
 6. Watch the logs for `worker_error`, `usage_not_recorded` and `close_ended` for a day.
 
 **Going back:** `npx cf workers versions list`, then deploy the earlier version. The tables stay; none of these migrations removes anything.

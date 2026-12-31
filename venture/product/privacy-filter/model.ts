@@ -3,32 +3,29 @@
 import { env, pipeline } from "@huggingface/transformers";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { placeSpans, type Marked, type Span } from "./place.ts";
 
 export const MODEL = "openai/privacy-filter";
 env.cacheDir = process.env.MODEL_DIR ?? join(process.env.LOCALAPPDATA ?? join(homedir(), ".cache"), "ledger-desk-models");
 // In the container the weights are in the image: never download at a cold start.
 env.allowRemoteModels = process.env.OFFLINE !== "1";
 
-export interface Span { label: string; start: number; end: number; score: number }
+export type { Span } from "./place.ts";
 
 export async function loadFilter(): Promise<(text: string) => Promise<Span[]>> {
 	const classify = await pipeline("token-classification", MODEL, { device: "cpu", dtype: "q4" });
+	// In this tokenizer's vocabulary each character of a token stands for one byte of the text.
+	const bytesOf = new Map(Object.entries(vocabulary(classify.tokenizer)).map(([token, id]) => [id, [...token].length]));
 	return async (text) => {
-		const found = (await classify(text, { aggregation_strategy: "simple" })) as { entity_group: string; score: number; word: string }[];
-		const spans: Span[] = [];
-		let from = 0;
-		for (const f of found) {
-			// The model gives the words, not where they are: look each up from where the last one ended.
-			const word = f.word.trim();
-			const start = word ? text.indexOf(word, from) : -1;
-			// A span that can't be placed must not vanish: the caller treats an error as "no answer" and fails closed.
-			if (start < 0) {
-				if (word) throw new Error("a span could not be placed in the text");
-				continue;
-			}
-			spans.push({ label: f.entity_group, start, end: start + word.length, score: f.score });
-			from = start + word.length;
-		}
-		return spans;
+		const marked = (await classify(text, { aggregation_strategy: "none" })) as Marked[];
+		// The same call the pipeline makes, so the token numbers match.
+		const { input_ids } = classify.tokenizer([text], { padding: true, truncation: true }) as { input_ids: { tolist(): (bigint | number)[][] } };
+		const ids = input_ids.tolist()[0]!.map(Number);
+		return placeSpans(text, ids.map((id) => bytesOf.get(id) ?? 0), marked);
 	};
+}
+
+function vocabulary(tokenizer: unknown): Record<string, number> {
+	const all = (tokenizer as { get_vocab(): Map<string, number> | Record<string, number> }).get_vocab();
+	return all instanceof Map ? Object.fromEntries(all) : all;
 }

@@ -9,7 +9,7 @@ import type { Action } from "../roles.ts";
 import type { EvidenceStore } from "../evidence.ts";
 import type { Extractor } from "../extraction.ts";
 import { LIMITS, type Limits } from "../platform/limits.ts";
-import { WorkerRefusal, type Crew } from "../platform/workers.ts";
+import { PAYMENT_NEEDED, WorkerRefusal, type Crew } from "../platform/workers.ts";
 import type { UsageLog } from "../platform/usage.ts";
 import type { Learning } from "../learning/store.ts";
 import type { Search } from "../search/index.ts";
@@ -116,7 +116,7 @@ export async function runTool(tool: LedgerTool, input: unknown, ctx: ToolContext
 		try {
 			ctx = { ...ctx, worker: (await ctx.crew.forTool(ctx.tenant.companyId, tool.name, ctx.worker)).id };
 		} catch (error) {
-			if (error instanceof WorkerRefusal) return refused(error.code, error.code === "PAYMENT_NEEDED" ? "The shop's plan needs a payment before new work can start. Everything already in the books can still be read." : "The worker for this is not working for the shop just now. The owner can turn it on in the settings.");
+			if (error instanceof WorkerRefusal) return refused(error.code, error.code === "PAYMENT_NEEDED" ? PAYMENT_NEEDED : "The worker for this is not working for the shop just now. The owner can turn it on in the settings.");
 			throw error;
 		}
 	}

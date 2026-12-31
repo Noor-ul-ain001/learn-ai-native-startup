@@ -6,6 +6,8 @@
 export interface CoordinatorState {
 	stopped: boolean;
 	stoppedBy?: string;
+	/** When the switch was last pressed. An older press, or the same one again, is ignored. */
+	switchedAt?: number;
 	budget: { day: number; used: number };
 	locks: Record<string, { holder: string; since: number }>;
 }
@@ -57,6 +59,14 @@ export class CoordinatorCore {
 	start(_by: string): void {
 		this.state.stopped = false;
 		delete this.state.stoppedBy;
+	}
+
+	/** The founder's press, in the order it was made. False when a newer one was already taken. */
+	press(to: "stop" | "start", by: string, at: number): boolean {
+		if (at <= (this.state.switchedAt ?? 0)) return false;
+		this[to](by);
+		this.state.switchedAt = at;
+		return true;
 	}
 }
 

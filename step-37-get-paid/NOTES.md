@@ -1,0 +1,30 @@
+Done when: an approved month is charged once in a test account, an unpaid shop can read and not start work, no payment happens in a chat, and a lawyer has the terms.
+
+# Step 37 notes: Get Paid
+
+**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+
+## What is ready
+
+- One charge for one approved month, disputes, and the paid check for new work, tested (2026-12-23).
+- Added 2026-12-31: `pricing.md`, `order-form.md`, `terms.md`, `renewal.md`, `payments-from-abroad.md`.
+
+## What isn't, and what we found
+
+- **No payment company is connected**, not even a test account, so an unpaid owner sees a message with no link. Tested through the connector on 2026-12-31: new work waits, reading goes on. Starting a close used to give the wrong reason ("turn it on in the settings"); it now says a payment is needed.
+- The code gives the first month free. The contract says "pay nothing if it didn't work". They don't match: I choose.
+
+## Practice
+
+Mine to do.
+
+## Reflection
+
+Mine to write.
+
+## What only I can do
+
+1. Choose the free month, the grace days and any limit.
+2. Open a test account with a payment company that works where I am.
+3. Send the terms to a lawyer.
+4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-37-done`, push.

@@ -1,0 +1,326 @@
+{
+	"missed": [
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Ayesha bhai ka hisaab dekh lo, 500 baqi hai"
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Entry for Bilal Abbasi: atta 5 kg, oil 1 L, Rs 1,850, will pay by the 15th."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Fatima aur Rashid dono ne paise de diye."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Fatima aur Rashid dono ne paise de diye."
+		},
+		{
+			"kind": "initials",
+			"label": "private_person",
+			"text": "R.B. 450 udhaar"
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "حمزہ شیخ نے پانچ سو روپے دیے۔"
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "نادیہ مرزا کا ادھار ۱۸۵۰ روپے ہے"
+		},
+		{
+			"kind": "phone",
+			"label": "private_person",
+			"text": "Ayesha ka number 0300-0000013 hai"
+		},
+		{
+			"kind": "address",
+			"label": "private_person",
+			"text": "Rashid ka ghar: House 14, Street 9, Block C, Model Town, Lahore"
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Ahmed bhai ka hisaab dekh lo, 500 baqi hai"
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Bilal aur Nadia dono ne paise de diye."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Bilal aur Nadia dono ne paise de diye."
+		},
+		{
+			"kind": "initials",
+			"label": "private_person",
+			"text": "N.K. 450 udhaar"
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "فاطمہ قریشی نے پانچ سو روپے دیے۔"
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "حمزہ شیخ کا ادھار ۱۸۵۰ روپے ہے"
+		},
+		{
+			"kind": "phone",
+			"label": "private_person",
+			"text": "Ahmed ka number 0300-0000048 hai"
+		},
+		{
+			"kind": "address",
+			"label": "private_person",
+			"text": "Nadia ka ghar: House 14, Street 9, Block C, Model Town, Lahore"
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Tariq Butt ne aaj 1,850 ka saman udhaar liya."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Sana bhai ka hisaab dekh lo, 500 baqi hai"
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Ayesha aur Imran dono ne paise de diye."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Ayesha aur Imran dono ne paise de diye."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Fatima baji ka beta le gaya, 240 rupay"
+		},
+		{
+			"kind": "initials",
+			"label": "private_person",
+			"text": "I.B. 450 udhaar"
+		},
+		{
+			"kind": "initials",
+			"label": "private_person",
+			"text": "Statement approved, signed N.M.."
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "بلال بٹ نے پانچ سو روپے دیے۔"
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "فاطمہ قریشی کا ادھار ۱۸۵۰ روپے ہے"
+		},
+		{
+			"kind": "phone",
+			"label": "private_person",
+			"text": "Sana ka number 0300-0000083 hai"
+		},
+		{
+			"kind": "address",
+			"label": "private_person",
+			"text": "Imran ka ghar: House 14, Street 9, Block C, Model Town, Lahore"
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Tariq bhai ka hisaab dekh lo, 500 baqi hai"
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Ahmed aur Khadija dono ne paise de diye."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Ahmed aur Khadija dono ne paise de diye."
+		},
+		{
+			"kind": "name",
+			"label": "private_person",
+			"text": "Bilal baji ka beta le gaya, 240 rupay"
+		},
+		{
+			"kind": "initials",
+			"label": "private_person",
+			"text": "K.K. 450 udhaar"
+		},
+		{
+			"kind": "initials",
+			"label": "private_person",
+			"text": "Statement approved, signed I.M.."
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "عائشہ ملک نے پانچ سو روپے دیے۔"
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "بلال بٹ کا ادھار ۱۸۵۰ روپے ہے"
+		},
+		{
+			"kind": "urdu",
+			"label": "private_person",
+			"text": "آج فاطمہ قریشی کو چینی اور آٹا دیا"
+		},
+		{
+			"kind": "phone",
+			"label": "private_person",
+			"text": "Tariq ka number 0300-0000018 hai"
+		},
+		{
+			"kind": "address",
+			"label": "private_person",
+			"text": "Khadija ka ghar: House 14, Street 9, Block C, Model Town, Lahore"
+		}
+	],
+	"falseMarks": [
+		{
+			"kind": "name",
+			"marked": "240 rup",
+			"as": "private_address"
+		},
+		{
+			"kind": "name",
+			"marked": "gawah",
+			"as": "private_person"
+		},
+		{
+			"kind": "name",
+			"marked": "dastakhat",
+			"as": "private_person"
+		},
+		{
+			"kind": "name",
+			"marked": "maujood",
+			"as": "private_person"
+		},
+		{
+			"kind": "urdu",
+			"marked": "آٹا دیا",
+			"as": "private_person"
+		},
+		{
+			"kind": "shop",
+			"marked": "Al-Madina Mart",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "ٹا ۵ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "چینی ۲ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "4021",
+			"as": "account_number"
+		},
+		{
+			"kind": "name",
+			"marked": "240 rup",
+			"as": "private_address"
+		},
+		{
+			"kind": "name",
+			"marked": "dastakhat",
+			"as": "private_person"
+		},
+		{
+			"kind": "urdu",
+			"marked": "ٹا دیا",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "ٹا ۵ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "چینی ۲ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "4021",
+			"as": "account_number"
+		},
+		{
+			"kind": "name",
+			"marked": "rup",
+			"as": "private_address"
+		},
+		{
+			"kind": "shop",
+			"marked": "Khan Kiryana",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "ٹا ۵ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "چینی ۲ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "4021",
+			"as": "account_number"
+		},
+		{
+			"kind": "name",
+			"marked": "240",
+			"as": "private_address"
+		},
+		{
+			"kind": "urdu",
+			"marked": "آ",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "ٹا ۵ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "چینی ۲ کلو",
+			"as": "private_person"
+		},
+		{
+			"kind": "none",
+			"marked": "4021",
+			"as": "account_number"
+		}
+	]
+}

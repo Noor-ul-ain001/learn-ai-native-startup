@@ -5,7 +5,7 @@ import { tenantTablesSql, type TenantDb } from "../platform/tenant-db.ts";
 import { sha256Hex } from "../crypto.ts";
 
 export const DIMENSIONS = 1024;
-/** Chosen on evals/retrieval.jsonl with bge-m3 (docs/search.md). Measure again when the model or the texts change. */
+/** A placeholder, and measured to be too weak: docs/search.md has the trade-off. The founder chooses before search is turned on. */
 export const THRESHOLD = 0.5;
 const WORDS_WEIGHT = 0.15;
 const PASSAGE_CHARS = 500;

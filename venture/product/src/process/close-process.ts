@@ -6,12 +6,14 @@
 //   ask the owner to approve the close itself (process level) -> close -> record and release.
 // Every write goes through the door (DSoR). Every decision is recorded in the case file (SSoR)
 // before its action, with the KSoR versions it relied on. An event never approves anything: after
-// each wait the process re-reads the proposal in the books. A review that never comes, a stop, a
-// missing budget or a lock held elsewhere ends the process with a clear state in the case file.
+// each wait the process re-reads the proposal in the books. A review that never comes, a missing
+// budget or a lock held elsewhere ends the process with a clear state in the case file. The stop
+// switch only pauses it: it goes on from the same place after `start`, or ends if that takes too long.
 // The Workflow class (src/workflows/monthly-close.ts) only adapts Cloudflare's `step` to this.
 import type { Crew } from "../platform/workers.ts";
 import { closeJob, correlationId, type UsageLog } from "../platform/usage.ts";
 import { signApprovalLink } from "../approvals.ts";
+import { payloadHash } from "../crypto.ts";
 import type { Door } from "../dsor/door.ts";
 import type { Statement } from "../dsor/port.ts";
 import { scriptedExtractor } from "../extraction.ts";
@@ -56,7 +58,15 @@ export interface StepApi {
 	do<T>(name: string, fn: () => Promise<T>): Promise<T>;
 	/** Resolves with the event, or throws EventTimeout when the timeout passes first. */
 	waitForEvent<T>(name: string, options: { type: string; timeout: string }): Promise<{ payload: T }>;
+	/** On Cloudflare a sleep doesn't count toward a run's step limit. */
+	sleep(name: string, duration: string): Promise<void>;
 }
+
+/**
+ * How a close waits while the stop switch is on. It looks again after 10 minutes, then after twice as long
+ * each time, up to 4 hours, so a long pause uses few of the run's steps. After 7 days it ends as "stopped".
+ */
+export const PAUSE = { firstMinutes: 10, longestMinutes: 4 * 60, giveUpMinutes: 7 * 24 * 60 } as const;
 
 export interface CloseDeps {
 	readonly door: Door;
@@ -152,15 +162,38 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 		});
 		return outcome;
 	};
+	type Halt = Exclude<Grant, { ok: true }> | { ok: false; reason: "not_authorized" };
+	type Gate = { ok: true } | Halt;
+	type Acted = { ok: true; state: "approved" } | { ok: true; state: "rejected"; reason: string } | { ok: true; state: "not_approved"; code: string } | Halt;
+	/** Asks the coordinator, and while the stop switch is on, waits and asks again: the close is paused, not ended. */
+	const whenNotStopped = async <G extends Gate>(name: string, ask: (stepName: string) => Promise<G>): Promise<G> => {
+		let g = await ask(name);
+		if (g.ok || g.reason !== "stopped") return g;
+		await step.do(`claim: paused at ${name}`, async () => {
+			await record("claim", "Paused by the worker's stop switch before the next step; nothing new is started while it is on.", { key: `paused:${name}`, data: { state: "paused" } });
+			console.log(JSON.stringify({ event: "close_paused", companyId, correlationId: correlation }));
+			return true;
+		});
+		let wait: number = PAUSE.firstMinutes;
+		for (let waited = 0, n = 2; waited < PAUSE.giveUpMinutes; n++) {
+			await step.sleep(`paused at ${name} (${n - 1})`, `${wait} minutes`);
+			waited += wait;
+			wait = Math.min(wait * 2, PAUSE.longestMinutes);
+			g = await ask(`${name} (check ${n})`);
+			if (g.ok || g.reason !== "stopped") break;
+		}
+		if (g.ok) await step.do(`claim: resumed at ${name}`, () => record("claim", "The stop switch is off again; the close goes on from where it paused.", { key: `resumed:${name}`, data: { state: "resumed" } }).then(() => true));
+		return g;
+	};
 	/** Before each new step: the stop switch and the budget. A step already running is never cut off. */
 	const allowed = async () => !deps.mayContinue || (await deps.mayContinue(companyId));
-	type Gate = Grant | { ok: false; reason: "not_authorized" };
-	const gate = (name: string): Promise<Gate> => step.do<Gate>(`gate: ${name}`, async () => ((await allowed()) ? deps.coordinator.charge({ units: 1 }) : { ok: false, reason: "not_authorized" }));
+	const gate = (name: string): Promise<Gate> =>
+		whenNotStopped(`gate: ${name}`, (stepName) => step.do<Gate>(stepName, async () => ((await allowed()) ? deps.coordinator.charge({ units: 1 }) : { ok: false, reason: "not_authorized" })));
 	const notAuthorized = () => end({ state: "not_authorized" }, "Stopped: the person this close was started for was removed or no longer has the role. Nothing new was started.");
 	const refused = (g: Gate) => {
 		if (!g.ok && g.reason === "not_authorized") return notAuthorized();
 		const reason = g.ok ? "stopped" : g.reason === "budget_exhausted" ? "budget_exhausted" : "stopped";
-		return end({ state: reason }, reason === "stopped" ? "Stopped by the worker's stop switch before the next step; nothing new was started." : "The worker's budget for today ran out; nothing new was started.");
+		return end({ state: reason }, reason === "stopped" ? "The worker's stop switch stayed on too long, so the paused close ended; nothing new was started." : "The worker's budget for today ran out; nothing new was started.");
 	};
 
 	// 1. The matter, and the company-period lock.
@@ -169,7 +202,7 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 		await record("episode", "The MonthlyClose Workflow is running.", { key: "running", data: { event: "process_running", correlationId: correlation } });
 		return true;
 	});
-	const locked = await step.do("take the lock", () => deps.coordinator.acquire(lock));
+	const locked = await whenNotStopped("take the lock", (stepName) => step.do(stepName, () => deps.coordinator.acquire(lock)));
 	if (!locked.ok) {
 		if (locked.reason === "locked") {
 			await step.do("claim: locked", () => record("claim", `Another process holds this month's lock (${locked.heldBy ?? "unknown"}).`, { key: "locked", data: { state: "locked" } }).then(() => true));
@@ -211,35 +244,49 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 		const asked = await step.do(`ask owner: ${subject}`, async () => {
 			await record("decision", `Ask the owner to approve ${subject}.`, { key: `decide-ask:${subject}`, ksor, data: { action: operation, subject } });
 			const proposed = await deps.door.run(agent, operation, input, { idempotencyKey: `${instanceId}:${operation}:${subject}` });
-			if (proposed.status !== "REQUIRE_APPROVAL") return { ok: false as const, code: ("code" in proposed ? proposed.code : undefined) ?? proposed.status };
-			const link = await deps.door.issueLink(agent, proposed.proposalId, closeConversation(month));
+			let proposalId = proposed.status === "REQUIRE_APPROVAL" ? proposed.proposalId : undefined;
+			if (!proposalId && "code" in proposed && proposed.code === "CONFLICT") {
+				// The same thing was asked in the chat, perhaps during a pause: the owner isn't asked twice.
+				const open = await deps.door.pendingFor(agent, operation, operation === "approve_close" ? `close:${month}` : `statement:${input.statementId}:${input.version}`);
+				if (open && open.payloadHash === (await payloadHash({ operation, input }))) {
+					if (open.status === "approved") return { ok: true as const, proposalId: open.proposalId, answered: true };
+					if (open.status === "pending") proposalId = open.proposalId;
+				}
+			}
+			if (!proposalId) return { ok: false as const, code: ("code" in proposed ? proposed.code : undefined) ?? proposed.status };
+			const link = await deps.door.issueLink(agent, proposalId, closeConversation(month));
 			if (!link) return { ok: false as const, code: "NO_LINK" };
 			const to = await deps.owner(companyId);
 			await record("claim", `Waiting for the owner to approve ${subject}.`, {
 				key: `waiting:${subject}`,
-				evidence: [proposed.proposalId],
-				data: { state: "waiting_for_owner", waitingOn: { kind: operation === "approve_close" ? "close_approval" : "statement_approval", proposalId: proposed.proposalId, subject } },
+				evidence: [proposalId],
+				data: { state: "waiting_for_owner", waitingOn: { kind: operation === "approve_close" ? "close_approval" : "statement_approval", proposalId, subject } },
 				// The link goes to the owner only (rule 6), sent by the outbox consumer, once.
 				outbox: [
-					{ eventId: `approval-link:${proposed.proposalId}`, type: "approval_link", payload: { proposalId: proposed.proposalId, to, link } },
+					{ eventId: `approval-link:${proposalId}`, type: "approval_link", payload: { proposalId, to, link } },
 					// One notice for all the statements, not one each: thirty notices would be noise.
 					...(first ? [operation === "approve_close" ? notice("close.ready_to_approve", "close") : notice("close.waiting_for_you", "statements")] : []),
 				],
 			});
-			return { ok: true as const, proposalId: proposed.proposalId };
+			return { ok: true as const, proposalId, answered: false };
 		});
 		if (!asked.ok) return { kind: "refused" as const, code: asked.code };
 		try {
-			await step.waitForEvent<DecisionEvent>(`decision: ${subject}`, { type: `decision-${asked.proposalId}`, timeout: deps.reviewTimeout });
+			if (!asked.answered) await step.waitForEvent<DecisionEvent>(`decision: ${subject}`, { type: `decision-${asked.proposalId}`, timeout: deps.reviewTimeout });
 		} catch (error) {
 			if (!(error instanceof EventTimeout)) throw error;
-			await step.do(`expire: ${subject}`, async () => (await deps.door.expire(agent, asked.proposalId)).status);
-			return { kind: "timed_out" as const };
+			const status = await step.do(`expire: ${subject}`, async () => (await deps.door.expire(agent, asked.proposalId)).status);
+			// The owner may have answered without this close hearing of it (a server that stopped in between).
+			if (status !== "approved" && status !== "rejected") return { kind: "timed_out" as const };
 		}
 		// The event only wakes the process. What the owner decided is read from the books, through the door.
-		const acted = await step.do(`act on decision: ${subject}`, async () => {
+		// While the stop switch is on, the owner's answer stays in the books and is carried out after `start`.
+		const acted = await whenNotStopped<Acted>(`act on decision: ${subject}`, (stepName) => step.do<Acted>(stepName, async () => {
 			// Hours may have passed: the person's rights are checked again now, not when the work started.
-			if (!(await allowed())) return { state: "not_authorized" as const };
+			if (!(await allowed())) return { ok: false, reason: "not_authorized" };
+			// Taking our own lock again asks for the switch without spending the budget.
+			const on = await deps.coordinator.acquire(lock);
+			if (!on.ok) return on;
 			await record("decision", `Carry out what the books record for ${subject}.`, { key: `decide-act:${subject}`, ksor, data: { action: operation === "approve_close" ? "close_month" : operation, subject } });
 			const done = await deps.door.execute(agent, asked.proposalId);
 			if (done.status === "COMMITTED") {
@@ -250,7 +297,7 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 					data: { event: operation === "approve_close" ? "month_closed" : "statement_approved", subject },
 					...(operation === "approve_close" ? { outbox: [{ eventId: `month-closed:${instanceId}`, type: "month_closed", payload: { matterId } }] } : {}),
 				});
-				return { state: "approved" as const };
+				return { ok: true, state: "approved" };
 			}
 			if ("code" in done && done.code === "PROPOSAL_REJECTED") {
 				const reason = operation === "approve_statement" ? await rejectionReason(deps.door, agent, month, String(input.statementId)) : "rejected by the owner";
@@ -262,11 +309,13 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 					evidence: [asked.proposalId],
 					data: { event: "statement_rejected", subject, reason },
 				});
-				return { state: "rejected" as const, reason };
+				return { ok: true, state: "rejected", reason };
 			}
-			return { state: "not_approved" as const, code: ("code" in done ? done.code : undefined) ?? done.status };
-		});
-		return { kind: "acted" as const, ...acted };
+			return { ok: true, state: "not_approved", code: ("code" in done ? done.code : undefined) ?? done.status };
+		}));
+		// The pause ended for good: an answer nobody will carry out must not block asking again in the chat.
+		if (!acted.ok && acted.reason === "stopped") await step.do(`let go of the answer: ${subject}`, () => deps.door.withdraw(agent, asked.proposalId, "the close was paused for too long and ended"));
+		return acted.ok ? { kind: "acted" as const, ...acted } : { kind: "halted" as const, why: acted };
 	};
 
 	// 4. Worker level: each statement, approved by the owner (rule 6).
@@ -277,7 +326,7 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 		const r = await askAndWait(i === 0, subject, "approve_statement", { statementId: s.statementId, version: s.version }, [cite(6), cite(11), cite(19)]);
 		if (r.kind === "refused") return end({ state: "not_ready", code: r.code }, `Could not ask the owner about ${subject} (${r.code}).`);
 		if (r.kind === "timed_out") return end({ state: "review_timed_out", subject }, `Nobody approved ${subject} in time; the request expired and nothing changed.`);
-		if (r.state === "not_authorized") return notAuthorized();
+		if (r.kind === "halted") return refused(r.why);
 		if (r.state === "rejected") return end({ state: "statement_rejected", statementId: s.statementId, reason: r.reason }, `The owner rejected ${subject}; it is held for a person.`);
 		if (r.state === "not_approved") return end({ state: "not_approved_in_books", subject, code: r.code }, `The books do not record an approval of ${subject} (${r.code}); nothing changed.`);
 	}
@@ -292,7 +341,7 @@ export async function runMonthlyClose(step: StepApi, params: { companyId: string
 	const closed = await askAndWait(true, `the close of ${month}`, "approve_close", { month, totals: ready.totals }, [cite(6), cite(11), cite(17)]);
 	if (closed.kind === "refused") return end({ state: "not_ready", code: closed.code }, `Could not ask the owner to approve the close (${closed.code}).`);
 	if (closed.kind === "timed_out") return end({ state: "review_timed_out", subject: `the close of ${month}` }, "Nobody approved the close in time; nothing changed.");
-	if (closed.state === "not_authorized") return notAuthorized();
+	if (closed.kind === "halted") return refused(closed.why);
 	if (closed.state !== "approved") return end({ state: "not_approved_in_books", subject: `the close of ${month}`, code: closed.state === "rejected" ? "PROPOSAL_REJECTED" : closed.code }, "The books do not record an approval of the close.");
 	return end({ state: "closed", totals: ready.totals }, `Closed ${month}: every statement and the close approved by the owner.`);
 }

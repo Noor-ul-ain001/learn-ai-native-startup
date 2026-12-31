@@ -29,6 +29,9 @@ export class WorkerRefusal extends Error {
 	}
 }
 
+/** What a person reads when the shop's plan is unpaid, the same from every tool. */
+export const PAYMENT_NEEDED = "The shop's plan needs a payment before new work can start. Everything already in the books can still be read.";
+
 export const workersSql = tenantTablesSql(
 	`create table if not exists worker_status (company_id text not null, worker_id text not null, status text not null check (status in ('active','suspended','retired')), changed_by text not null, at bigint not null, primary key (company_id, worker_id));`,
 	{ worker_status: "select, insert, update" },

@@ -33,6 +33,16 @@ describe("deleting a shop", () => {
 		expect(erasureAsText(done)).toMatch(/Not deleted from here:/);
 	});
 
+	it("takes the shop's company sign-in and its secret, and leaves the other shop's", async () => {
+		const s = await fullShops();
+		await s.sql.exec(`create table "ssoProvider" (id text primary key, "organizationId" text, "oidcConfig" text)`);
+		for (const shop of [A, B]) await s.sql.query(`insert into "ssoProvider" values ($1, $1, $2)`, [shop, `{"clientSecret":"made-up-of-${shop}"}`]);
+		const done = await deleteCompany(s.atomically, A, "owner", NOW);
+		expect(done.left).toEqual([]);
+		expect(done.lineage).toMatchObject({ ssoProvider: 1 });
+		expect((await s.sql.query(`select id from "ssoProvider"`)).rows).toEqual([{ id: B }]);
+	});
+
 	it("keeps the sign-in of a person who also works for another shop", async () => {
 		const s = await fullShops();
 		await s.sql.query(`insert into "member" (id, "organizationId", "userId", role, "createdAt") values ('both', $1, $2, 'viewer', now())`, [B, `owner-of-${A}`]);

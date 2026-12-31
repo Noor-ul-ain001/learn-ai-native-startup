@@ -48,6 +48,13 @@ export class Coordinator extends DurableObject<Env> {
 		return core.state;
 	}
 
+	async press(to: "stop" | "start", by: string, at: number): Promise<boolean> {
+		const core = await this.#core();
+		const taken = core.press(to, by, at);
+		await this.#save(core);
+		return taken;
+	}
+
 	async status(): Promise<CoordinatorState> {
 		return (await this.#core()).state;
 	}

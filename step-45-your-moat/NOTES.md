@@ -1,0 +1,31 @@
+Done when: twenty real hard cases pass, I can say with evidence whether owners would stay, one outside system works through the same door, and I set my own lines for leaving a platform.
+
+# Step 45 notes: Your Moat
+
+**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+
+## What is ready
+
+- The hard-line tests (2026-12-23), from the rules and not from owners.
+- Added 2026-12-31: `docs/edge-cases.md`, `integration-audit.md`, `growth-and-platform-risk.md`, `moat.md`.
+
+## What isn't, and what we found
+
+- No owner or expert has seen the cases.
+- **No outside accounts system.** It needs a developer account that I open.
+- My co-founder scores two moats 1 and three 0.
+
+## Practice
+
+Mine to do.
+
+## Reflection
+
+Mine to write.
+
+## What only I can do
+
+1. Score the five moats here before I open `moat.md`.
+2. Show Owner A the five questions in `edge-cases.md`.
+3. Decide about the outside system.
+4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-45-done`, push.

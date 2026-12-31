@@ -62,7 +62,11 @@ export async function deleteCompany(run: Atomically, companyId: string, requeste
 	// People who belong to this shop only. Someone who also works for another shop keeps their sign-in.
 	const [people] = await run([{ sql: `select m."userId" as id from "member" m where m."organizationId" = $1 and not exists (select 1 from "member" o where o."userId" = m."userId" and o."organizationId" <> $1)`, params: [companyId] }]);
 	const ids = people!.rows.map((r) => String(r.id));
+	// Company sign-in (step 47) holds the customer's client secret. Its table is made only when that is turned on.
+	const [signIn] = await run([{ sql: `select to_regclass('"ssoProvider"') is not null as made` }]);
+	const sso = signIn!.rows[0]?.made === true;
 	const work = [
+		...(sso ? [counted("ssoProvider", `delete from "ssoProvider" where "organizationId" = $1`, [companyId])] : []),
 		counted("phone_link_tries", "delete from phone_link_tries where phone_hash in (select phone_hash from phone_links where company_id = $1)", [companyId]),
 		...DELETED_TABLES.map((t) => counted(t, `delete from ${t} where company_id = $1`, [companyId])),
 		eraseCase("company_id = $1", [companyId]),
@@ -76,8 +80,8 @@ export async function deleteCompany(run: Atomically, companyId: string, requeste
 	];
 	const count = (t: string, where: string) => `(select count(*)::int from ${t} where ${where}) as ${t}`;
 	return carryOut(run, companyId, "company", requestedBy, at, work, {
-		tables: [...DELETED_TABLES, "case_records", "audit", "member", "organization"],
-		sql: `select ${[...DELETED_TABLES.map((t) => count(t, "company_id = $1")), count("case_records", "company_id = $1 and summary <> '[erased]'"), count("audit", "company_id = $1 and not body ? 'erased'"), count("member", `"organizationId" = $1`), count("organization", "id = $1")].join(", ")}`,
+		tables: [...DELETED_TABLES, "case_records", "audit", "member", "organization", ...(sso ? ["sso"] : [])],
+		sql: `select ${[...DELETED_TABLES.map((t) => count(t, "company_id = $1")), count("case_records", "company_id = $1 and summary <> '[erased]'"), count("audit", "company_id = $1 and not body ? 'erased'"), count("member", `"organizationId" = $1`), count("organization", "id = $1"), ...(sso ? [`(select count(*)::int from "ssoProvider" where "organizationId" = $1) as sso`] : [])].join(", ")}`,
 		params: [companyId],
 	});
 }

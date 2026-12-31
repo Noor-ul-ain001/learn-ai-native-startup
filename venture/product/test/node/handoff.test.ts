@@ -2,9 +2,11 @@
 // worker, a Workflow and the database can repeat work or lose it. Made-up shops and pages only.
 import { describe, expect, it } from "vitest";
 import { approvalLinkFor, closeId, runMonthlyClose, startClose, type CloseDeps } from "../../src/process/close-process.ts";
+import { decideAndCarryOut, type NotifyClose } from "../../src/approval-decide.ts";
 import { CoordinatorCore } from "../../src/process/coordinator.ts";
 import { acceptPaymentEvent, signWebEvent, verifyWebEvent } from "../../src/process/web-events.ts";
 import { consumeOutboxEvent, relayOutbox } from "../../src/process/outbox.ts";
+import { jobView } from "../../src/mcp/long-work.ts";
 import { CaseFile, currentView, memoryCaseStore } from "../../src/ssor/case-file.ts";
 import { DAY_1, MONTH, confirmedEntries } from "../support/fixtures.ts";
 import { HOUR, OWNER_A, SHOP_A, SHOP_B, makeApp, type TestApp } from "../support/app.ts";
@@ -127,33 +129,182 @@ describe("the handoff that can go wrong (34.5)", () => {
 		expect(await verifyWebEvent(ROOT, SHOP_A, body, asB, app.clock.now)).toMatchObject({ ok: false, reason: "bad_signature" });
 	});
 
-	it("the stop switch stops new work but lets a running step finish", async () => {
+	/** A close whose stop switch was pressed while the statements were being drafted. */
+	async function pausedAfterDrafting() {
 		const app = await makeApp();
 		await shopWithAMonth(app);
-		const { deps, coordinator, caseFile } = setup(app);
+		const s = setup(app);
 		const run = new FakeWorkflowRun(app.clock);
-		// Stop the worker while the drafting step is running.
 		const draftStep = run.step();
 		const step = {
 			...draftStep,
 			do: async <T>(name: string, fn: () => Promise<T>) =>
 				draftStep.do(name, async () => {
 					const value = await fn();
-					if (name === "draft statements") coordinator.stop("founder");
+					if (name === "draft statements") s.coordinator.stop("founder");
 					return value;
 				}),
 		};
-		const outcome = await runMonthlyClose(step, { companyId: SHOP_A, month: MONTH, instanceId: closeId(SHOP_A, MONTH) }, deps);
-		expect(outcome).toMatchObject({ state: "stopped" });
+		await expect(runMonthlyClose(step, { companyId: SHOP_A, month: MONTH, instanceId: closeId(SHOP_A, MONTH) }, s.deps)).rejects.toThrow(/paused at/);
+		const records = () => s.caseFile.records(SHOP_A, closeId(SHOP_A, MONTH));
+		/** Lets the time pass until the close no longer sleeps. */
+		const sleepOn = async (deps = s.deps, limit = 100) => {
+			for (let i = 0; i < limit; i++) {
+				const now = await runUntilWait(run, deps);
+				if (!now.waiting?.startsWith("sleep:")) return now;
+				app.clock.now += 10 * 60_000;
+			}
+			throw new Error("still paused");
+		};
+		return { app, run, records, sleepOn, ...s };
+	}
+
+	it("the stop switch lets a running step finish, then pauses the close and keeps its lock", async () => {
+		const { app, run, records, deps, coordinator } = await pausedAfterDrafting();
 		// The running step finished: its drafts are saved.
 		const listed = await app.door.run(app.ownerA, "list_statements", { month: MONTH });
 		expect(listed.status === "COMMITTED" && listed.result.statements.length).toBeGreaterThan(0);
-		// No new work began: no approval was asked for.
+		// Hours later it is still paused, and no approval was asked for.
+		app.clock.now += 5 * HOUR;
+		expect((await runUntilWait(run, deps)).waiting).toMatch(/^sleep:/);
 		expect(run.executed.some((n) => n.startsWith("ask owner"))).toBe(false);
-		expect(currentView(await caseFile.records(SHOP_A, closeId(SHOP_A, MONTH))).state).toBe("stopped");
-		// The lock is released, so the close can run again after the switch is turned back on.
+		expect(currentView(await records()).state).toBe("paused");
+		expect(jobView(SHOP_A, MONTH, await records())).toMatchObject({ state: "paused", done: false });
 		coordinator.start("founder");
-		expect(coordinator.acquire({ companyId: SHOP_A, period: MONTH, holder: "company:company-shop-a:close:other", now: app.clock.now }).ok).toBe(true);
+		expect(coordinator.acquire({ companyId: SHOP_A, period: MONTH, holder: "company:company-shop-a:close:other", now: app.clock.now })).toMatchObject({ reason: "locked" });
+	});
+
+	it("after start the same close goes on by itself, repeats nothing and closes the month", async () => {
+		const { app, run, records, sleepOn, coordinator, store } = await pausedAfterDrafting();
+		coordinator.start("founder");
+		let now = await sleepOn();
+		expect(now.waiting).toMatch(/^decision-/);
+		expect((await records()).filter((r) => ["paused", "resumed"].includes(String(r.data?.state))).map((r) => r.data?.state)).toEqual(["paused", "resumed"]);
+		for (let i = 0; i < 10 && now.waiting; i++) {
+			await ownerDecides(app, run, await linksSent(store), "approve");
+			now = await sleepOn();
+		}
+		expect(now.outcome).toMatchObject({ state: "closed" });
+		expect(run.executed.filter((n) => n === "draft statements")).toHaveLength(1);
+		expect(new Set(run.executed).size).toBe(run.executed.length);
+		expect(coordinator.state.locks).toEqual({});
+	});
+
+	it("a close started while the switch is on waits for its lock, then goes on", async () => {
+		const app = await makeApp();
+		await shopWithAMonth(app);
+		const { deps, coordinator } = setup(app);
+		const run = new FakeWorkflowRun(app.clock);
+		coordinator.stop("founder");
+		expect((await runUntilWait(run, deps)).waiting).toBe("sleep:paused at take the lock (1)");
+		expect(coordinator.state.locks).toEqual({});
+		coordinator.start("founder");
+		app.clock.now += 10 * 60_000;
+		expect((await runUntilWait(run, deps)).waiting).toMatch(/^decision-/);
+	});
+
+	it("an approval given while the switch is on is kept, and carried out once after start", async () => {
+		const app = await makeApp();
+		await shopWithAMonth(app);
+		const { deps, coordinator, caseFile, store } = setup(app);
+		const run = new FakeWorkflowRun(app.clock);
+		const events = async () => (await caseFile.records(SHOP_A, closeId(SHOP_A, MONTH))).map((r) => r.data?.event);
+		let now = await runUntilWait(run, deps);
+		let answered = 0;
+		// Every question, the close itself included, is answered while the switch is on.
+		while (now.waiting) {
+			expect(now.waiting).toMatch(/^decision-/);
+			coordinator.stop("founder");
+			const before = await events();
+			await ownerDecides(app, run, await linksSent(store), "approve");
+			answered++;
+			expect((await runUntilWait(run, deps)).waiting).toMatch(/^sleep:paused at act on decision/);
+			// Longer than the 48 hours the owner had to answer: the answer was in time and still counts.
+			for (let i = 0; i < 12; i++) {
+				app.clock.now += 5 * HOUR;
+				expect((await runUntilWait(run, deps)).waiting).toMatch(/^sleep:/);
+			}
+			expect(await events().then((e) => e.filter(Boolean))).toEqual(before.filter(Boolean));
+			coordinator.start("founder");
+			app.clock.now += 5 * HOUR;
+			now = await runUntilWait(run, deps);
+		}
+		expect(now.outcome).toMatchObject({ state: "closed" });
+		expect(answered).toBeGreaterThan(1);
+		expect((await events()).filter((e) => e === "statement_approved")).toHaveLength(answered - 1);
+		expect((await events()).filter((e) => e === "month_closed")).toHaveLength(1);
+	});
+
+	it("an approval still held when the pause ends for good changes nothing, and can be asked for again", async () => {
+		const app = await makeApp();
+		await shopWithAMonth(app);
+		const { deps, coordinator, store } = setup(app);
+		const run = new FakeWorkflowRun(app.clock);
+		await runUntilWait(run, deps);
+		coordinator.stop("founder");
+		await ownerDecides(app, run, await linksSent(store), "approve");
+		let now = await runUntilWait(run, deps);
+		for (let i = 0; i < 60 && now.waiting; i++) {
+			app.clock.now += 4 * HOUR;
+			now = await runUntilWait(run, deps);
+		}
+		expect(now.outcome).toEqual({ state: "stopped" });
+		const listed = await app.door.run(app.ownerA, "list_statements", { month: MONTH });
+		if (listed.status !== "COMMITTED") throw new Error(listed.status);
+		const statements = listed.result.statements as { statementId: string; version: number; status: string }[];
+		expect(statements.filter((s) => s.status === "approved")).toEqual([]);
+		const { statementId, version } = statements[0]!;
+		expect(await app.door.run(app.agentA, "approve_statement", { statementId, version }, { idempotencyKey: "asked-again" })).toMatchObject({ status: "REQUIRE_APPROVAL" });
+	});
+
+	it.each(["statement", "close"] as const)("a %s asked for and approved in the chat during a pause is taken up after start", async (what) => {
+		const { app, run, records, sleepOn, coordinator, store, deps } = await pausedAfterDrafting();
+		const listed = await app.door.run(app.ownerA, "list_statements", { month: MONTH });
+		if (listed.status !== "COMMITTED") throw new Error(listed.status);
+		const statements = listed.result.statements as { statementId: string; version: number; account: string; closing: string }[];
+		const inChat = async (operation: "approve_statement" | "approve_close", input: never) => {
+			const asked = await app.door.run(app.agentA, operation, input, { idempotencyKey: "asked-in-the-chat" });
+			if (asked.status !== "REQUIRE_APPROVAL") throw new Error(asked.status);
+			await app.door.decide(app.ownerA, { proposalId: asked.proposalId, payloadHash: asked.payloadHash, decision: "approve" });
+			run.send(`decision-${asked.proposalId}`, { decision: "approve" });
+		};
+		let links = 0;
+		if (what === "statement") await inChat("approve_statement", { statementId: statements[0]!.statementId, version: statements[0]!.version } as never);
+		coordinator.start("founder");
+		let now = await sleepOn();
+		for (let i = 0; i < 10 && now.waiting; i++) {
+			// The last statement is approved while the switch is on; then the close itself is asked for in the chat.
+			if (what === "close" && links === statements.length - 1) coordinator.stop("founder");
+			await ownerDecides(app, run, await linksSent(store), "approve");
+			links++;
+			if (what === "close" && links === statements.length) {
+				expect((await runUntilWait(run, deps)).waiting).toMatch(/^sleep:/);
+				await inChat("approve_close", { month: MONTH, totals: Object.fromEntries(statements.map((s) => [s.account, s.closing])) } as never);
+				coordinator.start("founder");
+			}
+			now = await sleepOn();
+		}
+		expect(now.outcome).toMatchObject({ state: "closed" });
+		// One question fewer than the statements and the close together: nobody was asked twice.
+		expect(links).toBe(statements.length);
+		expect((await records()).filter((r) => r.data?.event === "statement_approved")).toHaveLength(statements.length);
+	});
+
+	it("a person removed during the pause can't have the close go on", async () => {
+		const { sleepOn, coordinator, deps } = await pausedAfterDrafting();
+		coordinator.start("founder");
+		expect((await sleepOn({ ...deps, mayContinue: async () => false })).outcome).toEqual({ state: "not_authorized" });
+	});
+
+	it("a switch left on for a week ends the close as stopped, in few steps", async () => {
+		const { app, run, records, sleepOn, coordinator } = await pausedAfterDrafting();
+		const [from, before] = [app.clock.now, run.executed.length];
+		expect((await sleepOn(undefined, 2_000)).outcome).toEqual({ state: "stopped" });
+		expect(app.clock.now - from).toBeGreaterThanOrEqual(7 * 24 * HOUR);
+		expect(app.clock.now - from).toBeLessThan(8 * 24 * HOUR);
+		expect(run.executed.length - before).toBeLessThan(60);
+		expect(currentView(await records()).state).toBe("stopped");
+		expect(coordinator.state.locks).toEqual({});
 	});
 
 	it("a review that never comes ends the process with a clear state", async () => {
@@ -172,6 +323,61 @@ describe("the handoff that can go wrong (34.5)", () => {
 		expect(late.status).not.toBe("COMMITTED");
 		const period = await app.door.run(app.ownerA, "read_month", { month: MONTH });
 		expect(period.status).toBe("COMMITTED");
+	});
+});
+
+describe("the owner's answer was saved but the close never heard (load test on staging, 2026-12-31)", () => {
+	/** A close waiting for its first statement, and the link the owner was sent. */
+	async function waiting() {
+		const app = await makeApp();
+		await shopWithAMonth(app);
+		const { store, deps } = setup(app);
+		const run = new FakeWorkflowRun(app.clock);
+		await runUntilWait(run, deps);
+		const link = (await linksSent(store)).at(-1)!;
+		const heard: string[] = [];
+		const notifyClose: NotifyClose = async (d) => {
+			run.send(`decision-${d.proposalId}`, { decision: d.decision, decisionId: d.decisionId });
+			heard.push(d.decision);
+			return true;
+		};
+		return { app, deps, run, link, heard, notifyClose };
+	}
+
+	it("pressing approve again wakes the close, and the statement is approved once", async () => {
+		const { app, deps, run, link, heard, notifyClose } = await waiting();
+		const died: NotifyClose = async () => {
+			throw new Error("the server stopped here");
+		};
+		await expect(decideAndCarryOut(app.door, link, { decision: "approve" }, { notifyClose: died })).rejects.toThrow(/stopped/);
+		expect(await decideAndCarryOut(app.door, link, { decision: "approve" }, { notifyClose })).toEqual({ ok: true, state: "approved" });
+		expect(heard).toEqual(["approve"]);
+		expect(await runUntilWait(run, deps)).toHaveProperty("waiting");
+		expect([...run.results.keys()].filter((k) => k.startsWith("act on decision"))).toHaveLength(1);
+		expect(await decideAndCarryOut(app.door, link, { decision: "approve" }, { notifyClose })).toMatchObject({ ok: false, code: "LINK_USED" });
+	});
+
+	it("the opposite answer on a used link changes nothing and wakes nothing", async () => {
+		const { app, link, heard, notifyClose } = await waiting();
+		await app.door.decideByLink(link, { decision: "approve" });
+		expect(await decideAndCarryOut(app.door, link, { decision: "reject" }, { notifyClose })).toMatchObject({ ok: false, code: "LINK_USED" });
+		expect(heard).toEqual([]);
+	});
+
+	it("a rejection pressed again after its close ended adds no second hold", async () => {
+		const { app, link, heard } = await waiting();
+		const ended: NotifyClose = async () => false;
+		expect(await decideAndCarryOut(app.door, link, { decision: "reject", reason: "wrong total" }, { notifyClose: ended })).toEqual({ ok: true, state: "rejected" });
+		expect(await decideAndCarryOut(app.door, link, { decision: "reject", reason: "wrong total" }, { notifyClose: ended })).toMatchObject({ ok: false, code: "LINK_USED" });
+		expect(heard).toEqual([]);
+	});
+
+	it("when the wait runs out, an answer already in the books is carried out, not lost", async () => {
+		const { app, deps, run, link } = await waiting();
+		await app.door.decideByLink(link, { decision: "approve" });
+		app.clock.now += 49 * HOUR;
+		expect(await runUntilWait(run, deps)).toHaveProperty("waiting"); // it went on to the next question
+		expect([...run.results.keys()].filter((k) => k.startsWith("act on decision"))).toHaveLength(1);
 	});
 });
 

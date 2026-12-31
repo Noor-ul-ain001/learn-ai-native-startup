@@ -114,6 +114,7 @@ export class Door {
 		}
 		if (proposal.status === "rejected") return this.#deny(caller, contract.name, "PROPOSAL_REJECTED", proposal.reason ?? "the owner rejected it", contract.rules, proposal.proposalId);
 		if (proposal.status === "expired") return this.#deny(caller, contract.name, "PROPOSAL_EXPIRED", "the approval window passed", contract.rules, proposal.proposalId);
+		if (proposal.status === "failed") return this.#deny(caller, contract.name, "PROPOSAL_FAILED", proposal.reason ?? "this approval was let go or could not be carried out", contract.rules, proposal.proposalId);
 		caller.trace.push("validate");
 		const done = await this.#pipeline(caller, contract, proposal.payload, { key: proposal.proposalId, proposal });
 		if (done.status === "COMMITTED") await this.#tellSettled(caller, proposal, "carried_out");
@@ -251,6 +252,18 @@ export class Door {
 		if (!proposal) return { status: "unknown" };
 		if (proposal.status === "pending") await this.#expireIfDue(prelude.caller, proposal);
 		return { status: (await prelude.caller.adapter.getProposal(prelude.caller.scope, proposalId))?.status ?? "unknown" };
+	}
+
+	/** Lets go of an approval that will not be carried out: approved -> failed, with an audit row. Nothing is executed, and the same thing can be asked again. */
+	async withdraw(ctx: TenantContext, proposalId: string, why: string): Promise<boolean> {
+		const prelude = await this.#prelude(ctx);
+		if (!prelude.ok) return false;
+		const { caller } = prelude;
+		const proposal = await caller.adapter.getProposal(caller.scope, proposalId);
+		if (!proposal || !caller.role || !OPERATIONS[proposal.operation as OperationName].roles.includes(caller.role)) return false;
+		const moved = await caller.adapter.transitionProposal(caller.scope, proposalId, "approved", "failed", { by: ctx.userId, cause: "withdrawn", reason: why });
+		if (moved) await this.#audit(caller, { kind: "approval", operation: proposal.operation, outcome: "WITHDRAWN", proposalId, rules: [cite(6)], decisionId: crypto.randomUUID(), detail: why });
+		return moved;
 	}
 
 	/** A person settles an OUTCOME_UNKNOWN by key, with the evidence they checked (DSOR-UNK-04a, 04d). */

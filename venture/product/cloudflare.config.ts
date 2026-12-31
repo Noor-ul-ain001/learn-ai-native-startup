@@ -53,6 +53,8 @@ export default defineConfig(({ mode }) => {
 			RETENTION_JOB: bindings.text("off"),
 			// Step 37: holds new work back for a shop that hasn't paid. Off until prices are agreed.
 			PAID_CHECK: bindings.text("off"),
+			// Step 47: sign-in through a customer company's own identity provider (src/sso.ts).
+			COMPANY_SIGN_IN: bindings.text("off"),
 			// Step 19: the month-end close (src/process/), its coordinator, and the outbox queue.
 			MONTHLY_CLOSE: bindings.workflow({ name: `${name}-monthly-close`, worker: name, exportName: "MonthlyClose" }),
 			Coordinator: bindings.durableObject({ worker: name, exportName: "Coordinator" }),
@@ -72,10 +74,15 @@ export default defineConfig(({ mode }) => {
 			WHATSAPP_PHONE_NUMBER_ID: bindings.text(""),
 		},
 		triggers: [
-			// 01:00 UTC on the 1st: start last month's close for each shop. Must match CLOSE_CRON in src/index.ts.
-			triggers.scheduled({ schedule: "0 1 1 * *" }),
-			// Every 5 minutes: re-send outbox rows that were not confirmed (delivery at least once).
-			triggers.scheduled({ schedule: "*/5 * * * *" }),
+			// No schedules on staging: the account's five free slots are used, and production needs the next one.
+			...(mode === "staging"
+				? []
+				: [
+						// 01:00 UTC on the 1st: start last month's close for each shop. Must match CLOSE_CRON in src/index.ts.
+						triggers.scheduled({ schedule: "0 1 1 * *" }),
+						// Every 5 minutes: re-send outbox rows that were not confirmed (delivery at least once).
+						triggers.scheduled({ schedule: "*/5 * * * *" }),
+					]),
 			triggers.queue({ name: `${name}-outbox`, deadLetterQueue: `${name}-outbox-dlq`, maxBatchSize: 10, maxRetries: 5 }),
 		],
 		exports: {

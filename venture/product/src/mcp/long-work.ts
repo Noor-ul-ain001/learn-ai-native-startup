@@ -4,7 +4,7 @@
 // read from the case file, and a confirmation's context travels sealed with the client. The confirmation
 // is MCP's URL elicitation: the app opens the approval page, because a person approves only there
 // (roles.ts, "by signed link only"). An answer that comes back through a chat never counts as a yes.
-import { WorkerRefusal } from "../platform/workers.ts";
+import { PAYMENT_NEEDED, WorkerRefusal } from "../platform/workers.ts";
 import { pakistanMonth } from "../pakistan-time.ts";
 import { createRequestStateCodec, inputRequired, ProtocolError, ProtocolErrorCode, type McpServer, type ServerContext } from "@modelcontextprotocol/server";
 import { z } from "zod";
@@ -73,11 +73,13 @@ const RUNNING: Record<string, string> = {
 	started: "Started. The statements are being prepared.",
 	waiting_for_days: "Waiting for you: some days have no answer yet. Confirm each day or say it had no udhaar.",
 	waiting_for_statement: "Waiting for a person to approve a statement.",
+	paused: "Paused by Ledger Desk for now. Nothing is lost: it goes on by itself, so there is no need to start it again.",
+	resumed: "Going on again after a pause.",
 	waiting_for_close: "Every statement is approved. Waiting for a person to approve the close itself.",
 };
 const ENDED: Record<string, string> = {
 	closed: "The month is closed.",
-	stopped: "Stopped before the next step. Nothing new was started.",
+	stopped: "Ended: it was paused for too long. Nothing new was started.",
 	budget_exhausted: "Stopped: the day's work budget ran out.",
 	locked: "Another close already holds this month.",
 	days_unresolved: "Ended: the open days were not resolved in time.",
@@ -141,7 +143,7 @@ export function registerLongWork(server: McpServer, tenant: ResolvedTenant, deps
 				try {
 					await deps.work.start(month);
 				} catch (error) {
-					if (error instanceof WorkerRefusal) return refuse(error.code, "The worker that closes the month is not working for this shop just now. The owner can turn it on in the settings.");
+					if (error instanceof WorkerRefusal) return refuse(error.code, error.code === "PAYMENT_NEEDED" ? PAYMENT_NEEDED : "The worker that closes the month is not working for this shop just now. The owner can turn it on in the settings.");
 					throw error;
 				}
 				const job = jobView(tenant.companyId, month, await deps.work.records(month));
@@ -180,7 +182,7 @@ export function registerLongWork(server: McpServer, tenant: ResolvedTenant, deps
 	});
 	// Nothing is ever outstanding on a task (approvals are taken on the page), so updates are acknowledged and ignored.
 	server.server.setRequestHandler("tasks/update", { params: TaskParams }, async ({ taskId }) => (await known(taskId), {}));
-	// Cancelling is a request, not an order (the spec): the close stops only by the founder's stop switch or its own timeouts.
+	// Cancelling is a request, not an order (the spec): the close is paused only by the founder's stop switch, and ends only by itself.
 	server.server.setRequestHandler("tasks/cancel", { params: TaskParams }, async ({ taskId }) => (await known(taskId), {}));
 
 	const eventInput = { type: "object", properties: {}, additionalProperties: false };

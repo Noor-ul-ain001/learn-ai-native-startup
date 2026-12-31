@@ -2,9 +2,12 @@
 // run); step 18's durable udhaar worker is LedgerWorker, one Durable Object per conversation.
 // Learning code only: local, made-up data, never deployed for customers (decision log).
 import { linkConversation } from "./approvals.ts";
+import { savedButNotCarriedOut } from "./approval-decide.ts";
 import { decideBySignedLink, viewSignedLink } from "./approvals-http.ts";
 import { deliverToFeed } from "./mcp/events.ts";
 import { correlationId, jobOfInput } from "./platform/usage.ts";
+import { operatorCloses } from "./operator.ts";
+import { COORDINATOR_NAME, type Coordinator } from "./process/coordinator-object.ts";
 import { notifyCloseVia } from "./process/close-notify.ts";
 import { startClose, workflowInstanceId, type CloseParams } from "./process/close-process.ts";
 import { eachAlone } from "./process/each.ts";
@@ -44,10 +47,14 @@ async function decideClose(env: Env, link: string, companyId: string, month: str
 	const rt = await processRuntime(env);
 	try {
 		const decided = await rt.door.decideByLink(link, { decision: body.decision, ...(typeof body.reason === "string" ? { reason: body.reason.slice(0, 500) } : {}) });
-		if (decided.status !== "COMMITTED") return Response.json({ status: decided.status, code: "code" in decided ? decided.code : undefined }, { status: 409 });
+		// Pressed again after the server stopped between saving the answer and waking the close: wake it now.
+		const view = decided.status === "COMMITTED" ? null : await rt.door.viewByLink(link);
+		if (decided.status !== "COMMITTED" && !(view?.ok && savedButNotCarriedOut(decided, view.status, body.decision))) return Response.json({ status: decided.status, code: "code" in decided ? decided.code : undefined }, { status: 409 });
 		const proposalId = link.split(".")[2]!;
 		// The event only wakes the process; it re-reads the decision in the books before acting.
 		const instance = await env.MONTHLY_CLOSE.get(workflowInstanceId(companyId, month));
+		const { status } = await instance.status();
+		if (view && !["queued", "running", "waiting", "paused"].includes(status)) return Response.json({ status: "DENIED", code: "LINK_USED" }, { status: 409 });
 		await instance.sendEvent({ type: `decision-${proposalId}`, payload: { decision: body.decision, decisionId: decided.decisionId } });
 		return Response.json({ status: "COMMITTED" });
 	} finally {
@@ -171,6 +178,20 @@ export default {
 			} finally {
 				await rt.close();
 			}
+		}
+
+		// Step 35: the founder's stop switch for every close (scripts/closes-switch.ts).
+		if (url.pathname.startsWith("/operator/closes/")) {
+			const ns = env.Coordinator as unknown as DurableObjectNamespace<Coordinator>;
+			const stub = ns.get(ns.idFromName(COORDINATOR_NAME));
+			const secret = ((env as unknown as { OPERATOR_SECRET?: string }).OPERATOR_SECRET ?? "").trim();
+			return operatorCloses(request, secret, {
+				press: (to, at) => stub.press(to, "founder", at),
+				state: async () => {
+					const s = await stub.status();
+					return { stopped: s.stopped, since: s.switchedAt ?? null };
+				},
+			}, Date.now());
 		}
 
 		// Step 18 and 19's own session token, from before sign-in: only the hard tests hold one, so these two

@@ -26,7 +26,7 @@ jobs:
           - name: shop walls
             run: npx vp test --run --project node test/cross-tenant test/tenant test/contract
           - name: tool choice (recorded answers)
-            run: npx vp test --run --project node test/platform/recorded-tool-choice.test.ts
+            run: npx vp test --run --project node test/platform/recorded-tool-choice.test.ts test/platform/recorded-connector-choice.test.ts
           - name: node tests
             run: npx vp test --run --project node
           - name: worker tests

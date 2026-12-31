@@ -3,13 +3,14 @@
 // of membership is copied into the books' `memberships` table, where the governed door re-checks the
 // role on every command; a removed member is refused from the next request.
 import { mcp } from "@better-auth/mcp";
-import { betterAuth, type BetterAuthOptions } from "better-auth";
+import { betterAuth, type BetterAuthOptions, type BetterAuthPlugin } from "better-auth";
 import { createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { organization } from "better-auth/plugins/organization";
 import { createAccessControl } from "better-auth/plugins/access";
 import { defaultStatements } from "better-auth/plugins/organization/access";
 import { roleFromAuth } from "./roles.ts";
+import type { MemberAdmin } from "./sso.ts";
 import type { Role } from "./tenant.ts";
 
 const ac = createAccessControl(defaultStatements);
@@ -39,6 +40,8 @@ const WATCHED: Record<string, AuthActivity["what"]> = {
 };
 
 export interface AuthConfig {
+	/** Company sign-in (src/sso.ts), off unless given. */
+	sso?: (auth: () => MemberAdmin) => BetterAuthPlugin;
 	database: BetterAuthOptions["database"];
 	secret: string;
 	baseURL: string;
@@ -66,7 +69,9 @@ export function createAuth(config: AuthConfig) {
 		if (role) await config.memberships.set(companyId, userId, role);
 		else await config.memberships.remove(companyId, userId);
 	};
-	return betterAuth({
+	// Company sign-in adds members through the finished auth object.
+	let admin: MemberAdmin | undefined;
+	const auth = betterAuth({
 		database: config.database,
 		secret: config.secret,
 		baseURL: config.baseURL,
@@ -112,6 +117,7 @@ export function createAuth(config: AuthConfig) {
 						}),
 					]
 				: []),
+			...((config.sso ? [config.sso(() => admin!)] : []) as []),
 			organization({
 				ac,
 				roles: authRoles,
@@ -133,6 +139,8 @@ export function createAuth(config: AuthConfig) {
 			}),
 		],
 	});
+	admin = auth as unknown as MemberAdmin;
+	return auth;
 }
 
 export type LedgerAuth = ReturnType<typeof createAuth>;

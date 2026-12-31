@@ -54,6 +54,11 @@ export class FakeWorkflowRun {
 				if (this.clock.now - this.waitsStarted.get(key)! >= durationMs(opts.timeout)) throw new EventTimeout(opts.type);
 				throw new Suspended(opts.type);
 			},
+			sleep: async (name: string, duration: string): Promise<void> => {
+				const key = `sleep:${name}`;
+				if (!this.waitsStarted.has(key)) this.waitsStarted.set(key, this.clock.now);
+				if (this.clock.now - this.waitsStarted.get(key)! < durationMs(duration)) throw new Suspended(key);
+			},
 		};
 	}
 }

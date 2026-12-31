@@ -1,0 +1,16 @@
+# From first talk to paying owner (step 41)
+
+**Every number is zero, 2026-12-31.** The ten interviews were to learn, not to sell, so they aren't counted.
+
+| Stage | Counted when | Shops | Share of the one before |
+| --- | --- | ---: | ---: |
+| Told | I explained the offer | 0 | |
+| Said yes | Agreed to send a page | 0 | |
+| First page | A page arrived | 0 | |
+| Active | 5 pages confirmed in 7 days | 0 | |
+| Closed | The owner approved a month | 0 | |
+| Paid | PKR 1,000 in hand | 0 | |
+
+CAC = (my hours × PKR 500 + money spent) ÷ shops that paid. I write my hours down after each visit, or this can't be worked out.
+
+The line I set: fewer than 3 of 10 new owners paying by 2027-01-31 means park.

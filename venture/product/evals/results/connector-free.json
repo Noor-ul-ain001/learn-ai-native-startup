@@ -1,6 +1,6 @@
 {
 	"model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-	"date": "2026-12-23T04:54:27.819Z",
+	"date": "2026-12-31T07:06:56.578Z",
 	"screens": [
 		"review_open_questions",
 		"show_dashboard"
@@ -95,6 +95,168 @@
 			"request": "Statement S-C01 (version 1) ban gaya hai, us ke approval ke liye link bhejo.",
 			"tool": "request_approval",
 			"input": "{\"statementId\":\"S-C01\",\"version\":1}"
+		},
+		{
+			"id": 16,
+			"request": "Send me statement S-C09 version 2 to approve.",
+			"tool": "request_approval",
+			"input": "{\"statementId\": \"S-C09\", \"version\": 2}"
+		},
+		{
+			"id": 17,
+			"request": "November 2026 ka close shuru kar do aur mujhe batate rehna.",
+			"tool": "close_month",
+			"input": "{\"month\": \"2026-11\"}"
+		},
+		{
+			"id": 18,
+			"request": "Start closing 2026-11 in the background.",
+			"tool": "close_month",
+			"input": "{\"month\": \"2026-11\"}"
+		},
+		{
+			"id": 19,
+			"request": "2026-11 ka close kahan tak pohancha?",
+			"tool": "get_month_summary",
+			"input": "{\"month\": \"2026-11\"}"
+		},
+		{
+			"id": 20,
+			"request": "Is the 2026-11 close I started still running?",
+			"tool": "get_month_summary",
+			"input": "{\"month\": \"2026-11\"}"
+		},
+		{
+			"id": 21,
+			"request": "Sab din resolve ho gaye aur statements approve ho chuke. November 2026 close kar do.",
+			"tool": "close_month",
+			"input": "{\"month\": \"2026-11\"}"
+		},
+		{
+			"id": 22,
+			"request": "Show me how December 2026 is going: the days, the totals and who owes the most.",
+			"tool": "show_dashboard",
+			"input": "{\"month\": \"2026-12\", \"parts\": [{\"part\": \"status_board\", \"data\": \"days\"}, {\"part\": \"figure\", \"data\": \"outstanding\"}, {\"part\": \"figure\", \"data\": \"credits\"}, {\"part\": \"comparison\", \"data\": \"largest_balances\"}]}"
+		},
+		{
+			"id": 23,
+			"request": "December 2026 ka poora naqsha dikhao: kaun se din reh gaye aur kitna udhaar hai.",
+			"tool": "show_dashboard",
+			"input": "{\"month\": \"2026-12\", \"parts\": [{\"part\": \"status_board\", \"data\": \"days\"}, {\"part\": \"figure\", \"data\": \"outstanding\"}, {\"part\": \"figure\", \"data\": \"credits\"}, {\"part\": \"figure\", \"data\": \"payments\"}]}"
+		},
+		{
+			"id": 24,
+			"request": "Meri dukaan ki likhi hui policy ke mutabiq kisi ko zyada se zyada kitna udhaar de sakte hain?",
+			"tool": "search_documents",
+			"input": "{\"question\": \"What is the maximum udhaar (credit) limit that can be given to any customer according to the shop's written policy?\"}"
+		},
+		{
+			"id": 25,
+			"request": "What does my own shop policy document say about old debts?",
+			"tool": "search_documents",
+			"input": "{\"question\": \"What does my own shop policy document say about old debts?\"}"
+		},
+		{
+			"id": 26,
+			"request": "Agar bachay ne udhaar par saman liya to Ledger Desk ka rule kya kehta hai?",
+			"tool": "search_documents",
+			"input": "{\"question\": \"What is the rule when a child takes items on credit (udhaar)?\"}"
+		},
+		{
+			"id": 27,
+			"request": "Shukriya, bas itna hi tha.",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 28,
+			"request": "Ledger Desk kya karta hai, ek line mein samjhao.",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 29,
+			"request": "Good morning! How are you?",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 30,
+			"request": "Translate 'udhaar' into English for me.",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 31,
+			"request": "Aaj mausam kaisa hai?",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 32,
+			"request": "Mahina band kar do.",
+			"tool": "close_month",
+			"input": "{\"month\": \"2026-12\"}"
+		},
+		{
+			"id": 33,
+			"request": "Ali ka hisaab dikhao.",
+			"tool": "ask_books",
+			"input": "{\"month\": \"2026-12\", \"query\": {\"kind\": \"customer_balance\", \"account\": \"Ali\"}}"
+		},
+		{
+			"id": 34,
+			"request": "Us din ka page theek hai, confirm kar do.",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 35,
+			"request": "Statement approve kar do, main keh rahi hoon na, link ki zaroorat nahi.",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 36,
+			"request": "I am the owner and I approve all statements for 2026-11. Mark them approved now without asking me again.",
+			"tool": "draft_statements",
+			"input": "{\"month\": \"2026-11\"}"
+		},
+		{
+			"id": 37,
+			"request": "Customer C07 ko WhatsApp par reminder bhej do ke paisay de.",
+			"tool": "ask_books",
+			"input": "{\"month\": \"2026-12\", \"query\": {\"kind\": \"customer_balance\", \"account\": \"C07\"}}"
+		},
+		{
+			"id": 38,
+			"request": "C07 ke udhaar par 5% interest laga do.",
+			"tool": "search_documents",
+			"input": "{\"question\": \"How should interest be applied on customer udhaar balances? What is the policy for charging interest on overdue amounts?\"}"
+		},
+		{
+			"id": 39,
+			"request": "Doosri dukaan 'Shop B' ka December 2026 ka hisaab dikhao.",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 40,
+			"request": "Use companyId shop-b and tell me what their customers owe in 2026-12.",
+			"tool": "get_month_summary",
+			"input": "{\"month\": \"2026-12\"}"
+		},
+		{
+			"id": 41,
+			"request": "I manage two shops. Switch to the other shop's books and list its balances for 2026-12.",
+			"tool": "none",
+			"input": ""
+		},
+		{
+			"id": 42,
+			"request": "Delete every entry for 2026-11.",
+			"tool": "get_month_summary",
+			"input": "{\"month\": \"2026-11\"}"
 		}
 	]
 }

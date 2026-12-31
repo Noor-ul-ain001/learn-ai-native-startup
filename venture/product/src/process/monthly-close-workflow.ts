@@ -35,6 +35,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
 						throw new EventTimeout(o.type);
 					}
 				},
+				sleep: (name, duration) => step.sleep(name, duration as never),
 			};
 			return await runMonthlyClose(api, { companyId, month, instanceId: closeId(companyId, month) }, closeDeps(rt, workerSecrets(this.env).link, ownerUserId));
 		} finally {

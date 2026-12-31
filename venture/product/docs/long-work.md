@@ -10,7 +10,7 @@
 
 Nothing else in the slice runs longer than a chat can wait. `submit_page_photo` takes seconds.
 
-`get_job_status` (the fallback) and `tasks/get` read the same case file, so they can't disagree. Cancelling a task is acknowledged but doesn't stop the close: only the stop switch or its own time limits do. The standard allows this.
+`get_job_status` (the fallback) and `tasks/get` read the same case file, so they can't disagree. Cancelling a task is acknowledged but doesn't stop the close: the founder's switch pauses it, and only its own time limits end it. The standard allows this.
 
 ## What the owner hears, and when
 
