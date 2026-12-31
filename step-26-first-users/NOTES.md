@@ -20,6 +20,7 @@ Done when: two shops with a named sponsor (by role) and a signed contract of suc
 - **A one-page kit for the payment test**, `work/payment-test-kit.md`: what I say, how I close a month by hand at the shop, and an empty table of counts. No owner has been asked yet. Two shops that meet my five conditions are chosen (N01, N02).
 - **Main decision so far:** the price stays PKR 1,000 even if an owner offers less (decision log).
 - **The load test on staging did not pass:** 9 of 11 made-up months closed on Cloudflare's free plan (`venture/product/docs/load-report.md`). It uncovered an owner's yes that the close never heard of. Fixed, deployed to staging and checked there.
+- **A plan for a short pilot by hand**, `work/hand-pilot-plan.md`: what it covers of this step, what it can't, and a one-page agreement. **I chose it on 2026-12-31** because time is short (decision log).
 
 ## Tests
 

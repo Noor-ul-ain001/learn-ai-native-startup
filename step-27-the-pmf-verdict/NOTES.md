@@ -2,9 +2,11 @@ Done when: `pmf-verdict.md` has a verdict argued from real pilot data against th
 
 # Step 27 notes: The PMF Verdict
 
-**Not started. It can't be done yet.** This step needs real pilots (step 26), and there are none. A made-up verdict fails the step.
+**Prepared, not done. It can't be finished yet.** This step needs real pilots (step 26), and there are none. A made-up verdict fails the step.
 
-`venture/docs/pmf-verdict.md` holds the headings, where each answer will come from, and the one line I fixed in advance.
+`venture/docs/pmf-verdict.md` is a form with the step's seven sections. On 2026-12-31 my co-founder copied the step 25 targets into it, added the effort test and the autonomy rate, which the first draft had left out, and wrote a first case against from what is on file. Every result is blank.
+
+**The full set of numbers** needs until after 20 February 2027 for Day 30, and early March for the survey, if a shop starts on 15 January. An earlier verdict is possible on fewer numbers, with the missing ones marked "too early".
 
 **Defence 4:** not recorded.
 

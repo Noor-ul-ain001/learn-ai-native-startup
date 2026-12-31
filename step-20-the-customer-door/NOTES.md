@@ -100,7 +100,7 @@ _Still to do myself: sign in to a running local Worker as a member of A and try 
 ## Not done yet (honest gaps)
 
 - **The Meta app and its free test number are not created**, so no real WhatsApp message has been sent or received. Creating them is mine to do, and I decided to do it later, before step 26 (decision log). So is starting Meta's business verification, which production needs.
-- **Not deployed.** The step 20 secrets (`BETTER_AUTH_SECRET`, the WhatsApp ones, `PHONE_HASH_SECRET`) are not set on the deployed Worker.
+- **Production is not deployed.** Staging is, since 2026-12-31, with made-up shops only. Its WhatsApp secrets are fillers.
 - **Text replies on WhatsApp:** a text goes to the member's worker conversation, but the worker's later answer is not yet sent back to the chat. Only an immediate acknowledgement is sent. Photo messages get their result straight away.
 - **The step 18 conversation routes (`/conversations/...`) still use the step 18 signed test session**, not Better Auth; they serve only the made-up test shop. Moving them to the tenant module is next.
 - **Invitations:** created by Better Auth, but no email is sent (it only logs that one was made). There is no mail channel.

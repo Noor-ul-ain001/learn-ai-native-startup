@@ -26,6 +26,8 @@
 
 ## 2. Hisaab (stopwatch ke sath)
 
+**Haan ke baad, kaam se pehle:** pilot ki dukaan ho to ek safhe ka agreement parh kar sunayein aur sign karwayein (`hand-pilot-plan.md`). Sign na karna chahein to bhi hisaab karein: payment test mein ginein, pilot mein nahi.
+
 Har customer ke liye:
 
 | Pichla baqi | + is mahine ka udhaar | − is mahine ki wasooli | = kul baqi |
@@ -40,7 +42,7 @@ Har hisse ke minute alag likhein. Kul 102 minute se upar ho to PKR 1,000 mein nu
 
 ## 3. Jaane se pehle do sawal
 
-- "Agle mahine bhi karwayenge?" (jawab signal nahi, sirf note)
+- "January ka hisaab bhi karun? Kis din aa jaun?" Din bataye to haan. "Dekhenge" ya "zaroor" ho aur din na ho, to nahi. **Mera target: pilot ke 2 mein se 2** (2026-12-31).
 - "Pichle mahine yeh hisaab kitni der mein hua tha?"
 
 ## 4. Record (sirf yeh cheezein, koi naam nahi)
