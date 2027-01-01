@@ -5,8 +5,8 @@ import { tenantTablesSql, type TenantDb } from "../platform/tenant-db.ts";
 import { sha256Hex } from "../crypto.ts";
 
 export const DIMENSIONS = 1024;
-/** A placeholder, and measured to be too weak: docs/search.md has the trade-off. The founder chooses before search is turned on. */
-export const THRESHOLD = 0.5;
+/** For questions in English, which the tool asks the app to write (the founder's choice, 2027-01-01). The number is the founder's too: docs/search.md. */
+export const THRESHOLD = 0.58;
 const WORDS_WEIGHT = 0.15;
 const PASSAGE_CHARS = 500;
 export const MAX_DOCUMENT_CHARS = 60_000;
@@ -51,6 +51,9 @@ export function passagesOf(text: string): Passage[] {
 	return out;
 }
 
+/** A rule's passages for shops: without our notes about who checked it (quoted lines) and its footnotes. `seq` stays the rule's own. */
+export const rulePassages = (text: string) => passagesOf(text).map((p, seq) => ({ ...p, seq })).filter((p) => !/^(>|\[\^)/.test(p.text));
+
 const vector = (v: readonly number[]) => `[${v.map((x) => x.toFixed(6)).join(",")}]`;
 const words = (t: string) => new Set(t.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? []);
 /** The share of the question's words that the passage has. */
@@ -72,7 +75,7 @@ export interface Hit {
 export interface KnowledgeDocument { readonly path: string; readonly version: string; readonly title: string; readonly text: string }
 
 export interface Search {
-	/** Hides personal details, then stores the text. Adding the same text again changes nothing. */
+	/** Hides phones, emails and account numbers, then stores the text. Names stay. Adding the same text again changes nothing. */
 	add(companyId: string, by: string, document: { name: string; text: string }, at: number): Promise<{ documentId: string; passages: number; added: boolean }>;
 	list(companyId: string): Promise<{ documentId: string; name: string; ready: boolean }[]>;
 	remove(companyId: string, documentId: string): Promise<boolean>;
@@ -127,10 +130,10 @@ export function neonSearch(db: TenantDb, privacy: Privacy, embed: Embedder): Sea
 			for (const d of documents) {
 				// A changed rule is a new version: its old passages go, whole.
 				await db.system((q) => q("delete from knowledge_passages where path = $1 and version <> $2", [d.path, d.version]));
-				for (const [seq, p] of passagesOf(d.text).entries()) {
-					await db.system((q) => q("insert into knowledge_passages (path, version, title, seq, line_from, line_to, text) values ($1,$2,$3,$4,$5,$6,$7) on conflict do nothing", [d.path, d.version, d.title, seq, p.from, p.to, `${d.title}\n${p.text}`]));
-					n++;
-				}
+				const parts = rulePassages(d.text);
+				await db.system((q) => q("delete from knowledge_passages where path = $1 and not (seq = any($2::int[]))", [d.path, parts.map((p) => p.seq)]));
+				await db.system((q) => q("insert into knowledge_passages (path, version, title, seq, line_from, line_to, text) select $1, $2, $3, s, f, t, x from unnest($4::int[], $5::int[], $6::int[], $7::text[]) as u(s, f, t, x) on conflict do nothing", [d.path, d.version, d.title, parts.map((p) => p.seq), parts.map((p) => p.from), parts.map((p) => p.to), parts.map((p) => `${d.title}\n${p.text}`)]));
+				n += parts.length;
 			}
 			await db.system((q) => q("delete from knowledge_passages where not (path = any($1::text[]))", [documents.map((d) => d.path)]));
 			return n;

@@ -4,7 +4,7 @@ The one codebase the company runs. Read `../CLAUDE.md` first: its rules (no comm
 
 ## Status and first slice (step 17)
 
-**Learning code only.** Until at least 3 of 10 new owners pay PKR 1,000 for one closed month (decision log, 2026-12-20 and 2026-12-21), everything here is local, uses made-up data, and is never deployed for customers. Step 16's close-answer worker is throwaway learning code, not this slice.
+**Learning code only.** Until at least 3 of 10 new owners pay PKR 1,000 for one closed month (decision log, 2026-12-20 and 2026-12-21), everything here uses made-up data and is never deployed for customers. Two copies are deployed with made-up shops only: `ledger-desk-dev` and `ledger-desk-staging` (`docs/deploy.md`). There is no production copy. Step 26's pilot runs by hand, outside this product (decision log, 2026-12-31). Step 16's close-answer worker is throwaway learning code, not this slice.
 
 **First complete slice:** one month of udhaar kept and closed for one copy-only kirana shop, one outlet. The owner photographs each day's handwritten udhaar page; the worker extracts dated entries with crops, flags what it is unsure of (including a real duplicate question), the owner corrects flags and confirms the day; at month-end the worker computes each customer's total, drafts every statement, and the owner approves or rejects each statement. Nothing is sent to a customer in this slice. Full scope: `../docs/scope.md`; one-page spec: `spec.md`; architecture: `docs/architecture.md`.
 

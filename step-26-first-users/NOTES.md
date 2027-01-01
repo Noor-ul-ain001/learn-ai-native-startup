@@ -17,10 +17,22 @@ Done when: two shops with a named sponsor (by role) and a signed contract of suc
 - **A wall check for a deployed copy**, `venture/product/scripts/check-walls-live.ts`: it makes two shops of its own and tries to cross from each into the other. Run on staging the same day: 11 of 11 passed (`work/staging-check-2026-12-31.md`).
 - **Staging is deployed**, with made-up shops only. My co-founder ran `scripts/first-deploy-staging.ts` after my yes; its secrets were made at random and never shown. It got its own database because two copies can't share sign-in keys, and it has no schedules because the account's five free ones are used.
 - The pilot invitation in `work/pilot-launch-kit.md` is corrected for owners who have never met me. Not sent.
-- **A one-page kit for the payment test**, `work/payment-test-kit.md`: what I say, how I close a month by hand at the shop, and an empty table of counts. No owner has been asked yet. Two shops that meet my five conditions are chosen (N01, N02).
+- **A one-page kit for the payment test**, `work/payment-test-kit.md`: what I say, how I close a month by hand at the shop, and an empty table of counts. On 2026-12-31 no owner had been asked yet. Two shops that meet my five conditions are chosen (N01, N02).
 - **Main decision so far:** the price stays PKR 1,000 even if an owner offers less (decision log).
 - **The load test on staging did not pass:** 9 of 11 made-up months closed on Cloudflare's free plan (`venture/product/docs/load-report.md`). It uncovered an owner's yes that the close never heard of. Fixed, deployed to staging and checked there.
 - **A plan for a short pilot by hand**, `work/hand-pilot-plan.md`: what it covers of this step, what it can't, and a one-page agreement. **I chose it on 2026-12-31** because time is short (decision log).
+
+## First answers from real owners (told to my co-founder on 2027-01-01)
+
+| Shop | The price was said | Answer | Day fixed | Month closed | Signed | Cash |
+| --- | --- | --- | --- | --- | --- | --- |
+| N01 | Yes | Said yes, by mouth | No | No | No | 0 |
+| N02 | Yes | Put me off | No | No | No | 0 |
+
+- **2 of 10 asked, 0 paid.** By my own rule a yes without a day isn't a yes yet.
+- **Not asked or not written down:** how long the owner's own way takes, the owners' own words, and the day of each visit.
+- **Still open:** both pilots, the signed agreements, the three rounds, real records through the door, and production.
+- **My next visit:** a day from N01, and the time question to every owner.
 
 ## Tests
 
@@ -41,7 +53,8 @@ Done when: two shops with a named sponsor (by role) and a signed contract of suc
 
 ## Practice
 
-Mine to do.
+Practice: 11 of 11, as I reported it on 2026-12-31. I answered the questions on my own; my co-founder didn't check the answers.
+Missed: none.
 
 ## Reflection
 

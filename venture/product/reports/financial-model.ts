@@ -43,7 +43,7 @@ const guess = (value: number, source: string): Rate => ({ value, label: "guessed
 const shared = {
 	// Not known: the founder fills in the real figure. With 0, "runs out" means "needs money from month one".
 	startCash: guess(0, "the founder's to fill in"),
-	freeMonths: guess(1, "a proposal, PLAN.freeMonths in billing.ts"),
+	freeMonths: guess(0, "no free month, pricing.md 2027-01-01"),
 	freeMonthCost: guess(BASE.price - leaves(BASE), "first-price.md, cost of one job"),
 	// 60 hours a month of the founder's time at the same guessed PKR 500 an hour; hosting is on free plans.
 	fixedPerMonth: guess(30_000, "60 founder hours at PKR 500"),

@@ -78,6 +78,20 @@ describe("models", () => {
 		expect(asked).toEqual([]);
 	});
 
+	it("AI Gateway: made-up pages only, never without its token, and it keeps no page", async () => {
+		const made: Record<string, unknown>[] = [];
+		const spy = (async (o: Record<string, unknown>) => (made.push(o), { extract: async () => ({ lines: [] }) })) as unknown as typeof liveExtractor;
+		const everything = [entry("any", ["public", "personal", "customer-financial"])];
+		const gateway = { url: "https://gateway.example/openrouter", token: "t" };
+		await pageReader({ apiKey: "k", madeUp: true, gateway }, spy, everything).extract(PHOTO);
+		expect(made).toEqual([expect.objectContaining({ baseUrl: gateway.url, headers: { "cf-aig-authorization": "Bearer t", "cf-aig-collect-log-payload": "false", "cf-aig-skip-cache": "true" } })]);
+		await expect(pageReader({ apiKey: "k", madeUp: false, gateway }, spy, everything).extract(PHOTO)).rejects.toThrow(/made-up pages only/);
+		await expect(pageReader({ apiKey: "k", madeUp: true, gateway: { ...gateway, token: "" } }, spy, everything).extract(PHOTO)).rejects.toThrow(/no token/);
+		expect(made).toHaveLength(1);
+		await pageReader({ apiKey: "k", madeUp: false, gateway: { url: "", token: "" } }, spy, everything).extract(PHOTO);
+		expect(made[1]).not.toHaveProperty("baseUrl");
+	});
+
 	it("a fallback stays inside the policy, and is reported", async () => {
 		const models = [entry("first", ["personal", "customer-financial"]), entry("cheap", ["public"]), entry("half", ["personal"]), entry("second", ["personal", "customer-financial", "public"])];
 		const asked: string[] = [];

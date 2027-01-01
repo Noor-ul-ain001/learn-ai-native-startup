@@ -11,6 +11,6 @@
 | Checking unclear lines with an owner | Daily, in a pilot | Pages pile up. The owner can do it on their own screen |
 | Approving a changed rule | Rarely | Nothing breaks |
 
-Two that a worker could take first, in my co-founder's view: sorting reports, and the follow-up list. My choice: ____
+Two that a worker could take first, in my co-founder's view: sorting reports, and the follow-up list. Choice (my co-founder, at my request, 2027-01-01; I can change it): these two. They still wait for my yes to their contracts before they run.
 
 `week-away.md` comes after a real week away. It can't be written before.

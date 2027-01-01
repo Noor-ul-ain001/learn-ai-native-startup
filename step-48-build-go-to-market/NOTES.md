@@ -12,6 +12,7 @@ Done when: each group has a message in its own words with proof, someone new cou
 
 - No sale and no post, so the weekly report is all zeros and made by hand.
 - The skill hasn't been tried on real messages.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the first group is copy-only owners with 20 or more udhaar customers.
 
 ## Practice
 

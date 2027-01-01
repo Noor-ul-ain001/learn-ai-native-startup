@@ -18,7 +18,7 @@ An alert needs at least ten cases, so one bad page of three isn't an outage.
 | The books can't be reached | `/status` answers 503 | Something outside Cloudflare must open `/status`, because the page is on the same Worker |
 | A notice or a close didn't start | `outbox_not_handled` and `close_not_started` in the logs | I must look |
 
-My choices: the three targets ____, where an alert reaches me ____, my hours ____.
+My choices: the three targets kept (my co-founder, at my request, 2027-01-01; I can change it), where an alert reaches me ____, my hours ____.
 
 ## Following one job
 

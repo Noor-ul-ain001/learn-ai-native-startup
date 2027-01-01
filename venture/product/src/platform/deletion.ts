@@ -1,6 +1,7 @@
 // Deleting a shop, or one closed month's working papers, from Postgres (step 30). Append-only history is
 // never rewritten: what a person wrote or a page said is erased from it, and its order, decisions and
 // IDs stay. Every deletion leaves one record of what went, when and at whose request.
+import { mayDelete } from "./leaving.ts";
 import { tenantTablesSql } from "./tenant-db.ts";
 
 export interface Statement { readonly sql: string; readonly params?: readonly unknown[] }
@@ -10,7 +11,7 @@ export type Atomically = (work: readonly Statement[]) => Promise<{ rows: Record<
 /** Rows deleted with the shop. A test compares this list and KEPT with the real database, so a new table can't be missed. */
 export const DELETED_TABLES = [
 	"assignments", "accounts", "page_photos", "day_checks", "days", "entries", "statements", "holds", "periods", "opening_balances", "idempotency", "proposals", "memberships",
-	"inbox", "outbox", "mcp_events", "usage", "feedback", "worker_status", "rate_counters", "api_keys", "webhook_deliveries", "webhooks", "privacy_placeholders", "passages", "documents", "activity_log", "access_reviews", "disputes", "subscriptions", "company_skills", "connect_rules", "experience", "dreams", "candidates", "releases", "release_state", "phone_links", "phone_link_codes",
+	"inbox", "outbox", "mcp_events", "usage", "feedback", "worker_status", "rate_counters", "api_keys", "webhook_deliveries", "webhooks", "privacy_placeholders", "passages", "documents", "activity_log", "access_reviews", "disputes", "subscriptions", "company_skills", "connect_rules", "experience", "dreams", "candidates", "releases", "release_state", "departures", "phone_links", "phone_link_codes",
 ] as const;
 /** Rows that stay, with what they said erased. */
 export const KEPT_TABLES = ["audit", "case_records", "matters", "erasures", "charges"] as const;
@@ -57,8 +58,9 @@ async function carryOut(run: Atomically, companyId: string, scope: string, reque
 	return { erasureId, scope, lineage, notDeleted: NOT_DELETED, left: still };
 }
 
-/** Everything one shop has. `requestedBy` is a role ("owner", "law"), never a name. */
-export async function deleteCompany(run: Atomically, companyId: string, requestedBy: string, at: number): Promise<Erasure> {
+/** Everything one shop has. `requestedBy` is a role, never a name. Only a legal order or a made-up test shop skips the copy and the 90 days. */
+export async function deleteCompany(run: Atomically, companyId: string, requestedBy: "owner" | "law" | "made-up shop", at: number): Promise<Erasure> {
+	if (requestedBy === "owner") await mayDelete(run, companyId, at);
 	// People who belong to this shop only. Someone who also works for another shop keeps their sign-in.
 	const [people] = await run([{ sql: `select m."userId" as id from "member" m where m."organizationId" = $1 and not exists (select 1 from "member" o where o."userId" = m."userId" and o."organizationId" <> $1)`, params: [companyId] }]);
 	const ids = people!.rows.map((r) => String(r.id));

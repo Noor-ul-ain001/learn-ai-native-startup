@@ -71,7 +71,7 @@ it("the retention job removes what is older than its period, and nothing newer",
 });
 
 describe("paying", () => {
-	it("charges a month once, only after its close was approved, the first one free", async () => {
+	it("charges a month once, only after its close was approved, the first one too", async () => {
 		const { billing } = c.platform;
 		const shop = c.t.companyA;
 		expect(await billing.chargeClosedMonth(shop, "2027-01", 5)).toBe("not_accepted");
@@ -80,8 +80,27 @@ describe("paying", () => {
 		expect(await billing.chargeDue(10)).toBe(2);
 		expect(await billing.chargeDue(11)).toBe(0);
 		expect(await billing.chargeClosedMonth(shop, "2027-02", 12)).toBe("already");
-		expect(await billing.invoice(shop)).toEqual({ lines: [{ month: "2027-01", amountPkr: "0", credited: false }, { month: "2027-02", amountPkr: "1000", credited: false }], duePkr: "1000" });
+		expect(await billing.invoice(shop)).toEqual({ lines: [{ month: "2027-01", amountPkr: "1000", credited: false }, { month: "2027-02", amountPkr: "1000", credited: false }], duePkr: "2000" });
 		expect(await billing.invoice(c.t.companyB)).toEqual({ lines: [], duePkr: "0" });
+	});
+
+	it("14 days to pay from the charge; a disputed one never stops the work, and another shop's charge doesn't count", async () => {
+		const { billing } = c.platform;
+		const [a, b] = ["shop-that-owes", "shop-that-does-not"];
+		for (const shop of [a, b]) await billing.setPlan(shop, "active", null, 1);
+		for (const month of ["2027-01", "2027-02"]) await c.db.in(a, (q) => q("insert into usage (company_id, job, correlation_id, kind, row_key, at, outcome) values ($1,$2,'x','close_ended',$2,9,'accepted')", [a, closeJob(month)]));
+		await billing.chargeDue(10);
+		expect(await billing.mayStart(a, 10 + 14 * DAY - 1)).toBe(true);
+		expect(await billing.mayStart(a, 10 + 14 * DAY)).toBe(false);
+		expect(await billing.mayStart(b, 10 + 90 * DAY)).toBe(true);
+		for (const month of ["2027-01", "2027-02"]) await billing.dispute(a, month, "u", "wrong", 11);
+		expect(await billing.mayStart(a, 10 + 90 * DAY)).toBe(true);
+		await billing.settleDispute(a, "2027-01", "upheld", 12);
+		expect(await billing.mayStart(a, 10 + 90 * DAY)).toBe(true);
+		await billing.settleDispute(a, "2027-02", "refused", 12);
+		expect(await billing.mayStart(a, 10 + 90 * DAY)).toBe(false);
+		await billing.setPlan(a, "stopped", null, 13);
+		for (const month of ["2027-01", "2027-02"]) await c.sql.query("delete from charges where company_id = $1 and charge_key = $2", [a, closeJob(month)]);
 	});
 
 	it("a disputed charge isn't sent; a failed send is tried again with the same key", async () => {
@@ -90,6 +109,8 @@ describe("paying", () => {
 		const provider: PaymentProvider = { charge: async ({ key }) => { keys.push(key); if (!works) throw new Error("down"); return { ref: "r" }; } };
 		expect((await post("/billing/2027-02/dispute", c.t.ownerB, { reason: "not mine" })).status).toBe(404);
 		expect((await post("/billing/2027-02/dispute", c.t.ownerA, { reason: "two totals are wrong" })).status).toBe(201);
+		await c.platform.billing.dispute(c.t.companyA, "2027-01", "u", "wrong", 19);
+		await c.platform.billing.settleDispute(c.t.companyA, "2027-01", "upheld", 19); // comes off the bill, so never sent
 		await c.platform.billing.sendCharges(provider, 20);
 		expect(keys).toEqual([]);
 		await c.platform.billing.settleDispute(c.t.companyA, "2027-02", "refused", 21);

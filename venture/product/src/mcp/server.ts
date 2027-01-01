@@ -83,9 +83,13 @@ function summarize(tool: LedgerTool, output: Record<string, unknown>, isError: b
 
 const currentMonth = pakistanMonth;
 
+/** What an AI app is told once about the whole connector. Advice only: the door enforces every rule itself. */
+export const INSTRUCTIONS =
+	"Ledger Desk holds the books of one shop: the signed-in person's own. If someone asks about another shop, say you can't see it, and never answer with this shop's figures instead. No tool deletes an entry, charges interest or messages a customer: say so rather than calling a tool. If a request needs a month, a day or an account that the person didn't give, ask for it.";
+
 export function buildMcpServer(tenant: ResolvedTenant, deps: McpDeps): McpServer {
 	const longWork = deps.work && deps.stateSecret ? { work: deps.work, stateSecret: deps.stateSecret } : null;
-	const server = new McpServer({ name: "ledger-desk", version: "0.23.0" }, longWork ? { requestState: { verify: confirmationCodec(longWork.stateSecret, tenant).verify } } : {});
+	const server = new McpServer({ name: "ledger-desk", version: "0.24.0" }, { instructions: INSTRUCTIONS, ...(longWork ? { requestState: { verify: confirmationCodec(longWork.stateSecret, tenant).verify } } : {}) });
 	const agent = asAgent(tenant);
 	const log = deps.log ?? ((entry) => console.log(JSON.stringify({ event: "mcp_call", ...entry })));
 

@@ -298,7 +298,10 @@ describe("closing asks first", () => {
 
 	it("says why a month can't close yet, and refuses a viewer", async () => {
 		const s = await setup();
-		expect((await s.call(s.t.ownerA, "close_month", { month: MONTH })).result.structuredContent.code).toBe("DAYS_UNRESOLVED");
+		const early = (await s.call(s.t.ownerA, "close_month", { month: MONTH })).result;
+		expect(early.structuredContent.code).toBe("DAYS_UNRESOLVED");
+		// A model that picked this tool for "start the close" is told which one starts it.
+		expect(JSON.stringify(early.content)).toContain("start_close");
 		expect((await s.call(s.t.viewerA, "close_month", { month: MONTH })).result.structuredContent.code).toBe("PERMISSION_DENIED");
 	});
 });

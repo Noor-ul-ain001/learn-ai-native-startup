@@ -11,7 +11,7 @@
 
 After three such rounds I own less than half.
 
-**What the money would buy:** ____ (one thing I can check afterwards)
+**What the money would buy:** nothing now, because we don't raise (my co-founder, at my request, 2027-01-01; I can change it).
 
 **Don't raise when:** no owner has paid · the money pays for finding out what ten visits would tell me · the business I want is small and earns its own way · I haven't talked to a lawyer.
 

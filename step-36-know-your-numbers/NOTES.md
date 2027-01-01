@@ -13,6 +13,7 @@ Done when: each shop's month shows what it earned and cost from tested code, the
 
 - Every number is assumed. No shop has paid, so CAC, LTV and payback can't be worked out.
 - No paid bill to compare with.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** owners answer unclear lines themselves. More than 60 minutes of checking for two months means a higher price or fewer pages.
 
 ## Practice
 
@@ -25,5 +26,5 @@ Mine to write.
 ## What only I can do
 
 1. Write down my hours for each visit.
-2. Decide what I do about checking time.
+2. Review the rule about checking time.
 3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-36-done`, push.

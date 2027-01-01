@@ -44,7 +44,7 @@ Written 2026-12-22 for step 17. **Status: draft for the founder to send and for 
 >
 > I will use them only to run your month-end close and improve the checks with you. They will be stored on accounts I control (Cloudflare for photos and running the worker, Neon for the records), and seen only by me as the operator and by you. They will not be shared with another shop, put in my public repo, or sent to any of your customers. Nothing is sent to a customer in this test; you approve every statement first.
 >
-> I will keep page photos until your month is closed plus 90 days (or delete them sooner if you ask), and keep entries, statements and approvals while your account is active and for the period required by the applicable record rules. You can stop at any time and ask me to delete your data, except what I must keep by law.
+> I will keep page photos until your month is closed plus 90 days (or delete them sooner if you ask), and keep entries, statements and approvals while your account is active and for the period required by the applicable record rules. You can stop at any time and ask me to delete your data: I give you a copy, and delete it 90 days after that, except what I must keep by law.
 >
 > Please reply in writing with one of these:
 > - "I agree to Ledger Desk using my shop's page photos, udhaar entries, totals and statements for this pilot under the terms above."

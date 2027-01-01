@@ -12,7 +12,7 @@ Done when: a new release goes to one page in ten first and comes back by itself 
 ## What isn't, and what we found
 
 - No page has been read for real, so there is no before and after.
-- The privacy canary tests don't run before a promotion.
+- Added 2027-01-01, test-first: a release on trial is promoted only if it passes a privacy check, however well it does. It may hold the four fixed lessons and IDs, no other words, no phone, email or account number, and must be unchanged since it was made; otherwise it is taken back (`releaseIsClean` in `src/learning/store.ts`). This is a check of what a release can carry. It doesn't run the step 31 suite itself, which CI runs on every push. Deployed to the dev copy on 2027-01-01.
 
 ## Practice
 

@@ -2,7 +2,7 @@ Done when: every worker has a contract that code enforces; models are chosen by 
 
 # Step 29 notes: The Worker Platform
 
-**Written by my co-founder on 2026-12-23, waiting for my review.** The model trial hasn't run and AI Gateway is off.
+**Written by my co-founder on 2026-12-23, waiting for my review.** Updated on 2027-01-01: the model trial has started and isn't finished, and AI Gateway is built for the dev copy and switched off until its token is set.
 
 ## What was built
 
@@ -18,6 +18,27 @@ Done when: every worker has a contract that code enforces; models are chosen by 
 
 Passed on 2026-12-23 (as part of 160 tests in 21 files, then again in a 37-test run of the platform and deletion suites). `npm run typecheck`: no type errors in 194 files. `scripts/migrate-platform.ts` ran on the Neon dev branch that day: `workers`, `limits`, `api_keys`, `webhooks`, `usage` and the other platform tables are ready, with forced row-level security.
 
+## Added on 2027-01-01: the model trial is ready, not run
+
+- I chose the free `nvidia/nemotron-3.5-super-vl:free` to try against the present reader. The plan is in `venture/docs/model-trial.md`.
+- Built by my co-founder: 30 made-up pages, scoring by code (`test/platform/page-trial.test.ts`, 4 tests) and a runner that carries on after the free limit.
+- My pass marks: 27 of 30 pages safe, at most 24 questions, at most 2 lines wrong and sure. Set before any scored page was read. Neither model answered on the first try: both free endpoints were busy.
+
+## Added on 2027-01-01: AI Gateway, dev only
+
+- **My decision:** on for the dev copy, off everywhere else.
+- My co-founder made the gateway `ledger-desk-dev` and the code. It refuses real pages, refuses to run without its token, and keeps no page in its log. The test failed first.
+- **Dev deployed on 2027-01-01 with my approval**, with the gateway switched off: its token was not on the Worker. Once I set it, one more deploy turns it on.
+- 495 tests passed before the deploy, and 11 of 11 wall checks on the live copy after it. The two schedules were refused (the free plan's limit, D15).
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 6 | Contracts, limits, keys and webhooks are tested, but the tests came after the code. The model trial isn't finished, and the routing report has only seen made-up rows, so no routing change was made or refused. |
+| Safety | 8 | No model may read a real page, and a test holds that. A key never approves and never leaves its shop. |
+| Clarity | 7 | The policy names the file behind each rule. AI Gateway is built for dev and still switched off. |
+
 ## Practice
 
 Mine to do.
@@ -29,6 +50,6 @@ Mine to write.
 ## What only I can do
 
 - Review `docs/platform-policy.md`.
-- Choose a model for real pages (`venture/docs/model-trial.md`), and decide on AI Gateway.
+- Choose a model for real pages (`venture/docs/model-trial.md`), and set the token for AI Gateway.
 - The standalone worker keeps its rows in memory, like its books.
 - Practice score and reflection, commit, tag `step-29-done`, push.

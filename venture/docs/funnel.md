@@ -1,10 +1,10 @@
 # From first talk to paying owner (step 41)
 
-**Every number is zero, 2026-12-31.** The ten interviews were to learn, not to sell, so they aren't counted.
+**2027-01-01: two owners told the price, none paid.** One said yes without naming a day, so it isn't counted as a yes yet. The ten interviews were to learn, not to sell, so they aren't counted.
 
 | Stage | Counted when | Shops | Share of the one before |
 | --- | --- | ---: | ---: |
-| Told | I explained the offer | 0 | |
+| Told | I explained the offer | 2 | |
 | Said yes | Agreed to send a page | 0 | |
 | First page | A page arrived | 0 | |
 | Active | 5 pages confirmed in 7 days | 0 | |

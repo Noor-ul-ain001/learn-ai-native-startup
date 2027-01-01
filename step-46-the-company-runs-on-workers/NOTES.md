@@ -13,6 +13,7 @@ Done when: two of our own jobs run on workers with limits I approved, I was away
 
 - They don't run on a schedule: that waits for my yes to the two contracts. Ledger Desk isn't its own company on the platform either.
 - No week away.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the first two internal workers are report sorting and the follow-up list. They still have no schedule.
 
 ## Practice
 

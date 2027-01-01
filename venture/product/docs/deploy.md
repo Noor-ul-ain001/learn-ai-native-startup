@@ -4,7 +4,7 @@
 
 | Copy | Command | Database | Who uses it |
 | --- | --- | --- | --- |
-| `ledger-desk-dev` | `npx cf deploy` | Neon `dev` | Me. Already deployed, with a made-up shop |
+| `ledger-desk-dev` | `npx cf deploy` | Neon `dev` | Me. Made-up shops only. Last deployed 2027-01-01 (search without our own notes, no free month, the privacy check on releases): 11 of 11 wall checks passed. Its two schedules were refused (D15), so the command ends with an error although the code is live |
 | `ledger-desk-staging` | `npx cf deploy --mode staging`; the first time, `scripts/first-deploy-staging.ts` | Its own database, `ledger_desk_staging`, on the Neon `dev` branch | Me, before each release. First deployed 2026-12-31 |
 | `ledger-desk-prod` | `npx cf deploy --mode prod` | Neon `production` | Pilot shops. Not created yet |
 
@@ -17,7 +17,8 @@ Each copy has its own name, objects, queue, Workflow, secrets and database. Two 
 - [ ] Sections 3 and 4 of `security-review.md` are filled in, and A2, A3 and A6 are settled.
 - [ ] The red team has run and its failures are fixed.
 - [ ] Cron triggers: the account's 5 free ones are used. Without a slot, the close doesn't start by itself on the 1st and stuck notices aren't re-sent. Free one, or pay for Workers.
-- [ ] The queue `ledger-desk-prod-outbox` and its `-dlq` exist.
+- [ ] The queues `ledger-desk-prod-outbox`, its `-dlq`, and `ledger-desk-prod-pages-to-read` exist. Staging needs its own `-pages-to-read` queue before its next deploy; dev's was made on 2027-01-01.
+- [ ] AI Gateway, dev only, in this order: set `AI_GATEWAY_TOKEN` and `AI_GATEWAY_URL` as secrets, set `GATEWAY_READY` to `true` in `cloudflare.config.ts`, then deploy. The token is made for the gateway `ledger-desk-dev` alone, with **Individual AI Gateway Run**.
 
 ## Each release, in this order
 
@@ -26,10 +27,11 @@ Each copy has its own name, objects, queue, Workflow, secrets and database. Two 
    - `node --env-file=<file> --import tsx scripts/migrate-step20.ts` (sign-in, now with the `rateLimit` table)
    - `node --env-file=<file> --import tsx scripts/migrate-platform.ts` (the books, events, usage, feedback)
    - Each copy has its own git-ignored env file. I check which database it names before I run it.
+   - Where search is on: `scripts/load-search.ts <companyId>` puts the approved rules in, and the made-up documents for one made-up shop. Nothing else publishes the rules yet, so run it again after a rule changes. Production needs a way that doesn't add made-up documents.
 3. Deploy to staging. Sign in as a made-up shop, open a review, reject one, approve one. Then run the wall check in step 5 on staging too.
    If the release changes who handles data, what is kept or how people sign in, change `../../docs/security/` in the same commit.
 4. Deploy to production.
-5. `node --import tsx scripts/check-walls-live.ts https://<worker address>`. It makes two shops of its own and checks 11 things: each opens its own list, and neither can open, name, list or enter the other. All 11 must pass, or no real shop comes in. It covers the web door only; the connector, WhatsApp and page photos are covered by `npm test`, not on the live copy. Delete its two shops afterwards with `scripts/delete-company.ts`. Never open a real shop to check.
+5. `node --import tsx scripts/check-walls-live.ts https://<worker address>`. It makes two shops of its own and checks 11 things: each opens its own list, and neither can open, name, list or enter the other. All 11 must pass, or no real shop comes in. It covers the web door only; the connector, WhatsApp and page photos are covered by `npm test`, not on the live copy. Delete its two shops afterwards with `scripts/delete-company.ts <id> made-up --yes`, which refuses any other shop. Never open a real shop to check.
 6. Watch the logs for `worker_error`, `usage_not_recorded` and `close_ended` for a day.
 
 **Going back:** `npx cf workers versions list`, then deploy the earlier version. The tables stay; none of these migrations removes anything.

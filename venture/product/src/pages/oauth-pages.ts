@@ -100,6 +100,7 @@ export function consentPage(): Response {
 		"Allow access",
 		`<h1>Allow <span id="app">this app</span>?</h1>
 <p>It will be able to use Ledger Desk for your shop, with your role: read the books, and propose changes that you approve by your signed link.</p>
+<p><strong>Its answers will include your customers' names and what they owe.</strong> That goes to the company that runs this app, under your own agreement with them.</p>
 <ul class="muted"><li>It can never approve a statement or close a month for you.</li><li>It sees only your shop, never another one.</li><li>You can disconnect it at any time.</li></ul>
 <p class="muted">Asked for: <span id="scopes">-</span></p>
 <div class="row"><button class="secondary" id="deny" type="button">No, don't allow</button><button class="primary" id="allow" type="button">Allow</button></div>`,

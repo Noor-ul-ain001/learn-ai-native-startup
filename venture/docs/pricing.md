@@ -13,16 +13,16 @@
 ## What is built
 
 - One charge for one approved month, however often it is reported (`src/platform/billing.ts`, `test/platform/owners-side.test.ts`).
-- A shop that hasn't paid can read, and can't start new work. The first month is free and there are 14 days of grace. **Both are my co-founder's proposals, and this check is switched off (`PAID_CHECK`) until I decide.**
+- A shop that hasn't paid can read, and can't start new work. No month is free, and there are 14 days of grace from the charge (in the code since 2027-01-01). **The check is still switched off (`PAID_CHECK`).**
 - A disputed charge isn't sent. If I accept the dispute, it comes off the bill.
 
 **Not built:** a payment page and a real payment company, so an unpaid owner gets a clear message but no link to pay. The code has a place for one. In the pilot, owners pay cash.
 
-## Mine to decide
+## Decided by my co-founder, at my request, 2027-01-01; I can change it
 
 | | |
 | --- | --- |
-| First month free, or money back if it doesn't work? `contract-of-success.md` says the owner pays nothing if it didn't work; the code gives the first month free | ____ |
-| Days of grace | ____ |
-| A limit on pages or minutes for PKR 1,000 | ____ |
-| When the price changes, and how I tell owners | ____ |
+| First month free, or money back if it doesn't work? | No free month. The owner pays nothing if the month isn't closed and approved, as `contract-of-success.md` says. A free month would make the payment test say nothing |
+| Days of grace | 14, counted from the charge |
+| A limit on pages or minutes for PKR 1,000 | None in the payment test. The minutes are measured instead |
+| When the price changes, and how I tell owners | Not before three owners have paid. Then only for a later month, told beforehand; the lawyer checks how long before |

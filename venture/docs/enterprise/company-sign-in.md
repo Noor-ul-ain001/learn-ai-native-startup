@@ -8,7 +8,7 @@
 
 | Rule | Why |
 | --- | --- |
-| A new person joins as a viewer | The least role. The owner raises it. My choice: ____ |
+| A new person joins as a viewer | The least role. The owner raises it. Kept (my co-founder, at my request, 2027-01-01) |
 | Only addresses on the company's own domain get in | One company's provider can't speak for another's people |
 | Someone who already works in another shop is refused | Otherwise one company's provider could open an account that reaches another's books. The cost: a bookkeeper serving several shops can't use it |
 | Deleting a shop deletes its sign-in and the secret | It holds the customer's client secret |

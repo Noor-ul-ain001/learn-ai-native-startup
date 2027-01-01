@@ -19,4 +19,4 @@
 | How fast do you tell us about a breach? | **Gap.** The lawyer sets it | |
 | Do you hold SOC 2 or ISO 27001? | No | `framework-review.md` |
 
-**Which gaps cost a deal:** my ranking, after the talk with my co-founder: ____
+**Which gaps cost a deal:** (my co-founder, at my request, 2027-01-01; I can change it; a guess, no buyer has said) 1. no model for real pages; 2. retention not confirmed by a lawyer; 3. no time for telling people about a breach; 4. no tested restore; 5. no second sign-in step; 6. direct database access not recorded; 7. no outside penetration test.

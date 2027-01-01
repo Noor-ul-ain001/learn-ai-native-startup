@@ -2,7 +2,7 @@
 
 **Draft by my co-founder, 2026-12-31. This is preparation. It is not a certification, an audit or a legal opinion.**
 
-**The framework: SOC 2, security criteria (the "common criteria", CC1 to CC9).** It is my co-founder's pick, for me to confirm. No kirana owner has asked for any framework. The first people likely to ask are a wholesaler or a bookkeeping firm that would resell us, and Pakistan's own data-protection rules matter first: a lawyer must say what they are today.
+**The framework: SOC 2, security criteria (the "common criteria", CC1 to CC9).** It is my co-founder's pick, kept at my request on 2027-01-01 as a checklist for ourselves, not to show a buyer. No kirana owner has asked for any framework. The first people likely to ask are a wholesaler or a bookkeeping firm that would resell us, and Pakistan's own data-protection rules matter first: a lawyer must say what they are today.
 
 The wording of each criterion is summarized, not quoted. I check it against AICPA's own text before I show this to a buyer.
 

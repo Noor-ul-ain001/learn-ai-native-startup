@@ -11,9 +11,10 @@ Done when: the product is mapped to one named framework with honest gaps, owners
 
 ## What isn't, and what we found
 
-- The removal job is switched off until I choose the periods with a lawyer.
+- The removal job is switched off until a lawyer has seen the periods I chose.
 - Direct access to the database isn't recorded anywhere. That is a gap in the questionnaire.
-- My co-founder picked SOC 2. No owner has asked for it.
+- No owner has asked for SOC 2.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** SOC 2 stays as our own checklist, and the gaps are ranked in `questionnaire.md`. The periods were my own decisions, the same day (step 30).
 
 ## Practice
 
@@ -25,7 +26,7 @@ Mine to write.
 
 ## What only I can do
 
-1. Confirm or change the framework, and check its own text.
-2. Choose the periods in `venture/product/docs/deletion.md`.
-3. Rank the gaps by the deals they'd cost.
+1. Review the choice of SOC 2, and check its own text.
+2. Show a lawyer the periods in `venture/product/docs/deletion.md` before the removal job is switched on.
+3. Review the ranking of the gaps.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-33-done`, push.

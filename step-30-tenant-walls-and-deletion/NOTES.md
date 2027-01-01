@@ -15,6 +15,13 @@ Done when: every store is listed with what keeps shops apart; a test attacks eac
 
 History is append-only, and a person may ask to be deleted. So an erasure blanks the words and keeps the order, times and IDs. The database allows only that one change, only to its owner, never to the app.
 
+## Added on 2027-01-01: when a shop leaves
+
+- **My decision:** the owner gets a copy, and 90 days later the data is deleted. Before this, `delete-company.ts` deleted at once, although the pilot terms promise a copy.
+- Built by my co-founder: `scripts/copy-company.ts`, and a deletion that refuses with no copy, before 90 days, or when the books changed after the copy.
+- `test/cross-tenant/leaving.test.ts`, 7 tests. The four refusals failed before the rule was in the code.
+- Not run on Neon: the new table `departures` needs the migration first. The lawyer should read the 90 days with the rest.
+
 ## Known gaps
 
 - Conversations in the `LedgerWorker` Durable Object have no deletion path. Only made-up shops use it.
@@ -28,6 +35,14 @@ Two synthetic made-up shops were inserted into the Neon dev database that day, t
 - The second (with a matter, a case record carrying data and evidence, an audit row with a detail and evidence, a usage row, an event and a proposal): erasure `dc84eb31-9ca7-4bb7-a210-b80e3171b857` — all of those removed or erased. Verified afterwards: the matter stayed, the case record's summary is `[erased]` with `data` and `evidence` null and only the source kind left, the audit body is `{"what":"delete-test","erased":true}`, and the erasure row is recorded.
 - The existing made-up shop Test Shop A was not touched. Both synthetic shops are gone from `organization`; only Test Shop A remains.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7.5 | Every company table is attacked from another shop, in CI, and a new table that isn't on the deletion list fails. Deletion was tried on Neon with two made-up shops. Chat worker conversations have no deletion path. |
+| Safety | 8 | Row-level security is forced, each shop's own credentials are tested, and the page that gives orders about another shop fails. |
+| Clarity | 7 | `deletion.md` says what it can't reach. My periods are in the table, but no lawyer has read it. |
+
 ## Practice
 
 Mine to do.
@@ -38,5 +53,5 @@ Mine to write.
 
 ## What only I can do
 
-- Fill in the retention table, after a lawyer has read it.
+- Have a lawyer read the retention table. My periods are in it since 2027-01-01.
 - Commit, tag `step-30-done`, push.

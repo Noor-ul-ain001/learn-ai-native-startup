@@ -1,19 +1,20 @@
 # Debt plan (step 28)
 
-My co-founder's proposal, waiting for my review. Dates are proposals.
+Sorted by me on 2027-01-01: D10, D13, D15 and D16 before a shop comes into the app, D11 and D12 later. The dates are still my co-founder's proposals.
 
 | Group | Findings | When |
 | --- | --- | --- |
 | Fixed first | D1 to D8 | Done 2026-12-23 |
-| Before the first pilot | D9, D10, D14, D15, D16 | 2027-01-15 |
-| Beside new work | D12, D13 | 2027-01-31 |
+| Fixed next | D9, D14, D17, D10, D16 | Done 2027-01-01 |
+| Before a shop comes into the app | D13, D15 | 2027-01-15 |
+| After the pilot starts | D12 | 2027-01-31 |
 | Acceptable for now | D11: no shop uses the chat worker | Look again 2027-02-28 |
 
 ## Sprints
 
 1. **Correctness (done):** D1 to D8, each with a test.
-2. **Load:** move photo reading to the queue (D9), one connection per request (D10), then the load test of step 35.
-3. **Tidy:** remove the learning workers (D12), record tool choice again with the newer tools (D13).
+2. **Load:** photo reading moved to a queue (D9, done). Connections are shared through Neon's pooler (D10, done). Still open: the load test of step 35.
+3. **Tidy:** remove the learning workers (D12), tool choice recorded again with the newer tools (D13, 2027-01-01): 42 of 48, still open because of `start_close`.
 
 ## CI
 

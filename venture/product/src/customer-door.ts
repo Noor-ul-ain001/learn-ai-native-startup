@@ -6,11 +6,12 @@ import { Pool } from "@neondatabase/serverless";
 import { memoryAdapter } from "better-auth/adapters/memory";
 import { handleApiV1 } from "./api/v1.ts";
 import { authMemoryTables, createAuth, type LedgerAuth } from "./auth.ts";
-import { handleWhatsApp, memoryPhoneLinks, type PhoneLinkStore, type WhatsAppDeps } from "./channels/whatsapp.ts";
+import { handlePhotoJob, handleWhatsApp, memoryPhoneLinks, type PhoneLinkStore, type PhotoJob, type WhatsAppDeps } from "./channels/whatsapp.ts";
 import { createNeonPhoneLinks } from "./channels/phone-links-neon.ts";
 import { fetchPhoto } from "./channels/media.ts";
+import { pooled } from "./pooled.ts";
 import { toolParts } from "./platform/index.ts";
-import { pageReader } from "./extraction.ts";
+import { gatewayOf, pageReader } from "./extraction.ts";
 import { hmacHex } from "./crypto.ts";
 import { closeId, startClose } from "./process/close-process.ts";
 import { pakistanDay } from "./pakistan-time.ts";
@@ -58,7 +59,7 @@ async function open(env: Env, baseURL: string): Promise<DoorParts> {
 		const auth = createAuth({ database: memoryAdapter(memoryAuth.db), secret: secret(env, "BETTER_AUTH_SECRET"), baseURL, mcpResource: `${baseURL}/mcp`, memberships: rt.memberships });
 		return { auth, rt, links: memoryAuth.links, end: () => rt.close() };
 	}
-	const pool = new Pool({ connectionString: url, max: 1 });
+	const pool = new Pool({ connectionString: pooled(url), max: 1 });
 	const log = rt.platform!.activity;
 	// Company sign-in is off until a customer needs it: its table is made first (scripts/migrate-step20.ts --sso).
 	const sso = (env as unknown as { COMPANY_SIGN_IN?: string }).COMPANY_SIGN_IN === "on" ? (await import("./sso.ts")).companySignIn : undefined;
@@ -141,7 +142,19 @@ export async function customerDoor(request: Request, env: Env): Promise<Response
 				},
 			});
 		}
-		return await handleWhatsApp(request, whatsAppDeps(env, parts, url.origin));
+		return await handleWhatsApp(request, { ...whatsAppDeps(env, parts, url.origin), later: async (job) => void (await env.PAGES_TO_READ.send({ ...job, origin: url.origin })) });
+	} finally {
+		await parts.end();
+	}
+}
+
+export type QueuedPhoto = PhotoJob & { readonly origin: string };
+
+/** The queue's side of a WhatsApp photo: the same checks and the same tool, after the webhook has answered. */
+export async function readQueuedPhoto(job: QueuedPhoto, env: Env, lastTry: boolean): Promise<void> {
+	const parts = await open(env, job.origin);
+	try {
+		await handlePhotoJob(job, whatsAppDeps(env, parts, job.origin), lastTry);
 	} finally {
 		await parts.end();
 	}
@@ -150,7 +163,7 @@ export async function customerDoor(request: Request, env: Env): Promise<Response
 /** The page reader under the model policy. Anything but "on" means the pages are real. */
 const readerOf = (env: Env) => {
 	const e = env as unknown as Record<string, string | undefined>;
-	return pageReader({ apiKey: (e.OPENROUTER_API_KEY ?? "").trim(), madeUp: e.MADE_UP_DATA === "on", gatewayUrl: (e.AI_GATEWAY_URL ?? "").trim() });
+	return pageReader({ apiKey: (e.OPENROUTER_API_KEY ?? "").trim(), madeUp: e.MADE_UP_DATA === "on", gateway: gatewayOf(env) });
 };
 
 /** Half-finished reviews live in each person's own Durable Object. */
@@ -184,7 +197,7 @@ function whatsAppDeps(env: Env, parts: DoorParts, origin: string): WhatsAppDeps 
 			const tenant = asAgent({ companyId: member.companyId, userId: member.userId, sessionId: `whatsapp:${message.id}`, principal: "human" });
 			if (message.photo) {
 				// The shared tool layer, through the governed door, as this member's worker.
-				const run = await runTool(getTool("submit_page_photo"), { day: pakistanDay(Date.now()), photo: message.photo }, {
+				const run = await runTool(getTool("submit_page_photo"), { day: pakistanDay(message.at), photo: message.photo }, {
 					tenant,
 					door: parts.rt.door,
 					now: () => Date.now(),

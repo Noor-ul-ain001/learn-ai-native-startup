@@ -15,6 +15,7 @@ Done when: ten times the pilot's work runs without a wrong or lost record, I res
 - **No restore and no drill.**
 - The stop switch for all closes can be pressed now (`scripts/closes-switch.ts`). I chose a pause: after `start`, each close goes on by itself within 4 hours. After 7 days paused it ends. An approval given during the stop is kept and carried out after `start`.
 - Nothing sends an alert.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** pay for no Cloudflare plan until 3 of 10 owners pay. The staging load test stays not passed until then.
 
 ## Practice
 
@@ -26,7 +27,7 @@ Mine to write.
 
 ## What only I can do
 
-1. Choose from the load test: pay for Cloudflare's plan, or have each request do less. Then run the test again. The fix for the lost approval is on staging already.
+1. Review the decision to wait with Cloudflare's paid plan. When it is paid, run the load test again. The fix for the lost approval is on staging already.
 2. Restore a backup in Neon and fill in the table.
 3. Do the 2 a.m. drill, and record Defence 5.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-35-done`, push.

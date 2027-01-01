@@ -4,6 +4,7 @@ import type { DayCheck } from "../dsor/port.ts";
 import { sha256Hex } from "../crypto.ts";
 import { pkr } from "../money.ts";
 import { pageJob, type Settled, type UsageLog } from "../platform/usage.ts";
+import { fixedFormats } from "../privacy/rules.ts";
 import { tenantTablesSql, type TenantDb } from "../platform/tenant-db.ts";
 import { dream, gate, KINDS, type Experience, type Gate, type Kind, type LineResult } from "./lessons.ts";
 
@@ -20,6 +21,15 @@ create table if not exists release_state (company_id text primary key, current_i
 );
 
 export interface Manifest { readonly lessons: { kind: Kind; candidate: string }[]; readonly approvedBy: string; readonly replaces: number | null }
+/** The privacy check before a promotion (step 44): only fixed lessons and IDs, no personal detail, unchanged since it was made. */
+export async function releaseIsClean(manifest: Manifest, sha256: string): Promise<boolean> {
+	const only = (o: object, ...keys: string[]) => Object.keys(o).sort().join() === keys.sort().join();
+	if (!only(manifest, "lessons", "approvedBy", "replaces")) return false;
+	if (!manifest.lessons.every((l) => only(l, "kind", "candidate") && Object.hasOwn(KINDS, l.kind) && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(l.candidate))) return false;
+	if ([manifest.approvedBy, ...manifest.lessons.map((l) => KINDS[l.kind].hint)].some((t) => fixedFormats(t).length)) return false;
+	// The database may give the keys back in another order, so the text is made again in ours.
+	return sha256 === (await sha256Hex(JSON.stringify({ lessons: manifest.lessons.map(({ kind, candidate }) => ({ kind, candidate })), approvedBy: manifest.approvedBy, replaces: manifest.replaces })));
+}
 export interface Learning {
 	record(companyId: string, page: { proposalId: string; job: string; correlationId: string; at: number; readAt: number; lines: LineResult[]; costUsd: number | null }): Promise<void>;
 	/** Reads this shop's pages, proposes, gates. Refuses when the shop's learning budget is spent. */
@@ -29,7 +39,7 @@ export interface Learning {
 	decide(companyId: string, candidateId: string, yes: boolean, by: string, at: number): Promise<{ releaseId: number } | null>;
 	/** The hints for one page of this shop: the canary's for about one page in ten, otherwise the current release's. */
 	hintsFor(companyId: string, job: string): Promise<{ releaseId: number | null; hints: string[] }>;
-	/** Compares the canary with the current release, and promotes or rolls it back. */
+	/** Checks the canary for personal details, compares it with the current release, and promotes or rolls it back. */
 	settleCanary(companyId: string, at: number): Promise<"none" | "waiting" | "promoted" | "rolled_back">;
 	rollBack(companyId: string, at: number): Promise<number | null>;
 	report(companyId: string): Promise<{ release: number | null; pages: number; acceptedAsRead: number; costUsd: number | null }[]>;
@@ -127,12 +137,17 @@ export function neonLearning(db: TenantDb): Learning {
 			db.in(companyId, async (q) => {
 				const s = await state(q);
 				const releaseId = s.canary !== null && (await inCanary(companyId, job)) ? s.canary : s.current;
-				return { releaseId, hints: ((await manifestOf(q, releaseId))?.lessons ?? []).map((l) => KINDS[l.kind].hint) };
+				return { releaseId, hints: ((await manifestOf(q, releaseId))?.lessons ?? []).flatMap((l) => (Object.hasOwn(KINDS, l.kind) ? [KINDS[l.kind].hint] : [])) };
 			}),
 		settleCanary: (companyId, at) =>
 			db.in(companyId, async (q) => {
 				const s = await state(q);
 				if (s.canary === null) return "none";
+				const made = (await q("select manifest, sha256 from releases where release_id = $1", [s.canary])).rows[0];
+				if (!made || !(await releaseIsClean(made.manifest as Manifest, String(made.sha256)))) {
+					await setState(q, companyId, s.current, null, at, "the canary failed the privacy check");
+					return "rolled_back";
+				}
 				// Only pages read since the canary began: an earlier page was read under the old release.
 				const rate = async (id: number | null) => {
 					const r = (await q("select count(*)::int as n, count(*) filter (where corrected = 0)::int as good from experience where read_at >= $1 and release_id is not distinct from $2::int", [s.since, id])).rows[0]!;

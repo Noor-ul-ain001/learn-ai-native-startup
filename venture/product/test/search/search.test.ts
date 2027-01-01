@@ -1,6 +1,9 @@
 // Step 32. The test embedder only compares words, so these tests are about walls, citations and
 // silence, never about how good the answers are (evals/retrieval does that).
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
+import { z } from "zod";
 import admitted from "../../src/ksor/admitted-rules.json" with { type: "json" };
 import texts from "../../src/ksor/admitted-texts.json" with { type: "json" };
 import { formatsOnly, privacy } from "../../src/privacy/index.ts";
@@ -48,6 +51,22 @@ describe("search", () => {
 		expect((await search.list(SHOP_A)).filter((d) => d.name === "change.md")).toHaveLength(1);
 	});
 
+	it("never finds a draft rule, even by its own title", async () => {
+		const folder = join(import.meta.dirname, "../../../ksor/knowledge/rules");
+		const drafts = readdirSync(folder).filter((f) => f.endsWith(".md") && f !== "index.md" && !admitted.rules.some((r) => r.path.endsWith(f)));
+		expect(drafts).not.toEqual([]); // nothing left to prove once every rule is approved
+		for (const f of drafts) {
+			const title = /^title:\s*"?(.+?)"?\s*$/m.exec(readFileSync(join(folder, f), "utf8"))![1]!;
+			expect((await search.find(SHOP_A, title)).filter((h) => h.document.endsWith(f) || h.quote.startsWith(title))).toEqual([]);
+		}
+	});
+
+	it("keeps our notes about who checked a rule, and its footnotes, out of a shop's search", async () => {
+		const { rows } = await db.system((q) => q("select text from knowledge_passages"));
+		expect(rows.length).toBeGreaterThan(40);
+		for (const r of rows) expect(String(r.text)).not.toMatch(/\[!NOTE\]|approved by the founder|^\[\^/im);
+	});
+
 	it("indexes exactly the rules that ksor build admitted, and no shop can change them", async () => {
 		const { rows } = await db.system((q) => q("select distinct path, version from knowledge_passages order by path"));
 		expect(rows).toEqual(admitted.rules.map((r) => ({ path: r.path, version: r.version })).sort((a, b) => a.path.localeCompare(b.path)));
@@ -66,6 +85,12 @@ describe("search_documents", () => {
 	};
 	it("says it doesn't know when nothing is near enough", async () => {
 		expect(await ask("helicopter pilot licence renewal", search)).toMatchObject({ answered: false });
+	});
+	it("asks the app for English, and for one more try when nothing came back", async () => {
+		const tool = getTool("search_documents");
+		expect(JSON.stringify(z.toJSONSchema(tool.input))).toContain("in plain English, whatever language they used");
+		expect(tool.description).toContain("Answer in the person's own language");
+		expect(JSON.stringify(await ask("helicopter pilot licence renewal", search))).toContain("If your question was not in English, search once more in English");
 	});
 	it("says so where search isn't set up", async () => {
 		expect(await ask("anything at all", undefined)).toMatchObject({ code: "SEARCH_NOT_SET_UP" });

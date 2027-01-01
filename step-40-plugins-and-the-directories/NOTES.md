@@ -15,6 +15,7 @@ Done when: the plugin installs and does nothing without a paid shop's sign-in, e
 - The plugin hasn't been installed or run against a live copy.
 - No listing was written: I haven't read the directories' rules, and there is no production address.
 - No owner in my interviews mentioned using Claude or ChatGPT.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** submit to no directory now.
 
 ## Practice
 
@@ -26,7 +27,7 @@ Mine to write.
 
 ## What only I can do
 
-1. Decide: submit, or skip and say why.
+1. Review the decision not to submit.
 2. Install it on staging with a made-up shop.
 3. Read the rules on the day and write the date.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-40-done`, push.

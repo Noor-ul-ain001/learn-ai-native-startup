@@ -37,7 +37,7 @@ No line was found in the wrong shop. Of the 8 closed months, the one I read in f
 
 ## My choice
 
-**Don't close a real month on the free plan.** Pay for the plan, or make each request do less: ____
+**Don't close a real month on the free plan.** Pay for the plan, or make each request do less. Decision (my co-founder, at my request, 2027-01-01; I can change it): **spend nothing until 3 of 10 owners pay.** Until then only made-up shops use it, and months are closed by hand. Then pay for the plan and run this test again.
 
 Not done: 100 shops at once on staging, and what a close costs on the paid plan.
 

@@ -1,6 +1,7 @@
 // The worker entrypoint. Step 16's two learning workers stay exported (their failure tests still
 // run); step 18's durable udhaar worker is LedgerWorker, one Durable Object per conversation.
 // Learning code only: local, made-up data, never deployed for customers (decision log).
+import type { QueuedPhoto } from "./customer-door.ts";
 import { linkConversation } from "./approvals.ts";
 import { savedButNotCarriedOut } from "./approval-decide.ts";
 import { decideBySignedLink, viewSignedLink } from "./approvals-http.ts";
@@ -32,6 +33,9 @@ const CLOSE_CONVERSATION = /^close-(\d{4}-\d{2})$/;
 const RESEND_AFTER_MS = 5 * 60_000;
 /** Must match the schedule in cloudflare.config.ts. */
 export const CLOSE_CRON = "0 1 1 * *";
+/** Must match the queue's name and maxRetries in cloudflare.config.ts. */
+const PAGES_QUEUE = "-pages-to-read";
+const PAGES_RETRIES = 3;
 
 /** The month before the given time's month, as YYYY-MM (the close runs on the 1st for last month). */
 function previousMonth(now: number): string {
@@ -266,11 +270,22 @@ export default {
 		}
 	},
 
-	/** The outbox consumer: each event handled once by its ID. */
-	async queue(batch: MessageBatch<PendingOutboxEvent>, env: Env): Promise<void> {
+	/** Two queues: WhatsApp pages to read, and the outbox, where each event is handled once by its ID. */
+	async queue(batch: MessageBatch<PendingOutboxEvent | QueuedPhoto>, env: Env): Promise<void> {
+		if (batch.queue.endsWith(PAGES_QUEUE)) {
+			const { readQueuedPhoto } = await import("./customer-door.ts");
+			await eachAlone(batch.messages as readonly Message<QueuedPhoto>[], async (message) => {
+				await readQueuedPhoto(message.body, env, message.attempts > PAGES_RETRIES);
+				message.ack();
+			}, (message, error) => {
+				console.error(JSON.stringify({ event: "page_read_again_later", attempt: message.attempts, kind: error instanceof Error ? error.name : "unknown" }));
+				message.retry({ delaySeconds: 30 });
+			});
+			return;
+		}
 		const rt = await processRuntime(env);
 		try {
-			await eachAlone(batch.messages, async (message) => {
+			await eachAlone(batch.messages as readonly Message<PendingOutboxEvent>[], async (message) => {
 				// No channel reaches the owner until step 20 (WhatsApp): delivery is logged by event ID only,
 				// never with the link or the owner's ID.
 				await consumeOutboxEvent({ store: rt.store, deliver: async (e) => {
@@ -289,6 +304,6 @@ export default {
 			await rt.close();
 		}
 	},
-} satisfies ExportedHandler<Env, PendingOutboxEvent>;
+} satisfies ExportedHandler<Env, PendingOutboxEvent | QueuedPhoto>;
 
 export type { CloseParams };

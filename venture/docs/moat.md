@@ -12,7 +12,7 @@
 
 **If Claude or ChatGPT read udhaar pages next month,** an owner would still want: totals somebody checked, a history nobody can change, and a person to call. I believe that; no owner has said it.
 
-**The weakest:** reach. One action: ____ by ____.
+**The weakest:** reach. One action (my co-founder, at my request, 2027-01-01; I can change it): finish the payment test, by 2027-01-31.
 
 ## When would I move away from a platform?
 
@@ -22,4 +22,4 @@
 | Its fee, as a share of a month's price | ____ | None |
 | Time it could be down before owners leave | ____ | Unknown |
 
-I may also decide never to move. My decision: ____
+I may also decide never to move. Decision (my co-founder, at my request, 2027-01-01; I can change it): no lines yet, because no shop comes through a platform. Set them when the first one does.

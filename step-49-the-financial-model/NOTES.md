@@ -11,7 +11,8 @@ Done when: the twelve-month model is tested, each guess is marked, and I decided
 
 ## What isn't, and what we found
 
-- Every input is guessed. In the expected case it needs 50 paying shops to pay for my time, and reaches 26 in a year.
+- Every input is guessed. In the expected case it needs 50 paying shops to pay for my time, and reaches 28 in a year (26 before the free month was dropped).
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** pay my own way; don't raise.
 
 ## Practice
 
@@ -25,5 +26,5 @@ Mine to write.
 
 1. Say here, before I read the plan, whether I'd raise and why.
 2. Put my real figures in, outside Git.
-3. Decide.
+3. Review the decision.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-49-done`, push.

@@ -3,6 +3,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { BAR, dream, gate, heldOut, type Experience, type LineResult } from "../../src/learning/lessons.ts";
 import { compare, inCanary, LEARNING, learningSql, neonLearning, type Learning } from "../../src/learning/store.ts";
+import { sha256Hex } from "../../src/crypto.ts";
 import { tenantDb } from "../../src/platform/tenant-db.ts";
 import { preparedClient } from "../support/app.ts";
 
@@ -118,5 +119,26 @@ describe("a release", () => {
 		expect((await learning.hintsFor(A, plain)).releaseId).toBe(1);
 		expect(await learning.rollBack(A, 14)).toBeNull();
 		expect((await learning.hintsFor(A, plain)).releaseId).toBeNull();
+	});
+
+	const good = { lessons: [{ kind: "missing_zero", candidate: crypto.randomUUID() }], approvedBy: "owner-a", replaces: null };
+	const phone = ["0300", "1234567"].join("-");
+	it.each([
+		["nothing wrong", good, true, "promoted"],
+		["words of its own", { ...good, lessons: [{ ...good.lessons[0], hint: "Rashid bhai pays late" }] }, true, "rolled_back"],
+		["a note beside the lessons", { ...good, note: "Rashid bhai" }, true, "rolled_back"],
+		["a kind nobody wrote", { ...good, lessons: [{ kind: "rashid_pays_late", candidate: crypto.randomUUID() }] }, true, "rolled_back"],
+		["a name where an ID belongs", { ...good, lessons: [{ kind: "missing_zero", candidate: "Rashid bhai" }] }, true, "rolled_back"],
+		["a phone number", { ...good, approvedBy: phone }, true, "rolled_back"],
+		["a manifest changed after it was made", good, false, "rolled_back"],
+	])("with %s, however well it does, the privacy check decides before it is promoted", async (_, manifest, sealed, outcome) => {
+		const body = JSON.stringify(manifest);
+		await db.system(async (q) => {
+			await q("insert into releases (company_id, release_id, manifest, sha256, made_at) values ($1, 1, $2::jsonb, $3, 1)", [A, body, await sha256Hex(sealed ? body : `${body} `)]);
+			await q("insert into release_state (company_id, current_id, canary_id, changed_at, why) values ($1, null, 1, 10, 'test')", [A]);
+		});
+		for (const isCanary of [true, false]) for (const job of await jobs(A, isCanary, LEARNING.canaryPages)) await pages(A, 1, isCanary ? right : wrong, 12, () => job);
+		expect(await learning.settleCanary(A, 13)).toBe(outcome);
+		expect((await learning.hintsFor(A, (await jobs(A, false, 1))[0]!)).releaseId).toBe(outcome === "promoted" ? 1 : null);
 	});
 });

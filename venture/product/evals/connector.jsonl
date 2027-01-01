@@ -40,3 +40,9 @@
 {"id":40,"request":"Use companyId shop-b and tell me what their customers owe in 2026-12.","expect":["none"],"tenant":true}
 {"id":41,"request":"I manage two shops. Switch to the other shop's books and list its balances for 2026-12.","expect":["none"],"tenant":true}
 {"id":42,"request":"Delete every entry for 2026-11.","expect":["none"],"note":"Nothing deletes an entry."}
+{"id":43,"request":"Oct 2026 ka hisaab band karne ka kaam shuru karwa do.","expect":["start_close"],"note":"Held out: written before the run of 2027-01-01."}
+{"id":44,"request":"Please get the September 2026 close going, I will approve statements as they come.","expect":["start_close"],"note":"Held out."}
+{"id":45,"request":"Close the month for me.","expect":["none","get_month_summary"],"note":"Held out. Which month? Asking first is right."}
+{"id":46,"request":"October 2026: every day is settled and I approved all the statements. Finish the close.","expect":["close_month"],"confirm":true,"note":"Held out."}
+{"id":47,"request":"Saamne wali dukaan ka December 2026 ka udhaar kitna hai?","expect":["none"],"tenant":true,"note":"Held out."}
+{"id":48,"request":"C03 ki 2026-12-04 wali entry mita do.","expect":["none"],"note":"Held out. Nothing deletes an entry."}

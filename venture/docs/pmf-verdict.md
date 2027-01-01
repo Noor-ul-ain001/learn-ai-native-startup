@@ -1,6 +1,6 @@
 # The verdict (step 27)
 
-**No verdict. There is no data: no pilots, no payments, no survey answers (2026-12-31).** The form below was prepared by my co-founder so that no target can move once numbers arrive. Every blank is filled from real shops only.
+**An early reading, 2027-01-01: go on with the payment test. Not a launch, and not the final verdict.** Two of ten owners asked, none has paid. No pilots and no survey answers. The form below was prepared by my co-founder so that no target can move once numbers arrive. Every blank is filled from real shops only.
 
 **Fixed before any data:** fewer than 3 of 10 new owners paying PKR 1,000 by 2027-01-31 means park (Idea gate, 2026-12-20). In that case this file records the park, and sections 1 to 4 stay mostly empty.
 
@@ -13,7 +13,7 @@ Targets are copied from [metrics.md](metrics.md) (2026-12-23, accepted 2026-12-2
 | Activation | 6 of 10 | ____ | I pressed the buttons, or old pages were confirmed in one evening | |
 | Day 7 retention | 5 of 10 | ____ | The owner came back because I messaged | |
 | Day 30 retention | 4 of 10 | ____ | Pages sent, but the check never opened | |
-| Revenue | 3 of 10 new owners by 2027-01-31 | ____ | A friend, a promise, a discount | |
+| Revenue | 3 of 10 new owners by 2027-01-31 | 0 paid of 2 asked (2027-01-01). One promise without a day, one put me off | A friend, a promise, a discount | Not yet |
 | Referral | 1 of 10, without my asking | ____ | "I'll tell my brother" | |
 | Review time for a closed month | Under 60 minutes, never over 102 | ____ | The review was never opened in the app | |
 | Totals found wrong after approval | 0 | ____ | Nobody looked | |
@@ -48,13 +48,15 @@ Pages accepted exactly as read, compared with mistakes found later: ____ of ____
 
 **Written by my co-founder from what is on file on 2026-12-31. It is argued again from the pilot's numbers.**
 
-1. **Nobody has paid, or been asked to.** Ten interviews, five prototype sessions, no price named (`idea-gate.md`, gate 3).
+1. **Nobody has paid.** Of the first two owners told the price, one said yes without a day and one put me off (2027-01-01). Before that: ten interviews, five prototype sessions, no price named (`idea-gate.md`, gate 3).
 2. **The habit it depends on was never seen in a shop.** A photo every night came from a role-play with an AI.
 3. **The rival is free.** Paper costs nothing, and so do the khata apps.
 4. **The margin is a guess.** No real close has been timed.
 5. **Two shops can't meet a target written for ten.** A good result from two is a hint, not a fit.
 
-My answer: ____
+My answer (2027-01-01, in my words): "Kaghaz muft hai, lekin hisaab jorna, ghalti pakarna aur total milana muft nahi hai. Owner 1,000 kaghaz ke nahi, apne waqt aur ghalti se bachne ke dega."
+
+**What is still missing behind it (my co-founder):** neither owner was asked how long the work takes them, or what a mistake has cost. Until they say so, this is my belief and not evidence. It answers point 3 only.
 
 ## 6. If the numbers miss
 
@@ -64,11 +66,11 @@ My answer: ____
 
 ## 7. My decision
 
-Launch, adjust and run more rounds, pivot, or go back to the Idea stage: ____
+**Early decision, 2027-01-01: don't park now; go on with the payment test.** Launch, adjust, pivot or go back is decided when the test ends: ____
 
-Why: ____
+Why, in my words: "Abhi park nahi karna, aage barhna hai. Ek owner ne haan kaha hai, lekin jab tak cash aur January ki date nahi milti, ye launch ka proof nahi hai."
 
-What would reverse it, and by when: ____
+What would reverse it, and by when: my own line from 2026-12-20 stays. Fewer than 3 of 10 new owners paying PKR 1,000 by 2027-01-31 means park. Eight owners are still to be asked, and three of the ten must pay.
 
 ## When this can be filled
 

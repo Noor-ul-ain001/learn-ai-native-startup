@@ -11,6 +11,7 @@ import type { Atomically } from "../../src/platform/deletion.ts";
 import { neonFeedback } from "../../src/platform/feedback.ts";
 import { neonEventFeed } from "../../src/mcp/events.ts";
 import { neonPlatform } from "../../src/platform/index.ts";
+import { LEAVING_DAYS, copyGiven, copyOf } from "../../src/platform/leaving.ts";
 import { PLATFORM_SCHEMAS } from "../../src/platform/schema.ts";
 import { tenantDb } from "../../src/platform/tenant-db.ts";
 import { neonUsage, settledToUsage } from "../../src/platform/usage.ts";
@@ -64,6 +65,19 @@ export async function fullShops() {
 	const platform = neonPlatform(db, `root-${crypto.randomUUID()}`, { search });
 	const phones = createNeonPhoneLinks(sql);
 	const feed = neonEventFeed(db);
+
+	const atomically: Atomically = async (work) => {
+		await sql.exec("begin");
+		try {
+			const out = [];
+			for (const w of work) out.push(await sql.query(w.sql, w.params ?? []));
+			await sql.exec("commit");
+			return out;
+		} catch (error) {
+			await sql.exec("rollback");
+			throw error;
+		}
+	};
 
 	for (const shop of [A, B]) {
 		const user = `owner-of-${shop}`;
@@ -124,23 +138,13 @@ export async function fullShops() {
 		for (let i = 0; i < 20; i++) await platform.learning.record(shop, { proposalId: `p${i}`, job: `page:x${i}`, correlationId: "c", at: NOW, readAt: NOW, costUsd: 0, lines: [{ field: "amount", read: "50", confirmed: "500" }] });
 		await platform.learning.dream(shop, NOW);
 		await platform.learning.decide(shop, (await platform.learning.candidates(shop))[0]!.id, true, user, NOW);
+		// Both have had their copy for 90 days. leaving.test.ts tests the wait itself.
+		await copyGiven(atomically, shop, (await copyOf(atomically, shop)).fingerprint, NOW - LEAVING_DAYS * 86_400_000);
 		await phones.mayTry(`phone-of-${shop}`, NOW);
 		await phones.consume(await phones.issueCode(shop, user, NOW), `phone-of-${shop}`, NOW);
 	}
 	const keys = { [A]: (await platform.keys.create(A, `owner-of-${A}`, { name: "Till", scopes: ["read"] }, NOW)).key, [B]: (await platform.keys.create(B, `owner-of-${B}`, { name: "Till", scopes: ["read"] }, NOW)).key };
 
-	const atomically: Atomically = async (work) => {
-		await sql.exec("begin");
-		try {
-			const out = [];
-			for (const w of work) out.push(await sql.query(w.sql, w.params ?? []));
-			await sql.exec("commit");
-			return out;
-		} catch (error) {
-			await sql.exec("rollback");
-			throw error;
-		}
-	};
 	/** Every table of the schema that has a company column. */
 	const companyTables = async () => (await sql.query("select table_name from information_schema.columns where table_schema = 'public' and column_name = 'company_id' order by 1")).rows.map((r) => String(r.table_name));
 	/** Which tables hold this word anywhere in a row. */

@@ -6,8 +6,8 @@ import cases from "../../evals/tool-selection.jsonl?raw";
 import recording from "../../evals/results/tool-selection-groq.json";
 import { TOOLS } from "../../src/tools/registry.ts";
 
-/** The accepted score, of 20 (2026-12-22). My target is 18: raise this when a recording reaches it. */
-const ACCEPTED = 14;
+/** The accepted score, of 20: my target, reached by the recording of 2026-12-23. */
+const ACCEPTED = 18;
 const asked = cases.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l) as { id: number; request: string; expect: string[] });
 
 describe("tool choice, from recorded answers", () => {

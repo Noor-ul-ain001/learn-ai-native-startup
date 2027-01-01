@@ -13,6 +13,7 @@ Done when: two weeks of my work are sorted, reports and specs follow written rul
 
 - The brief goes to the log. It isn't sent to me.
 - My co-founder reads the Launch gate as **not passed**.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the Launch gate is not passed; go back to the payment test.
 
 ## Practice
 
@@ -26,5 +27,5 @@ Mine to write.
 
 1. Write down two weeks of my work.
 2. Put one real feature through the template.
-3. Decide the gate, get a second AI's review, record Defence 6.
+3. Review the gate, get a second AI's review, record Defence 6.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-42-done`, push.

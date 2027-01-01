@@ -17,7 +17,7 @@ An owner can suspend or retire a worker for their own shop. Retired is final. A 
 - A page is personal and customer-financial data. A model may read it only if it is listed for both classes.
 - **Today no model is.** The free model reads made-up pages only, so with real data every reading is refused until I choose a model.
 - A fallback goes only to a model that is listed for the same data.
-- AI Gateway is supported and off (`AI_GATEWAY_URL` is empty). Turning it on is my decision.
+- AI Gateway is for the dev copy only (my decision, 2027-01-01). The code refuses it for real pages and without its token, and tells it to keep no page in its log or cache. The gateway `ledger-desk-dev` exists, limited to 30 calls a minute. It is still switched off (`GATEWAY_READY` in `cloudflare.config.ts`) until its token is set.
 
 ## Public API and webhooks
 

@@ -12,7 +12,8 @@ Done when: an approved month is charged once in a test account, an unpaid shop c
 ## What isn't, and what we found
 
 - **No payment company is connected**, not even a test account, so an unpaid owner sees a message with no link. Tested through the connector on 2026-12-31: new work waits, reading goes on. Starting a close used to give the wrong reason ("turn it on in the settings"); it now says a payment is needed.
-- The code gives the first month free. The contract says "pay nothing if it didn't work". They don't match: I choose.
+- The code gave the first month free, against the contract, and stopped new work on the day of the first paid charge, with no days of grace. Both fixed test-first on 2027-01-01. A charge in dispute no longer stops a shop that hasn't paid yet. Deployed to the dev copy the same day; the paid check is still off.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** no free month, nothing to pay if the month isn't closed and approved, 14 days to pay from the charge, no page limit in the test.
 
 ## Practice
 
@@ -24,7 +25,7 @@ Mine to write.
 
 ## What only I can do
 
-1. Choose the free month, the grace days and any limit.
+1. Review those four choices.
 2. Open a test account with a payment company that works where I am.
 3. Send the terms to a lawyer.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-37-done`, push.

@@ -21,6 +21,14 @@ const SubmitInput = z.object({
 	}),
 });
 
+/** True when the day has neither a record nor a check. Anything unclear counts as read. */
+async function neverRead(ctx: Parameters<LedgerTool["execute"]>[1], day: string): Promise<boolean> {
+	const recorded = await ctx.door.run(ctx.tenant, "read_day", { day });
+	if (recorded.status !== "COMMITTED" || recorded.result.status !== "missing") return false;
+	const read = await ctx.door.run(ctx.tenant, "read_day_check", { day });
+	return read.status === "COMMITTED" && !read.result.check;
+}
+
 export const submitPagePhoto: LedgerTool<z.infer<typeof SubmitInput>> = {
 	name: "submit_page_photo",
 	title: "Send tonight's udhaar page",
@@ -36,8 +44,9 @@ export const submitPagePhoto: LedgerTool<z.infer<typeof SubmitInput>> = {
 		if (found.status !== "COMMITTED") return refusal(found.code ?? found.status);
 		const photos = found.result.photos as { photoRef: string; sha256: string }[];
 		const same = photos.find((p) => p.sha256 === photo.sha256);
-		if (same) return result({ status: "duplicate_photo", day, photoRef: same.photoRef, note: "This page was already received; nothing new was created." });
-		if (photos.length > 0) {
+		// Stored but never read: the server stopped in between. Reading goes on, or the page would be lost.
+		if (same && !(await neverRead(ctx, day))) return result({ status: "duplicate_photo", day, photoRef: same.photoRef, note: "This page was already received; nothing new was created." });
+		if (!same && photos.length > 0) {
 			return result({ status: "which_photo", day, photos: photos.map((p) => p.photoRef), question: `A page for ${day} was already sent. Which photo is that day's page?` });
 		}
 		// With an evidence store (R2), the photo goes there first under the signed-in company's key and the

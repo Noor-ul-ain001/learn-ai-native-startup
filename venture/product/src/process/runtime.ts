@@ -23,6 +23,7 @@ import { removeExpired } from "../platform/retention.ts";
 import { neonSearch, workersAiEmbedder } from "../search/index.ts";
 import { settledToExperience } from "../learning/store.ts";
 import { webhookSecret, workerSecrets } from "../worker/secrets.ts";
+import { pooled } from "../pooled.ts";
 import type { CloseDeps } from "./close-process.ts";
 import { COORDINATOR_NAME, type Coordinator } from "./coordinator-object.ts";
 import type { CoordinatorClient } from "./coordinator.ts";
@@ -64,7 +65,7 @@ export interface ProcessRuntime {
 function connect(url: string): { sql: SqlClient; end: () => Promise<void> } {
 	const typeConfig = { getTypeParser: (oid: number, format?: "text" | "binary") => (oid === DATE_OID ? (v: string) => v : types.getTypeParser(oid, format)) };
 	const conn = stepConnection(async () => {
-		const pool = new Pool({ connectionString: url, max: 1 });
+		const pool = new Pool({ connectionString: pooled(url), max: 1 });
 		const client = await pool.connect();
 		return {
 			async query(text: string, params: readonly unknown[] = []) {

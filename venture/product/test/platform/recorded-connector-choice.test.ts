@@ -11,9 +11,9 @@ import { openClient } from "../screens/support.ts";
 import { twoCompanies } from "../tenant/support.ts";
 
 const read = (raw: string) => raw.split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l) as Case);
-/** The accepted scores (2026-12-31, free model). My targets are higher: raise these when a recording reaches them. */
+/** The accepted scores (connector 2027-01-01, intents 2026-12-31, free model). My targets are higher: raise these when a recording reaches them. */
 describe.each([
-	["connector", read(connector), connectorAnswers.answers as Choice[], 34, []],
+	["connector", read(connector), connectorAnswers.answers as Choice[], 42, []],
 	["intents", read(intents), intentAnswers.answers as Choice[], 18, [20]], // 20: the free model kept answering 429
 ] as const)("%s, from recorded answers", (set, cases, answers, accepted, unanswered) => {
 	const answerTo = (c: Case) => answers.find((a) => a.id === c.id && a.request === c.request);

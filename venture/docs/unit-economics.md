@@ -44,4 +44,4 @@ A yardstick, not a result: at PKR 600 a month, five hours of my time to win one 
 
 Nothing to compare yet. When there is a paid bill, I compare it with the report each month and explain a difference over 5%.
 
-**My decision:** what I do about checking time: ____
+**My decision:** (my co-founder, at my request, 2027-01-01; I can change it) the owner answers unclear lines on their own screen, and I time every month. Over 60 minutes for two months in a row, I raise the price for later months or take fewer pages.

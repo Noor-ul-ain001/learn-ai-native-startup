@@ -11,7 +11,8 @@ Done when: the Scale gate has my decision, Demo Day opens with the three questio
 ## What isn't, and what we found
 
 - My co-founder reads the Scale gate as **not passed**. The MVP and Launch gates have no pass either.
-- **My payment test ends on 2027-01-31 and hasn't started.** It is done by hand and needs no app. See `next-90-days.md`.
+- **My payment test ends on 2027-01-31: 2 of 10 owners asked, 0 paid (2027-01-01).** It is done by hand and needs no app. See `next-90-days.md`.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the Scale gate is not passed; go back to the payment test.
 
 ## Practice
 
@@ -23,7 +24,7 @@ Mine to write.
 
 ## What only I can do
 
-1. Decide the gate and the dates.
+1. Review the gate, and set the dates of the first visits.
 2. Write the paragraph: what I sell, to whom, at what price, and what changed since step 7.
 3. Record Demo Day (Defence 7).
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-51-done`, push.

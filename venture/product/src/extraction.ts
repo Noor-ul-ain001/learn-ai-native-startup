@@ -168,6 +168,7 @@ export async function liveExtractor(options: {
 	modelId?: string;
 	/** The AI Gateway address for the provider, when there is one. */
 	baseUrl?: string;
+	headers?: Record<string, string>;
 }): Promise<Extractor> {
 	const { createModels } = await import("@earendil-works/pi-ai");
 	const { openrouterProvider } = await import("@earendil-works/pi-ai/providers/openrouter");
@@ -198,7 +199,7 @@ export async function liveExtractor(options: {
 						},
 					],
 				},
-				{ apiKey: options.apiKey, signal },
+				{ apiKey: options.apiKey, signal, ...(options.headers ? { headers: options.headers } : {}) },
 			);
 			if (answer.stopReason === "aborted") throw new ExtractionTimeout();
 			if (answer.stopReason === "error") throw new Error(`the extraction model failed: ${answer.errorMessage ?? "unknown error"}`);
@@ -210,18 +211,30 @@ export async function liveExtractor(options: {
 	};
 }
 
+/** Cloudflare AI Gateway, on the dev copy only (the founder's decision of 2027-01-01). An empty address: off. */
+export interface Gateway { readonly url: string; readonly token: string }
+export const gatewayOf = (env: unknown): Gateway => {
+	const e = env as Record<string, string | undefined>;
+	return { url: (e.AI_GATEWAY_URL ?? "").trim(), token: (e.AI_GATEWAY_TOKEN ?? "").trim() };
+};
+
 /**
  * The page reader for this copy of the Worker, held to the model policy (src/platform/models.ts).
  * Without a key or an allowed model it fails, and the day's check says so: an empty answer would
  * look like a page with no udhaar on it.
  */
-export function pageReader(options: { apiKey: string; madeUp: boolean; gatewayUrl?: string }, live: typeof liveExtractor = liveExtractor, models = MODELS): Extractor {
+export function pageReader(options: { apiKey: string; madeUp: boolean; gateway?: Gateway }, live: typeof liveExtractor = liveExtractor, models = MODELS): Extractor {
 	const classes = pageClasses(options.madeUp);
+	const gateway = options.gateway?.url ? options.gateway : null;
+	// It counts calls, tokens and cost. The page and the answer are never kept in its log or its cache.
+	const through = gateway ? { baseUrl: gateway.url, headers: { "cf-aig-authorization": `Bearer ${gateway.token}`, "cf-aig-collect-log-payload": "false", "cf-aig-skip-cache": "true" } } : {};
 	return {
 		async extract(photo, report) {
 			if (!options.apiKey) throw new Error("the page reader is not set up");
+			if (gateway && !options.madeUp) throw new Error("AI Gateway is for made-up pages only");
+			if (gateway && !gateway.token) throw new Error("AI Gateway has no token");
 			return callInPolicy("read_page", classes, async (model, fallbackFrom) => {
-				const reader = await live({ apiKey: options.apiKey, modelId: model.id, timeoutMs: model.timeoutMs, ...(options.gatewayUrl ? { baseUrl: options.gatewayUrl } : {}) });
+				const reader = await live({ apiKey: options.apiKey, modelId: model.id, timeoutMs: model.timeoutMs, ...through });
 				return reader.extract(photo, (u) => report?.({ ...u, dataClass: classes.join("+"), fallbackFrom }));
 			}, models);
 		},

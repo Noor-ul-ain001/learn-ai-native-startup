@@ -14,7 +14,7 @@
 ## What we don't claim
 
 - **We hold no security certificate.**
-- **We don't make data anonymous.** A filter hides phone numbers, email addresses and account numbers in text. On 120 made-up texts it found all of those, and only 25 of 64 names. We don't rely on it for names.
+- **We don't make data anonymous.** Fixed rules hide phone numbers, email addresses and account numbers in the documents you let us search. They found all of those in 120 made-up texts. They don't hide names or addresses, and an account number written with spaces can be missed.
 - We can't delete what WhatsApp, Claude or ChatGPT keep.
 - No outside company has tested our security yet.
 

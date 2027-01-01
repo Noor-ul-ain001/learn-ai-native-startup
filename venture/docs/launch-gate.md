@@ -10,4 +10,4 @@
 
 **The strongest case against going on:** everything here is built for shops that don't exist yet. The payment test from the Idea gate is still open, and the MVP gate (step 27) has no verdict. Both come first.
 
-My decision: ____  Date: ____  Second AI review: ____
+Decision (my co-founder, at my request, 2027-01-01; I can change it): **not passed. Go back to the payment test.**  Date: 2027-01-01  Second AI review: ____

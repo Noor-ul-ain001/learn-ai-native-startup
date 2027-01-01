@@ -5,21 +5,25 @@ import { tenantTablesSql, type TenantDb } from "../platform/tenant-db.ts";
 import { fixedFormats, type Span } from "./rules.ts";
 
 export type { Span } from "./rules.ts";
-export type Action = "mask" | "mask_and_restore" | "refuse";
+
+type Rule = { readonly action: "closed" | "mask_formats" | "mask_formats_and_restore" } | { readonly action: "mask" | "mask_and_restore" | "refuse"; readonly minScore: number };
 
 /**
  * Each flow of docs/personal-data-flows.md that this module handles. `minScore` is the operating point.
- * The co-founder's defaults, waiting for the founder's own choice.
+ * "mask_formats" hides what a pattern finds and never asks the filter, so names pass: the founder's choice
+ * for search and chat (decision log, 2027-01-01). "closed" lets nothing out: a missed
+ * name costs more than a stopped feature, until something finds most names (decision log, 2027-01-01).
  */
 export const FLOWS = {
-	search_index: { action: "mask", minScore: 0.5 },
-	search_question: { action: "mask", minScore: 0.5 },
-	experience: { action: "mask", minScore: 0.5 },
-	support: { action: "mask", minScore: 0.5 },
-	chat_turn: { action: "mask_and_restore", minScore: 0.5 },
-	public_report: { action: "refuse", minScore: 0.3 },
-} as const satisfies Record<string, { action: Action; minScore: number }>;
+	search_index: { action: "mask_formats" },
+	search_question: { action: "mask_formats" },
+	experience: { action: "closed" },
+	support: { action: "closed" },
+	chat_turn: { action: "mask_formats_and_restore" },
+	public_report: { action: "closed" },
+} as const satisfies Record<string, Rule>;
 export type Flow = keyof typeof FLOWS;
+export type Rules = Readonly<Record<Flow, Rule>>;
 
 /** Only what says who somebody is. A date or a web address stays: the work needs dates. */
 const HIDDEN = new Set(["private_person", "private_phone", "private_email", "private_address", "account_number", "secret"]);
@@ -29,7 +33,7 @@ export const PLACEHOLDER_TTL_MS = 24 * 3_600_000;
 export type Detector = (text: string) => Promise<readonly Span[]>;
 
 export class PrivacyRefusal extends Error {
-	constructor(readonly code: "FILTER_NOT_AVAILABLE" | "PERSONAL_DATA_FOUND") {
+	constructor(readonly code: "FILTER_NOT_AVAILABLE" | "PERSONAL_DATA_FOUND" | "FLOW_CLOSED") {
 		super(code);
 		this.name = "PrivacyRefusal";
 	}
@@ -68,8 +72,11 @@ export interface Privacy {
 	maskAndRestore(companyId: string, job: string, flow: Flow, text: string, work: (masked: string) => Promise<string>): Promise<string>;
 }
 
-export function privacy(detect: Detector, db: TenantDb, now: () => number): Privacy {
+export function privacy(detect: Detector, db: TenantDb, now: () => number, flows: Rules = FLOWS): Privacy {
 	const spansOf = async (flow: Flow, text: string): Promise<Span[]> => {
+		const rule = flows[flow];
+		if (rule.action === "closed") throw new PrivacyRefusal("FLOW_CLOSED");
+		if (!("minScore" in rule)) return fixedFormats(text);
 		let model: readonly Span[];
 		try {
 			model = await detect(text);
@@ -77,14 +84,14 @@ export function privacy(detect: Detector, db: TenantDb, now: () => number): Priv
 		} catch {
 			throw new PrivacyRefusal("FILTER_NOT_AVAILABLE");
 		}
-		const all = [...fixedFormats(text), ...model.filter((s) => HIDDEN.has(s.label) && s.score >= FLOWS[flow].minScore)].sort((a, b) => a.start - b.start || b.end - a.end);
+		const all = [...fixedFormats(text), ...model.filter((s) => HIDDEN.has(s.label) && s.score >= rule.minScore)].sort((a, b) => a.start - b.start || b.end - a.end);
 		const merged: Span[] = [];
 		for (const s of all) {
 			const last = merged.at(-1);
 			if (last && s.start < last.end) merged[merged.length - 1] = { ...last, end: Math.max(last.end, s.end) };
 			else merged.push(s);
 		}
-		if (FLOWS[flow].action === "refuse" && merged.length) throw new PrivacyRefusal("PERSONAL_DATA_FOUND");
+		if (rule.action === "refuse" && merged.length) throw new PrivacyRefusal("PERSONAL_DATA_FOUND");
 		return merged;
 	};
 	const replace = (text: string, spans: readonly Span[], by: (s: Span, value: string) => string) => {

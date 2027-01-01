@@ -8,4 +8,4 @@
 | The moat holds | Edge cases tested | No owner to stay (`moat.md`) | No |
 | It earns more than it costs, and improves | The sums are built | No income. No page read for real | No |
 
-My decision: ____  Date: ____  Second AI review: ____
+Decision (my co-founder, at my request, 2027-01-01; I can change it): **not passed. Go back to the payment test.**  Date: 2027-01-01  Second AI review: ____

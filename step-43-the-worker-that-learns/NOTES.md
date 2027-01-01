@@ -13,6 +13,7 @@ Done when: each finished page leaves a record without names, a shop's lesson nev
 
 - **It isn't what the step describes.** Code counts four kinds of mistake. There is no memory searched by meaning and no second model. `learning-rules.md` says what that gains and costs.
 - No real page, so no lesson.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** keep the simpler way and every number in `learning-rules.md`.
 
 ## Practice
 
@@ -24,6 +25,6 @@ Mine to write.
 
 ## What only I can do
 
-1. Approve or change each number in `learning-rules.md`.
-2. Decide whether to keep this simpler way.
+1. Review the numbers in `learning-rules.md` before it runs on a real page.
+2. Review the choice of the simpler way.
 3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-43-done`, push.

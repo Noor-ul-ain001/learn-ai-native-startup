@@ -22,6 +22,7 @@ export default defineConfig({
 				plugins: [
 					cloudflareTest({
 						config: true,
+						remoteBindings: false, // dev has Workers AI (step 32), which would need a login
 						// The test runtime is hermetic: hooks on, and no database, model key or signing secret
 						// from .dev.vars, so no test reaches Neon or a model (recorded answers only).
 						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "", WEBHOOK_SECRET: "", BETTER_AUTH_SECRET: "", WHATSAPP_APP_SECRET: "", WHATSAPP_VERIFY_TOKEN: "", WHATSAPP_TOKEN: "", PHONE_HASH_SECRET: "" } },
@@ -45,6 +46,7 @@ export default defineConfig({
 				plugins: [
 					cloudflareTest({
 						config: true,
+						remoteBindings: false, // dev has Workers AI (step 32), which would need a login
 						// The test runtime is hermetic: hooks on, and no database, model key or signing secret
 						// from .dev.vars, so no test reaches Neon or a model (recorded answers only).
 						miniflare: { bindings: { TEST_HOOKS: "on", DATABASE_URL: "", OPENROUTER_API_KEY: "", SESSION_SECRET: "", LINK_SECRET: "", WEBHOOK_SECRET: "", BETTER_AUTH_SECRET: "", WHATSAPP_APP_SECRET: "", WHATSAPP_VERIFY_TOKEN: "", WHATSAPP_TOKEN: "", PHONE_HASH_SECRET: "" } },

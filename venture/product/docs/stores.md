@@ -13,6 +13,7 @@
 | Workflow runs | Shop ID, month, steps | ID `company:<shop>:close:<month>` | Cloudflare's retention |
 | R2 page photos | Photos | Key `companies/<shop>/pages/…` | **The bucket isn't in use: photos are in Neon.** When R2 is turned on, the script must delete there too |
 | Queues | Event IDs and months | The shop is in the message, and the consumer checks fields | Consumed |
+| Queue of WhatsApp pages to read | The sender's number, the photo's ID and whether words with it looked like an approval. Never the photo or the words | The shop is not in the message: it is looked up again from the number when the page is read | Dropped once read, or after the last of 4 tries. No dead letters |
 | Logs | Shop ID, tool name, correlation ID | No contents | Cloudflare's retention |
 
 ## Each shop's own credentials

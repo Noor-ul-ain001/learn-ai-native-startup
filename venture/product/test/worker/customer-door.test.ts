@@ -1,7 +1,8 @@
 // Step 20 in the Workers runtime: Better Auth runs inside the Worker (in memory here, Neon when
 // deployed), a member signs up, creates a company and reaches /api/v1 only with their session; the
 // WhatsApp webhook refuses an unsigned call. Made-up example.com addresses, passwords made at run time.
-import { env, SELF } from "cloudflare:test";
+import { createExecutionContext, createMessageBatch, env, getQueueResult, SELF } from "cloudflare:test";
+import worker from "../../src/index.ts";
 import { describe, expect, it } from "vitest";
 import { objectDrafts, type ReviewDrafts } from "../../src/screens/drafts-object.ts";
 
@@ -22,6 +23,16 @@ describe("the customer door in the Worker", () => {
 		expect((await SELF.fetch(`${BASE}/api/v1/months/2026-12`, { headers: { cookie } })).status).toBe(200);
 		expect((await SELF.fetch(`${BASE}/api/v1/months/2026-12`)).status).toBe(401);
 	}, 30_000); // the first request loads Better Auth
+
+	it("takes a queued WhatsApp page to its own reader, and drops it once the person is answered", async () => {
+		const job = { message: { from: "923000000077", id: "wamid.queued-1", type: "image", image: { id: "media-1" } }, at: Date.now(), origin: BASE };
+		const batch = createMessageBatch("ledger-desk-dev-pages-to-read", [{ id: "q1", timestamp: new Date(), attempts: 1, body: job }]);
+		const ctx = createExecutionContext();
+		await worker.queue(batch as never, env);
+		const done = await getQueueResult(batch, ctx);
+		expect(done.explicitAcks).toEqual(["q1"]); // an unlinked number: invited, nothing read, no retry
+		expect(done.retryMessages).toEqual([]);
+	}, 30_000);
 
 	it("refuses an unsigned WhatsApp webhook call", async () => {
 		const res = await SELF.fetch(`${BASE}/channels/whatsapp`, { method: "POST", body: JSON.stringify({ entry: [] }) });

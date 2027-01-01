@@ -124,7 +124,7 @@ try {
 } finally {
 	console.log(`answers that weren't a success: ${JSON.stringify(failures)}`);
 	if (!ok) console.log("Nothing was deleted, so the failure can be looked at. Delete with scripts/delete-company.ts.");
-	else for (const id of shops) if ((await deleteCompany(run, id, "owner", Date.now())).left.length) (console.log(`NOT PROVED: ${id}`), (ok = false));
+	else for (const id of shops) if ((await deleteCompany(run, id, "made-up shop", Date.now())).left.length) (console.log(`NOT PROVED: ${id}`), (ok = false));
 	if (ok) console.log(`${shops.length} made-up shops deleted, checked.`);
 	process.exitCode = ok ? 0 : 1;
 }

@@ -14,6 +14,7 @@ Done when: twenty real hard cases pass, I can say with evidence whether owners w
 - No owner or expert has seen the cases.
 - **No outside accounts system.** It needs a developer account that I open.
 - My co-founder scores two moats 1 and three 0.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** build no accounts-system adapter; look again on 2027-04-01.
 
 ## Practice
 
@@ -27,5 +28,5 @@ Mine to write.
 
 1. Score the five moats here before I open `moat.md`.
 2. Show Owner A the five questions in `edge-cases.md`.
-3. Decide about the outside system.
+3. Review the "no" to an outside system. The step asks for one, so its item stays open.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-45-done`, push.

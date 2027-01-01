@@ -989,7 +989,7 @@
       "post": {
         "operationId": "search_documents",
         "summary": "Search documents and rules",
-        "description": "Search the shop's own documents (its udhaar policy, agreements, notes) and the expert's approved rules, by meaning. Use it for how something should be done or what was agreed. Don't use it for amounts, balances or customers: ask_books has those. Each result names the document and its lines: quote them. When it finds nothing, say the documents don't answer this and offer to ask the shop's owner; never answer from your own knowledge.\n\nNeeds the scope `read`.",
+        "description": "Search the shop's own documents (its udhaar policy, agreements, notes) and the expert's approved rules, by meaning. Use it for how something should be done or what was agreed. Don't use it for amounts, balances or customers: ask_books has those. Each result names the document and its lines: quote them. Answer in the person's own language. When it finds nothing, say the documents don't answer this and offer to ask the shop's owner; never answer from your own knowledge.\n\nNeeds the scope `read`.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1002,7 +1002,7 @@
                     "type": "string",
                     "minLength": 3,
                     "maxLength": 500,
-                    "description": "The question in the person's own words, without customers' names"
+                    "description": "The person's question in plain English, whatever language they used. Keep its meaning exactly: don't answer it or add to it. Leave out customers' names"
                   }
                 },
                 "required": [

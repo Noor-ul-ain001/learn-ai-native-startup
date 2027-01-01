@@ -132,7 +132,7 @@ export function registerLongWork(server: McpServer, tenant: ResolvedTenant, deps
 		{
 			title: "Start the month-end close",
 			description:
-				"Start the month-end close as long work and return at once with a job ID: the worker waits for open days, drafts every statement and asks the owner to approve each one, which can take days. Use it when the owner wants the whole close run. Starting it twice finds the first. Follow it with get_job_status. It closes nothing without a person's approval.",
+				"Start the month-end close as long work and return at once with a job ID: the worker waits for open days, drafts every statement and asks the owner to approve each one, which can take days. Use it whenever the owner asks to start, run or prepare the close of a month they named, even if nothing is ready yet. Starting it twice finds the first. Follow it with get_job_status. It closes nothing without a person's approval.",
 			inputSchema: z.object({ month: Month }),
 			annotations: { title: "Start the month-end close", readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 		},
@@ -221,7 +221,7 @@ export function registerLongWork(server: McpServer, tenant: ResolvedTenant, deps
 		{
 			title: "Close the month",
 			description:
-				"Close a month whose days are all resolved and whose statements are all approved. It can't be undone, so the signed-in person is sent to a page to confirm first; you can't confirm for them. For a month that still needs statements or approvals use start_close.",
+				"Close a month whose days are all resolved and whose statements are all approved. It can't be undone, so the signed-in person is sent to a page to confirm first; you can't confirm for them. Use it only when the owner says the days and statements are done and asks to finish. To start a close, or for a month that still needs statements or approvals, use start_close. If the owner didn't say which month, ask; never take today's month.",
 			inputSchema: z.object({ month: Month }),
 			annotations: { title: "Close the month", readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
 		},
@@ -244,7 +244,7 @@ export function registerLongWork(server: McpServer, tenant: ResolvedTenant, deps
 				let open = await deps.door.pendingFor(agent, "approve_close", `close:${month}`);
 				if (!open) {
 					const ready = await checkCloseReady(toolContext(), month);
-					if (!ready.ok) return refuse(ready.code, "The month can't be closed yet.", ready.detail ?? {});
+					if (!ready.ok) return refuse(ready.code, "The month can't be closed yet. Nothing was closed. If the owner wants the close started, start_close does that: it waits for the open days, drafts the statements and asks for each approval.", ready.detail ?? {});
 					// The door replays its first answer for the same request, so a proposal already decided can come
 					// back. A closed month is reported; one rejected or expired is asked again, under a new key.
 					let idempotencyKey: string | undefined;

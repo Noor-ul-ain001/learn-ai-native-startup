@@ -4,8 +4,8 @@ import { closeJob } from "./usage.ts";
 import { tenantTablesSql, type TenantDb } from "./tenant-db.ts";
 import { WorkerRefusal, type Crew } from "./workers.ts";
 
-/** The founder's price (first-price.md, 2026-12-20). `freeMonths` is a proposal, waiting for the founder. */
-export const PLAN = { id: "monthly", pricePkr: "1000", freeMonths: 1, graceDays: 14 } as const;
+/** The founder's price (first-price.md, 2026-12-20). No month is free, and there are 14 days to pay (pricing.md, 2027-01-01). */
+export const PLAN = { id: "monthly", pricePkr: "1000", graceDays: 14 } as const;
 const DAY = 86_400_000;
 
 export const billingSql = tenantTablesSql(
@@ -23,7 +23,7 @@ export interface Billing {
 	/** Reading is always allowed; this is about starting new work. */
 	mayStart(companyId: string, now: number): Promise<boolean>;
 	/** Charges a month only if its close was approved by a person. Again changes nothing. */
-	chargeClosedMonth(companyId: string, month: string, now: number): Promise<"charged" | "free" | "already" | "not_accepted">;
+	chargeClosedMonth(companyId: string, month: string, now: number): Promise<"charged" | "already" | "not_accepted">;
 	/** Charges every approved close of a shop with a plan, since the plan began. Run by the sweep. */
 	chargeDue(now: number): Promise<number>;
 	invoice(companyId: string): Promise<{ lines: InvoiceLine[]; duePkr: string }>;
@@ -40,17 +40,19 @@ export function neonBilling(db: TenantDb): Billing {
 			db.in(companyId, async (q) => {
 				const s = (await q("select status, paid_until from subscriptions")).rows[0];
 				if (!s || s.status !== "active") return false;
-				if (s.paid_until === null || s.paid_until === undefined) return (await q("select count(*)::int as n from charges where amount_pkr > 0")).rows[0]!.n === 0;
+				if (s.paid_until === null || s.paid_until === undefined) {
+					// Nothing paid yet: the oldest charge not in dispute has its days of grace. An accepted dispute owes nothing.
+					const owed = (await q("select min(c.at) as since from charges c left join disputes d using (company_id, charge_key) where c.amount_pkr > 0 and (d.charge_key is null or d.outcome = 'refused')")).rows[0]!.since;
+					return owed === null || Number(owed) + PLAN.graceDays * DAY > now;
+				}
 				return Number(s.paid_until) + PLAN.graceDays * DAY > now;
 			}),
 		async chargeClosedMonth(companyId, month, now) {
 			return db.in(companyId, async (q) => {
 				const accepted = (await q("select 1 from usage where job = $1 and kind = 'close_ended' and outcome = 'accepted'", [closeJob(month)])).rows.length > 0;
 				if (!accepted) return "not_accepted" as const;
-				const before = Number((await q("select count(*)::int as n from charges where charge_key <> $1", [closeJob(month)])).rows[0]!.n);
-				const free = before < PLAN.freeMonths;
-				const added = await q("insert into charges (company_id, charge_key, amount_pkr, at) values ($1,$2,$3,$4) on conflict do nothing returning 1", [companyId, closeJob(month), free ? "0" : PLAN.pricePkr, now]);
-				return !added.rows.length ? ("already" as const) : free ? ("free" as const) : ("charged" as const);
+				const added = await q("insert into charges (company_id, charge_key, amount_pkr, at) values ($1,$2,$3,$4) on conflict do nothing returning 1", [companyId, closeJob(month), PLAN.pricePkr, now]);
+				return !added.rows.length ? ("already" as const) : ("charged" as const);
 			});
 		},
 		async chargeDue(now) {

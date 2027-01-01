@@ -1,0 +1,75 @@
+{
+	"model": "google/gemma-4-31b-it:free",
+	"date": "2027-01-01T10:12:35.120Z",
+	"answers": [
+		{
+			"id": 3,
+			"raw": {
+				"lines": [
+					{
+						"line": 1,
+						"customer": "Gali 3 Wale",
+						"amount": "980",
+						"direction": "credit",
+						"confidence": "sure"
+					},
+					{
+						"line": 2,
+						"customer": "Haji Sahib",
+						"amount": "100",
+						"direction": "credit",
+						"confidence": "sure"
+					},
+					{
+						"line": 3,
+						"customer": "Ustad Rafiq",
+						"amount": null,
+						"direction": "credit",
+						"confidence": "unsure"
+					},
+					{
+						"line": 4,
+						"customer": "Shabana Apa",
+						"amount": "1820",
+						"direction": "payment",
+						"confidence": "sure"
+					},
+					{
+						"line": 5,
+						"customer": "Naveed Bhai",
+						"amount": "1130",
+						"direction": "credit",
+						"confidence": "sure"
+					},
+					{
+						"line": 6,
+						"customer": "Imran Driver",
+						"amount": null,
+						"direction": "credit",
+						"confidence": "unsure"
+					},
+					{
+						"line": 7,
+						"customer": "Sajid Mistri",
+						"amount": "360",
+						"direction": "credit",
+						"confidence": "sure"
+					},
+					{
+						"line": 8,
+						"customer": "Bilal Tailor",
+						"amount": "30",
+						"direction": "credit",
+						"confidence": "sure"
+					}
+				]
+			},
+			"use": {
+				"input": 566,
+				"output": 422,
+				"costUsd": 0,
+				"ms": 14724
+			}
+		}
+	]
+}

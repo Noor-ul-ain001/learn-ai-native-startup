@@ -9,4 +9,4 @@
 | Claude's directory | People who use Claude | Its rules, read on: ____ | No |
 | ChatGPT's app directory | People who use ChatGPT | Its rules, read on: ____ | No |
 
-**Do my customers use these at all?** My beachhead is owners who keep a copy and use no app. None of the ten interviews says an owner uses Claude or ChatGPT. If that stays true, the academy lets me skip the submission and write why. My decision: ____
+**Do my customers use these at all?** My beachhead is owners who keep a copy and use no app. None of the ten interviews says an owner uses Claude or ChatGPT. If that stays true, the academy lets me skip the submission and write why. Decision (my co-founder, at my request, 2027-01-01; I can change it): **skip both directories for now.** Look again when a paying owner says they use Claude or ChatGPT.

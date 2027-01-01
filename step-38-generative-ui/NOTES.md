@@ -13,6 +13,7 @@ Done when: an owner asks for a picture of the month in Claude and ChatGPT, sees 
 
 - 18 of 19 answered right on the free model, 2026-12-31. The 20th request got no answer from the free service, so the set isn't finished.
 - Not seen in Claude or ChatGPT.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** before a real shop, screens at least 19 of 20. Today is 18 of 19, with one unanswered, so the target is not met.
 
 ## Practice
 
@@ -25,5 +26,5 @@ Mine to write.
 ## What only I can do
 
 1. Try it in both apps and take `claude.png`, `chatgpt.png` and `text.png`.
-2. Read the misses and set a target.
+2. Read the misses and review the target.
 3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-38-done`, push.

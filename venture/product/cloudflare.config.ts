@@ -1,4 +1,5 @@
 import { bindings, defineConfig, exports, triggers } from "cf/config";
+import type { QueuedPhoto } from "./src/customer-door.ts";
 import type { PendingOutboxEvent } from "./src/ssor/case-file.ts";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
@@ -9,6 +10,9 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 // none can reach another's data (step 26). No mode is the dev Worker; the founder approves every deploy.
 //   cf deploy --mode staging      cf deploy --mode prod
 const NAMES: Record<string, string> = { staging: "ledger-desk-staging", prod: "ledger-desk-prod" };
+
+// Turn on once the dev copy has its AI_GATEWAY_TOKEN (docs/deploy.md). Until then dev calls OpenRouter directly.
+const GATEWAY_READY = false as boolean;
 
 export default defineConfig(({ mode }) => {
 	const name = NAMES[mode ?? ""] ?? "ledger-desk-dev";
@@ -41,14 +45,15 @@ export default defineConfig(({ mode }) => {
 			// Step 29: dev and staging hold made-up shops only. Production pages are real, so only a model
 			// allowed for personal data may read them (src/platform/models.ts).
 			MADE_UP_DATA: bindings.text(mode === "prod" ? "off" : "on"),
-			// The AI Gateway address for OpenRouter, once the founder has made a gateway. Empty: straight to it.
-			AI_GATEWAY_URL: bindings.text(""),
+			// AI Gateway for the made-up pages of the dev copy only (decision log, 2027-01-01): its address for
+			// OpenRouter and its token. Every other copy has an empty address and calls OpenRouter directly.
+			...(GATEWAY_READY && name === "ledger-desk-dev" ? { AI_GATEWAY_URL: bindings.secret(), AI_GATEWAY_TOKEN: bindings.secret() } : { AI_GATEWAY_URL: bindings.text("") }),
 			// Step 31: the privacy filter's address (privacy-filter/). Empty: made-up data gets fixed formats
 			// only, and real data is refused rather than sent unfiltered.
 			PRIVACY_FILTER_URL: bindings.text(""),
-			// Step 32: bge-m3 for search by meaning, inside Workers AI's free daily allowance. The founder
-			// turns it on; without it search_documents says it isn't set up.
-			// AI: bindings.ai(),
+			// Step 32: bge-m3 for search by meaning, inside Workers AI's free daily allowance. On for the
+			// dev copy only (the founder, 2027-01-01); without it search_documents says it isn't set up.
+			...(name === "ledger-desk-dev" ? { AI: bindings.ai() } : {}),
 			// Step 33: removes expired data. Off until the founder has decided the periods (docs/deletion.md).
 			RETENTION_JOB: bindings.text("off"),
 			// Step 37: holds new work back for a shop that hasn't paid. Off until prices are agreed.
@@ -61,6 +66,8 @@ export default defineConfig(({ mode }) => {
 			// Step 22: half-finished reviews, one object per person per company (src/screens/drafts.ts).
 			ReviewDrafts: bindings.durableObject({ worker: name, exportName: "ReviewDrafts" }),
 			OUTBOX: bindings.queue<PendingOutboxEvent>({ name: `${name}-outbox` }),
+			// Step 28 (D9): WhatsApp pages, read one at a time after the webhook has answered.
+			PAGES_TO_READ: bindings.queue<QueuedPhoto>({ name: `${name}-pages-to-read` }),
 			// The root secret each shop's payments webhook secret is derived from (src/process/web-events.ts).
 			WEBHOOK_SECRET: bindings.secret(),
 			// Step 20: Better Auth's signing secret, and the WhatsApp channel's secrets (src/customer-door.ts).
@@ -84,6 +91,8 @@ export default defineConfig(({ mode }) => {
 						triggers.scheduled({ schedule: "*/5 * * * *" }),
 					]),
 			triggers.queue({ name: `${name}-outbox`, deadLetterQueue: `${name}-outbox-dlq`, maxBatchSize: 10, maxRetries: 5 }),
+			// No dead letters: the last try tells the person, and the sender's number is kept no longer.
+			triggers.queue({ name: `${name}-pages-to-read`, maxBatchSize: 1, maxRetries: 3 }),
 		],
 		exports: {
 			PiWorker: exports.durableObject({ storage: "sqlite" }),

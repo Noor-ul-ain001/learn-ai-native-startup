@@ -33,7 +33,7 @@ import { SimulatedCrash, type LedgerAdapter } from "../dsor/adapter.ts";
 import { createFakeAdapter } from "../dsor/adapters/fake.ts";
 import { Door } from "../dsor/door.ts";
 import { r2EvidenceStore } from "../evidence.ts";
-import { pageReader, scriptedExtractor, type Extractor } from "../extraction.ts";
+import { gatewayOf, pageReader, scriptedExtractor, type Extractor } from "../extraction.ts";
 import { TEST_MODEL } from "../model-setting.ts";
 import { asAgent, type TenantContext } from "../tenant.ts";
 import { TOOLS } from "../tools/registry.ts";
@@ -494,7 +494,7 @@ export class LedgerWorker extends DurableObject<Env> {
 	#extractor(): Extractor {
 		const apiKey = this.env.OPENROUTER_API_KEY?.trim();
 		if ((this.env.TEST_HOOKS as string) === "on") return scriptedExtractor({ lines: [] });
-		return pageReader({ apiKey: apiKey ?? "", madeUp: (this.env.MADE_UP_DATA as string) === "on", gatewayUrl: this.env.AI_GATEWAY_URL });
+		return pageReader({ apiKey: apiKey ?? "", madeUp: (this.env.MADE_UP_DATA as string) === "on", gateway: gatewayOf(this.env) });
 	}
 
 	#books() {

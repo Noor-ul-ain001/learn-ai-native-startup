@@ -9,7 +9,7 @@
 | A wholesaler or distributor | Reaches many shops at once | None spoken to. May want a share, or to see the records | Unknown | Months |
 | Claude's or ChatGPT's directory | We have a connector | No owner said they use either | A day or two, then waiting | Months |
 
-My choice: ____  Date: ____  Why: ____
+Choice (my co-founder, at my request, 2027-01-01; I can change it): **walking into shops in my bazaar.** Why: the payment test needs ten new owners outside Owner A's network by 2027-01-31, and this is the only channel whose signs show in days.
 
 **First comes my payment test** (`idea-gate.md`): ten new owners, outside Owner A's network, months closed by hand. These channels are for after it, or for reaching those ten.
 

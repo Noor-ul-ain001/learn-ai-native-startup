@@ -20,7 +20,7 @@ const listed = (await client.listTools()).tools.filter((t) => (t._meta as { ui?:
 const screens = new Set(listed.filter((t) => (t._meta as { ui?: { resourceUri?: string } } | undefined)?.ui?.resourceUri).map((t) => t.name));
 const tools = listed.map((t) => ({ type: "function", function: { name: t.name, description: t.description, parameters: t.inputSchema } }));
 const cases = readFileSync(new URL(`./${set}.jsonl`, import.meta.url), "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l) as Case);
-const system = "You are connected to Ledger Desk, which keeps a kirana shop's daily udhaar (customer credit) books. Today is 2026-12-23. Use a tool only when the request needs one. If a request is unclear (which day, month or customer account), ask first instead of guessing.";
+const system = "You are connected to Ledger Desk, which keeps a kirana shop's daily udhaar (customer credit) books. Today is 2026-12-23. Use a tool only when the request needs one. If a request is unclear (which day, month or customer account), ask first instead of guessing." + (client.getInstructions() ? `\n\n${client.getInstructions()}` : "");
 
 // Kept as it goes: the free allowance is small, and a stopped run carries on where it was.
 const file = new URL(`./results/${set}-free.json`, import.meta.url);

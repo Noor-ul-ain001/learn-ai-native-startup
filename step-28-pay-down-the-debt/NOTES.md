@@ -2,22 +2,44 @@ Done when: the audit names each weakness with its file and its effect at ten tim
 
 # Step 28 notes: Pay Down the Debt
 
-**Written by my co-founder on 2026-12-23, waiting for my review.** CI has never run: it starts with my first push.
+**Written by my co-founder on 2026-12-23, waiting for my review.** Updated by my co-founder on 2027-01-01.
 
 ## What was built
 
-- `venture/product/docs/debt-audit.md`: 16 findings. Eight are fixed.
+- `venture/product/docs/debt-audit.md`: 17 findings. Thirteen are fixed.
 - `debt-plan.md`: the order, proposed dates, and how to make CI block a merge.
 - `.github/workflows/product.yml`.
 
 **One change to step 20:** a written WhatsApp message now gets "I can't answer written messages yet". Before, it said it was working on it, and it wasn't.
 
+## Added on 2027-01-01
+
+- **D9:** a WhatsApp photo now waits in its own queue, and the webhook answers at once. It is tried 4 times; the last failure is told to the person. The page keeps the day it arrived, even if it is read after midnight.
+- **D17, a new finding:** a page stored but not read when the server stopped was called a duplicate on the next try, and never read. Now it is read.
+- **D14:** the migration is one transaction, so a failed run leaves nothing half made.
+- **D10:** a request still opens up to two connections, but through Neon's pooler, which shares a few among many requests. `scripts/check-pooler.ts` on the Neon dev branch, reads only: 18 of 18 requests, 6 at a time, kept to their own shop over 6 database connections. 30 at once failed from my laptop, before any result, so more than 6 is not shown.
+- **D16:** the status in `venture/product/CLAUDE.md` is corrected.
+- **D13, better but still open:** the 20 questions score 18, my target. That recording is from 2026-12-23; these notes wrongly still said 14. On the connector's 48 questions the free model got 42 right: 39 of the first 42 (34 before), and 3 of 6 held-out ones. Asked to start a close, it picks `close_month`. That does no harm, because the server refuses a month that isn't ready, and the refusal now names `start_close` (the test failed first). No live model was seen following that hint yet. The six held-out questions have now been read, so the next try needs new ones.
+- **My main decision:** D10, D13, D15 and D16 before a shop comes into the app; D11 and D12 later. D13 moved up after my co-founder argued the other side: a wrong answer breaks the owner's trust (decision log).
+- Nothing was deployed, and the migration was not run on Neon.
+
 ## Tests
 
 - `test/platform/debt.test.ts`: 4 tests. All four failed before the fixes and pass now.
-- `test/platform/recorded-tool-choice.test.ts`: the recorded score is 14 of 20. My target is 18, so the check holds the line at 14; it doesn't say 14 is good.
+- `test/platform/recorded-tool-choice.test.ts`: the recorded score is 18 of 20, my target, and the check holds the line there. `recorded-connector-choice.test.ts` holds the connector at 42 of 48.
 - Run on 2026-12-23: `debt.test.ts`, `recorded-tool-choice.test.ts`, `control-plane.test.ts` and `test/cross-tenant/deletion.test.ts` together: 37 tests in 4 files passed. The wider targeted run that day: 160 tests in 21 files passed. `npm run typecheck`: no type errors in 194 files.
-- CI still hasn't run: it starts with my first push.
+- 2027-01-01: `test/platform/debt-load.test.ts`, 10 tests. The first eight failed before the code: the page called a duplicate failed on the bug itself, the others because the new functions didn't exist yet. The two for D10 came after the code, and so did one in `test/worker/customer-door.test.ts`.
+- 2027-01-01: all 483 tests and the typecheck pass on my laptop. The first run had timeouts because too much ran at once; those parts passed when run again with less beside them.
+- 2027-01-01, again after the D13 changes: all 483 tests in 54 files and the typecheck pass on my laptop, one project at a time.
+- **CI has run on GitHub.** It failed on every push until 2026-12-31, then all five checks passed on `8015e92`. It doesn't block a merge yet: `main` has no protection rule (checked 2027-01-01).
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7.5 | 13 of 17 findings fixed, most with a test. D13 is partly fixed, D11, D12 and D15 are open, and the work of 2027-01-01 is on the dev copy only. |
+| Safety | 8 | The shop walls run in CI on every push. CI doesn't block a merge yet. |
+| Clarity | 8 | Each finding has its file, effect and state. The old score of 14 stood here for nine days after it was wrong. |
 
 ## Practice
 
@@ -29,7 +51,8 @@ Mine to write.
 
 ## What only I can do
 
-- Agree or change the plan and its dates.
-- Push, then turn on the rule that blocks a merge.
+- Agree or change the dates in the plan.
+- D15: see in the Cloudflare dashboard which Workers hold the five schedules, then free one or pay. The command line doesn't list them.
+- Turn on the rule that blocks a merge (`debt-plan.md`, CI).
 - Say yes to the lines for `CLAUDE.md`.
 - Practice score and reflection, grades, commit, tag `step-28-done`, push.

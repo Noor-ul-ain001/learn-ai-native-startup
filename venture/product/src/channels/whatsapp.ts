@@ -23,6 +23,8 @@ export interface LinkedMember {
 export interface ChannelMessage {
 	readonly id: string;
 	readonly text: string;
+	/** When it arrived. A page read later, after midnight too, belongs to this moment's day. */
+	readonly at: number;
 	readonly photo?: { sha256: string; contentType: "image/jpeg" | "image/png" | "image/webp"; base64: string };
 }
 
@@ -49,6 +51,8 @@ export interface WhatsAppDeps {
 	fetchMedia(mediaId: string): Promise<{ contentType: string; base64: string }>;
 	handoff(member: LinkedMember & { role: Role }, message: ChannelMessage): Promise<string>;
 	send(to: string, text: string): Promise<void>;
+	/** Puts a photo aside to be read after the webhook has answered (step 28, D9). Absent: read at once. */
+	later?(job: PhotoJob): Promise<void>;
 	inviteUrl: string;
 	now(): number;
 }
@@ -64,6 +68,16 @@ const Message = z.object({
 	text: z.object({ body: z.string().max(4096) }).optional(),
 	image: z.object({ id: z.string().min(1), mime_type: z.string().optional(), caption: z.string().max(1024).optional() }).optional(),
 });
+/**
+ * One photo waiting to be read. It holds the sender's number, for the reply, until the queue drops it.
+ * Words written with the photo stay out (the founder, 2027-01-01): only whether they looked like an approval.
+ */
+export interface PhotoJob {
+	readonly message: z.infer<typeof Message>;
+	readonly at: number;
+	readonly approvalWords?: boolean;
+}
+
 const Webhook = z.object({
 	entry: z.array(z.object({ changes: z.array(z.object({ value: z.object({ messages: z.array(z.unknown()).optional() }).passthrough() })) })),
 });
@@ -104,7 +118,7 @@ export async function handleWhatsApp(request: Request, deps: WhatsAppDeps): Prom
 			const parsed = Message.safeParse(item);
 			if (!parsed.success || !(await deps.inbox.claim(parsed.data.id))) continue;
 			try {
-				await handleMessage(parsed.data, deps);
+				await handleMessage(parsed.data, deps, deps.now(), deps.later);
 			} catch (error) {
 				await deps.inbox.release?.(parsed.data.id);
 				throw error;
@@ -115,7 +129,22 @@ export async function handleWhatsApp(request: Request, deps: WhatsAppDeps): Prom
 	return new Response("ok");
 }
 
-async function handleMessage(m: z.infer<typeof Message>, deps: WhatsAppDeps): Promise<void> {
+/**
+ * Reads one queued photo. The link and the role are checked again, since either may have changed.
+ * A failure is thrown, to be tried again; the last one is told to the person, who would otherwise wait
+ * for an answer that never comes.
+ */
+export async function handlePhotoJob(job: PhotoJob, deps: WhatsAppDeps, lastTry: boolean): Promise<void> {
+	try {
+		await handleMessage(Message.parse(job.message), deps, job.at, undefined, job.approvalWords);
+	} catch (error) {
+		if (!lastTry) throw error;
+		console.error(JSON.stringify({ event: "page_not_read", kind: error instanceof Error ? error.name : "unknown" }));
+		await deps.send(job.message.from, "I could not read that page. Please send it again, or open Ledger Desk.");
+	}
+}
+
+async function handleMessage(m: z.infer<typeof Message>, deps: WhatsAppDeps, at: number, later?: WhatsAppDeps["later"], approvalWords = false): Promise<void> {
 	const phoneHash = await hmacHex(deps.phoneKey, m.from);
 	const text = m.text?.body ?? m.image?.caption ?? "";
 
@@ -140,6 +169,7 @@ async function handleMessage(m: z.infer<typeof Message>, deps: WhatsAppDeps): Pr
 
 	let photo: ChannelMessage["photo"];
 	if (m.type === "image" && m.image) {
+		if (later) return later({ message: { from: m.from, id: m.id, type: m.type, image: { id: m.image.id } }, at, approvalWords: LOOKS_LIKE_APPROVAL.test(text) });
 		const media = await deps.fetchMedia(m.image.id);
 		const contentType = PHOTO_TYPES.find((t) => t === media.contentType);
 		if (!contentType) {
@@ -149,8 +179,8 @@ async function handleMessage(m: z.infer<typeof Message>, deps: WhatsAppDeps): Pr
 		photo = { sha256: await bytesSha256(media.base64), contentType, base64: media.base64 };
 	}
 
-	const reply = await deps.handoff({ ...member, role }, { id: m.id, text, ...(photo ? { photo } : {}) });
-	const note = LOOKS_LIKE_APPROVAL.test(text) ? "\n\nApprovals are never taken from chat. Use the signed link sent to you." : "";
+	const reply = await deps.handoff({ ...member, role }, { id: m.id, text, at, ...(photo ? { photo } : {}) });
+	const note = approvalWords || LOOKS_LIKE_APPROVAL.test(text) ? "\n\nApprovals are never taken from chat. Use the signed link sent to you." : "";
 	await deps.send(m.from, `${reply}${note}`);
 }
 

@@ -1,6 +1,6 @@
 # How well the privacy filter works on our texts
 
-Measured by my co-founder on 2026-12-31 with `evals/privacy/run.ts` on 120 made-up texts. All figures come from [report.md](../evals/privacy/report.md); every miss is in `misses.json`. **No operating point is chosen here. That is mine.**
+Measured by my co-founder on 2026-12-31 with `evals/privacy/run.ts` on 120 made-up texts. All figures come from [report.md](../evals/privacy/report.md); every miss is in `misses.json`. My choice is below.
 
 ## The short answer
 
@@ -46,7 +46,10 @@ Changing the score moves wrong marks a lot and found names very little. No setti
 
 | Flow | Operating point | My reason |
 | --- | --- | --- |
-| | | |
+| Search, and chat with the worker | None: fixed rules only | The filter misses names anyway, and amounts must not go wrong |
+| Support, learning from work, public reports | None: closed | A missed name costs more than a stopped feature |
+
+I chose this on 2027-01-01. The table above shows why no score helps: every one leaves at least 39 of 96 details in the text.
 
 ## A mistake found on the way
 

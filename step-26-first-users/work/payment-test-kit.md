@@ -1,6 +1,6 @@
 # Payment test: dukaan par le jaane wala kaghaz
 
-**Draft, co-founder ne 2026-12-31 ko banaya. Abhi kisi owner se baat nahi hui.** Rules mere apne hain (`venture/docs/idea-gate.md`, section 3). Yeh kaghaz unhein badalta nahi.
+**Draft, co-founder ne 2026-12-31 ko banaya. 2027-01-01 tak 10 mein se 2 owners se baat hui, 0 ne paise diye.** Rules mere apne hain (`venture/docs/idea-gate.md`, section 3). Yeh kaghaz unhein badalta nahi.
 
 **Pass:** 10 naye owners mein se kam az kam 3, 31 January 2027 tak, ek band mahine ke liye cash PKR 1,000 dein. Warna park.
 
@@ -49,8 +49,8 @@ Har hisse ke minute alag likhein. Kul 102 minute se upar ho to PKR 1,000 mein nu
 
 | Shop | Tareekh | Jawab (haan / nahi / din diya) | Udhaar customers | Parhna min | Jorna min | Check min | Kul min | Cash PKR | Owner ke lafz |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| N01 | | | | | | | | | |
-| N02 | | | | | | | | | |
+| N01 | 2027-01-01 tak (din nahi likha) | Munh se haan, magar **din nahi** | | | | | | 0 | |
+| N02 | 2027-01-01 tak (din nahi likha) | **Nahi** (qeemat sun kar taal diya) | | | | | | 0 | |
 | N03 | | | | | | | | | |
 | N04 | | | | | | | | | |
 | N05 | | | | | | | | | |
@@ -60,6 +60,6 @@ Har hisse ke minute alag likhein. Kul 102 minute se upar ho to PKR 1,000 mein nu
 | N09 | | | | | | | | | |
 | N10 | | | | | | | | | |
 
-**Chuni hui dukaanein (2026-12-31, founder ke mutabiq):** N01 aur N02 test ki paanchon shartein poori karti hain. Dono se abhi baat nahi hui, is liye table khali hai.
+**Chuni hui dukaanein (2026-12-31, founder ke mutabiq):** N01 aur N02 test ki paanchon shartein poori karti hain. **2027-01-01 tak dono se baat ho gayi, qeemat bata kar.** Founder ne yeh co-founder ko bataya. Upar ke rule ke mutabiq baghair din ka haan abhi "haan" nahi ginta: N01 tab ginega jab din de, aur pass tab jab cash de. December ka hisaab kisi ka nahi bana, agreement sign nahi hua. Dono se yeh nahi poocha gaya ke pehle hisaab mein kitna waqt lagta tha, aur unke asal alfaaz likhe nahi gaye.
 
 **Paisa = signal.** "Zabardast", "zaroor", "agle mahine dunga" signal nahi hain.
