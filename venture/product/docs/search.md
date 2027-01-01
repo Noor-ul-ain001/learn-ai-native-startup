@@ -34,6 +34,18 @@ My co-founder asked five questions in Roman Urdu through my connector, in my Cla
 
 **Seen on the way:** search also returns the notes in our rules about who checked them and when. They are for us, not for a shop, and one was the first hit for the rent question. Fixed the same day: they are no longer stored, and the dev copy went from 96 rule passages to 54. The five questions haven't been asked in Claude again since.
 
+## Tried in ChatGPT (2027-01-01)
+
+My co-founder asked five questions on the same five subjects in Roman Urdu, in my ChatGPT account, on the live dev copy and a made-up shop. All five were right. I didn't look at what ChatGPT sent to the tool.
+
+| Question | Answer |
+| --- | --- |
+| Udhaar for a new customer? | No, not in the first month; cited `udhaar-policy.md` lines 1-3 |
+| When do daily-wage customers pay? | Every Friday; cited lines 7-9 |
+| An opened sugar packet came back | Don't take it; cited `returns-and-delivery.md` lines 1-3 |
+| Is three-year-old udhaar still recoverable? | Perhaps, flag it to the owner and ask a lawyer; cited rules 9 and 17 |
+| When is the shop's rent due? | Not in the documents |
+
 ## Other ways, measured and not taken
 
 On an earlier, separate translation of the same questions (`evals/retrieval-options.ts`):
@@ -49,7 +61,7 @@ Leaving out the checking notes in our rules (34 of 108 passages) changed nothing
 
 ## What these numbers don't show
 
-- **Claude was tried on five questions only, and ChatGPT not yet.** Llama stood in for them in the table.
+- **Claude and ChatGPT were tried on five questions each.** Llama stood in for them in the table.
 - **The made-up documents are in English.** Real shops may write theirs in Urdu or Roman Urdu, and that isn't measured.
 - The threshold is read from the same 37 questions it is judged on, so expect new questions to do somewhat worse.
 - The model sometimes leaves a shop word as it is (mazdoor, tankhwah), and then the right line is missed.
