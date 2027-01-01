@@ -54,7 +54,7 @@ My co-founder played a privacy reviewer at an accounting practice.
 
 ## Gilsdorf grades
 
-Proposed by my co-founder on 2027-01-01. I accept or change them.
+Proposed by my co-founder, accepted by me on 2027-01-01.
 
 | | Grade | Evidence |
 | --- | --- | --- |
@@ -64,15 +64,21 @@ Proposed by my co-founder on 2027-01-01. I accept or change them.
 
 ## What I would do differently
 
-Mine to write.
+Proposed by my co-founder; I agreed on 2027-01-01: list every flow of personal data first, and only then decide whether a filter is needed. The filter was built on 2026-12-23, and no flow uses it today.
 
 ## Practice
 
-Mine to do.
+Practice: 10 of 10 (no misses)
+
+Reported by me on 2027-01-01. I first said 11 of 11, and corrected it when my co-founder pointed out that there are ten questions. The score is my own report; my co-founder has not seen the letters.
 
 ## Reflection
 
-Mine to write.
+Drafted by my co-founder at my request, from what happened in this step; I read it and agreed with it on 2027-01-01.
+
+- **What I learned:** a filter that hides 25 of 64 names is a help, never a promise. Where a missed name costs too much, the safe choice is to keep that flow closed.
+- **What was hard:** the owner needs customers' names to know who owes what, but those names then reach Claude or ChatGPT. I let them pass and had the Allow screen and the privacy notice say so.
+- **What I will learn next:** how to test the filter on Urdu names, short names and names with "bhai", where I expected it to fail.
 
 ## What only I can do
 
@@ -80,4 +86,4 @@ Mine to write.
 2. Done on 2027-01-01: three ways I expected the filter to fail.
 3. Done on 2027-01-01: a missed name costs more, so the three flows that needed the filter are closed.
 4. Done on 2027-01-01: my choices are in the decision log and in `FLOWS`.
-5. Practice, grades, reflection, commit, tag `step-31-done`, push.
+5. Commit, tag `step-31-done`, push.

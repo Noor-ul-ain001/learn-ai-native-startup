@@ -49,7 +49,9 @@ Proposed by my co-founder; I agreed on 2027-01-01: write the rule first (a copy 
 
 ## Practice
 
-Mine to do.
+Practice: 11 of 11 (no misses)
+
+Done on the academy's practice page on 2027-01-01. The score is my own report; my co-founder has not seen the letters.
 
 ## Reflection
 
@@ -62,5 +64,4 @@ Drafted by my co-founder at my request, from what happened in this step; I read 
 ## What only I can do
 
 - Have a lawyer read the retention table. My periods are in it since 2027-01-01.
-- Practice score and reflection.
 - Commit, tag `step-30-done`, push.

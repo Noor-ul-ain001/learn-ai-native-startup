@@ -26,7 +26,7 @@ Done when: search answers from a shop's documents and the approved rules with th
 - Found on the way: nothing published the approved rules to a deployed database (`scripts/load-search.ts` does now), and the privacy notice didn't name the search model (a line is added; the lawyer hasn't read it).
 - Our notes about who checked each rule, and the footnotes, are left out of search (`rulePassages` in `src/search/index.ts`). On the recorded answers the scores at 0.58 stay 21 of 27 and 7 of 10. Tests: node 475, Worker 31, and the type check pass; two deletion tests first ran out of time while the laptop was short of memory, and passed when run again. Deployed to the dev copy and the rules loaded again: 54 passages instead of 96, none of them a note. 11 of 11 wall checks passed.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-01)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
@@ -43,11 +43,15 @@ Mine to do.
 
 ## Reflection
 
-Mine to write.
+**Draft by my co-founder, at my request, from what happened in this step. I haven't agreed to it yet.**
+
+- **What I learned:** search by meaning has to be measured before it is trusted. As first built, it put the right passage first for 10 of 24 questions.
+- **What was hard:** questions in Roman Urdu didn't find English documents well. Having Claude or ChatGPT write the question in English first took it from 10 to 21 of 27.
+- **What I will learn next:** how shopkeepers really word these questions, because all 37 so far are my co-founder's.
 
 ## What only I can do
 
 1. Questions in a shopkeeper's own words. The step asks for mine; all 37 so far are my co-founder's.
 2. Done 2027-01-01: the way, the lowest score and the targets.
 3. Try it in ChatGPT (`chatgpt.png`). `claude.png` is done: two cropped screenshots of one chat on 2027-01-01, one cited answer above one "not in the documents".
-4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-32-done`, push.
+4. Practice, the reflection's yes, commit, tag `step-32-done`, push.
