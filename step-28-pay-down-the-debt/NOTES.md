@@ -31,28 +31,52 @@ Done when: the audit names each weakness with its file and its effect at ten tim
 - 2027-01-01: `test/platform/debt-load.test.ts`, 10 tests. The first eight failed before the code: the page called a duplicate failed on the bug itself, the others because the new functions didn't exist yet. The two for D10 came after the code, and so did one in `test/worker/customer-door.test.ts`.
 - 2027-01-01: all 483 tests and the typecheck pass on my laptop. The first run had timeouts because too much ran at once; those parts passed when run again with less beside them.
 - 2027-01-01, again after the D13 changes: all 483 tests in 54 files and the typecheck pass on my laptop, one project at a time.
-- **CI has run on GitHub.** It failed on every push until 2026-12-31, then all five checks passed on `8015e92`. It doesn't block a merge yet: `main` has no protection rule (checked 2027-01-01).
+- **CI has run on GitHub.** It failed on every push until 2026-12-31, then all five checks passed on `8015e92`, and again on `a4a54f3` (2027-01-01). Since 2027-01-01 a pull request can't merge into `main` until all five pass. I can still push straight to `main` as the owner. No failing pull request has been tried against the rule.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-01)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 7.5 | 13 of 17 findings fixed, most with a test. D13 is partly fixed, D11, D12 and D15 are open, and the work of 2027-01-01 is on the dev copy only. |
-| Safety | 8 | The shop walls run in CI on every push. CI doesn't block a merge yet. |
-| Clarity | 8 | Each finding has its file, effect and state. The old score of 14 stood here for nine days after it was wrong. |
+| Correctness | 7.5/10 | 13 of 17 findings fixed, most with a test. D13 is partly fixed, D11, D12 and D15 are open, and the work of 2027-01-01 is on the dev copy only. |
+| Safety | 8/10 | The shop walls run in CI on every push. CI blocks a pull request that fails, but not my own direct push. |
+| Clarity | 8/10 | Each finding has its file, effect and state. The old score of 14 stood here for nine days after it was wrong. |
+
+## What could be done differently
+
+Proposed by my co-founder: record the tool-choice answers again each time a tool is added, so the score never gets old, and run the full tests on GitHub first instead of on the laptop. None of the 17 findings was rejected.
 
 ## Practice
 
-Mine to do.
+Started 2027-01-01, question by question in the chat, answered by me before seeing each answer.
+
+| Question | My answer | Key |
+| --- | --- | --- |
+| 1 | A | D (Domain 4) |
+| 2 | A, B | B, C (Domain 4) |
+| 3 | A | A |
+| 4 | A | D (Domain 4) |
+| 5 | A | A |
+| 6 | A | C (Domain 4) |
+| 7 | A | B (Domain 1) |
+| 8 | A | A |
+| 9 | A | D (Domain 4) |
+| 10 | | |
+
+Practice: 3 of 9 (first try; Domain 4 five times, Domain 1 once)
+
+Question 10 was not answered in the chat. I say I tapped A by mistake.
+
+Second try, 2027-01-01: 9 of 10 by my own check, with only question 3 wrong. It came after my co-founder had told me the answers to six of the questions, and my co-founder has not seen my second answers.
 
 ## Reflection
 
-Mine to write.
+Drafted by my co-founder from what happened in this step; I read it and agreed with it on 2027-01-01.
+
+- **What I learned:** debt is sorted by risk, not by what is quick, and debt I keep needs a reason and a date.
+- **What was hard:** the full tests timed out on my laptop with 8 GB of memory. They were run in parts there, and the clean full run came from GitHub.
+- **What I will learn next:** how to write the test before the fix (question 7).
 
 ## What only I can do
 
-- Agree or change the dates in the plan.
 - D15: see in the Cloudflare dashboard which Workers hold the five schedules, then free one or pay. The command line doesn't list them.
-- Turn on the rule that blocks a merge (`debt-plan.md`, CI).
-- Say yes to the lines for `CLAUDE.md`.
-- Practice score and reflection, grades, commit, tag `step-28-done`, push.
+- Commit, tag `step-28-done`, push.

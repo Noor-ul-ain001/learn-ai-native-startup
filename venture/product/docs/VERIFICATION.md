@@ -1,12 +1,13 @@
 # What is proven, at four levels (step 34)
 
-**Draft, last run 2027-01-01. For work that isn't committed yet, so it names no commit. It isn't a release.**
+**Draft, last run 2027-01-01. For commit `a4a54f3`. It isn't a release.**
 
 | Level | What ran | Result | Not covered |
 | --- | --- | --- | --- |
 | 1. Code | `npm run typecheck` | Passed, 228 files | A person's review of the changes since 2026-12-30 |
 | | `npm audit`, 2027-01-01 | 0 findings. On the morning of 2026-12-31 there were 8 (6 high, 2 moderate): fixed by `ws` 8.23.4 and `glob` 15.0.20 in `overrides` | `glob` 15 is a bigger step than Promptfoo asks for. Its two set-ups validate; no paid eval was run on it |
-| 2. Tests | All of `npm test`, on a local database with made-up shops | All 514 passed (483 in Node, 31 in the Workers runtime), 2027-01-01, **not in one clean run**: on a laptop short of memory three files ran out of time, with no wrong answer, and passed when run again. One of those tests makes the whole schema three times and needs about 35 seconds alone, so its limit is now 180 seconds | Anything deployed. The same run in CI, after a push |
+| 2. Tests | All of `npm test`, on a local database with made-up shops | All 514 passed (483 in Node, 31 in the Workers runtime), 2027-01-01, **not in one clean run**: on a laptop short of memory three files ran out of time, with no wrong answer, and passed when run again. One of those tests makes the whole schema three times and needs about 35 seconds alone, so its limit is now 180 seconds | Anything deployed |
+| | The same checks on GitHub, for `a4a54f3`, 2027-01-01: types, shop walls, recorded tool choice, Node tests, Worker tests | All five passed, in one clean run | Anything deployed |
 | | Tool choice by a free model | 42 of 48 (2027-01-01); 3 of the 6 held-out questions. The recorded answers now run in CI, so a worse recording fails | The Claude API's connector |
 | | 100 made-up shops closing at once, on my laptop (`load-report.md`) | All closed, none mixed | See the next row |
 | | Made-up shops closing on staging, on Cloudflare's free plan (`load-report.md`) | **Not passed.** 9 of 11 closed, none mixed. The approval page was stopped by the 10 ms limit | The paid plan. The fix for the lost approval was checked on staging with one shop, apart from the 48-hour wait |

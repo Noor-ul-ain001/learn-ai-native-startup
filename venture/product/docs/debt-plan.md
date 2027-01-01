@@ -1,14 +1,14 @@
 # Debt plan (step 28)
 
-Sorted by me on 2027-01-01: D10, D13, D15 and D16 before a shop comes into the app, D11 and D12 later. The dates are still my co-founder's proposals.
+Sorted by me on 2027-01-01: D10, D13, D15 and D16 before a shop comes into the app, D11 and D12 later. On 2027-01-01 I asked for early dates; my co-founder picked these.
 
 | Group | Findings | When |
 | --- | --- | --- |
 | Fixed first | D1 to D8 | Done 2026-12-23 |
 | Fixed next | D9, D14, D17, D10, D16 | Done 2027-01-01 |
-| Before a shop comes into the app | D13, D15 | 2027-01-15 |
-| After the pilot starts | D12 | 2027-01-31 |
-| Acceptable for now | D11: no shop uses the chat worker | Look again 2027-02-28 |
+| Before a shop comes into the app | D13, D15 | 2027-01-05 |
+| Soon after | D12 | 2027-01-10 |
+| Acceptable for now | D11: no shop uses the chat worker | Look again 2027-01-31 |
 
 ## Sprints
 
@@ -20,11 +20,11 @@ Sorted by me on 2027-01-01: D10, D13, D15 and D16 before a shop comes into the a
 
 `.github/workflows/product.yml` checks types, all tests, the shop walls and the recorded tool choice. It needs no key.
 
-It doesn't stop a merge by itself. On GitHub: **Settings > Branches > Add rule** for `main`, tick **Require status checks to pass**, and choose the checks of the `product` workflow. They are listed after the first run.
+Since 2027-01-01 a pull request can't merge into `main` until all five checks pass (GitHub, **Settings > Branches**). As the owner I can still push straight to `main`, and then the checks only report afterwards.
 
 The tool-choice check replays recorded answers. It catches a renamed tool, a changed question or a worse recording. It can't show how a model answers today.
 
-## Decisions to add to `CLAUDE.md` when I agree
+## Decisions added to `CLAUDE.md`, with my yes, 2027-01-01
 
 - Days and months are Pakistan time, from `src/pakistan-time.ts` only.
 - Work over many shops goes through `eachAlone`.

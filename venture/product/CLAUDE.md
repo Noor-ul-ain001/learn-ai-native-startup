@@ -52,6 +52,16 @@ The one codebase the company runs. Read `../CLAUDE.md` first: its rules (no comm
 - `npm test` (Vitest in the Workers runtime) · `npm run typecheck` · `npm run dev` · `npx promptfoo eval -c promptfooconfig.yaml` (with keys from the git-ignored env file, never in the repo).
 - Ask the founder before creating or deploying any cloud resource; deploy only with approval. Keys stay out of files and chat; local values in `.dev.vars`.
 
+## Rules from the debt work (step 28, agreed 2027-01-01)
+
+Each one closed a real finding in `docs/debt-audit.md`, or keeps one from coming back.
+
+- Days and months are Pakistan time, from `src/pakistan-time.ts` only.
+- Work over many shops goes through `eachAlone`.
+- No model key means an error, never an empty reading.
+- Every company table is listed in `src/platform/schema.ts`.
+- Models are called through `src/platform/models.ts` only.
+
 ## Never
 
 - Never commit or push; never invent an entry, total, approval, customer, quote or evidence.
