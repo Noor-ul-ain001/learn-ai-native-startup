@@ -18,7 +18,7 @@ Done when: forty or more requests run by themselves through the connector and me
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** before a real shop, tool choice at least 45 of 48 with no wrong tool for a refusal. Today is 42, so the target is not met. No paid key for now.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): the target of 45 of 48. The rest of the line above is still not reviewed.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-01)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
@@ -27,20 +27,26 @@ Done when: forty or more requests run by themselves through the connector and me
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: write the held-out questions before changing any tool description.
+Proposed by my co-founder; I agreed on 2027-01-01: write the held-out questions before changing any tool description.
 
 ## Practice
 
-Mine to do.
+Practice: 11 of 11 (no misses)
+
+Reported by me on 2027-01-01. The score is my own report; my co-founder has not seen the letters.
 
 ## Reflection
 
-Mine to write.
+Drafted by my co-founder at my request, from what happened in this step; I read it and agreed with it on 2027-01-01.
+
+- **What I learned:** a score on questions already read while fixing says too little. The first 42 questions went from 34 to 39 right, but only 3 of the 6 held-out ones were right.
+- **What was hard:** asked to start a close, the model picks the tool that finishes one. Clearer descriptions didn't fix it; a new name for the tool is ready and not measured yet.
+- **What I will learn next:** how to work out the right answers on paper myself, so the product is checked against something it didn't make.
 
 ## What only I can do
 
 1. Write the oracle's answers from the paper and a calculator.
 2. Try the three apps and take the pictures.
-3. Review the target and the "no" to a paid key.
+3. Review the "no" to a paid key. I chose the target, 45 of 48, on 2027-01-01.
 4. Break something on purpose once, and see CI stop it.
-5. Main decision in the decision log, practice, grades, reflection, commit, tag `step-34-done`, push.
+5. Commit, tag `step-34-done`, push.
