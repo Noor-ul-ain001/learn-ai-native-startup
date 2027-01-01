@@ -31,17 +31,19 @@ Passed on 2026-12-23 (as part of 160 tests in 21 files, then again in a 37-test 
 - **Dev deployed on 2027-01-01 with my approval**, with the gateway switched off: its token was not on the Worker. Once I set it, one more deploy turns it on.
 - 495 tests passed before the deploy, and 11 of 11 wall checks on the live copy after it. The two schedules were refused (the free plan's limit, D15).
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-01)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 6 | Contracts, limits, keys and webhooks are tested, but the tests came after the code. The model trial isn't finished, and the routing report has only seen made-up rows, so no routing change was made or refused. |
-| Safety | 8 | No model may read a real page, and a test holds that. A key never approves and never leaves its shop. |
-| Clarity | 7 | The policy names the file behind each rule. AI Gateway is built for dev and still switched off. |
+| Correctness | 6/10 | Contracts, limits, keys and webhooks are tested, but the tests came after the code. The model trial isn't finished, and the routing report has only seen made-up rows, so no routing change was made or refused. |
+| Safety | 8/10 | No model may read a real page, and a test holds that. A key never approves and never leaves its shop. |
+| Clarity | 7/10 | The policy names the file behind each rule. AI Gateway is built for dev and still switched off. |
 
 ## Practice
 
-Mine to do.
+Practice: 11 of 11 (no misses)
+
+Done by me on the academy's practice page on 2027-01-01, with the questions renewed on 2026-12-27. The score is my own report; my co-founder has not seen the letters. Before it, one question from the older version as a warm-up: right.
 
 ## Reflection
 
@@ -49,7 +51,6 @@ Mine to write.
 
 ## What only I can do
 
-- Review `docs/platform-policy.md`.
 - Choose a model for real pages (`venture/docs/model-trial.md`), and set the token for AI Gateway.
 - The standalone worker keeps its rows in memory, like its books.
-- Practice score and reflection, commit, tag `step-29-done`, push.
+- Reflection, commit, tag `step-29-done`, push.

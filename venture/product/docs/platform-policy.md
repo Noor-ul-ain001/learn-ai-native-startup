@@ -1,6 +1,6 @@
 # Platform policy (step 29)
 
-A draft by my co-founder, waiting for my review. The code enforces every line that names a file.
+Drafted by my co-founder. On 2027-01-01 I agreed to its main rules from a summary in the chat: the three workers and that none can approve, no model for real pages yet, suspend and retire, and the limits. The code enforces every line that names a file.
 
 ## Workers (`src/platform/workers.ts`)
 

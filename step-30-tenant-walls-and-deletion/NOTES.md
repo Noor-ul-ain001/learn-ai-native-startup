@@ -35,13 +35,17 @@ Two synthetic made-up shops were inserted into the Neon dev database that day, t
 - The second (with a matter, a case record carrying data and evidence, an audit row with a detail and evidence, a usage row, an event and a proposal): erasure `dc84eb31-9ca7-4bb7-a210-b80e3171b857` — all of those removed or erased. Verified afterwards: the matter stayed, the case record's summary is `[erased]` with `data` and `evidence` null and only the source kind left, the audit body is `{"what":"delete-test","erased":true}`, and the erasure row is recorded.
 - The existing made-up shop Test Shop A was not touched. Both synthetic shops are gone from `organization`; only Test Shop A remains.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-01)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 7.5 | Every company table is attacked from another shop, in CI, and a new table that isn't on the deletion list fails. Deletion was tried on Neon with two made-up shops. Chat worker conversations have no deletion path. |
-| Safety | 8 | Row-level security is forced, each shop's own credentials are tested, and the page that gives orders about another shop fails. |
-| Clarity | 7 | `deletion.md` says what it can't reach. My periods are in the table, but no lawyer has read it. |
+| Correctness | 7.5/10 | Every company table is attacked from another shop, in CI, and a new table that isn't on the deletion list fails. Deletion was tried on Neon with two made-up shops. Chat worker conversations have no deletion path. |
+| Safety | 8/10 | Row-level security is forced, each shop's own credentials are tested, and the page that gives orders about another shop fails. |
+| Clarity | 7/10 | `deletion.md` says what it can't reach. My periods are in the table, but no lawyer has read it. |
+
+## What I would do differently
+
+Proposed by my co-founder; I agreed on 2027-01-01: write the rule first (a copy for the owner, then 90 days) and only then have the deletion built. The first version deleted at once, with no copy.
 
 ## Practice
 
@@ -49,9 +53,14 @@ Mine to do.
 
 ## Reflection
 
-Mine to write.
+Drafted by my co-founder at my request, from what happened in this step; I read it and agreed with it on 2027-01-01.
+
+- **What I learned:** one test that attacks every table from another shop is worth more than a promise that shops are kept apart, and a new table has to be on the list or the tests fail.
+- **What was hard:** history must never change, but a person may ask to be deleted. The way through was to blank the words and keep the order, times and IDs.
+- **What I will learn next:** what the law where my shops are says about how long records may be kept, before the lawyer reads my periods.
 
 ## What only I can do
 
 - Have a lawyer read the retention table. My periods are in it since 2027-01-01.
+- Practice score and reflection.
 - Commit, tag `step-30-done`, push.

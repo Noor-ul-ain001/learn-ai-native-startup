@@ -29,7 +29,10 @@ Done when: two shops with a named sponsor (by role) and a signed contract of suc
 | N01 | Yes | Said yes, by mouth | No | No | No | 0 |
 | N02 | Yes | Put me off | No | No | No | 0 |
 
-- **2 of 10 asked, 0 paid.** By my own rule a yes without a day isn't a yes yet.
+
+Later the same day I reported talking to N02 again (still no, no day) and to N03, who is new: 3 January in the evening, but the price isn't agreed (I asked 1,000; 600-700 was offered). Details, and how far this can be relied on, are in `work/payment-test-kit.md`.
+
+- **3 of 10 asked, 0 paid.** By my own rule a yes without a day isn't a yes yet.
 - **Not asked or not written down:** how long the owner's own way takes, the owners' own words, and the day of each visit.
 - **Still open:** both pilots, the signed agreements, the three rounds, real records through the door, and production.
 - **My next visit:** a day from N01, and the time question to every owner.

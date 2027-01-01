@@ -11,7 +11,7 @@ Done when: the Scale gate has my decision, Demo Day opens with the three questio
 ## What isn't, and what we found
 
 - My co-founder reads the Scale gate as **not passed**. The MVP and Launch gates have no pass either.
-- **My payment test ends on 2027-01-31: 2 of 10 owners asked, 0 paid (2027-01-01).** It is done by hand and needs no app. See `next-90-days.md`.
+- **My payment test ends on 2027-01-31: 3 of 10 owners asked, 0 paid (2027-01-01).** It is done by hand and needs no app. See `next-90-days.md`.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the Scale gate is not passed; go back to the payment test.
 
 ## Practice

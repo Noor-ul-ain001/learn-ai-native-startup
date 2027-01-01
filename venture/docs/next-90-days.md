@@ -9,4 +9,4 @@
 | Same weeks | The 7-night photo test with P1 to P5. Their payment doesn't count | Do owners send a page every night? |
 | Then | **If 3 or more pay:** the lawyer, A6, staging and the wall check, then the product with these shops, then the verdict. **If fewer:** park, and write what I learned | |
 
-**The payment test needs no app.** The product, A6 and staging can wait for it. On 2027-01-01, 2 of 10 owners had been asked and none had paid. What I do this week: ____
+**The payment test needs no app.** The product, A6 and staging can wait for it. On 2027-01-01, 3 of 10 owners had been asked and none had paid. What I do this week: ____

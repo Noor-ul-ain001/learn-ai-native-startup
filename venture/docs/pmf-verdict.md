@@ -1,6 +1,6 @@
 # The verdict (step 27)
 
-**An early reading, 2027-01-01: go on with the payment test. Not a launch, and not the final verdict.** Two of ten owners asked, none has paid. No pilots and no survey answers. The form below was prepared by my co-founder so that no target can move once numbers arrive. Every blank is filled from real shops only.
+**An early reading, 2027-01-01: go on with the payment test. Not a launch, and not the final verdict.** Three of ten owners asked, none has paid (the decision was made when it was two). No pilots and no survey answers. The form below was prepared by my co-founder so that no target can move once numbers arrive. Every blank is filled from real shops only.
 
 **Fixed before any data:** fewer than 3 of 10 new owners paying PKR 1,000 by 2027-01-31 means park (Idea gate, 2026-12-20). In that case this file records the park, and sections 1 to 4 stay mostly empty.
 
@@ -48,7 +48,7 @@ Pages accepted exactly as read, compared with mistakes found later: ____ of ____
 
 **Written by my co-founder from what is on file on 2026-12-31. It is argued again from the pilot's numbers.**
 
-1. **Nobody has paid.** Of the first two owners told the price, one said yes without a day and one put me off (2027-01-01). Before that: ten interviews, five prototype sessions, no price named (`idea-gate.md`, gate 3).
+1. **Nobody has paid.** Of the first three owners told the price, one said yes without a day, one said no, and one named an evening but offered 600-700 (2027-01-01). Before that: ten interviews, five prototype sessions, no price named (`idea-gate.md`, gate 3).
 2. **The habit it depends on was never seen in a shop.** A photo every night came from a role-play with an AI.
 3. **The rival is free.** Paper costs nothing, and so do the khata apps.
 4. **The margin is a guess.** No real close has been timed.

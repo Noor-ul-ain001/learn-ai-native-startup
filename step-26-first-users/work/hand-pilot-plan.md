@@ -1,6 +1,6 @@
 # Chhota pilot, haath se (draft, 2026-12-31)
 
-**Co-founder ka plan, maine 2026-12-31 ko chuna (decision log). Abhi koi dukaan shuru nahi hui (2027-01-01: N01 ne munh se haan kaha, din nahi diya; N02 ne taal diya).** App ke baghair pilot: main dukaan par mahina band karti hoon, data ka rule wahi rehta hai (na photo, na naam, na raqam sath). Payment test (10 mein se 3, warna park) nahi badalta.
+**Co-founder ka plan, maine 2026-12-31 ko chuna (decision log). Abhi koi dukaan shuru nahi hui (2027-01-01: N01 ne munh se haan kaha, din nahi diya; N02 ne nahi kaha; N03 ne 3 January shaam ka waqt diya, qeemat tay nahi).** App ke baghair pilot: main dukaan par mahina band karti hoon, data ka rule wahi rehta hai (na photo, na naam, na raqam sath). Payment test (10 mein se 3, warna park) nahi badalta.
 
 ## Kya is se step 26 ka hissa poora hota hai
 

@@ -60,11 +60,11 @@ Started 2027-01-01, question by question in the chat, answered by me before seei
 | 7 | A | B (Domain 1) |
 | 8 | A | A |
 | 9 | A | D (Domain 4) |
-| 10 | | |
+| 10 | B | B |
 
-Practice: 3 of 9 (first try; Domain 4 five times, Domain 1 once)
+Practice: 4 of 10 (first try; Domain 4 five times, Domain 1 once)
 
-Question 10 was not answered in the chat. I say I tapped A by mistake.
+I answered question 10 later the same day, after my own recheck; my co-founder had not told me its answer. I say I tapped A by mistake.
 
 Second try, 2027-01-01: 9 of 10 by my own check, with only question 3 wrong. It came after my co-founder had told me the answers to six of the questions, and my co-founder has not seen my second answers.
 
