@@ -12,6 +12,17 @@ Done when: a client approved a true case study, every line of the memo has a fil
 
 - **No client, so no case study.**
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 5/10 | The memo claims no customer and no payment that I don't have. |
+| Completeness | 3/10 | No client, so no case study; no second review. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: write the memo after the first paid month.
+
 ## Practice
 
 Mine to do.

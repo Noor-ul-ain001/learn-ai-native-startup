@@ -14,6 +14,17 @@ Done when: each group has a message in its own words with proof, someone new cou
 - The skill hasn't been tried on real messages.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the first group is copy-only owners with 20 or more udhaar customers.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 5/10 | The material follows the interviews, but nobody has used it. |
+| Completeness | 3/10 | No sale and no post; the voice isn't mine yet. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: collect my own messages to owners first, and make the voice from them.
+
 ## Practice
 
 Mine to do.

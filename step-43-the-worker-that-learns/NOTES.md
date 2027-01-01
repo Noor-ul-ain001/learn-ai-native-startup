@@ -15,6 +15,17 @@ Done when: each finished page leaves a record without names, a shop's lesson nev
 - No real page, so no lesson.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** keep the simpler way and every number in `learning-rules.md`.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7/10 | Learning, kept-aside checks and approval are tested. |
+| Completeness | 4/10 | Simpler than the step asks, and no real page, so no lesson. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: write the rules file together with the code that names it.
+
 ## Practice
 
 Mine to do.

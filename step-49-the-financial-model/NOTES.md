@@ -13,6 +13,18 @@ Done when: the twelve-month model is tested, each guess is marked, and I decided
 
 - Every input is guessed. In the expected case it needs 50 paying shops to pay for my time, and reaches 28 in a year (26 before the free month was dropped).
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** pay my own way; don't raise.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): my own money, no investors.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 6/10 | The sums are tested; every input is a guess. |
+| Completeness | 4/10 | It needs 50 paying shops and reaches 28 in a year. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: put in real minutes and real payments before planning twelve months.
 
 ## Practice
 

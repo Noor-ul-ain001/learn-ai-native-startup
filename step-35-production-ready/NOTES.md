@@ -16,6 +16,18 @@ Done when: ten times the pilot's work runs without a wrong or lost record, I res
 - The stop switch for all closes can be pressed now (`scripts/closes-switch.ts`). I chose a pause: after `start`, each close goes on by itself within 4 hours. After 7 days paused it ends. An approval given during the stop is kept and carried out after `start`.
 - Nothing sends an alert.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** pay for no Cloudflare plan until 3 of 10 owners pay. The staging load test stays not passed until then.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): wait for 3 payments before paying Cloudflare.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 5/10 | The load test found a lost approval, fixed since; staging closed only 9 of 11 months. |
+| Completeness | 4/10 | No restore, no drill, nothing sends an alert. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: run the load test on staging before writing the service levels.
 
 ## Practice
 

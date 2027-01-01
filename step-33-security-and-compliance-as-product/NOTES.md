@@ -16,6 +16,17 @@ Done when: the product is mapped to one named framework with honest gaps, owners
 - No owner has asked for SOC 2.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** SOC 2 stays as our own checklist, and the gaps are ranked in `questionnaire.md`. The periods were my own decisions, the same day (step 30).
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7/10 | The log, the access review and the removal job are tested. |
+| Completeness | 5/10 | The removal job is off, no lawyer has read the periods, and direct database access isn't recorded. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: record direct access to the database from the first day.
+
 ## Practice
 
 Mine to do.

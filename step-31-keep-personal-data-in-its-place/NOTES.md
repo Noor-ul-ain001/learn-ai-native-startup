@@ -58,9 +58,9 @@ Proposed by my co-founder on 2027-01-01. I accept or change them.
 
 | | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 8 | Every flow has my action, and tests cover those the code enforces. 501 tests passed before the Allow screen changed, its own tests after it. Nothing of this step is on the dev copy yet |
-| Completeness | 6.5 | The filter is measured but no flow asks it. Accuracy with and without masking, and cost on Cloudflare, are not measured. Support, learning from text and public reports are closed |
-| Clarity | 8 | One table gives each flow's action and reason. Flows 7 and 8 have no reason of mine |
+| Correctness | 8/10 | Every flow has my action, and tests cover those the code enforces. 501 tests passed before the Allow screen changed, its own tests after it. Nothing of this step is on the dev copy yet |
+| Completeness | 6.5/10 | The filter is measured but no flow asks it. Accuracy with and without masking, and cost on Cloudflare, are not measured. Support, learning from text and public reports are closed |
+| Clarity | 8/10 | One table gives each flow's action and reason. Flows 7 and 8 have no reason of mine |
 
 ## What I would do differently
 

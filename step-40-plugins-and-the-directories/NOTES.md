@@ -16,6 +16,18 @@ Done when: the plugin installs and does nothing without a paid shop's sign-in, e
 - No listing was written: I haven't read the directories' rules, and there is no production address.
 - No owner in my interviews mentioned using Claude or ChatGPT.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** submit to no directory now.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): no directory now.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 6.5/10 | The plugin passes its check and names only real tools. |
+| Completeness | 4/10 | Never installed against a live copy, and no directory's rules read. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: ask owners first if they use Claude or ChatGPT at all.
 
 ## Practice
 

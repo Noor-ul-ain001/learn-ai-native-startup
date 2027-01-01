@@ -14,6 +14,18 @@ Done when: an approved month is charged once in a test account, an unpaid shop c
 - **No payment company is connected**, not even a test account, so an unpaid owner sees a message with no link. Tested through the connector on 2026-12-31: new work waits, reading goes on. Starting a close used to give the wrong reason ("turn it on in the settings"); it now says a payment is needed.
 - The code gave the first month free, against the contract, and stopped new work on the day of the first paid charge, with no days of grace. Both fixed test-first on 2027-01-01. A charge in dispute no longer stops a shop that hasn't paid yet. Deployed to the dev copy the same day; the paid check is still off.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** no free month, nothing to pay if the month isn't closed and approved, 14 days to pay from the charge, no page limit in the test.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): no free month, pay only for a closed and approved month, 14 days. The missing page limit is still not reviewed.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7/10 | Charges, disputes and 14 days of grace are tested; two mistakes against the contract were found late. |
+| Completeness | 4/10 | No payment company is connected and no lawyer has read the terms. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: write the contract's promises as tests before the billing code.
 
 ## Practice
 

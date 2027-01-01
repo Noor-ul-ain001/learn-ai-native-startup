@@ -15,6 +15,18 @@ Done when: twenty real hard cases pass, I can say with evidence whether owners w
 - **No outside accounts system.** It needs a developer account that I open.
 - My co-founder scores two moats 1 and three 0.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** build no accounts-system adapter; look again on 2027-04-01.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): no accounts system until an owner asks.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 5.5/10 | Hard cases are tested from the rules, not from owners. |
+| Completeness | 4/10 | No owner or expert saw the cases, and no outside system is connected. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: show an owner five cases before writing the tests.
 
 ## Practice
 

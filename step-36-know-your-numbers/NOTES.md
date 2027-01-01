@@ -14,6 +14,18 @@ Done when: each shop's month shows what it earned and cost from tested code, the
 - Every number is assumed. No shop has paid, so CAC, LTV and payback can't be worked out.
 - No paid bill to compare with.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** owners answer unclear lines themselves. More than 60 minutes of checking for two months means a higher price or fewer pages.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): a higher price or fewer pages after two months over 60 minutes.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7/10 | The statement and the sums are tested. |
+| Completeness | 4/10 | Every number is assumed, because no shop has paid. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: time the checking at the first shop, then build the table.
 
 ## Practice
 

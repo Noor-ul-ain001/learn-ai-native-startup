@@ -14,6 +14,17 @@ Done when: the Scale gate has my decision, Demo Day opens with the three questio
 - **My payment test ends on 2027-01-31: 3 of 10 owners asked, 0 paid (2027-01-01).** It is done by hand and needs no app. See `next-90-days.md`.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the Scale gate is not passed; go back to the payment test.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 6/10 | The gate is read as not passed, from evidence. |
+| Completeness | 3/10 | No pilot, no payment, no Demo Day. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: start the payment test before the later steps.
+
 ## Practice
 
 Mine to do.

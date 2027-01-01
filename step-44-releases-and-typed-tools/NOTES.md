@@ -14,6 +14,17 @@ Done when: a new release goes to one page in ten first and comes back by itself 
 - No page has been read for real, so there is no before and after.
 - Added 2027-01-01, test-first: a release on trial is promoted only if it passes a privacy check, however well it does. It may hold the four fixed lessons and IDs, no other words, no phone, email or account number, and must be unchanged since it was made; otherwise it is taken back (`releaseIsClean` in `src/learning/store.ts`). This is a check of what a release can carry. It doesn't run the step 31 suite itself, which CI runs on every push. Deployed to the dev copy on 2027-01-01.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7.5/10 | A release is promoted only after a privacy check, with a test that failed first. |
+| Completeness | 5/10 | Nothing real to compare before and after. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: put the privacy check in the first version of releases.
+
 ## Practice
 
 Mine to do.

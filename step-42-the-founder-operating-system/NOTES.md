@@ -15,6 +15,17 @@ Done when: two weeks of my work are sorted, reports and specs follow written rul
 - My co-founder reads the Launch gate as **not passed**.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the Launch gate is not passed; go back to the payment test.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 6.5/10 | The Monday brief is tested, and the gate is read honestly as not passed. |
+| Completeness | 4/10 | The brief isn't sent to me, and no real feature used the template. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: write down my real week first, then the cadence.
+
 ## Practice
 
 Mine to do.

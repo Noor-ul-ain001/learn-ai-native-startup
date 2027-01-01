@@ -12,6 +12,18 @@ Done when: one channel was chosen from my own evidence, three experiments ran wi
 
 - No experiment has run. No message was drafted for a schedule, and none was sent.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** walk into shops in my bazaar first.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): walking into shops first.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 5/10 | The plan follows from the interviews, but nothing has tested it. |
+| Completeness | 3/10 | No experiment has run. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: choose my channel before reading my co-founder's table.
 
 ## Practice
 

@@ -15,6 +15,17 @@ Done when: two of our own jobs run on workers with limits I approved, I was away
 - No week away.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the first two internal workers are report sorting and the follow-up list. They still have no schedule.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 6/10 | Two internal workers are tested. |
+| Completeness | 3/10 | No schedule, no approved contract, no week away. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: write down which task costs me most time before building a worker.
+
 ## Practice
 
 Mine to do.

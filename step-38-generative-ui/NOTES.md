@@ -15,6 +15,17 @@ Done when: an owner asks for a picture of the month in Claude and ChatGPT, sees 
 - Not seen in Claude or ChatGPT.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** before a real shop, screens at least 19 of 20. Today is 18 of 19, with one unanswered, so the target is not met.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7/10 | 18 of 19 screens right and no number from the model. |
+| Completeness | 5/10 | One question unanswered; not seen in Claude or ChatGPT. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: look at a screen in a real app before building more parts.
+
 ## Practice
 
 Mine to do.

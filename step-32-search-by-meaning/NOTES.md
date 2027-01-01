@@ -26,6 +26,17 @@ Done when: search answers from a shop's documents and the approved rules with th
 - Found on the way: nothing published the approved rules to a deployed database (`scripts/load-search.ts` does now), and the privacy notice didn't name the search model (a line is added; the lawyer hasn't read it).
 - Our notes about who checked each rule, and the footnotes, are left out of search (`rulePassages` in `src/search/index.ts`). On the recorded answers the scores at 0.58 stay 21 of 27 and 7 of 10. Tests: node 475, Worker 31, and the type check pass; two deletion tests first ran out of time while the laptop was short of memory, and passed when run again. Deployed to the dev copy and the rules loaded again: 54 passages instead of 96, none of them a note. 11 of 11 wall checks passed.
 
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7/10 | 21 of 27 known answers come first and it stays silent on 7 of 10; CI holds both. |
+| Completeness | 6.5/10 | On the dev copy and tried in Claude. ChatGPT isn't tried, and no question is a shopkeeper's. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: measure before turning search on, and write questions in owners' own words first.
+
 ## Practice
 
 Mine to do.

@@ -16,6 +16,18 @@ Done when: forty or more requests run by themselves through the connector and me
 - The runner asks a free model through our own server. It isn't the Claude API's MCP connector, which the step asks for: that needs a paid key and a staging copy.
 - CI now checks the recorded answers (42 of 48, and 18 of 19 for the screens; question 20 has none, the free model kept refusing). It catches a changed tool or a worse recording, not a model that changed. There is no weekly run and no gate on a release yet, because there is no production.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** before a real shop, tool choice at least 45 of 48 with no wrong tool for a refusal. Today is 42, so the target is not met. No paid key for now.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): the target of 45 of 48. The rest of the line above is still not reviewed.
+
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 6/10 | 42 of 48 right, under the target of 45, and only 3 of 6 held-out questions. |
+| Completeness | 4/10 | No app tried, no oracle answers, no weekly run. |
+
+## What I would do differently
+
+Proposed by my co-founder, not agreed by me yet: write the held-out questions before changing any tool description.
 
 ## Practice
 
