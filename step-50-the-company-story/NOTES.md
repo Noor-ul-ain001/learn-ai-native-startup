@@ -8,31 +8,38 @@ Done when: a client approved a true case study, every line of the memo has a fil
 
 - Added 2026-12-31: `venture/docs/story/` (memo, data room, portfolio, and empty pages for the case study and what's next).
 
+- Added 2027-01-02, from me: my own part in `portfolio.md`, what I ask for in `memo.md`, and where I go next in `next.md`.
+- Added 2027-01-02, by my co-founder at my request: a second AI's review (Codex) in `memo-review.md`, and the memo corrected after it.
+
 ## What isn't, and what we found
 
 - **No client, so no case study.**
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 5/10 | The memo claims no customer and no payment that I don't have. |
-| Completeness | 3/10 | No client, so no case study; no second review. |
+| Correctness | 6/10 | The memo claims no customer and no payment that I don't have. A second AI checked it, and the weak claims were corrected. |
+| Completeness | 5/10 | Memo, second review, portfolio, data room and next step are written. No client, so no case study. |
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: write the memo after the first paid month.
+Proposed by my co-founder, agreed by me on 2027-01-02: write the memo after the first paid month.
 
 ## Practice
 
-Mine to do.
+Practice: 10 of 10
+
+As I reported it in chat on 2027-01-02: all correct.
 
 ## Reflection
 
-Mine to write.
+My own answers, given in chat on 2027-01-02; my co-founder asked the questions, listed points to choose from and tidied the wording.
+
+- **What I learned:** saboot pehle, kahani baad mein, kyunke bina saboot koi yaqeen nahi karta.
+- **What was hard, and how I got past it:** case study khali hai, kyunke abhi koi paying client nahi. Yeh abhi hal nahi hui.
+- **What I will learn next on my own:** case study ke liye sahi sawal poochna. Pehla qadam: kal (2027-01-03) N03 se poochungi ke pehle mahine ka hisaab kaise hota tha.
 
 ## What only I can do
 
-1. Grade and rewrite the memo. Get a second AI's review.
-2. Choose what kind of programme or partner to look for.
-3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-50-done`, push.
+1. Commit, tag `step-50-done`, push.
