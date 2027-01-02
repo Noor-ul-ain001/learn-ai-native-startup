@@ -32,12 +32,12 @@ Practice: 10 of 10
 
 As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
-## Reflection
-
-Mine to write.
-
 ## What only I can do
 
 1. Approve the two contracts.
 2. Be away for five working days, once shops use it.
 3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-46-done`, push.
+
+## Reflection
+
+Mine to write.

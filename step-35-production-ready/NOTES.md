@@ -36,20 +36,12 @@ Practice: 10 of 10
 
 As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
-## Reflection
-
-My own answers, given in chat on 2027-01-02; my co-founder asked the questions, listed points to choose from and tidied the wording. The restore and the drill are still to come, so I may change these lines after them.
-
-- **What I learned:** test ka asal faida, kyunke load test mein khoyi hui approval pakri gayi. Woh na pakri jati to dukaandar ka yaqeen uth jata.
-- **What was hard, and how I got past it:** Cloudflare ke paid plan ka faisla. Maine 3 payments aane tak rukna chuna.
-- **What I will learn next on my own:** backup restore. Pehla qadam: Neon mein branch banana seekhungi.
-
 ## What only I can do
 
 1. Review the decision to wait with Cloudflare's paid plan. When it is paid, run the load test again. The fix for the lost approval is on staging already.
 2. Before a real shop's books go in: enable R2, make the keys of the nightly copy and keep the private one in two places. Making, locking and opening the copy is built, and since 2027-01-02 so is the nightly GitHub job, which is off and has never run there. The seven steps to turn it on are in `docs/restore-drill.md`.
 3. Done on 2027-01-02: `ledger-desk-dev` turned off and on by the runbook, my co-founder pressing the switches (`incident-drill.md`). Cloudflare's saved logs are on for the dev copy since the same day. Left: turn it off and on once with my own hands.
-4. Let a friend follow only the runbook (15 minutes), and record Defence 5.
+4. Let a friend follow only the runbook (15 minutes); the sheet for it is at the end of `incident-drill.md`, and record Defence 5.
 5. Practice, grades, reflection, commit, tag `step-35-done`, push.
 
 ## Defence 5 video
@@ -57,3 +49,11 @@ My own answers, given in chat on 2027-01-02; my co-founder asked the questions, 
 **My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
 
 **How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-5-step-35.mp4`. It has no answers in it.
+
+## Reflection
+
+My own answers, given in chat on 2027-01-02; my co-founder asked the questions, listed points to choose from and tidied the wording. The restore and the drill are still to come, so I may change these lines after them.
+
+- **What I learned:** test ka asal faida, kyunke load test mein khoyi hui approval pakri gayi. Woh na pakri jati to dukaandar ka yaqeen uth jata.
+- **What was hard, and how I got past it:** Cloudflare ke paid plan ka faisla. Maine 3 payments aane tak rukna chuna.
+- **What I will learn next on my own:** backup restore. Pehla qadam: Neon mein branch banana seekhungi.

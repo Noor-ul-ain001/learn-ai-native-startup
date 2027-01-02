@@ -33,13 +33,13 @@ Practice: 10 of 10
 
 As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
-## Reflection
-
-Mine to write.
-
 ## What only I can do
 
 1. Review those four choices.
 2. Open a test account with a payment company that works where I am.
 3. Send the terms to a lawyer.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-37-done`, push.
+
+## Reflection
+
+Mine to write.

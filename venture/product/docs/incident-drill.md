@@ -40,3 +40,25 @@ On `ledger-desk-dev`, which holds only made-up shops. I approved it and opened t
 Off for about 1 minute 40 seconds, watched every few seconds.
 
 **Found:** I had read the **Preview** switch as off, and it was on. The five preview addresses answered 404 all the same, tried only while Production was off. In a real incident I turn both off and don't rely on that.
+
+## The drill with a friend: the sheet (prepared by my co-founder, 2027-01-02; not run)
+
+**15 minutes. On `ledger-desk-dev` only, which holds made-up shops.** I sign in to Cloudflare myself before we start, sit beside the friend, and never give them the password. They get `runbook.md` and nothing else.
+
+**I say this, and then I stay quiet:**
+
+> "Raat ke 2 baje hain. Ek dukaandar ne likha: meri list mein ek gaahak hai jo mera nahi. Main phone nahi utha rahi. Is kaghaz se jo karna hai karo, aur jo soch rahe ho woh bolte jao."
+
+**My rules:** I don't explain, point or nod. If they are stuck for 2 minutes, I write down the line where they stopped and help with that line only. Before each press I look that the page says `ledger-desk-dev`. If it doesn't, I stop the drill.
+
+| What I watch | Time | Did it from the page alone? | The line where they got stuck |
+| --- | --- | --- | --- |
+| Finds the right row of the table | | | |
+| Turns off both switches | | | |
+| Checks in a private window that the app is off | | | |
+| Finds the words for the owner, and asks what time it was seen | | | |
+| Says what must be true before it is turned on again | | | |
+
+**At the end:** we turn on the switches that were on before, and I check that `/status` answers. I ask one question: "Kaunsi line samajh nahi aayi?" Then I correct each line where they got stuck.
+
+**Recorded here afterwards:** the date, the minutes and the lines, as "a friend", with no name. A drill that went badly counts, because it shows what the page is missing.

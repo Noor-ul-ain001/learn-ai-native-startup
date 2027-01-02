@@ -40,14 +40,6 @@ Practice: 11 of 11 (no misses)
 
 Reported by me on 2027-01-01. The score is my own report; my co-founder has not seen the letters.
 
-## Reflection
-
-Drafted by my co-founder at my request, from what happened in this step; I read it and agreed with it on 2027-01-01.
-
-- **What I learned:** a score on questions already read while fixing says too little. The first 42 questions went from 34 to 39 right, but only 3 of the 6 held-out ones were right.
-- **What was hard:** asked to start a close, the model picks the tool that finishes one. Clearer descriptions didn't fix it; a new name for the tool is ready and not measured yet.
-- **What I will learn next:** how to work out the right answers on paper myself, so the product is checked against something it didn't make.
-
 ## What only I can do
 
 1. Write the oracle's answers from the paper and a calculator.
@@ -56,3 +48,11 @@ Drafted by my co-founder at my request, from what happened in this step; I read 
 4. Break something on purpose once on GitHub, and see CI stop it. Then add the new check, "approved rules (ksor build)", to the ones `main` needs (**Settings > Branches**).
 5. Read my grades, my "What I would do differently" and my reflection again: they were written from the wrong measurement.
 6. Commit, tag `step-34-done`, push.
+
+## Reflection
+
+Drafted by my co-founder at my request, from what happened in this step; I read it and agreed with it on 2027-01-01.
+
+- **What I learned:** a score on questions already read while fixing says too little. The first 42 questions went from 34 to 39 right, but only 3 of the 6 held-out ones were right.
+- **What was hard:** asked to start a close, the model picks the tool that finishes one. Clearer descriptions didn't fix it; a new name for the tool is ready and not measured yet.
+- **What I will learn next:** how to work out the right answers on paper myself, so the product is checked against something it didn't make.

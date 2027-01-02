@@ -32,12 +32,12 @@ Practice: 11 of 11
 
 As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
-## Reflection
-
-Mine to write.
-
 ## What only I can do
 
 1. Try it in Claude and take `claude.png` and `text.png`, with a shop that has entries.
 2. Read the misses and review the target.
 3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-38-done`, push.
+
+## Reflection
+
+Mine to write.

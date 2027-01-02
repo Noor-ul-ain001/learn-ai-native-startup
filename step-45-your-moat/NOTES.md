@@ -38,13 +38,13 @@ Practice: 14 of 14
 
 As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
-## Reflection
-
-Mine to write.
-
 ## What only I can do
 
 1. Done on 2027-01-02: I scored the five moats before I opened `moat.md`, and chose to work on data first.
 2. Show Owner A the five questions in `edge-cases.md`.
 3. Review the "no" to an outside system. The step asks for one, so its item stays open.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-45-done`, push.
+
+## Reflection
+
+Mine to write.
