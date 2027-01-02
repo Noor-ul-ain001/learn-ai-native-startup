@@ -12,10 +12,10 @@ First, always: write down the time and what the owner saw. Tell owners to keep t
 | Everything, when the last release caused it | `cf workers versions list`, then deploy the last good version |
 | **The whole app, at once** | See below |
 
-**Taking the whole app offline** (not tried yet; the names of the buttons may differ)
+**Taking the whole app offline** (tried once on `ledger-desk-dev`, 2027-01-02: [incident-drill.md](incident-drill.md))
 
 1. Sign in at dash.cloudflare.com, open **Workers & Pages**, and choose the Worker that the shops use.
-2. Open **Domains** (or **Settings**, then **Domains & Routes**). Turn off the `workers.dev` address, **and** the preview addresses: they are two separate switches. If the app has its own domain by then, take that off too.
+2. Open **Domains** (or **Settings**, then **Domains & Routes**). Under **Worker URL**, turn off the switch beside **Production** (the `workers.dev` address). It asks nothing and works at once. Turn off the switch beside **Preview** too: they are two separate switches. If the app has its own domain by then, take that off too.
 3. Open the app's address in a private window. It must not answer.
 4. **Don't deploy to that Worker while it is off:** a deploy can turn the address on again. Try the fix on staging.
 

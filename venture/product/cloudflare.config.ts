@@ -21,6 +21,9 @@ export default defineConfig(({ mode }) => {
 		name,
 		compatibilityDate: "2026-12-21",
 		entrypoint,
+		// Keep our own log lines, to see what ran when something goes wrong (the founder, 2027-01-02). Dev only:
+		// production waits for the privacy papers. No line per request, and nothing after the "?" of an address.
+		...(name === "ledger-desk-dev" ? { observability: { enabled: true, redactQueryString: true, logs: { enabled: true, invocationLogs: false }, traces: { enabled: false } } } : {}),
 		env: {
 			// Neon dev branch connection string. Locally from .dev.vars only.
 			DATABASE_URL: bindings.secret(),

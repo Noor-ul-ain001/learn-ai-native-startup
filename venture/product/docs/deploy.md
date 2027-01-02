@@ -4,7 +4,7 @@
 
 | Copy | Command | Database | Who uses it |
 | --- | --- | --- | --- |
-| `ledger-desk-dev` | `npx cf deploy` | Neon `dev` | Me. Made-up shops only. Last deployed 2027-01-01 (search without our own notes, no free month, the privacy check on releases): 11 of 11 wall checks passed. Its two schedules were refused (D15), so the command ends with an error although the code is live |
+| `ledger-desk-dev` | `npx cf deploy` | Neon `dev` | Me. Made-up shops only. Last deployed 2027-01-02 (saved log lines, kept 7 days at most by Cloudflare's limits page that day; the day before: search without our own notes, no free month, the privacy check on releases): 11 of 11 wall checks passed. Its two schedules were refused (D15), so the command ends with an error although the code is live |
 | `ledger-desk-staging` | `npx cf deploy --mode staging`; the first time, `scripts/first-deploy-staging.ts` | Its own database, `ledger_desk_staging`, on the Neon `dev` branch | Me, before each release. First deployed 2026-12-31 |
 | `ledger-desk-prod` | `npx cf deploy --mode prod` | Neon `production` | Pilot shops. Not created yet |
 

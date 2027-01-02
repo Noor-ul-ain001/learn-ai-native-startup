@@ -20,8 +20,23 @@ My co-founder gave hints for the 2:10 message (what a good one holds) and wrote 
 
 | # | Gap | State |
 | --- | --- | --- |
-| 1 | No way written down to stop the whole app | Written in the runbook. **Not tried yet.** On 2027-01-02 I opened the Worker's page and saw the **Domains** tab it names, but the address wasn't turned off |
+| 1 | No way written down to stop the whole app | Written in the runbook. Tried on `ledger-desk-dev` the same day, see below |
 | 2 | No words for the owner who reports it | In the runbook, my own |
-| 3 | `cloudflare.config.ts` doesn't ask Cloudflare to keep logs. At 2:15 there may be nothing to read | Open: look in the dashboard, then decide |
+| 3 | `cloudflare.config.ts` doesn't ask Cloudflare to keep logs. At 2:15 there may be nothing to read | Looked on 2027-01-02: **"Workers Observability is Disabled"**, so nothing was kept. **I turned them on for the dev copy the same day** (`cloudflare.config.ts`). One real line was read back at 15:32: shop ID, tool, time, milliseconds, worked or not, the address without its query; no customer and no amount. Production: still to do, with the privacy papers |
 | 4 | A log line holds the shop, the tool and the time, not which person asked or what was shown. So I can say which shops could have seen it, not which did | Open: my decision, because logs hold nothing new without it (2027-01-01) |
 | 5 | The runbook says "the lawyer first, within the hour", and I have no lawyer yet | Open (step 24) |
+
+## Turning the app off and on, 2027-01-02, 15:22 to 15:25
+
+On `ledger-desk-dev`, which holds only made-up shops. I approved it and opened the page; **at my request my co-founder pressed the switches**, in my browser. So this shows that the steps work, not how fast I would do it at 2 a.m.
+
+| Time | What | The address from outside |
+| --- | --- | --- |
+| 15:22:36 | Before | `/status` 200, `/mcp` 401 |
+| 15:23:42 | **Production** switch off | 404, first seen off |
+| 15:24:53 | Still off. Five older versions' preview addresses tried | 404, all five |
+| 15:25:22 | Switch on again | 200 and 401, first seen back |
+
+Off for about 1 minute 40 seconds, watched every few seconds.
+
+**Found:** I had read the **Preview** switch as off, and it was on. The five preview addresses answered 404 all the same, tried only while Production was off. In a real incident I turn both off and don't rely on that.

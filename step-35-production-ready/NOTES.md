@@ -46,6 +46,6 @@ My own answers, given in chat on 2027-01-02; my co-founder asked the questions, 
 
 1. Review the decision to wait with Cloudflare's paid plan. When it is paid, run the load test again. The fix for the lost approval is on staging already.
 2. Before a real shop's books go in: enable R2, make the keys of the nightly copy and keep the private one in two places. Making, locking and opening the copy is built (`docs/restore-drill.md`); the nightly job isn't.
-3. Turn `ledger-desk-dev` off and on again by the runbook (Domains, `workers.dev`, Disable), and write down the minutes.
+3. Done on 2027-01-02: `ledger-desk-dev` turned off and on by the runbook, my co-founder pressing the switches (`incident-drill.md`). Cloudflare's saved logs are on for the dev copy since the same day. Left: turn it off and on once with my own hands.
 4. Let a friend follow only the runbook (15 minutes), and record Defence 5.
 5. Practice, grades, reflection, commit, tag `step-35-done`, push.
