@@ -1,6 +1,6 @@
 # Pilots
 
-**There are no pilots yet (2027-01-01).** Three owners have been asked and none has signed or paid (`step-26-first-users/NOTES.md`). This folder is empty on purpose. Nothing goes in it that didn't happen.
+**There are no pilots yet (2027-01-01).** Three owners have been asked and none has signed or paid (`step-26-first-users/NOTES.md`). `iteration-log.md` is an empty form. Nothing goes in this folder that didn't happen.
 
 | File | What it will hold | Who writes it |
 | --- | --- | --- |
