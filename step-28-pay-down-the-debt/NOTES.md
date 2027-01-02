@@ -2,7 +2,7 @@ Done when: the audit names each weakness with its file and its effect at ten tim
 
 # Step 28 notes: Pay Down the Debt
 
-**Written by my co-founder on 2026-12-23, waiting for my review.** Updated by my co-founder on 2027-01-01.
+**Written by my co-founder on 2026-12-23. I tagged it on 2027-01-01.** I accepted its grades and decided to tag it; I haven't said that I reviewed every line. Updated by my co-founder on 2027-01-01.
 
 ## What was built
 
@@ -62,7 +62,9 @@ Started 2027-01-01, question by question in the chat, answered by me before seei
 | 9 | A | D (Domain 4) |
 | 10 | B | B |
 
-Practice: 4 of 10 (first try; Domain 4 five times, Domain 1 once)
+Practice: 4 of 10 (first try)
+
+Missed: Domain 4 (five), Domain 1 (one)
 
 I answered question 10 later the same day, after my own recheck; my co-founder had not told me its answer. I say I tapped A by mistake.
 

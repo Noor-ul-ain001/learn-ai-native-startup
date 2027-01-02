@@ -2,7 +2,7 @@ Done when: every flow in `venture/product/docs/personal-data-flows.md` has an ac
 
 # Step 31 notes: Keep Personal Data in Its Place
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence above, waiting for my review. My privacy decisions were made on 2027-01-01. The filter, the module and the canary suite were written on 2026-12-23. The flows table and `privacy-check` were added on 2026-12-31.
+**Status: I tagged this step on 2027-01-01, with parts of it still open,** named below. Drafted by my co-founder on 2026-12-31, including the "Done when" sentence above. I decided to tag it; I haven't said that I reviewed every line. My privacy decisions were made on 2027-01-01. The filter, the module and the canary suite were written on 2026-12-23. The flows table and `privacy-check` were added on 2026-12-31.
 
 ## What is ready
 

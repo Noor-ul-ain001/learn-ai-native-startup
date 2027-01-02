@@ -2,7 +2,7 @@ Done when: every worker has a contract that code enforces; models are chosen by 
 
 # Step 29 notes: The Worker Platform
 
-**Written by my co-founder on 2026-12-23, waiting for my review.** Updated on 2027-01-02.
+**Written by my co-founder on 2026-12-23. I tagged it on 2027-01-02.** I accepted its grades and decided to tag it; I haven't said that I reviewed every line. Updated on 2027-01-02.
 
 **Status: I decided on 2027-01-02 to tag this step with parts of it open.** Not done yet:
 

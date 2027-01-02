@@ -2,7 +2,7 @@ Done when: the plugin installs and does nothing without a paid shop's sign-in, e
 
 # Step 40 notes: Plugins and the Directories
 
-Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence. I tagged it on 2027-01-02, with parts still open, named below. I accepted its grades and decided to tag it; I haven't said that I reviewed every line.
 
 ## What is ready
 
@@ -16,7 +16,7 @@ Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, wait
 - **Found on the way:** my Claude account already has the Ledger Desk connector. With it on, the plugin's own connector wasn't in the list, and the command answered through the old one (a made-up shop, December empty). So the first try proved nothing about the plugin; it was repeated with the account's connectors off.
 - Both directories' rules were read on 2027-01-02 by my co-founder, with a draft listing (`venture/docs/listing/README.md`). Nothing can be submitted yet: no production address, no published privacy policy.
 - **ChatGPT's rules let plugins sell physical goods only.** Payment for a close stays outside ChatGPT.
-- No owner in my interviews mentioned using Claude or ChatGPT.
+- **No submission, and the reason:** no owner in my interviews mentioned using Claude or ChatGPT, and the plugin is built and tested. I haven't asked them directly yet; N03 is the first I will ask. If a paying owner uses one of these apps, I submit.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** submit to no directory now.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): no directory now.
 

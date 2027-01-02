@@ -2,7 +2,7 @@ Done when: every store is listed with what keeps shops apart; a test attacks eac
 
 # Step 30 notes: Tenant Walls and Deletion
 
-**Written by my co-founder on 2026-12-23, waiting for my review.** Run on a local Postgres with made-up shops. Nothing was deleted from Neon.
+**Written by my co-founder on 2026-12-23. I tagged it on 2027-01-01.** I accepted its grades and decided to tag it; I haven't said that I reviewed every line. Run on a local Postgres with made-up shops. Nothing was deleted from Neon.
 
 ## What was built
 

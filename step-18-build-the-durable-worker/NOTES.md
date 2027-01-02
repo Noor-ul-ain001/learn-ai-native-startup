@@ -88,7 +88,9 @@ Graded from the step's files and my runs on 2026-12-22: `npm test` (120 passed i
 
 ## Practice questions
 
-Practice: 10 correct out of 11 (step 18), answered on my own without AI before opening the answers, as I told my co-founder on 2026-12-22.
+Practice: 10 of 11
+
+Answered on my own without AI before opening the answers, as I told my co-founder on 2026-12-22.
 
 Missed: one question; its domain: _to fill in myself_.
 

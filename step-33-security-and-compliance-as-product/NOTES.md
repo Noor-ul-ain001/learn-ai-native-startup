@@ -2,7 +2,7 @@ Done when: the product is mapped to one named framework with honest gaps, owners
 
 # Step 33 notes: Security and Compliance as Product Work
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+**Status: I tagged this step on 2027-01-01, with parts of it still open.** They are under "What isn't" below. Drafted by my co-founder on 2026-12-31, including the "Done when" sentence. I accepted its grades and decided to tag it; I haven't said that I reviewed every line.
 
 ## What is ready
 

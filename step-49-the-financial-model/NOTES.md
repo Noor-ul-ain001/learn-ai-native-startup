@@ -2,7 +2,7 @@ Done when: the twelve-month model is tested, each guess is marked, and I decided
 
 # Step 49 notes: The Financial Model
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+**Status: I tagged this step on 2027-01-02, with parts of it still open.** They are under "What isn't" below. Drafted by my co-founder on 2026-12-31, including the "Done when" sentence. I accepted its grades and decided to tag it; I haven't said that I reviewed every line.
 
 ## What is ready
 

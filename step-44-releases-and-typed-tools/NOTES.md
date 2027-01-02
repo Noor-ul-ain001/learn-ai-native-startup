@@ -2,7 +2,7 @@ Done when: a new release goes to one page in ten first and comes back by itself 
 
 # Step 44 notes: Releases and Typed Tools
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+**Status: I tagged this step on 2027-01-02, with parts of it still open.** They are under "What isn't" below. Drafted by my co-founder on 2026-12-31, including the "Done when" sentence. I accepted its grades and decided to tag it; I haven't said that I reviewed every line.
 
 ## What is ready
 
