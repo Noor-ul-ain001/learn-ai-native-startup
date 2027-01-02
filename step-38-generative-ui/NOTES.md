@@ -11,9 +11,9 @@ Done when: an owner asks for a picture of the month in Claude and ChatGPT, sees 
 
 ## What isn't, and what we found
 
-- 18 of 19 answered right on the free model, 2026-12-31. The 20th request got no answer from the free service, so the set isn't finished.
+- 18 of 19 answered right on the free model, 2026-12-31. The 20th request got no answer from the free service that day. **On 2027-01-02 it was answered: 19 of 20 right.** The one miss is question 10, where the model listed the open days in words and drew no screen. All 20 were asked without the long-work tools (see step 34), so the set is asked once more before the score counts.
 - Seen in ChatGPT on 2027-01-01 (`chatgpt.png`), on a made-up shop: the screen opened and the text answer came with it. That shop had no confirmed entries in November or December, so it showed Rs 0; a screen with figures hasn't been seen in an app yet. Not seen in Claude.
-- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** before a real shop, screens at least 19 of 20. Today is 18 of 19, with one unanswered, so the target is not met.
+- **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** before a real shop, screens at least 19 of 20. On 2027-01-01 it was 18 of 19, with one unanswered. 19 of 20 on 2027-01-02 reaches it, if the next recording agrees.
 
 ## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
 

@@ -45,3 +45,24 @@ jobs:
       - run: npm ci
       - run: npm run build:screens
       - run: ${{ matrix.run }}
+  # Step 34: a malformed rule, or one changed without the founder's build, stops here. Nothing is published.
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    name: approved rules (ksor build)
+    defaults:
+      run:
+        working-directory: venture/ksor
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # ksor build compares each approved rule with its history
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The product's rules must match the last build the founder made, then a new build must pass too.
+      - run: node ../product/scripts/admit-ksor-rules.mjs --check
+      - run: npm ci --ignore-scripts --workspaces=false
+      - run: npx --no-install ksor build
+      - run: node ../product/scripts/admit-ksor-rules.mjs --check

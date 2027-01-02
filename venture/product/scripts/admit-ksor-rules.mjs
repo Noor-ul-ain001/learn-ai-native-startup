@@ -2,6 +2,7 @@
 // list the worker loads (src/ksor/admitted-rules.json). Only documents with status `stable` that the
 // build admitted to an audience get in; drafts (rules 4, 7 and 14 today) never reach the worker.
 // Run after every `ksor build`: `npm run ksor:rules`. The worker never reads venture/ksor/ at run time.
+// With --check (CI, step 34) it writes nothing and fails when the product's copy isn't what the build admits.
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -36,6 +37,15 @@ const out = {
 	asOf: lock.as_of,
 	rules,
 };
-await writeFile(join(here, "..", "src", "ksor", "admitted-rules.json"), `${JSON.stringify(out, null, "\t")}\n`);
-await writeFile(join(here, "..", "src", "ksor", "admitted-texts.json"), `${JSON.stringify(texts, null, "\t")}\n`);
-console.log(`admitted ${rules.length} rules: ${rules.map((r) => r.order).join(", ")}`);
+const rulesFile = join(here, "..", "src", "ksor", "admitted-rules.json");
+const textsFile = join(here, "..", "src", "ksor", "admitted-texts.json");
+if (process.argv.includes("--check")) {
+	// The build's ID and time change with every build; the rules and their texts must not.
+	const same = async (file, pick, now) => JSON.stringify(pick(JSON.parse(await readFile(file, "utf8")))) === JSON.stringify(now);
+	if (!(await same(rulesFile, (f) => f.rules, rules)) || !(await same(textsFile, (f) => f, texts))) throw new Error("the product's rules aren't what ksor build admits: run `npm run ksor:rules`");
+	console.log(`the product holds the ${rules.length} admitted rules`);
+} else {
+	await writeFile(rulesFile, `${JSON.stringify(out, null, "\t")}\n`);
+	await writeFile(textsFile, `${JSON.stringify(texts, null, "\t")}\n`);
+	console.log(`admitted ${rules.length} rules: ${rules.map((r) => r.order).join(", ")}`);
+}

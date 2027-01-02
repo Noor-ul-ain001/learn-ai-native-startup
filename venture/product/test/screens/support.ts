@@ -3,6 +3,8 @@
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import { buildDayCheck, type RecordedExtraction } from "../../src/extraction.ts";
 import { resolveMcpTenant } from "../../src/mcp/caller.ts";
+import { memoryEventFeed } from "../../src/mcp/events.ts";
+import type { LongWork } from "../../src/mcp/long-work.ts";
 import { buildMcpServer } from "../../src/mcp/server.ts";
 import { memoryDrafts, type OpenDrafts } from "../../src/screens/drafts.ts";
 import { asAgent } from "../../src/tenant.ts";
@@ -41,9 +43,15 @@ export async function seedPage(t: TwoCompanies, company: "A" | "B" = "A", extrac
 	if (saved.status !== "COMMITTED") throw new Error(`check: ${saved.status}`);
 }
 
-export async function openClient(t: TwoCompanies, who: Person, drafts: OpenDrafts = memoryDrafts()) {
+/** Long work that starts nothing: it only makes the server offer the tools the deployed one offers. */
+const idleWork = (): LongWork => ({ start: async () => ({ created: false }), records: async () => [], feed: memoryEventFeed() });
+
+/** Every tool a chat app gets from the deployed connector, long work included. For anything that measures tool choice. */
+export const openFullClient = (t: TwoCompanies, who: Person) => openClient(t, who, memoryDrafts(), { work: idleWork(), stateSecret: `${crypto.randomUUID()}${crypto.randomUUID()}` });
+
+export async function openClient(t: TwoCompanies, who: Person, drafts: OpenDrafts = memoryDrafts(), longWork: { work?: LongWork; stateSecret?: string } = {}) {
 	const tenant = await resolveMcpTenant(t.auth, { sub: who.userId });
-	const server = buildMcpServer(tenant, { door: t.door, usage: t.usage, now: () => t.clock.now, log: () => undefined, drafts, baseUrl: BASE });
+	const server = buildMcpServer(tenant, { door: t.door, usage: t.usage, now: () => t.clock.now, log: () => undefined, drafts, baseUrl: BASE, ...longWork });
 	const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
 	await server.connect(serverSide);
 	const client = new Client({ name: "test-host", version: "1.0.0" });

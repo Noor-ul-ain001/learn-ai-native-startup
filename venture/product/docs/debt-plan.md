@@ -14,7 +14,7 @@ Sorted by me on 2027-01-01: D10, D13, D15 and D16 before a shop comes into the a
 
 1. **Correctness (done):** D1 to D8, each with a test.
 2. **Load:** photo reading moved to a queue (D9, done). Connections are shared through Neon's pooler (D10, done). Still open: the load test of step 35.
-3. **Tidy:** remove the learning workers (D12), tool choice recorded again with the newer tools (D13, 2027-01-01): 42 of 48, still open because of `start_close`.
+3. **Tidy:** remove the learning workers (D12), tool choice recorded again (D13). The 42 of 48 of 2027-01-01 left out the long-work tools by mistake; on 2027-01-02, with them, 36 of 38, and 10 questions still to ask.
 
 ## CI
 

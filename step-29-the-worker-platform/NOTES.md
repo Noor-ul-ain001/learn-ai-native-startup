@@ -39,6 +39,10 @@ Passed on 2026-12-23 (as part of 160 tests in 21 files, then again in a 37-test 
 | Safety | 8/10 | No model may read a real page, and a test holds that. A key never approves and never leaves its shop. |
 | Clarity | 7/10 | The policy names the file behind each rule. AI Gateway is built for dev and still switched off. |
 
+## What I would do differently
+
+Limit ka hisaab pehle: main pehle calls ginungi, phir trial shuru karungi. (My own choice, 2027-01-02, from four points my co-founder listed. The count: 30 pages for 2 models is 60 calls, and the free limit is about 50 a day.)
+
 ## Practice
 
 Practice: 11 of 11 (no misses)
@@ -47,10 +51,14 @@ Done by me on the academy's practice page on 2027-01-01, with the questions rene
 
 ## Reflection
 
-Mine to write.
+My own answers, given in chat on 2027-01-02; my co-founder asked the questions and tidied the wording.
+
+- **What I learned:** pass marks pehle rakhna, kyunke agar 27 ki line pehle se na likhi hoti to main 22 par bhi kehti: "22 bhi theek hai, chal jayega."
+- **What was hard, and how I got past it:** model ka trial ruk gaya, kyunke free limit khatam ho gayi thi. Yeh abhi hal nahi hua: maine limit khulne ka intezar kiya.
+- **What I will learn next on my own:** paid model ka kharcha: ek page parhne ki qeemat khud nikalungi.
 
 ## What only I can do
 
 - Choose a model for real pages (`venture/docs/model-trial.md`), and set the token for AI Gateway.
 - The standalone worker keeps its rows in memory, like its books.
-- Reflection, commit, tag `step-29-done`, push.
+- Commit, tag `step-29-done`, push.
