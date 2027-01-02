@@ -5,7 +5,6 @@ Done when: an owner asks for a picture of the month in Claude and ChatGPT, sees 
 **Status: not tagged yet.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence. Still open:
 
 - **The 20 requests once more**, now with all the tools offered. The free calls come back on 2027-01-03.
-- **The main decision, the grades and the reflection:** mine.
 
 ## What is ready
 
@@ -20,16 +19,16 @@ Done when: an owner asks for a picture of the month in Claude and ChatGPT, sees 
 - **The same in words** (`text.png`), asked next in the same chat. Claude said it used the figures it had already read. Screens weren't switched off in the app itself.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** before a real shop, screens at least 19 of 20. On 2027-01-01 it was 18 of 19, with one unanswered. 19 of 20 on 2027-01-02 reaches it, if the next recording agrees.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 7/10 | 18 of 19 screens right and no number from the model. |
-| Completeness | 5/10 | One question unanswered; at the time of grading, seen in ChatGPT only, with an empty shop. Seen in Claude with figures since then. |
+| Correctness | 7/10 | 19 of 20 requests right and no number from the model, but they were asked without the long-work tools, so they are asked once more. |
+| Completeness | 6/10 | Seen in Claude with figures and in words; in ChatGPT only with an empty shop. Raised from 5 after the Claude pictures. |
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: look at a screen in a real app before building more parts.
+Proposed by my co-founder, agreed by me on 2027-01-02: look at a screen in a real app before building more parts.
 
 ## Practice
 
@@ -40,8 +39,10 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 ## What only I can do
 
 1. Read the misses and review the target.
-2. Main decision in the decision log, grades, reflection, commit, tag `step-38-done`, push.
+2. Commit, tag `step-38-done`, push.
 
 ## Reflection
 
-Mine to write.
+- **What I learned:** har sawal par screen nahi, kyunke chhota jawab jaldi chahiye hota hai.
+- **What was hard and how I got past it:** yaad nahi. (From my co-founder's record, not my words: the connector joined an empty made-up shop instead of the demo shop, and I had made-up December books put into that one.)
+- **What I will learn next on my own:** screen dukaandar ko samajh aati hai ya nahi. Pehla qadam: kal (2027-01-03) dono tasveerein N03 ko dikhaungi, dekhungi kaunsi pehle samajh aati hai.
