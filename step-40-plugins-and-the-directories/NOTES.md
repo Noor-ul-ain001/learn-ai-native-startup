@@ -2,7 +2,7 @@ Done when: the plugin installs and does nothing without a paid shop's sign-in, e
 
 # Step 40 notes: Plugins and the Directories
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
 
 ## What is ready
 
@@ -12,7 +12,8 @@ Done when: the plugin installs and does nothing without a paid shop's sign-in, e
 ## What isn't, and what we found
 
 - An unpaid shop is refused new work through the connector, which is all the plugin uses (tested 2026-12-31).
-- The plugin hasn't been installed or run against a live copy.
+- **Run against the live dev copy without a sign-in, 2027-01-02** (by my co-founder, Claude Code 2.1.358, loaded with `--plugin-dir`, not installed from a marketplace): the three commands and two skills load, the connector says it needs a sign-in, and `/ledger-desk:whats-left 2026-12` gives no data and says why. **With a sign-in, the same day:** I made a new made-up shop, typed its password myself and allowed the connector. My co-founder ran the command again: the plugin's own connector answered for December 2026, 31 days still open and 0 entries, which is right for an empty shop. Only this reading command was tried, not `read-page` or `close-month`.
+- **Found on the way:** my Claude account already has the Ledger Desk connector. With it on, the plugin's own connector wasn't in the list, and the command answered through the old one (a made-up shop, December empty). So the first try proved nothing about the plugin; it was repeated with the account's connectors off.
 - Both directories' rules were read on 2027-01-02 by my co-founder, with a draft listing (`venture/docs/listing/README.md`). Nothing can be submitted yet: no production address, no published privacy policy.
 - **ChatGPT's rules let plugins sell physical goods only.** Payment for a close stays outside ChatGPT.
 - No owner in my interviews mentioned using Claude or ChatGPT.
@@ -41,12 +42,12 @@ As I reported it in chat on 2027-01-02: all correct.
 My co-founder drafted these lines from this step's files, and I agreed to them in chat on 2027-01-02.
 
 - **What I learned:** directory mein jane se pehle dekhna chahiye ke owners Claude ya ChatGPT chalate bhi hain ya nahi.
-- **What was hard, and how I got past it:** plugin bana, lekin kisi chalti copy par laga kar nahi dekha. Yeh abhi hal nahi hui.
+- **What was hard, and how I got past it:** plugin bana, lekin kisi chalti copy par laga kar nahi dekha. Yeh abhi hal nahi hui. (Added by my co-founder later on 2027-01-02: it was then run on the dev copy, see above.)
 - **What I will learn next on my own:** kal (2027-01-03) N03 se poochna ke woh ChatGPT chalata hai ya nahi.
 
 ## What only I can do
 
 1. Review the decision not to submit.
-2. Install it on staging with a made-up shop.
+2. Done on 2027-01-02, on the dev copy: run it with a made-up shop.
 3. Before submitting, read the rules again: they change.
 4. Main decision in the decision log, commit, tag `step-40-done`, push.
