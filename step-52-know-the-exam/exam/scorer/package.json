@@ -1,0 +1,25 @@
+{
+  "name": "exam-scorer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Scores my PCSF-F practice answers and draws a timed diagnostic (step 52).",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "score": "node src/cli.ts score",
+    "draw": "node src/cli.ts draw",
+    "score-diagnostic": "node src/cli.ts score-diagnostic"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

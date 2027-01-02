@@ -31,19 +31,19 @@ Built by my co-founder on 2027-01-02 from the [exam guide](../../docs/pcsf-f-exa
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **4.1** The Universal AI Application | 17, 21, 40, 51 | `venture/docs/universal-ai-application.md`. `venture/product/docs/architecture.md` | - | |
-| **4.2** How AI Workers, Skills and MCP Work | 2, 4, 21 | `venture/toolkit/tiny-worker/trace.json`. A skill of mine: `venture/skills/business-or-personal/SKILL.md` | - | |
-| **4.3** Foundation, Architecture and Scope on the Reference Stack | 5, 16, 17, 28, 31 | `venture/docs/foundation-memo.md`. `venture/docs/scope.md` | - | |
-| **4.4** Durable Workers on Pi Durable and Durable Objects | 16, 18 | `venture/product/test/worker/durable-worker.test.ts` | - | |
-| **4.5** Business Processes on Workflows, Queues and Cron Triggers | 19, 42 | `venture/product/test/worker/monthly-close.test.ts`. `venture/product/src/process/outbox.ts` | Cron Triggers don't run on the deployed copy: the free slots are used | |
-| **4.6** The Three Governed Records | 8, 17 to 19, 32, 45 | `venture/product/test/contract/case-file.contract.test.ts`. The door: `venture/product/test/node/door.test.ts`; approved rules: `venture/ksor/knowledge/rules/` | - | |
-| **4.7** Multi-Tenant Data on Neon and Better Auth | 5, 20, 30 | `venture/product/test/tenant/cross-tenant.test.ts`. `venture/product/test/cross-tenant/stores.test.ts`, `venture/product/src/tenant-module.ts` | - | |
-| **4.8** The Product as an MCP Connector | 21 | `venture/product/test/mcp/connector.test.ts`. `venture/product/docs/mcp-tools.md`, `venture/product/test/mcp/oauth-flow.test.ts` | - | |
-| **4.9** MCP Apps and Generative UI | 22, 38 | `venture/product/test/screens/dashboard.test.ts`. `venture/product/docs/screens.md` | The step 38 screen hasn't been tried in a real AI app | |
-| **4.10** Long Work and Confirmations in the Chat | 23 | `venture/product/test/long-work/long-work.test.ts`. `venture/product/docs/long-work.md` | - | |
-| **4.11** Search with pgvector, Skills over MCP and Distribution | 32, 39, 40 | `venture/product/test/search/retrieval.test.ts`. `venture/product/docs/search.md`, `venture/docs/distribution.md`, `venture/plugin/` | The shared skills are drafts, not tried in an AI app | |
-| **4.12** Running Workers as a Platform with AI Gateway | 29, 31 | `venture/product/src/platform/models.ts`. `venture/docs/model-trial.md`, `venture/product/test/platform/control-plane.test.ts` | AI Gateway isn't on yet; the model trial isn't finished | |
-| **4.13** Improving the Worker Safely | 43, 44 | `venture/product/test/learning/learning.test.ts`. `venture/product/docs/learning-rules.md`, `venture/product/docs/typed-tools/` | No real corrections yet | |
+| **4.1** The Universal AI Application | 17, 21, 40, 51 | `venture/docs/universal-ai-application.md`. `venture/product/docs/architecture.md` | - | shaky |
+| **4.2** How AI Workers, Skills and MCP Work | 2, 4, 21 | `venture/toolkit/tiny-worker/trace.json`. A skill of mine: `venture/skills/business-or-personal/SKILL.md` | - | confident |
+| **4.3** Foundation, Architecture and Scope on the Reference Stack | 5, 16, 17, 28, 31 | `venture/docs/foundation-memo.md`. `venture/docs/scope.md` | - | confident |
+| **4.4** Durable Workers on Pi Durable and Durable Objects | 16, 18 | `venture/product/test/worker/durable-worker.test.ts` | - | confident |
+| **4.5** Business Processes on Workflows, Queues and Cron Triggers | 19, 42 | `venture/product/test/worker/monthly-close.test.ts`. `venture/product/src/process/outbox.ts` | Cron Triggers don't run on the deployed copy: the free slots are used | confident |
+| **4.6** The Three Governed Records | 8, 17 to 19, 32, 45 | `venture/product/test/contract/case-file.contract.test.ts`. The door: `venture/product/test/node/door.test.ts`; approved rules: `venture/ksor/knowledge/rules/` | - | confident |
+| **4.7** Multi-Tenant Data on Neon and Better Auth | 5, 20, 30 | `venture/product/test/tenant/cross-tenant.test.ts`. `venture/product/test/cross-tenant/stores.test.ts`, `venture/product/src/tenant-module.ts` | - | confident |
+| **4.8** The Product as an MCP Connector | 21 | `venture/product/test/mcp/connector.test.ts`. `venture/product/docs/mcp-tools.md`, `venture/product/test/mcp/oauth-flow.test.ts` | - | confident |
+| **4.9** MCP Apps and Generative UI | 22, 38 | `venture/product/test/screens/dashboard.test.ts`. `venture/product/docs/screens.md` | The step 38 screen hasn't been tried in a real AI app | confident |
+| **4.10** Long Work and Confirmations in the Chat | 23 | `venture/product/test/long-work/long-work.test.ts`. `venture/product/docs/long-work.md` | - | confident |
+| **4.11** Search with pgvector, Skills over MCP and Distribution | 32, 39, 40 | `venture/product/test/search/retrieval.test.ts`. `venture/product/docs/search.md`, `venture/docs/distribution.md`, `venture/plugin/` | The shared skills are drafts, not tried in an AI app | confident |
+| **4.12** Running Workers as a Platform with AI Gateway | 29, 31 | `venture/product/src/platform/models.ts`. `venture/docs/model-trial.md`, `venture/product/test/platform/control-plane.test.ts` | AI Gateway isn't on yet; the model trial isn't finished | confident |
+| **4.13** Improving the Worker Safely | 43, 44 | `venture/product/test/learning/learning.test.ts`. `venture/product/docs/learning-rules.md`, `venture/product/docs/typed-tools/` | No real corrections yet | shaky |
 | **4.14** Production Readiness and Release Gates | 28, 34, 35 | `venture/product/docs/restore-drill.md`. `venture/product/docs/debt-audit.md`, `venture/product/docs/load-report.md`, `venture/product/docs/service-levels.md` | Steps 34 and 35 are still open | |
 
 ## Domain 5. Trust: Security, Compliance and Honest Evidence (8 questions)
