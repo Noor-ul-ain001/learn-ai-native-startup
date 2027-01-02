@@ -30,4 +30,6 @@ What stop doesn't do:
 | 4 | Nobody can sign in, or `/status` says no | `/status`, then Neon's status page | | If Neon is down, wait. If a release caused it, go back a version | A line in `INCIDENTS` in `src/pages/status-page.ts`, then deploy |
 | 5 | A month didn't close | `close_not_started` or `outbox_not_handled` in the logs | | The owner starts it again. The same month never closes twice | The shops whose month it is |
 
+**If entries were lost or spoiled:** restore into a new branch, never over the live one, within **6 hours**: after that Neon has nothing to go back to (`restore-drill.md`). Write down the time first.
+
 After every incident: what happened, why no test caught it, and the test that now does. No names.

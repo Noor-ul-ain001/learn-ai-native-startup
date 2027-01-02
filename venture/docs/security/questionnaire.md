@@ -15,8 +15,8 @@
 | Can you delete everything on request? | From our database, yes, tried on a test database on 2026-12-23. Backups follow when their window ends | `venture/product/docs/deletion.md` |
 | Is our data used to train AI? | Not by us. **Gap** for the page reader: no model is chosen for real pages, so none are read | `a6-options.md` |
 | Have you had a penetration test? | **Gap.** A review by me, a second AI and one engineer, and 20 AI attacks, all refused | `security-review.md` |
-| Do you have backups, and have you restored one? | Neon keeps history. **Gap:** never restored as a test | `venture/product/docs/restore-drill.md` |
+| Do you have backups, and have you restored one? | Yes, once, on a test copy with made-up shops (2027-01-02): every month came back line for line. **Gap:** history goes back only 6 hours, and production's backup hasn't been tried | `venture/product/docs/restore-drill.md` |
 | How fast do you tell us about a breach? | **Gap.** The lawyer sets it | |
 | Do you hold SOC 2 or ISO 27001? | No | `framework-review.md` |
 
-**Which gaps cost a deal:** (my co-founder, at my request, 2027-01-01; I can change it; a guess, no buyer has said) 1. no model for real pages; 2. retention not confirmed by a lawyer; 3. no time for telling people about a breach; 4. no tested restore; 5. no second sign-in step; 6. direct database access not recorded; 7. no outside penetration test.
+**Which gaps cost a deal:** (my co-founder, at my request, 2027-01-01; I can change it; a guess, no buyer has said) 1. no model for real pages; 2. retention not confirmed by a lawyer; 3. no time for telling people about a breach; 4. backups go back only 6 hours; 5. no second sign-in step; 6. direct database access not recorded; 7. no outside penetration test.

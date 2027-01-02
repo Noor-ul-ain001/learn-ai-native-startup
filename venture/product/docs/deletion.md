@@ -39,4 +39,4 @@ Proposals from `../../docs/data-permission.md`. A lawyer reads them first: rule 
 | Entries and statements | While the shop is a customer, then as the law asks | 6 years while the shop is a customer; 90 days after the copy when it leaves (both 2027-01-01). Nothing removes entries older than 6 years yet |
 | Feedback | 12 months | 12 months (2027-01-01) |
 | Usage | 24 months | 24 months (2027-01-01) |
-| Neon's restore history | The free plan's window | |
+| Neon's restore history | The free plan's window, 6 hours (read 2027-01-02) | |

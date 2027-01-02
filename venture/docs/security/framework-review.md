@@ -14,7 +14,7 @@ The wording of each criterion is summarized, not quoted. I check it against AICP
 | CC4 Checking controls work | CI on every push, `test/cross-tenant/`, the red team of 2026-12-23 | A failing check doesn't stop a merge until I turn that on in GitHub |
 | CC5 Rules in code | `src/roles.ts`, the governed door | None known |
 | CC6 Access | Sign-in with rate limits, one role table, forced row-level security, monthly access review (`src/platform/activity-log.ts`) | Email addresses aren't verified (A3). No second sign-in step |
-| CC7 Watching and incidents | `runbook.md`, service levels, correlation IDs | No alert reaches my phone. No incident drill. No restore drill |
+| CC7 Watching and incidents | `runbook.md`, service levels, correlation IDs | No alert reaches my phone. No incident drill. One restore drill, on `dev` (2027-01-02) |
 | CC8 Changes | Tests before release, `deploy.md` | No staging copy is running yet. No second person reviews |
 | CC9 Suppliers | `subprocessors.md` | The page reader for real pages isn't chosen (A6) |
 
