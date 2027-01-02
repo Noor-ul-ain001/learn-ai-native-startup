@@ -15,28 +15,34 @@ Done when: the twelve-month model is tested, each guess is marked, and I decided
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** pay my own way; don't raise.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): my own money, no investors.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 6/10 | The sums are tested; every input is a guess. |
-| Completeness | 4/10 | It needs 50 paying shops and reaches 28 in a year. |
+| Completeness | 7/10 | All five items of the checklist are written. Build or rent is decided (build). My real starting money isn't in the model. (First proposed as 4, for the wrong reason: 28 shops of the 50 needed is the business's state, not unfinished work.) |
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: put in real minutes and real payments before planning twelve months.
+Proposed by my co-founder, agreed by me on 2027-01-02: put in real minutes and real payments before planning twelve months.
 
 ## Practice
 
-Mine to do.
+Practice: 12 of 12
+
+As I reported it in chat on 2027-01-02: all correct.
 
 ## Reflection
 
-Mine to write.
+My own answers, given in chat on 2027-01-02; my co-founder asked the questions, reminded me of things I had said before, and tidied the wording.
+
+- **What I learned:** model ke mutabiq saal ke aakhir mein 28 dukaanein hongi, aur mere waqt ki qeemat 50 par nikalti hai. Phir bhi main yeh karungi, kyunke mujhe chhota lekin chalney wala kaam chahiye. Dheere dheere barhaungi.
+- **What was hard, and how I got past it:** andaze: model ka har number andaza hai. Yeh abhi tak hal nahi hua.
+- **What I will learn next on my own:** ek dukaan ka mahina band karne mein asal mein kitna waqt lagta hai. Pehla qadam: kal (2027-01-03) N03 ke paas stopwatch se naapungi.
 
 ## What only I can do
 
-1. Say here, before I read the plan, whether I'd raise and why.
-2. Put my real figures in, outside Git.
-3. Review the decision.
-4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-49-done`, push.
+Updated 2027-01-02. I chose not to raise from options my co-founder wrote, not before reading the plan as the step asks.
+
+1. Put my real starting money into the model, outside Git.
+2. Commit, tag `step-49-done`, push.
