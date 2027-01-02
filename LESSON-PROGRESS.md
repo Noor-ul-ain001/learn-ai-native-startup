@@ -3,7 +3,7 @@
 - **Updated:** 2027-01-02
 - **Tagged:** 0-5, 7-14, 16-23, 25, 28, 30-33. **Not tagged:** 6, 15, 24, 26, 27, 29, 34-54.
 - **Last piece finished:** step 29's reflection, all three lines in the founder's words.
-- **Next task:** ask the 10 questions left (command in step 34's NOTES), then `intents` again. Needs a new day's free calls.
+- **Next task (the founder's order, 2027-01-02: small jobs first, to know the targets sooner):** with a new day's free calls, step 34's last 10 questions, then step 38's 20 (`intents`), then about 20 pages of step 29's trial. The day after: the other 39 pages. Commands: step 34's NOTES and `venture/docs/model-trial.md`.
 - **Shortest to close:** step 29 (model trial unfinished), step 6 (Defence 1), step 15 (Defence 2).
 - **Waits for real people:** the payment test until 2027-01-31 (3 of 10 asked, 0 paid). Steps 26, 27, 36, 41, 46, 48, 50 and 51 depend on it.
 - **Steps 52-54:** not started. Diagnostics and mocks are answered without AI.
