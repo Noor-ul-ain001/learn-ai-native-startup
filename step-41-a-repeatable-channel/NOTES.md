@@ -47,4 +47,8 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 
 ## Reflection
 
-Mine to write.
+**Put together by my co-founder on 2027-01-02, because I didn't remember more that day.** The words are mine, from chat that same day about steps 48 and 51, when I chose from points it had listed. I will write these again after my visit on 2027-01-03.
+
+- **What I learned:** pehle khud jaana, kyunke aamne saamne bharosa banta hai.
+- **What was hard, and how I got past it:** dukaandaron se baat karna. Khud ja kar himmat ki.
+- **What I will learn next on my own:** paise maangna. Pehla qadam: kal (2027-01-03) N03 se shuru.

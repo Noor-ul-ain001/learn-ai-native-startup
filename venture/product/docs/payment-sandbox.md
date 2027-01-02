@@ -1,6 +1,6 @@
 # A test account for payments (step 37)
 
-**Prepared by my co-founder on 2027-01-02. I opened a Safepay sandbox account that day and saw its red test banner. The keys aren't in place yet, and no test payment has been made.** No real money can move in a sandbox.
+**Prepared by my co-founder on 2027-01-02. I opened a Safepay sandbox account that day and saw its red test banner. Its keys can't be reached yet. The same day a test payment went through Paddle's sandbox instead (see the end of this page).** No real money can move in a sandbox.
 
 ## Which company
 
@@ -26,6 +26,8 @@ SAFEPAY_PUBLIC_KEY=
 SAFEPAY_SECRET_KEY=
 ```
 
+**Stopped here on 2027-01-02:** after signing in, the sandbox said "Your account is not active for the dashboard" and offered only the merchant onboarding form, so the keys can't be reached. Safepay's guides don't mention this. Earlier I had seen the red test banner. I have only this one account, so the next step is to ask Safepay's support to activate it.
+
 **Not needed for the sandbox:** an identity card, a bank account or a real card. If the page asks for one, stop and ask.
 
 ## What is built (2027-01-02, by my co-founder)
@@ -49,5 +51,25 @@ Tested with a stand-in for Safepay (`test/platform/payments.test.ts`, 11 tests):
 4. Safepay's signed message needs the dev copy: run `scripts/migrate-platform.ts` (one new column), set three secrets, turn on `SAFEPAY_READY` in `cloudflare.config.ts`, deploy, and add the address under Developers > Endpoints. Each of these needs my yes.
 5. An unpaid owner in Claude or ChatGPT still gets a message without a link.
 6. Nothing tells me about a refund, a wrong amount or a payment we don't know: I must look in Safepay's dashboard. A log line for these needs my yes.
+
+## The test payment, in Paddle's sandbox (2027-01-02)
+
+Run on my computer with `scripts/payment-trial.ts paddle`, the books in the program's memory, nothing deployed. My co-founder typed the cards, which Paddle publishes for tests.
+
+| What was done | What happened |
+| --- | --- |
+| One made-up month approved | PKR 1,000 due, new work not allowed |
+| Paid with the test card that must fail | "This payment was declined by your bank", and the month stayed unpaid |
+| Paid with the working test card | Paddle said paid when our program asked it: PKR 0 due, new work allowed |
+| A second payment for the same month | Refused: `ALREADY_PAID` |
+
+**What it doesn't prove:**
+
+- **Rupees.** Paddle has none, so one US cent stood for one rupee ($10.00 for PKR 1,000). That isn't an exchange rate, and no shop is billed this way.
+- **Safepay.** Nothing here ran against its sandbox.
+- **Signed messages.** Our program asked Paddle for the result; Paddle's own messages to us aren't built.
+- **The running product.** It doesn't use `src/platform/paddle.ts`; only the trial does.
+
+The two Paddle keys are in `.env.paddle`, which Git ignores. Paddle's checkout gave an error for an `example.com` email, so a made-up address in a public test inbox was used.
 
 This doesn't make the step done by itself. A lawyer still reads the terms.
