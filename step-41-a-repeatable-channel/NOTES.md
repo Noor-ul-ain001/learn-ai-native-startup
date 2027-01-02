@@ -2,7 +2,15 @@ Done when: one channel was chosen from my own evidence, three experiments ran wi
 
 # Step 41 notes: A Repeatable Channel
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence.
+
+**Status: on 2027-01-02 I decided to submit this step with parts of it open.** Not done yet:
+
+- **No experiment has run.** The step asks for three.
+- **No paying shop,** so the cost of winning one isn't known.
+- **I chose the channel after reading my co-founder's table;** the step asks for the choice first.
+
+When these are closed, the new tag will be `step-41-done-v2`.
 
 ## What is ready
 

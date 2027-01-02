@@ -2,7 +2,15 @@ Done when: an approved month is charged once in a test account, an unpaid shop c
 
 # Step 37 notes: Get Paid
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence.
+
+**Status: on 2027-01-02 I decided to submit this step with parts of it open.** Not done yet:
+
+- **No test payment has been made.** The code is tested with a stand-in only, because the Safepay test keys aren't in place.
+- **No lawyer has read the terms.**
+- **The paid check is off** on the dev copy, and there is no production copy.
+
+When these are closed, the new tag will be `step-37-done-v2`.
 
 ## What is ready
 

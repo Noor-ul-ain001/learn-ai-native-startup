@@ -2,7 +2,15 @@ Done when: twenty real hard cases pass, I can say with evidence whether owners w
 
 # Step 45 notes: Your Moat
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence.
+
+**Status: on 2027-01-02 I decided to submit this step with parts of it open.** Not done yet:
+
+- **No owner or expert has seen the hard cases.** They were written from the rules.
+- **No outside accounts system is connected,** not even in a test account. The step asks for one.
+- **No shop has stayed or left,** so the moat is my own scoring.
+
+When these are closed, the new tag will be `step-45-done-v2`.
 
 ## What is ready
 

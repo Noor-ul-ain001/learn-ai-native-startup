@@ -2,7 +2,15 @@ Done when: each shop's month shows what it earned and cost from tested code, the
 
 # Step 36 notes: Know Your Numbers
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence.
+
+**Status: on 2027-01-02 I decided to submit this step with parts of it open.** Not done yet:
+
+- **No shop has paid,** so every number is assumed. What it costs to win a shop, and what a shop is worth, can't be worked out.
+- **No paid bill** to check the statement against.
+- **No pilot is running,** so no month of usage is being collected.
+
+When these are closed, the new tag will be `step-36-done-v2`.
 
 ## What is ready
 

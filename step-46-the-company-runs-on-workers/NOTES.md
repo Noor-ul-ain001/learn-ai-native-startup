@@ -2,7 +2,15 @@ Done when: two of our own jobs run on workers with limits I approved, I was away
 
 # Step 46 notes: The Company Runs on Workers
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence.
+
+**Status: on 2027-01-02 I decided to submit this step with parts of it open.** Not done yet:
+
+- **No week away** has been taken or booked.
+- **The two internal workers don't run on a schedule,** because I haven't approved their contracts.
+- **No shop uses the product,** so nothing would be tested by my being away.
+
+When these are closed, the new tag will be `step-46-done-v2`.
 
 ## What is ready
 

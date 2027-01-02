@@ -2,7 +2,14 @@ Done when: a shop's approved way of working reaches its own AI app and nobody el
 
 # Step 39 notes: Skills over MCP
 
-**This step is not done.** Drafted by my co-founder on 2026-12-31, including the "Done when" sentence, waiting for my review.
+Drafted by my co-founder on 2026-12-31, including the "Done when" sentence.
+
+**Status: I decided on 2027-01-02 to tag this step with parts of it open.** Not done yet:
+
+- **No skill is approved,** so nothing is offered to any shop. I decide after I have seen a real register.
+- **No AI app has been tried,** so there is no `skills.png`.
+
+When these are closed, the new tag will be `step-39-done-v2`.
 
 ## What is ready
 

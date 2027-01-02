@@ -2,7 +2,16 @@ Done when: every worker has a contract that code enforces; models are chosen by 
 
 # Step 29 notes: The Worker Platform
 
-**Written by my co-founder on 2026-12-23, waiting for my review.** Updated on 2027-01-01: the model trial has started and isn't finished, and AI Gateway is built for the dev copy and switched off until its token is set.
+**Written by my co-founder on 2026-12-23, waiting for my review.** Updated on 2027-01-02.
+
+**Status: I decided on 2027-01-02 to tag this step with parts of it open.** Not done yet:
+
+- **The model trial:** 1 of 60 page reads is done, so there is no result and I haven't chosen a model. The free limit is 50 calls a day.
+- **AI Gateway:** built for the dev copy and switched off, because its token isn't set.
+- **The routing report** has only seen made-up rows.
+- **The standalone worker** keeps its rows in memory.
+
+When these are closed, the new tag will be `step-29-done-v2`.
 
 ## What was built
 
