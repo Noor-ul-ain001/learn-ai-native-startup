@@ -11,7 +11,8 @@ Done when: an approved month is charged once in a test account, an unpaid shop c
 
 ## What isn't, and what we found
 
-- **No payment company is connected**, not even a test account, so an unpaid owner sees a message with no link. Tested through the connector on 2026-12-31: new work waits, reading goes on. Starting a close used to give the wrong reason ("turn it on in the settings"); it now says a payment is needed.
+- **Since 2027-01-02:** I opened a Safepay test account. My co-founder built the payment link and the handling of Safepay's signed message, tested with a stand-in only. No test payment has been made yet (`venture/product/docs/payment-sandbox.md`).
+- **No payment company is connected** (until the keys are in place), so an unpaid owner sees a message with no link. Tested through the connector on 2026-12-31: new work waits, reading goes on. Starting a close used to give the wrong reason ("turn it on in the settings"); it now says a payment is needed.
 - The code gave the first month free, against the contract, and stopped new work on the day of the first paid charge, with no days of grace. Both fixed test-first on 2027-01-01. A charge in dispute no longer stops a shop that hasn't paid yet. Deployed to the dev copy the same day; the paid check is still off.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** no free month, nothing to pay if the month isn't closed and approved, 14 days to pay from the charge, no page limit in the test.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): no free month, pay only for a closed and approved month, 14 days. The missing page limit is still not reviewed.
@@ -36,7 +37,7 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 ## What only I can do
 
 1. Review those four choices.
-2. Open a test account with a payment company that works where I am.
+2. Put the two Safepay test keys in `.dev.vars`, and pay once with a test card.
 3. Send the terms to a lawyer.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-37-done`, push.
 

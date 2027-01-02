@@ -13,6 +13,8 @@ const NAMES: Record<string, string> = { staging: "ledger-desk-staging", prod: "l
 
 // Turn on once the dev copy has its AI_GATEWAY_TOKEN (docs/deploy.md). Until then dev calls OpenRouter directly.
 const GATEWAY_READY = false as boolean;
+// Turn on once the dev copy has its three SAFEPAY_ secrets (docs/payment-sandbox.md). Until then no shop can pay online.
+const SAFEPAY_READY = false as boolean;
 
 export default defineConfig(({ mode }) => {
 	const name = NAMES[mode ?? ""] ?? "ledger-desk-dev";
@@ -61,6 +63,8 @@ export default defineConfig(({ mode }) => {
 			RETENTION_JOB: bindings.text("off"),
 			// Step 37: holds new work back for a shop that hasn't paid. Off until prices are agreed.
 			PAID_CHECK: bindings.text("off"),
+			// Safepay's sandbox, on the dev copy only: src/platform/safepay.ts knows no other address.
+			...(SAFEPAY_READY && name === "ledger-desk-dev" ? { SAFEPAY_PUBLIC_KEY: bindings.secret(), SAFEPAY_SECRET_KEY: bindings.secret(), SAFEPAY_WEBHOOK_SECRET: bindings.secret() } : {}),
 			// Step 47: sign-in through a customer company's own identity provider (src/sso.ts).
 			COMPANY_SIGN_IN: bindings.text("off"),
 			// Step 19: the month-end close (src/process/), its coordinator, and the outbox queue.

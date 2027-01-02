@@ -10,6 +10,7 @@ Done when: every flow in `venture/product/docs/personal-data-flows.md` has an ac
 - `venture/product/privacy-filter/`: the open-weight filter as a small service. It runs on my own computer.
 - `venture/product/src/privacy/`: mask, mask and restore, refuse. Its actions are my choices of 2027-01-01.
 - `venture/product/docs/privacy-filter-eval.md`: measured on 120 made-up texts. **The filter hid 25 of 64 names.** I chose no score: no flow asks the filter today.
+- Added 2027-01-02 by my co-founder: two extra layers for names (the shop's list, and the words around a name). With the filter they hid **54 of 65 names on 100 held-out made-up texts**; the filter alone hid 20. 11 names still got through, and no flow uses them.
 - `venture/toolkit/privacy-check/`: lists phones, emails, CNICs and account numbers in files I'm about to commit. It doesn't find names.
 
 ## Where I expected the filter to fail (2027-01-01)

@@ -3,7 +3,7 @@ import { neonLearning, type Learning } from "../learning/store.ts";
 import type { Search } from "../search/index.ts";
 import { neonActivityLog, type ActivityLog } from "./activity-log.ts";
 import { neonApiKeys, type ApiKeys } from "./api-keys.ts";
-import { neonBilling, paidCrew, type Billing } from "./billing.ts";
+import { neonBilling, paidCrew, type Billing, type PayPage } from "./billing.ts";
 import { neonLimits, type Limits } from "./limits.ts";
 import { neonSkills, type CompanySkills } from "./skills.ts";
 import type { TenantDb } from "./tenant-db.ts";
@@ -17,6 +17,8 @@ export interface Platform {
 	readonly webhooks: Webhooks;
 	readonly activity: ActivityLog;
 	readonly billing: Billing;
+	/** Where an owner pays (step 37). Absent until the processor's keys are set. */
+	readonly payPage?: PayPage;
 	readonly skills: CompanySkills;
 	readonly learning: Learning;
 	/** Absent until an embedding model is set up. */
@@ -24,6 +26,7 @@ export interface Platform {
 }
 export interface PlatformOptions {
 	readonly search?: Search;
+	readonly payPage?: PayPage;
 	/** Holds new work back for a shop that hasn't paid (step 37). Off until the founder has agreed prices. */
 	readonly paidCheck?: () => number;
 }
@@ -40,6 +43,7 @@ export function neonPlatform(db: TenantDb, webhookRoot: string, options: Platfor
 		skills: neonSkills(db),
 		learning: neonLearning(db),
 		...(options.search ? { search: options.search } : {}),
+		...(options.payPage ? { payPage: options.payPage } : {}),
 	};
 }
 

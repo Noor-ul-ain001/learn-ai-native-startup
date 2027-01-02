@@ -64,3 +64,21 @@ About 4.0 seconds for each text, 7.3 seconds to load and 1.7 GB of memory, on my
 - 120 texts from 30 templates, written by my co-founder and not taken from real pages. Small groups, such as four addresses, say little.
 - The worker's accuracy with and without masking is not measured, because no model turn goes through the filter yet.
 - A photo can't be checked by a text filter.
+
+## Two extra layers for names (2027-01-02, by my co-founder; no flow uses them)
+
+`src/privacy/names.ts` adds the shop's own customer list and the words around a name ("bhai", "ne", "ko"). Measured on 100 **held-out** made-up texts, written before the code:
+
+| Layer | Names hidden | On the shop's list | New customers | Wrong marks |
+| --- | --- | --- | --- | --- |
+| The filter alone | 20 of 65 (31%) | 13 of 43 | 7 of 22 | 3 |
+| List and words, without the filter | 47 of 65 (72%) | 40 of 43 | 7 of 22 | 5 |
+| All three | **54 of 65 (83%)** | 41 of 43 | 13 of 22 | 8 |
+
+- **11 of 65 names still got through**, 9 of them new customers. This is a help, not anonymization.
+- On the first 120 texts the same layers hid 64 of 64. That number doesn't count: the words were written from those texts.
+- My co-founder wrote both the texts and the code, and no real page was used, so real writing may do worse.
+- "Noor" was marked where it wasn't a customer's name.
+- The closed flows stay closed. Opening one is my decision, and I haven't made it.
+
+Full table: `evals/privacy/names-report.md`.

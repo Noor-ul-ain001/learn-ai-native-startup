@@ -160,6 +160,25 @@ export default {
 			return stub.fetch(new Request("https://ledger-worker/approvals", { method: "POST", headers: { "content-type": "application/json" }, body }));
 		}
 
+		// Step 37: Safepay's signed message that a payment was made, and the page the owner comes back to.
+		if (url.pathname === "/webhooks/safepay" && request.method === "POST") {
+			const e = env as unknown as Record<string, string | undefined>;
+			const secret = (e.SAFEPAY_WEBHOOK_SECRET ?? "").trim();
+			if (!secret) return Response.json({ error: "not set up" }, { status: 503 });
+			const { safepayMessage } = await import("./platform/safepay.ts");
+			const rt = await processRuntime(env);
+			try {
+				if (!rt.platform) return Response.json({ error: "not set up" }, { status: 503 });
+				return await safepayMessage(request, { secret, publicKey: (e.SAFEPAY_PUBLIC_KEY ?? "").trim(), billing: rt.platform.billing, now: () => Date.now() });
+			} finally {
+				await rt.close();
+			}
+		}
+		if (url.pathname === "/payment" && request.method === "GET") {
+			const { paymentPage } = await import("./pages/payment-page.ts");
+			return paymentPage(url.searchParams.has("cancelled"));
+		}
+
 		// A payments provider's web event for one shop. The shop is the one whose secret signed it.
 		const hook = /^\/webhooks\/payments\/([A-Za-z0-9_-]{1,64})$/.exec(url.pathname);
 		if (hook && request.method === "POST") {

@@ -18,6 +18,7 @@ import type { MembershipSync } from "../auth.ts";
 import { asAgent, type Role, type TenantContext } from "../tenant.ts";
 import { neonPlatform, type Platform } from "../platform/index.ts";
 import { detectorFor, forgetPlaceholders, privacy, type Privacy } from "../privacy/index.ts";
+import { safepay } from "../platform/safepay.ts";
 import { allCharges, weeklyBrief } from "../platform/brief.ts";
 import { removeExpired } from "../platform/retention.ts";
 import { neonSearch, workersAiEmbedder } from "../search/index.ts";
@@ -110,6 +111,7 @@ export async function processRuntime(env: Env): Promise<ProcessRuntime> {
 	const platform = neonPlatform(db, webhookSecret(env), {
 		// Without the Workers AI binding there is no search, and the tool says so.
 		...(e.AI ? { search: neonSearch(db, filter, workersAiEmbedder(e.AI)) } : {}),
+		...(e.SAFEPAY_PUBLIC_KEY?.trim() && e.SAFEPAY_SECRET_KEY?.trim() ? { payPage: safepay({ publicKey: e.SAFEPAY_PUBLIC_KEY.trim(), secretKey: e.SAFEPAY_SECRET_KEY.trim() }) } : {}),
 		...(e.PAID_CHECK === "on" ? { paidCheck: () => Date.now() } : {}),
 	});
 	const count = settledToUsage(usage, () => Date.now());

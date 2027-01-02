@@ -19,3 +19,7 @@ PHONE_HASH_SECRET=
 # Step 29: AI Gateway, for the dev copy's made-up pages only. Leave the address empty to call OpenRouter directly.
 AI_GATEWAY_URL=
 AI_GATEWAY_TOKEN=
+# Step 37: Safepay's sandbox (sandbox.api.getsafepay.com, Developers > API). Never the keys of a real account.
+SAFEPAY_PUBLIC_KEY=
+SAFEPAY_SECRET_KEY=
+SAFEPAY_WEBHOOK_SECRET=

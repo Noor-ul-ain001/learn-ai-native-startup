@@ -5,8 +5,8 @@ export async function sha256Hex(text: string): Promise<string> {
 	return hex(new Uint8Array(digest));
 }
 
-export async function hmacHex(secret: string, text: string): Promise<string> {
-	const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+export async function hmacHex(secret: string, text: string, hash: "SHA-256" | "SHA-512" = "SHA-256"): Promise<string> {
+	const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash }, false, ["sign"]);
 	return hex(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text))));
 }
 

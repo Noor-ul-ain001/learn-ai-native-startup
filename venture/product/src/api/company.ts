@@ -54,6 +54,16 @@ export async function handleCompany(request: Request, path: string, tenant: Reso
 	if ((m = on("POST", `/access-reviews/${MONTH}`))) return (await p.activity.confirmReview(companyId, m[1]!, userId, now)) ? done("access_review_confirmed", m[1]!, { confirmed: true }) : notFound();
 
 	if (on("GET", "/billing")) return json(await p.billing.invoice(companyId));
+	if ((m = on("POST", `/billing/${MONTH}/pay`))) {
+		if (!p.payPage) return json({ code: "PAYING_NOT_SET_UP", error: "paying online is not set up here yet" }, 501);
+		const origin = new URL(request.url).origin;
+		const link = await p.billing.payLink(companyId, m[1]!, p.payPage, { paid: `${origin}/payment`, cancelled: `${origin}/payment?cancelled=1` }, now);
+		return "url" in link ? json(link) : link.refused === "NO_CHARGE" ? notFound() : json({ code: link.refused }, 409);
+	}
+	if ((m = on("POST", `/billing/${MONTH}/check`))) {
+		if (!p.payPage) return json({ code: "PAYING_NOT_SET_UP", error: "paying online is not set up here yet" }, 501);
+		return json({ paid: await p.billing.checkPaid(companyId, m[1]!, p.payPage, now) });
+	}
 	if ((m = on("POST", `/billing/${MONTH}/dispute`))) {
 		const input = Dispute.safeParse(body);
 		if (!input.success) return json({ error: "send a reason" }, 400);
