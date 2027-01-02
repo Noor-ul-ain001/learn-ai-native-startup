@@ -66,6 +66,7 @@ Har hisse ke minute alag likhein. Kul 102 minute se upar ho to PKR 1,000 mein nu
 
 - **N02, ab bhi nahi:** hisaab mein kareeb ek ghanta; total na mile to dobara jorna sab se zyada tang karta hai; 1,000 nahi dena chahta kyunke khud kar leta hai; register bahar nahi dega, dukaan par December ban jaye to dekh lega; din nahi diya.
 - **N03, waqt diya magar qeemat tay nahi:** hisaab mein do din; ek dafa page reh jane se total 500 kam; 1,000 zyada, 600-700 de sakta hai; 3 January shaam ko December ka hisaab dekhega, phir January ki baat. 1,000 se kam milna pass mein nahi ginta.
+- **Kya milega (mera faisla, 2027-01-02):** PKR 1,000 mein sirf ek dukaan ka December, teeno ka nahi. Yeh kaam shuru karne se pehle batana hai.
 - **Register:** N03 se baat mein register sath le jane ki haan hui. Yeh upar ke data ke rule ke khilaf hai: register dukaan par rahega.
 - **Saboot kitna pakka hai:** founder ka kehna hai baatein asli hain aur alfaaz badle hue hain, is liye koi jumla owner ka quote nahi. Jo text co-founder ko mila us par roleplay likha tha. Kaun si baat kis dukaan ki hai, yeh co-founder ne bhejne ki tarteeb se samjha. Co-founder ne khud kuch nahi dekha.
 - **Shartein:** founder ke mutabiq N03 paanchon poori karta hai (2027-01-01): 3 dukaanein, udhaar copy mein, koi app nahi, prototype session mein nahi tha, Owner A ke zariye nahi, dost ya rishtedaar nahi.
