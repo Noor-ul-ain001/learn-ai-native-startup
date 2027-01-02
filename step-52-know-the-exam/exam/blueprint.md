@@ -6,26 +6,26 @@ Built by my co-founder on 2027-01-02 from the [exam guide](../../docs/pcsf-f-exa
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **1.1** Working with an AI Teammate Under Human Control | 1, 3, 4 | `CLAUDE.md`, `venture/CLAUDE.md`. The rules my AI works under | - | |
-| **1.2** Directing Code You Did Not Write | 3, 16 to 24 | `venture/toolkit/match-bank-line/SPEC.md`. Spec, failing tests and my review in the same folder | - | |
-| **1.3** Measuring and Costing an AI Worker | 2, 6, 13 | `venture/toolkit/tiny-worker/eval-report.md`. Golden set with held-out cases; the cost model is in `venture/toolkit/cost-model/` | - | |
+| **1.1** Working with an AI Teammate Under Human Control | 1, 3, 4 | `CLAUDE.md`, `venture/CLAUDE.md`. The rules my AI works under | - | confident |
+| **1.2** Directing Code You Did Not Write | 3, 16 to 24 | `venture/toolkit/match-bank-line/SPEC.md`. Spec, failing tests and my review in the same folder | - | shaky |
+| **1.3** Measuring and Costing an AI Worker | 2, 6, 13 | `venture/toolkit/tiny-worker/eval-report.md`. Golden set with held-out cases; the cost model is in `venture/toolkit/cost-model/` | - | confident |
 
 ## Domain 2. Idea Validation and Customer Discovery (12 questions)
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **2.1** Vertical, Beachhead and Business Model | 7 | `venture/docs/vertical-decision.md` | - | |
-| **2.2** The Founding Pair and the Expert's Judgment | 8 | `venture/docs/founders.md`. Rules and who checked them: `venture/ksor/knowledge/rules/`, `venture/docs/review-contract.md` | No human expert has signed the rules | |
-| **2.3** Problem Hypotheses and Markets | 9, 10 | `venture/docs/problem.md`. Competitors and size: `venture/docs/market.md` | - | |
-| **2.4** Customer Discovery and Prototypes | 11, 12, 14 | `venture/evidence/interviews/synthesis-2.md`. Prototype: `venture/evidence/prototype-sessions.md` | The price question wasn't asked in the ten interviews | |
-| **2.5** Gate Decisions from Evidence | 15 | `venture/docs/idea-gate.md` | - | |
+| **2.1** Vertical, Beachhead and Business Model | 7 | `venture/docs/vertical-decision.md` | - | confident |
+| **2.2** The Founding Pair and the Expert's Judgment | 8 | `venture/docs/founders.md`. Rules and who checked them: `venture/ksor/knowledge/rules/`, `venture/docs/review-contract.md` | No human expert has signed the rules | confident |
+| **2.3** Problem Hypotheses and Markets | 9, 10 | `venture/docs/problem.md`. Competitors and size: `venture/docs/market.md` | - | confident |
+| **2.4** Customer Discovery and Prototypes | 11, 12, 14 | `venture/evidence/interviews/synthesis-2.md`. Prototype: `venture/evidence/prototype-sessions.md` | The price question wasn't asked in the ten interviews | shaky |
+| **2.5** Gate Decisions from Evidence | 15 | `venture/docs/idea-gate.md` | - | confident |
 
 ## Domain 3. Market Entry and Defensibility (7 questions)
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **3.1** Market Entry with the PPP Strategy | 7, 41, 45 | `venture/docs/growth-and-platform-risk.md`. Entry choice: `venture/docs/vertical-decision.md` | - | |
-| **3.2** The Moat | 45 | `venture/docs/moat.md`. `venture/docs/integration-audit.md`, `venture/product/test/edge-cases/edge-cases.test.ts` | No outside system is connected. **Step 45 first: I score the five moats myself before I open `moat.md` or `growth-and-platform-risk.md`** | |
+| **3.1** Market Entry with the PPP Strategy | 7, 41, 45 | `venture/docs/growth-and-platform-risk.md`. Entry choice: `venture/docs/vertical-decision.md` | - | shaky |
+| **3.2** The Moat | 45 | `venture/docs/moat.md`. `venture/docs/integration-audit.md`, `venture/product/test/edge-cases/edge-cases.test.ts` | No outside system is connected | confident |
 
 ## Domain 4. Building Universal AI Applications (52 questions)
 

@@ -9,6 +9,10 @@ Done when: twenty real hard cases pass, I can say with evidence whether owners w
 - The hard-line tests (2026-12-23), from the rules and not from owners.
 - Added 2026-12-31: `docs/edge-cases.md`, `integration-audit.md`, `growth-and-platform-risk.md`, `moat.md`.
 
+## My own five-moat scores (2027-01-02, in chat, before I opened `moat.md`)
+
+Niche 1, data 0, workflow 0, distribution 0, choice of model 1. My co-founder explained 0 to 3 and asked one question for each moat; the numbers are mine. An older line below already said that it had given two moats 1 and three 0, without naming them.
+
 ## What isn't, and what we found
 
 - No owner or expert has seen the cases.
@@ -40,7 +44,7 @@ Mine to write.
 
 ## What only I can do
 
-1. Score the five moats here before I open `moat.md`.
+1. Done on 2027-01-02: I scored the five moats before I opened `moat.md`, and chose to work on data first.
 2. Show Owner A the five questions in `edge-cases.md`.
 3. Review the "no" to an outside system. The step asks for one, so its item stays open.
 4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-45-done`, push.
