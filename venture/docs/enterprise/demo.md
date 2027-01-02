@@ -1,8 +1,8 @@
 # Showing it, ten minutes (step 47)
 
-**Draft. A made-up shop only.** The demo shop is emptied and filled with the same made-up books every night, at about 01:30 in Pakistan, by `.github/workflows/demo-shop.yml` (built 2027-01-02, **not switched on yet**). It is on the dev copy.
+**Draft. A made-up shop only.** The demo shop is emptied and filled with the same made-up books every night, at about 01:30 in Pakistan, by `.github/workflows/demo-shop.yml` (switched on 2027-01-02; the first run on GitHub took 80 seconds and the four totals were right). It is on the dev copy.
 
-**Switch it on, once:**
+**How it was switched on:**
 
 1. In `venture/product`: `node --import tsx scripts/create-test-shop.ts https://<dev worker address> --demo`. Keep the password in a password manager; copy the shop's ID it prints.
 2. On GitHub, in the fork's **Settings, Secrets and variables, Actions**: the secret `DEV_DATABASE_URL` (the Neon **dev** branch, never production) and the variable `DEMO_COMPANY_ID`.

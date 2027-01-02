@@ -28,7 +28,9 @@ Proposed by my co-founder, agreed by me on 2027-01-02: put the privacy check in 
 
 ## Practice
 
-Mine to do.
+Practice: 10 of 10
+
+As I reported it in chat on 2027-01-02: all correct.
 
 ## Reflection
 
@@ -42,4 +44,3 @@ My own answers, given in chat on 2027-01-02; my co-founder asked the questions, 
 
 1. Review the limits (`docs/learning-rules.md`): my co-founder kept them at my request. The typed tool is approved.
 2. Check ten accepted pages by hand each month.
-3. Practice, commit, tag `step-44-done`, push.
