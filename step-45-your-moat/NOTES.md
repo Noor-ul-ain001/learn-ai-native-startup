@@ -30,7 +30,9 @@ Proposed by my co-founder, not agreed by me yet: show an owner five cases before
 
 ## Practice
 
-Mine to do.
+Practice: 14 of 14
+
+As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
 ## Reflection
 

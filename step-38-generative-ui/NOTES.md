@@ -28,7 +28,9 @@ Proposed by my co-founder, not agreed by me yet: look at a screen in a real app 
 
 ## Practice
 
-Mine to do.
+Practice: 11 of 11
+
+As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
 ## Reflection
 

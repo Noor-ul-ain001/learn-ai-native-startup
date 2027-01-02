@@ -28,7 +28,9 @@ Proposed by my co-founder, not agreed by me yet: write down which task costs me 
 
 ## Practice
 
-Mine to do.
+Practice: 10 of 10
+
+As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see the scores.
 
 ## Reflection
 
