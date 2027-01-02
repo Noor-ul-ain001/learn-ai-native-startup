@@ -66,27 +66,27 @@ Built by my co-founder on 2027-01-02 from the [exam guide](../../docs/pcsf-f-exa
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
 | **7.1** Pricing per Result and Getting Paid | 13, 37 | `venture/docs/first-price.md`. Paid check: `venture/product/test/platform/unpaid-connector.test.ts` | Nobody has paid yet; the paid check is off | confident |
-| **7.2** Unit Economics | 36 | `venture/docs/unit-economics.md` | **No real data behind it: no customers** | |
-| **7.3** Channels and Go-to-Market | 41, 48 | `venture/evidence/channel/experiment-01.md`. `venture/docs/gtm/segments.md` | The first experiment is written and not run | |
-| **7.4** The Financial Model and the Company Story | 49, 50, 51 | `venture/docs/finance/plan.md`. `venture/docs/finance/raising.md`, `venture/docs/story/memo.md` | The case study is empty: no client | |
+| **7.2** Unit Economics | 36 | `venture/docs/unit-economics.md` | **No real data behind it: no customers** | confident |
+| **7.3** Channels and Go-to-Market | 41, 48 | `venture/evidence/channel/experiment-01.md`. `venture/docs/gtm/segments.md` | The first experiment is written and not run | confident |
+| **7.4** The Financial Model and the Company Story | 49, 50, 51 | `venture/docs/finance/plan.md`. `venture/docs/finance/raising.md`, `venture/docs/story/memo.md` | The case study is empty: no client | shaky |
 
 ## Domain 8. Scaling a Company That Runs Without Its Founder (4 questions)
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **8.1** The Founder Bottleneck and Operations on Workers | 42, 46 | `venture/docs/operations/founder-audit.md`. `venture/docs/operations/internal-workers.md`, `venture/docs/operations/cadence.md` | The week away hasn't happened | |
+| **8.1** The Founder Bottleneck and Operations on Workers | 42, 46 | `venture/docs/operations/founder-audit.md`. `venture/docs/operations/internal-workers.md`, `venture/docs/operations/cadence.md` | The week away hasn't happened | confident |
 
 ## Domain 9. Ambient Workers and Model Independence (20 questions)
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **9.1** Reading the Always-On Market | Part II steps 0, 1, 17 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.2** Keeping Commitments in the Business Record | Part II steps 1, 4, 9 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.3** Standing Duties and Once-Per-Event Triggers | Part II steps 5, 6 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.4** Interrupting Only When It Matters | Part II steps 7, 9 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.5** The Inbox and Approval Bound to a Revision | Part II steps 8, 9, 11 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.6** Surviving Hostile Input, Interruptions and Other Tenants | Part II steps 4, 12, 13 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.7** Switching Providers Without Changing the Worker | Part II steps 3, 15, 19 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.8** Choosing Models on Evidence | Part II steps 3, 16 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.9** Benchmarking and Pricing Honestly | Part II steps 2, 17, 18, 19 | not yet practised | It belongs to Part II, which I haven't started | |
-| **9.10** Giving the Worker Its Own Identity, Browser and Computer | Part II steps 10, 13, 14 | not yet practised | It belongs to Part II, which I haven't started | |
+| **9.1** Reading the Always-On Market | Part II steps 0, 1, 17 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.2** Keeping Commitments in the Business Record | Part II steps 1, 4, 9 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.3** Standing Duties and Once-Per-Event Triggers | Part II steps 5, 6 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.4** Interrupting Only When It Matters | Part II steps 7, 9 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.5** The Inbox and Approval Bound to a Revision | Part II steps 8, 9, 11 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.6** Surviving Hostile Input, Interruptions and Other Tenants | Part II steps 4, 12, 13 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.7** Switching Providers Without Changing the Worker | Part II steps 3, 15, 19 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.8** Choosing Models on Evidence | Part II steps 3, 16 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.9** Benchmarking and Pricing Honestly | Part II steps 2, 17, 18, 19 | not yet practised | It belongs to Part II, which I haven't started | not practised |
+| **9.10** Giving the Worker Its Own Identity, Browser and Computer | Part II steps 10, 13, 14 | not yet practised | It belongs to Part II, which I haven't started | not practised |
