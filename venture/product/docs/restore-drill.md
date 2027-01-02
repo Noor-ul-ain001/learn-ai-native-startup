@@ -19,7 +19,17 @@ How far back can we go? **6 hours** on the free plan (read in the console, Backu
 
 **Built on 2027-01-02, on my laptop only:** making, locking and opening the copy (`scripts/backup.ts`, `scripts/nightly-copy.ts`, 6 tests in `test/platform/backup.test.ts`). Tried on the `dev` branch's made-up shops: 57 tables and 817 rows were copied and locked (295 KB). 43 of the tables, 719 rows, went into an empty local database and read back the same. The other 14 are the sign-in and phone-link tables, which that local database doesn't have, so putting those back is not tried. The test copy and its key were deleted.
 
-**Not built:** the place it is kept, the nightly job and the email.
+**The nightly job is written too (2027-01-02), and it is off.** `.github/workflows/nightly-copy.yml` makes the locked copy at about 01:10 in Pakistan, sends it to R2, reads it back and compares every byte (`scripts/keep-copy.sh`). Tried on my laptop with a stand-in for R2: a good copy is kept, and a cut copy, a refused sign-in, an empty file, a missing file and a missing setting each stop it with an error. It has never run on GitHub or against the real R2.
+
+**To turn it on,** before a real shop's books go in. Steps 1 to 5 are mine, because they make accounts, keys or a bill:
+
+1. Enable R2, and make one private bucket with a rule that deletes files after 30 days.
+2. Make an R2 token that can read and write this one bucket only.
+3. Make the two keys: `node --import tsx scripts/nightly-copy.ts key <new folder outside the repo>`. Keep `copy-PRIVATE.pem` in two safe places.
+4. Make a database sign-in on production that can only read and sees every shop. The copy refuses to start when it can't see them all.
+5. On GitHub, under **Settings > Secrets and variables > Actions**, type the names and values that the top of the workflow file lists. `COPY_BUCKET` goes last: it turns the job on.
+6. Run it once by hand, then once with a wrong bucket name, and see that the email comes.
+7. Open that copy and restore from it.
 
 **When a copy is put back:** it goes only into an empty database, never over live books. Shops deleted after the copy was made must be deleted again (`deletion.md`). Sessions, tokens and API keys are not in the copy, so everyone signs in again and shops make new API keys. Page photos and people's emails are in it, which is why it is locked.
 

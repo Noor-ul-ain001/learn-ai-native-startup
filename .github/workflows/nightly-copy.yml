@@ -1,0 +1,46 @@
+# Step 35: every night, makes a locked copy of every shop's books and keeps it in a private R2 bucket
+# (docs/restore-drill.md). It is off until the variable COPY_BUCKET is set. A night without a good copy
+# goes red, and GitHub emails the founder. GitHub stops a schedule after 60 days without a push.
+#   Variables: COPY_BUCKET; COPY_PUBLIC_KEY (the whole copy-public.pem; it can lock, never open);
+#     COPY_ENDPOINT (https://<account id>.r2.cloudflarestorage.com)
+#   Secrets: COPY_DATABASE_URL (a sign-in that can only read, and sees every shop);
+#     COPY_KEY_ID and COPY_KEY_SECRET (an R2 token for this one bucket)
+name: nightly copy
+on:
+  schedule:
+    - cron: "10 20 * * *" # 01:10 in Pakistan
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nightly-copy
+jobs:
+  copy:
+    if: vars.COPY_BUCKET != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - name: make the locked copy
+        run: |
+          printf '%s\n' "$COPY_PUBLIC_KEY" > "$RUNNER_TEMP/copy-public.pem"
+          node --import tsx scripts/nightly-copy.ts make "$RUNNER_TEMP/copy-public.pem" "$RUNNER_TEMP/books.locked"
+        env:
+          COPY_PUBLIC_KEY: ${{ vars.COPY_PUBLIC_KEY }}
+          DATABASE_URL: ${{ secrets.COPY_DATABASE_URL }}
+      - name: keep it, and read it back
+        run: bash scripts/keep-copy.sh "$RUNNER_TEMP/books.locked"
+        env:
+          COPY_BUCKET: ${{ vars.COPY_BUCKET }}
+          COPY_ENDPOINT: ${{ vars.COPY_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.COPY_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.COPY_KEY_SECRET }}
