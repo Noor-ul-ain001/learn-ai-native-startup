@@ -69,3 +69,9 @@ Recorded in `venture/docs/decision-log.md` on 2026-12-20: first "proceed" with t
 - What I learned: A decision gate should allow a partial result. Being honest about missing evidence was better than pretending everything was complete.
 - What was hard, and how I got past it: It was hard to accept that ten interviews and five prototype sessions were not enough: my stop line was reached, and two reviewers said "proceed" didn't follow from the evidence. I changed my decision to service first instead of defending it.
 - What I will learn next on my own: I want to find out if at least 3 out of 10 new shop owners will pay PKR 1,000 for a closed month, even though free apps and their copy cost nothing. I also want to understand why those who say no refuse.
+
+## Defence 2 video
+
+**My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
+
+**How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-2-step-15.mp4`. It has no answers in it.

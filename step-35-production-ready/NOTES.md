@@ -51,3 +51,9 @@ My own answers, given in chat on 2027-01-02; my co-founder asked the questions, 
 3. Done on 2027-01-02: `ledger-desk-dev` turned off and on by the runbook, my co-founder pressing the switches (`incident-drill.md`). Cloudflare's saved logs are on for the dev copy since the same day. Left: turn it off and on once with my own hands.
 4. Let a friend follow only the runbook (15 minutes), and record Defence 5.
 5. Practice, grades, reflection, commit, tag `step-35-done`, push.
+
+## Defence 5 video
+
+**My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
+
+**How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-5-step-35.mp4`. It has no answers in it.

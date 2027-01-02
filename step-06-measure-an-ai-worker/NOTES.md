@@ -98,3 +98,9 @@ Round 1 graded by Claude on 2026-12-18; the evidence was updated on 2026-12-19 f
 - **What I learned:** A reliable evaluation process needs a fixed set of unseen test cases to measure model performance. Code-based validations are faster and more consistent, while AI judges are useful for checks that require interpretation. Choosing a lower-cost model only makes sense when its accuracy remains acceptable.
 - **What was hard and how I got past it:** Promptfoo evaluations were repeatedly interrupted by queue timeouts. I resolved this by testing models separately with a concurrency of 1 and shifting the category validation to a file-based assertion to avoid undefined-return errors.
 - **What I will learn next on my own:** I want to understand how Promptfoo handles cached results and interrupted evaluations. I also plan to research evaluation dataset sizes and build a test set of at least 50 cases before deciding whether to switch models.
+
+## Defence 1 video
+
+**My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
+
+**How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-1-step-06.mp4`. It has no answers in it.

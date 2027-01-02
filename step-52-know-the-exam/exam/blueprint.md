@@ -44,28 +44,28 @@ Built by my co-founder on 2027-01-02 from the [exam guide](../../docs/pcsf-f-exa
 | **4.11** Search with pgvector, Skills over MCP and Distribution | 32, 39, 40 | `venture/product/test/search/retrieval.test.ts`. `venture/product/docs/search.md`, `venture/docs/distribution.md`, `venture/plugin/` | The shared skills are drafts, not tried in an AI app | confident |
 | **4.12** Running Workers as a Platform with AI Gateway | 29, 31 | `venture/product/src/platform/models.ts`. `venture/docs/model-trial.md`, `venture/product/test/platform/control-plane.test.ts` | AI Gateway isn't on yet; the model trial isn't finished | confident |
 | **4.13** Improving the Worker Safely | 43, 44 | `venture/product/test/learning/learning.test.ts`. `venture/product/docs/learning-rules.md`, `venture/product/docs/typed-tools/` | No real corrections yet | shaky |
-| **4.14** Production Readiness and Release Gates | 28, 34, 35 | `venture/product/docs/restore-drill.md`. `venture/product/docs/debt-audit.md`, `venture/product/docs/load-report.md`, `venture/product/docs/service-levels.md` | Steps 34 and 35 are still open | |
+| **4.14** Production Readiness and Release Gates | 28, 34, 35 | `venture/product/docs/restore-drill.md`. `venture/product/docs/debt-audit.md`, `venture/product/docs/load-report.md`, `venture/product/docs/service-levels.md` | Steps 34 and 35 are still open | confident |
 
 ## Domain 5. Trust: Security, Compliance and Honest Evidence (8 questions)
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **5.1** Security Review and Threats | 24 | `venture/docs/security-review.md`. `venture/product/test/security/injection.test.ts` | No human has reviewed it | |
-| **5.2** Compliance and Enterprise Readiness | 31, 33, 47 | `venture/docs/security/framework-review.md`. `venture/docs/security/subprocessors.md`, `venture/docs/enterprise/gap-analysis.md` | - | |
-| **5.3** Real People, Privacy and Honest Evidence | 11, 12, 26, 31, 50 | `venture/docs/discovery/consent.md`. `venture/product/docs/privacy-filter-eval.md`, `venture/product/test/privacy/privacy.test.ts` | - | |
+| **5.1** Security Review and Threats | 24 | `venture/docs/security-review.md`. `venture/product/test/security/injection.test.ts` | No human has reviewed it | shaky |
+| **5.2** Compliance and Enterprise Readiness | 31, 33, 47 | `venture/docs/security/framework-review.md`. `venture/docs/security/subprocessors.md`, `venture/docs/enterprise/gap-analysis.md` | - | confident |
+| **5.3** Real People, Privacy and Honest Evidence | 11, 12, 26, 31, 50 | `venture/docs/discovery/consent.md`. `venture/product/docs/privacy-filter-eval.md`, `venture/product/test/privacy/privacy.test.ts` | - | confident |
 
 ## Domain 6. Product-Market Fit (6 questions)
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **6.1** Measures Before Launch | 25 | `venture/docs/metrics.md` | - | |
-| **6.2** Pilots and the Product-Market Fit Verdict | 26, 27 | `venture/docs/contract-of-success.md`. `venture/docs/pmf-verdict.md` | **Templates only: no pilot has run, so there is no verdict** | |
+| **6.1** Measures Before Launch | 25 | `venture/docs/metrics.md` | - | confident |
+| **6.2** Pilots and the Product-Market Fit Verdict | 26, 27 | `venture/docs/contract-of-success.md`. `venture/docs/pmf-verdict.md` | **Templates only: no pilot has run, so there is no verdict** | not practised |
 
 ## Domain 7. Unit Economics, Pricing and Growth (9 questions)
 
 | Objective | Steps | Evidence | What the evidence doesn't show | My rating |
 | --- | --- | --- | --- | --- |
-| **7.1** Pricing per Result and Getting Paid | 13, 37 | `venture/docs/first-price.md`. Paid check: `venture/product/test/platform/unpaid-connector.test.ts` | Nobody has paid yet; the paid check is off | |
+| **7.1** Pricing per Result and Getting Paid | 13, 37 | `venture/docs/first-price.md`. Paid check: `venture/product/test/platform/unpaid-connector.test.ts` | Nobody has paid yet; the paid check is off | confident |
 | **7.2** Unit Economics | 36 | `venture/docs/unit-economics.md` | **No real data behind it: no customers** | |
 | **7.3** Channels and Go-to-Market | 41, 48 | `venture/evidence/channel/experiment-01.md`. `venture/docs/gtm/segments.md` | The first experiment is written and not run | |
 | **7.4** The Financial Model and the Company Story | 49, 50, 51 | `venture/docs/finance/plan.md`. `venture/docs/finance/raising.md`, `venture/docs/story/memo.md` | The case study is empty: no client | |

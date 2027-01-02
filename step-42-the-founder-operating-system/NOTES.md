@@ -46,3 +46,9 @@ My own answers, given in chat on 2027-01-02; my co-founder asked the questions, 
 2. Fill the template before the next feature, not after.
 3. Record Defence 6.
 4. After Defence 6: commit, tag `step-42-done`, push.
+
+## Defence 6 video
+
+**My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
+
+**How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-6-step-42.mp4`. It has no answers in it.

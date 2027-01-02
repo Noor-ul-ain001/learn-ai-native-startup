@@ -18,3 +18,9 @@ Done when: `pmf-verdict.md` has a verdict argued from real pilot data against th
 
 Practice: 11 of 11, as I reported it on 2026-12-31. I answered the questions on my own; my co-founder didn't check the answers.
 Missed: none.
+
+## Defence 4 video
+
+**My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
+
+**How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-4-step-27.mp4`. It has no answers in it.

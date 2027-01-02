@@ -54,3 +54,9 @@ My own answers, given in chat on 2027-01-02; my co-founder asked the questions a
 1. Set the day for this week's two new owners.
 2. Record Demo Day (Defence 7).
 3. Commit; after Demo Day, tag `step-51-done`, push.
+
+## Defence 7 video
+
+**My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
+
+**How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-7-step-51.mp4`. It has no answers in it.

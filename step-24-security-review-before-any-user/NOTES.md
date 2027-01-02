@@ -58,3 +58,9 @@ I would do the line-by-line reading before accepting A1–A6 and before the red 
 - Before any real page (not a step-24 blocker now that A6 Option A is recorded): choosing a paid or no-training model for real pages and recording it (A6; the terms are checked in `a6-model-terms.md`, and the free endpoint stays for made-up pages only).
 - Defence 3.
 - Commit, tag `step-24-done`, push.
+
+## Defence 3 video
+
+**My recording:** not made yet (2027-01-02). Its link goes at the top of this file.
+
+**How I prepare:** with a video of the questions, on my computer: `Videos/defence-practice/defence-3-step-24.mp4`. It has no answers in it.
