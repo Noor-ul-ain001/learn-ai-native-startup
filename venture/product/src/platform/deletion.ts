@@ -47,6 +47,8 @@ const n = (r: { rows: Record<string, unknown>[] } | undefined) => Number(r?.rows
 const counted = (table: string, sql: string, params: readonly unknown[]) => ({ table, sql: `with gone as (${sql} returning 1) select count(*)::int as n from gone`, params });
 const eraseCase = (where: string, params: readonly unknown[]) => counted("case_records", `update case_records set summary = '[erased]', data = null, evidence = null, source = jsonb_build_object('kind', source->'kind') where ${where} and summary <> '[erased]'`, params);
 
+const eraseAudit = (companyId: string) => counted("audit", "update audit set body = (body - 'detail' - 'evidence' - 'payloadHash' - 'idempotencyKey') || '{\"erased\": true}'::jsonb where company_id = $1 and not body ? 'erased'", [companyId]);
+
 async function carryOut(run: Atomically, companyId: string, scope: string, requestedBy: string, at: number, work: { table: string; sql: string; params: readonly unknown[] }[], check: Statement & { tables: string[] }): Promise<Erasure> {
 	const erasureId = crypto.randomUUID();
 	const done = await run([{ sql: "select set_config('app.erasure', 'on', true)" }, ...work.map(({ sql, params }) => ({ sql, params }))]);
@@ -72,7 +74,7 @@ export async function deleteCompany(run: Atomically, companyId: string, requeste
 		counted("phone_link_tries", "delete from phone_link_tries where phone_hash in (select phone_hash from phone_links where company_id = $1)", [companyId]),
 		...DELETED_TABLES.map((t) => counted(t, `delete from ${t} where company_id = $1`, [companyId])),
 		eraseCase("company_id = $1", [companyId]),
-		counted("audit", "update audit set body = (body - 'detail' - 'evidence' - 'payloadHash' - 'idempotencyKey') || '{\"erased\": true}'::jsonb where company_id = $1 and not body ? 'erased'", [companyId]),
+		eraseAudit(companyId),
 		...PERSON_TABLES.map((t) => counted(t, `delete from "${t}" where "userId" = any($1::text[])`, [ids])),
 		counted("session", `update "session" set "activeOrganizationId" = null where "activeOrganizationId" = $1`, [companyId]),
 		counted("invitation", `delete from "invitation" where "organizationId" = $1`, [companyId]),
@@ -84,6 +86,21 @@ export async function deleteCompany(run: Atomically, companyId: string, requeste
 	return carryOut(run, companyId, "company", requestedBy, at, work, {
 		tables: [...DELETED_TABLES, "case_records", "audit", "member", "organization", ...(sso ? ["sso"] : [])],
 		sql: `select ${[...DELETED_TABLES.map((t) => count(t, "company_id = $1")), count("case_records", "company_id = $1 and summary <> '[erased]'"), count("audit", "company_id = $1 and not body ? 'erased'"), count("member", `"organizationId" = $1`), count("organization", "id = $1"), ...(sso ? [`(select count(*)::int from "ssoProvider" where "organizationId" = $1) as sso`] : [])].join(", ")}`,
+		params: [companyId],
+	});
+}
+
+/** A demo shop's records, all of them (step 47). Its people, their roles and its plan stay. Only demo-shop.ts calls this, after its own checks. */
+export async function emptyShop(run: Atomically, companyId: string, at: number): Promise<Erasure> {
+	const tables = DELETED_TABLES.filter((t) => t !== "memberships" && t !== "subscriptions");
+	return carryOut(run, companyId, "demo reset", "made-up shop", at, [
+		counted("phone_link_tries", "delete from phone_link_tries where phone_hash in (select phone_hash from phone_links where company_id = $1)", [companyId]),
+		...tables.map((t) => counted(t, `delete from ${t} where company_id = $1`, [companyId])),
+		eraseCase("company_id = $1", [companyId]),
+		eraseAudit(companyId),
+	], {
+		tables: [...tables, "case_records", "audit"],
+		sql: `select ${[...tables.map((t) => `(select count(*)::int from ${t} where company_id = $1) as ${t}`), "(select count(*)::int from case_records where company_id = $1 and summary <> '[erased]') as case_records", "(select count(*)::int from audit where company_id = $1 and not body ? 'erased') as audit"].join(", ")}`,
 		params: [companyId],
 	});
 }

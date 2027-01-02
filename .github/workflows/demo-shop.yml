@@ -1,0 +1,33 @@
+# Step 47: every night, empties the demo shop on the dev copy and fills it with the same made-up books.
+# It needs the secret DEV_DATABASE_URL (the Neon dev branch, which holds made-up shops only, never
+# production) and the variable DEMO_COMPANY_ID. Without the variable it does nothing. GitHub stops a
+# schedule after 60 days without a push.
+name: demo shop
+on:
+  schedule:
+    - cron: "30 20 * * *" # 01:30 in Pakistan
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: demo-shop
+jobs:
+  reset:
+    if: vars.DEMO_COMPANY_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node --import tsx scripts/reset-demo-shop.ts
+        env:
+          DATABASE_URL: ${{ secrets.DEV_DATABASE_URL }}
+          DEMO_COMPANY_ID: ${{ vars.DEMO_COMPANY_ID }}

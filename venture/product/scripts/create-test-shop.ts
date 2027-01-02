@@ -2,9 +2,11 @@
 // so the founder can connect Claude or ChatGPT. The founder runs it in their own terminal and types
 // the password there; it is never stored, printed or sent anywhere but the Worker's sign-up.
 //   node --import tsx scripts/create-test-shop.ts https://<worker>.workers.dev
+// Add --demo for the shop that empties itself every night (scripts/reset-demo-shop.ts); it prints the shop's ID.
 // Use a made-up example.com address and a made-up shop name: never a real person's or shop's.
 import { createInterface } from "node:readline";
 
+const demo = process.argv.includes("--demo");
 const base = (process.argv[2] ?? "").replace(/\/$/, "");
 if (!/^https:\/\/[a-z0-9.-]+$/i.test(base)) throw new Error("Give the Worker's https address, e.g. https://ledger-desk-dev.<you>.workers.dev");
 
@@ -71,7 +73,7 @@ for (let tries = 0; ; tries++) {
 	password = first;
 	break;
 }
-const shop = (await ask("Made-up shop name [Test Shop A]: ")) || "Test Shop A";
+const shop = (await ask(`Made-up shop name [${demo ? "Demo Shop" : "Test Shop A"}]: `)) || (demo ? "Demo Shop" : "Test Shop A");
 
 const headers = { "content-type": "application/json", origin: base };
 const signUp = await fetch(`${base}/api/auth/sign-up/email`, { method: "POST", headers, body: JSON.stringify({ email, password, name: "Test Owner" }) });
@@ -81,9 +83,10 @@ const cookie = (signUp.headers.getSetCookie?.() ?? []).map((c) => c.split(";")[0
 const org = await fetch(`${base}/api/auth/organization/create`, {
 	method: "POST",
 	headers: { ...headers, cookie },
-	body: JSON.stringify({ name: shop, slug: `test-shop-${crypto.randomUUID().slice(0, 8)}` }),
+	body: JSON.stringify({ name: shop, slug: `${demo ? "demo-shop-" : "test-shop-"}${crypto.randomUUID().slice(0, 8)}` }),
 });
 if (!org.ok) throw new Error(`Creating the shop was refused (${org.status}): ${(await org.text()).slice(0, 200)}`);
 
 console.log(`\nDone. Owner ${email} and the shop "${shop}" exist on ${base}.`);
 console.log(`In Claude or ChatGPT, add the connector ${base}/mcp and sign in with this email and your password.`);
+if (demo) console.log(`The demo shop's ID, for DEMO_COMPANY_ID: ${((await org.json()) as { id: string }).id}`);

@@ -11,10 +11,10 @@ Done when: three kinds of bigger buyer have their questions answered or listed a
 ## What isn't, and what we found
 
 - Company sign-in (SSO) is built, tested and **off** (`venture/docs/enterprise/company-sign-in.md`). No real provider was tried, and there is no page to set it up.
-- **The nightly demo shop isn't built:** staging has no schedule left.
+- **The nightly demo shop** was built on 2027-01-02 (`src/platform/demo-shop.ts`, 8 tests). It runs from GitHub, because Cloudflare's five free schedules are used. It isn't switched on: that needs a shop, a secret and a variable from me (`venture/docs/enterprise/demo.md`).
 - I have talked to no bigger buyer.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** nothing for bigger buyers now. New people from a company sign-in start as viewers, which the code already did.
-- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): nothing more for bigger companies until one asks. New people starting as viewers is still not reviewed.
+- **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): nothing more for bigger companies until one asks. On 2027-01-02 I made one exception, the demo shop, because I can show it to N03 too. New people starting as viewers is still not reviewed.
 
 ## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
 
@@ -38,5 +38,6 @@ Mine to write.
 ## What only I can do
 
 1. Review the decision to wait. My own evidence is about small shops.
-2. If a buyer asks: turn the sign-in on and try it with a real provider.
-3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-47-done`, push.
+2. Switch the demo shop on (`venture/docs/enterprise/demo.md`).
+3. If a buyer asks: turn the sign-in on and try it with a real provider.
+4. Practice, commit, tag `step-47-done`, push.
