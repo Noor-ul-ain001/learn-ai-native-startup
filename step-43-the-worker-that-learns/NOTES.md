@@ -14,8 +14,9 @@ Done when: each finished page leaves a record without names, a shop's lesson nev
 - **It isn't what the step describes.** Code counts four kinds of mistake. There is no memory searched by meaning and no second model. `learning-rules.md` says what that gains and costs.
 - No real page, so no lesson.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** keep the simpler way and every number in `learning-rules.md`.
+- **My own decision, 2027-01-02:** keep the simpler way, kyunke muft hai. The numbers are still my co-founder's.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
@@ -24,18 +25,23 @@ Done when: each finished page leaves a record without names, a shop's lesson nev
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: write the rules file together with the code that names it.
+Proposed by my co-founder, agreed by me on 2027-01-02: write the rules file together with the code that names it.
 
 ## Practice
 
-Mine to do.
+Practice: 10 of 10
+
+As I reported it in chat on 2027-01-02: all correct.
 
 ## Reflection
 
-Mine to write.
+My co-founder drafted these lines from this step's files, and I agreed to them in chat on 2027-01-02. "Asli register dekhe baghair andaza hai" is mine.
+
+- **What I learned:** muft aur seedha tareeqa shuru ke liye kaafi hai.
+- **What was hard, and how I got past it:** koi asli page nahi, is liye AI ne abhi kuch nahi seekha. Asli register dekhe baghair andaza hai. Yeh abhi hal nahi hui.
+- **What I will learn next on my own:** asli register mein dekhna ke kaunsi ghalti in chaar qismon ke bahar hai. Pehla qadam: kal (2027-01-03) N03 ke paas.
 
 ## What only I can do
 
 1. Review the numbers in `learning-rules.md` before it runs on a real page.
-2. Review the choice of the simpler way.
-3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-43-done`, push.
+2. Main decision in the decision log, commit, tag `step-43-done`, push.

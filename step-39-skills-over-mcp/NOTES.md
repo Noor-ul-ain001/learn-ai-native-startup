@@ -12,8 +12,9 @@ Done when: a shop's approved way of working reaches its own AI app and nobody el
 
 - **Both shared skills are drafts, so nothing is offered today.** Only I and an expert can approve them.
 - Not tried in any AI app.
+- **My decision, 2027-01-02:** both skills stay drafts until I have seen N03's register. Only I look at it; no photo and no names.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
@@ -22,18 +23,24 @@ Done when: a shop's approved way of working reaches its own AI app and nobody el
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: have one skill approved before writing the second.
+Proposed by my co-founder, agreed by me on 2027-01-02: have one skill approved before writing the second.
 
 ## Practice
 
-Mine to do.
+Practice: 10 of 10
+
+As I reported it in chat on 2027-01-02: all correct.
 
 ## Reflection
 
-Mine to write.
+My co-founder drafted these lines from this step's files, and I agreed to them in chat on 2027-01-02. The reason after "kyunke" is mine.
+
+- **What I learned:** AI ko hidayat dene se pehle asli register dekhna chahiye, kyunke asli register dekhe baghair andaza hai.
+- **What was hard, and how I got past it:** skills ab tak kisi AI app mein aazmaye nahi. Yeh abhi hal nahi hui.
+- **What I will learn next on my own:** N03 ki mulaqat (2027-01-03) ke baad dono hidayatein dobara parhna.
 
 ## What only I can do
 
-1. Read both skills in `src/skills/shared.ts` and approve or change them.
+1. After the visit on 2027-01-03, read both skills in `src/skills/shared.ts` and approve or change them.
 2. Try them in the apps and take `skills.png`.
-3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-39-done`, push.
+3. Main decision in the decision log, commit, tag `step-39-done`, push.

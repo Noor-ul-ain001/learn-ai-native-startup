@@ -29,6 +29,6 @@ Four things, and nothing else: an extra digit at the end, a missing zero, udhaar
 
 ## Different from the step, on purpose
 
-The step describes a model that proposes, a second model that judges, and memory searched by meaning. Here code counts, so there is no model to fool and nothing to pay. The price: it can't learn anything outside the four. Kept (my co-founder, at my request, 2027-01-01; I can change it).
+The step describes a model that proposes, a second model that judges, and memory searched by meaning. Here code counts, so there is no model to fool and nothing to pay. The price: it can't learn anything outside the four. Kept: my own decision, 2027-01-02, because it costs nothing.
 
 **A shop's lesson stays in that shop.** `test/learning/learning.test.ts` checks it.

@@ -13,33 +13,40 @@ Done when: the plugin installs and does nothing without a paid shop's sign-in, e
 
 - An unpaid shop is refused new work through the connector, which is all the plugin uses (tested 2026-12-31).
 - The plugin hasn't been installed or run against a live copy.
-- No listing was written: I haven't read the directories' rules, and there is no production address.
+- Both directories' rules were read on 2027-01-02 by my co-founder, with a draft listing (`venture/docs/listing/README.md`). Nothing can be submitted yet: no production address, no published privacy policy.
+- **ChatGPT's rules let plugins sell physical goods only.** Payment for a close stays outside ChatGPT.
 - No owner in my interviews mentioned using Claude or ChatGPT.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** submit to no directory now.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): no directory now.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 6.5/10 | The plugin passes its check and names only real tools. |
-| Completeness | 4/10 | Never installed against a live copy, and no directory's rules read. |
+| Completeness | 4/10 | Never installed against a live copy. Both directories' rules are read and a listing is drafted, after this grade was given. |
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: ask owners first if they use Claude or ChatGPT at all.
+Proposed by my co-founder, agreed by me on 2027-01-02: ask owners first if they use Claude or ChatGPT at all.
 
 ## Practice
 
-Mine to do.
+Practice: 11 of 11
+
+As I reported it in chat on 2027-01-02: all correct.
 
 ## Reflection
 
-Mine to write.
+My co-founder drafted these lines from this step's files, and I agreed to them in chat on 2027-01-02.
+
+- **What I learned:** directory mein jane se pehle dekhna chahiye ke owners Claude ya ChatGPT chalate bhi hain ya nahi.
+- **What was hard, and how I got past it:** plugin bana, lekin kisi chalti copy par laga kar nahi dekha. Yeh abhi hal nahi hui.
+- **What I will learn next on my own:** kal (2027-01-03) N03 se poochna ke woh ChatGPT chalata hai ya nahi.
 
 ## What only I can do
 
 1. Review the decision not to submit.
 2. Install it on staging with a made-up shop.
-3. Read the rules on the day and write the date.
-4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-40-done`, push.
+3. Before submitting, read the rules again: they change.
+4. Main decision in the decision log, commit, tag `step-40-done`, push.
