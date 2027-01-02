@@ -25,6 +25,8 @@ Four things, and nothing else: an extra digit at the end, a missing zero, udhaar
 | Passes the privacy check before it replaces the current one | Always (added 2027-01-01) | |
 | Tries a month; empty tries before it stops | 5; 3 | Kept |
 
+**How long a trial takes (worked out 2027-01-02):** at a guessed 26 pages a month, 1 in 10 is two or three pages, so five pages take about two months for one shop. At 3 in 10 it would be about three weeks, with three times the pages on an unproven lesson. Kept at 1 in 10, the academy's default (my co-founder, at my request; I can change it). Look again when one real shop's pages for a month are counted.
+
 ## Different from the step, on purpose
 
 The step describes a model that proposes, a second model that judges, and memory searched by meaning. Here code counts, so there is no model to fool and nothing to pay. The price: it can't learn anything outside the four. Kept (my co-founder, at my request, 2027-01-01; I can change it).
