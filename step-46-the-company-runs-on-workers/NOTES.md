@@ -22,8 +22,9 @@ When these are closed, the new tag will be `step-46-done-v2`.
 - They don't run on a schedule: that waits for my yes to the two contracts. Ledger Desk isn't its own company on the platform either.
 - No week away.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the first two internal workers are report sorting and the follow-up list. They still have no schedule.
+- **My own choice, 2027-01-02:** support triage runs first, once a shop uses the app, because "ghalat total se bharosa toot'ta hai" (decision log). I haven't approved its contract yet.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
@@ -32,7 +33,7 @@ When these are closed, the new tag will be `step-46-done-v2`.
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: write down which task costs me most time before building a worker.
+Proposed by my co-founder, agreed by me on 2027-01-02: write down which task costs me most time before building a worker.
 
 ## Practice
 
@@ -44,8 +45,12 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 
 1. Approve the two contracts.
 2. Be away for five working days, once shops use it.
-3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-46-done`, push.
+3. Commit, tag `step-46-done`, push.
 
 ## Reflection
 
-Mine to write.
+My own words from an earlier talk about my week. I asked my co-founder to write this part, so it only put those words here. To be written again after my first days away.
+
+- **What I learned:** "mera asal kaam dukaandar hain"
+- **What was hard, and how I got past it:** yaad nahi.
+- **What I will learn next on my own:** "minute yaad nahi, kal se likhungi"

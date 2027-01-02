@@ -24,7 +24,7 @@ When these are closed, the new tag will be `step-36-done-v2`.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** owners answer unclear lines themselves. More than 60 minutes of checking for two months means a higher price or fewer pages.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): a higher price or fewer pages after two months over 60 minutes.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ When these are closed, the new tag will be `step-36-done-v2`.
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: time the checking at the first shop, then build the table.
+Proposed by my co-founder, agreed by me on 2027-01-02: time the checking at the first shop, then build the table.
 
 ## Practice
 
@@ -45,8 +45,12 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 
 1. Write down my hours for each visit.
 2. Review the rule about checking time.
-3. Main decision in the decision log, practice, grades, reflection, commit, tag `step-36-done`, push.
+3. Commit, tag `step-36-done`, push.
 
 ## Reflection
 
-Mine to write.
+My own answer, given in chat on 2027-01-02. To be written again after the first real payment.
+
+- **What I learned:** 3 ghante bohat zyada hain. (My co-founder asked if PKR 1,000 from a shop is a good deal when checking its books takes me 3 hours. I said no.)
+- **What was hard, and how I got past it:** yaad nahi.
+- **What I will learn next on my own:** yaad nahi.

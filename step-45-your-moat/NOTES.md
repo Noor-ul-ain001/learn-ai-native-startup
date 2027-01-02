@@ -29,16 +29,16 @@ Niche 1, data 0, workflow 0, distribution 0, choice of model 1. My co-founder ex
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** build no accounts-system adapter; look again on 2027-04-01.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): no accounts system until an owner asks.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 5.5/10 | Hard cases are tested from the rules, not from owners. |
-| Completeness | 4/10 | No owner or expert saw the cases, and no outside system is connected. |
+| Correctness | 6/10 | Hard cases are tested from the rules, not from owners. I scored my moats before I opened `moat.md`. |
+| Completeness | 4.5/10 | My main decision (data first) and practice are recorded. No owner or expert saw the cases, and no outside system is connected. |
 
 ## What I would do differently
 
-Proposed by my co-founder, not agreed by me yet: show an owner five cases before writing the tests.
+Proposed by my co-founder, agreed by me on 2027-01-02: show an owner five cases before writing the tests.
 
 ## Practice
 
@@ -51,8 +51,12 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 1. Done on 2027-01-02: I scored the five moats before I opened `moat.md`, and chose to work on data first.
 2. Show Owner A the five questions in `edge-cases.md`.
 3. Review the "no" to an outside system. The step asks for one, so its item stays open.
-4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-45-done`, push.
+4. Commit, tag `step-45-done`, push.
 
 ## Reflection
 
-Mine to write.
+My own words from 2027-01-02, when I scored the moats and chose data. I asked my co-founder to write this part, so it only put those words here. To be written again after I have gone through a real register.
+
+- **What I learned:** "asli register dekhe baghair andaza hai"
+- **What was hard, and how I got past it:** yaad nahi.
+- **What I will learn next on my own:** "ek register se pata chalega sahi bana rahe hain"
