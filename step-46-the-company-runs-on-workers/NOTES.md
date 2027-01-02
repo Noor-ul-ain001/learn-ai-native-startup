@@ -7,7 +7,7 @@ Drafted by my co-founder on 2026-12-31, including the "Done when" sentence.
 **Status: on 2027-01-02 I decided to submit this step with parts of it open.** Not done yet:
 
 - **No week away** has been taken or booked.
-- **The two internal workers don't run on a schedule,** because I haven't approved their contracts.
+- **The two internal workers don't run on a schedule,** and no alarm reaches my phone. I approved both contracts on 2027-01-02.
 - **No shop uses the product,** so nothing would be tested by my being away.
 
 When these are closed, the new tag will be `step-46-done-v2`.
@@ -19,17 +19,17 @@ When these are closed, the new tag will be `step-46-done-v2`.
 
 ## What isn't, and what we found
 
-- They don't run on a schedule: that waits for my yes to the two contracts. Ledger Desk isn't its own company on the platform either.
+- They don't run on a schedule. Ledger Desk isn't its own company on the platform either.
 - No week away.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** the first two internal workers are report sorting and the follow-up list. They still have no schedule.
-- **My own choice, 2027-01-02:** support triage runs first, once a shop uses the app, because "ghalat total se bharosa toot'ta hai" (decision log). I haven't approved its contract yet.
+- **My own choice, 2027-01-02:** support triage runs first, once a shop uses the app, because "ghalat total se bharosa toot'ta hai" (decision log). I approved its contract, version 1.1.0, the same day, after adding that complaints about money come to me at once.
 
 ## Gilsdorf grades (proposed by my co-founder, accepted by me on 2027-01-02)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 6/10 | Two internal workers are tested. |
-| Completeness | 3/10 | No schedule, no approved contract, no week away. |
+| Completeness | 3/10 | At the time of grading: no schedule, no approved contract, no week away. Both contracts were approved later that day. |
 
 ## What I would do differently
 
@@ -43,8 +43,8 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 
 ## What only I can do
 
-1. Approve the two contracts.
-2. Be away for five working days, once shops use it.
+1. Say yes to the schedule, once it is built.
+2. Choose the dates, and be away for five working days, once shops use it.
 3. Commit, tag `step-46-done`, push.
 
 ## Reflection

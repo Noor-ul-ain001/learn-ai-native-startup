@@ -103,10 +103,8 @@ Missed: one question; its domain: _to fill in myself_.
 
 ## Reflection
 
-Drafted on my instruction with my co-founder's help on 2026-12-22; I will confirm and edit it in my own words before commit.
+In my own words, 2027-01-02. They replace the longer text my co-founder drafted on 2026-12-22 (it is in the Git history).
 
-1. **What I learned:** A side effect is only replay-safe if its key is saved before the outside call. In the worker, `api.memo()` stores the key before the door runs, and the kill-and-replay test proves a crash after posting never posts twice. I also learned to read the book's five mistakes of 33.8 as a practical checklist rather than a slogan: checking module-level state and every Pi call against the installed package made me look at the places a crash or a second conversation could leak, and it showed me that the module-level `BOOKS` map is a synthetic test stand-in that Neon and R2 must replace before any pilot.
-
-2. **What was hard and how I got past it:** Getting `api.memo` right against the installed Pi Durable types took care because its signature is `memo(name, candidate, context)`, not the two-argument form I first expected. Rather than trusting the docs, I checked the installed types and proved the behaviour with a kill-and-replay test in the Workers runtime. Keeping the tests hermetic while still proving real Postgres row-level security was the other hard part: I used recorded model answers and synthetic pages in the Workers tests, and ran the contract suite on the fake adapter, PGlite and my Neon dev branch without ever using a real shop's data.
-
-3. **What I will learn next on my own:** How Better Auth's verified token becomes `TenantContext` in step 20, and how Neon row-level security enforces tenant isolation in the database itself, not only in application code. I also want to understand how to pick an image-capable extraction model from measured tokens per page before a real page is ever read.
+- **What I learned:** worker band ho kar dobara chale to udhaar ek hi dafa likha ho, do dafa nahi.
+- **What was hard and how I got past it:** yaad nahi.
+- **What I will learn next on my own:** kal (2027-01-03) N03 ke register mein dekhungi kaunsi line parhi nahi jati.

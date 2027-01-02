@@ -46,7 +46,7 @@ As I reported it in chat on 2027-01-02: all correct. My co-founder didn't see th
 ## What only I can do
 
 1. Review those four choices.
-2. Ask Safepay's support to activate my test account, and revoke the Paddle test key (it was pasted in a chat).
+2. Ask Safepay's support to activate my test account. The Paddle test key, which was pasted in a chat, is revoked: I said so on 2027-01-02.
 3. Send the terms to a lawyer.
 4. Commit, tag `step-37-done`, push.
 
