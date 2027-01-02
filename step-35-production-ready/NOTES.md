@@ -13,7 +13,7 @@ Done when: ten times the pilot's work runs without a wrong or lost record, I res
 
 - **The load test, and it did not pass on staging.** 100 made-up shops closed on my laptop. On staging 9 of 11 months closed: the free plan stops the server after 10 ms of work, and it uncovered a lost approval, now fixed in the code (`docs/load-report.md`).
 - **The restore worked (2027-01-02), on `dev` with made-up shops:** every month came back line for line (`docs/restore-drill.md`). My co-founder ran it in my browser at my request. It also showed that Neon's free plan goes back only 6 hours, and production's backup hasn't been tried, because there is no production.
-- **No incident drill.**
+- **A tabletop is done (2027-01-02), the drill with a friend isn't.** On paper, at 2 a.m., I found that the runbook didn't say how to take the app offline (`docs/incident-drill.md`). It is written now, and not tried yet.
 - The stop switch for all closes can be pressed now (`scripts/closes-switch.ts`). I chose a pause: after `start`, each close goes on by itself within 4 hours. After 7 days paused it ends. An approval given during the stop is kept and carried out after `start`.
 - Nothing sends an alert.
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** pay for no Cloudflare plan until 3 of 10 owners pay. The staging load test stays not passed until then.
@@ -24,7 +24,7 @@ Done when: ten times the pilot's work runs without a wrong or lost record, I res
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 6/10 | The load test found a lost approval, fixed since and checked on staging; no shop's data was mixed with another's; the stop switch is built. Staging closed only 9 of 11 months, so the load test isn't passed. |
-| Completeness | 4/10 | One restore on `dev`, none on production. No incident drill, nothing sends an alert. (Evidence updated 2027-01-02 after the restore; the grade is still to be looked at again.) |
+| Completeness | 4/10 | One restore on `dev`, none on production. A tabletop, but no drill with a friend; nothing sends an alert. (Evidence updated 2027-01-02 after the restore; the grade is still to be looked at again.) |
 
 ## What I would do differently
 
@@ -46,5 +46,6 @@ My own answers, given in chat on 2027-01-02; my co-founder asked the questions, 
 
 1. Review the decision to wait with Cloudflare's paid plan. When it is paid, run the load test again. The fix for the lost approval is on staging already.
 2. Before a real shop's books go in: enable R2, make the keys of the nightly copy and keep the private one in two places. Making, locking and opening the copy is built (`docs/restore-drill.md`); the nightly job isn't.
-3. Do the 2 a.m. drill, and record Defence 5.
-4. Main decision in the decision log, practice, grades, reflection, commit, tag `step-35-done`, push.
+3. Turn `ledger-desk-dev` off and on again by the runbook (Domains, `workers.dev`, Disable), and write down the minutes.
+4. Let a friend follow only the runbook (15 minutes), and record Defence 5.
+5. Practice, grades, reflection, commit, tag `step-35-done`, push.
