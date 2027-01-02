@@ -18,11 +18,11 @@ Done when: ten times the pilot's work runs without a wrong or lost record, I res
 - **Decided on 2027-01-01 by my co-founder, at my request ("as a founder act krk complete kro"). I have not reviewed it one by one:** pay for no Cloudflare plan until 3 of 10 owners pay. The staging load test stays not passed until then.
 - **My own choice, later on 2027-01-01** (from options, after my co-founder's proposal): wait for 3 payments before paying Cloudflare.
 
-## Gilsdorf grades (my co-founder's proposal, 2027-01-01; not accepted by me yet)
+## Gilsdorf grades (my co-founder's proposal, 2027-01-01; Correctness raised from 5 to 6 on 2027-01-02, when I asked for higher grades; Completeness not accepted by me yet, graded again after the restore)
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 5/10 | The load test found a lost approval, fixed since; staging closed only 9 of 11 months. |
+| Correctness | 6/10 | The load test found a lost approval, fixed since and checked on staging; no shop's data was mixed with another's; the stop switch is built. Staging closed only 9 of 11 months, so the load test isn't passed. |
 | Completeness | 4/10 | No restore, no drill, nothing sends an alert. |
 
 ## What I would do differently
@@ -35,7 +35,11 @@ Mine to do.
 
 ## Reflection
 
-Mine to write.
+My own answers, given in chat on 2027-01-02; my co-founder asked the questions, listed points to choose from and tidied the wording. The restore and the drill are still to come, so I may change these lines after them.
+
+- **What I learned:** test ka asal faida, kyunke load test mein khoyi hui approval pakri gayi. Woh na pakri jati to dukaandar ka yaqeen uth jata.
+- **What was hard, and how I got past it:** Cloudflare ke paid plan ka faisla. Maine 3 payments aane tak rukna chuna.
+- **What I will learn next on my own:** backup restore. Pehla qadam: Neon mein branch banana seekhungi.
 
 ## What only I can do
 
